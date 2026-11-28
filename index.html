@@ -3601,7 +3601,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .docv-acts button{min-height:46px;padding:0 18px;border-radius:12px;border:1px solid #D9D6E6;background:#fff;color:#17142E;font:600 15px system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;cursor:pointer}
 .docv-acts .pri{background:#5B3DF5;border-color:#5B3DF5;color:#fff}
 body.docv-open{overflow:hidden}
-body.docv-open .pwa-tip,body.mcl-open .pwa-tip{display:none!important}
+body.docv-open .pwa-tip,body.mcl-open .pwa-tip,body:has(.p-layer) .pwa-tip{display:none!important}
 .jp-ban li.act{cursor:pointer;border-radius:10px;margin:0 -6px;padding:4px 6px;transition:background .15s}
 .jp-ban li.act:hover{background:rgba(23,20,46,.05)}
 .jp-ban li.act .jp-t{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
@@ -6777,9 +6777,13 @@ function docData(kind) {
   const ncbSteps = CFG.motor.ncb;
   return { M, v, r, k, D, cls, bike, com, noun, od, has, cd, vd, ded, name, mob, inspDue, seats, pax, ncbSteps, kind, pol: kind === 'policy', zd: has('zeroDep'), cons: has('consumables') };
 }
+// third party running longer than a year: the long-term cover bought with a vehicle, ours on a new vehicle or another insurer's
+const docLongTp = r => r.saod || !!(r.fresh && r.tp && r.tpYrs > 1);
+const docTpYrs = r => r.saod ? Math.max(1, Math.min(5, Math.ceil((r.tpUntil - r.start) / (365.25 * 864e5)))) : r.fresh && r.tp ? r.tpYrs : 1;
 function docPlanTitle(x) {
   const { r, cls, com } = x;
-  if (r.plan === 'tp') return com ? 'Commercial vehicle liability policy' : { car: 'Private car liability policy', bike: 'Two-wheeler liability policy' }[cls];
+  if (r.plan === 'tp') return com ? 'Commercial vehicle liability policy' : r.fresh ? { car: 'Private car long-term liability policy', bike: 'Two-wheeler long-term liability policy' }[cls] : { car: 'Private car liability policy', bike: 'Two-wheeler liability policy' }[cls];
+  if (r.fresh && r.tpYrs > 1) return { car: 'Private car bundled policy', bike: 'Two-wheeler bundled policy' }[cls];
   if (r.saod) return { car: 'Private car standalone own damage policy', bike: 'Two-wheeler standalone own damage policy' }[cls];
   return com ? (cls === 'gcv' ? 'Goods carrying vehicle package policy' : 'Passenger carrying vehicle package policy') : { car: 'Private car package policy', bike: 'Two-wheeler package policy' }[cls];
 }
@@ -6841,7 +6845,7 @@ function docPeople(x) {
   const tp = r.tp || r.saod;
   const c1 = `<div class="card${tp ? '' : ' off'}"><h3>If your ${noun} hurts someone else ${tp ? `<span class="tick">${docIc('i-check')}</span>` : '<span class="no">Not included</span>'}</h3>
     <div class="kv"><div><span class="k">Injury or death</span><span class="v">No limit</span></div><div><span class="k">Their property</span><span class="v num">${docEsc(CFG.motor.tppd[cls] || CFG.motor.tppd.car).replace('lakh', 'lakh')}</span></div></div>
-    ${r.saod ? `<span class="small">Under your existing long-term cover, till ${fd(r.tpUntil)}</span>` : r.llOcc ? `<span class="small">${bike ? 'The pillion rider' : 'Your passengers'} too, if they claim against you</span>` : r.ll ? '<span class="small">Your paid driver too</span>' : ''}</div>`;
+    ${r.saod ? `<span class="small">Under your existing long-term cover, till ${fd(r.tpUntil)}</span>` : r.fresh && r.tpYrs > 1 && r.tp ? `<span class="small">For ${r.tpYrs} years, till ${fd(r.tpUntil)}</span>` : r.llOcc ? `<span class="small">${bike ? 'The pillion rider' : 'Your passengers'} too, if they claim against you</span>` : r.ll ? '<span class="small">Your paid driver too</span>' : ''}</div>`;
   const c2 = r.cpa ? `<div class="card"><h3>If you are hurt while driving <span class="tick">${docIc('i-check')}</span></h3><div class="kv"><div><span class="k">Death or permanent disability</span><span class="v num">₹15,00,000</span></div></div></div>`
     : `<div class="card off"><h3>If you are hurt while driving <span class="no">${M.cpaHave ? 'Your own cover' : 'Not included'}</span></h3><div class="kv"><div><span class="k">${M.cpaHave ? 'Covered by your other policy' : 'Owner-driver accident cover'}</span><span class="v">${M.cpaHave ? 'Elsewhere' : 'Not covered'}</span></div></div></div>`;
   const c3 = paN ? `<div class="card"><h3>${bike ? 'Your pillion rider' : 'Your passengers'} <span class="tick">${docIc('i-check')}</span></h3><div class="kv"><div><span class="k">Hurt or killed, each</span><span class="v num">${siLabel(P2.si)}</span></div>${bike ? '' : `<div><span class="k">People</span><span class="v num">${paN}</span></div>`}</div></div>`
@@ -6855,17 +6859,18 @@ function docNever(x) {
 // own damage and third party side by side, with their end dates
 function docTimeline(x) {
   const { r, od, noun } = x;
-  const yrs = r.saod ? Math.max(1, Math.min(5, Math.ceil((r.tpUntil - r.start) / (365.25 * 864e5)))) : 1;
+  const yrs = docTpYrs(r), long = docLongTp(r);
   const axis = Array.from({ length: yrs }, (_, i) => i === 0 ? fd(r.start) : `${MON[r.start.getMonth()]} ${r.start.getFullYear() + i}`);
-  const endLab = r.saod ? fd(r.tpUntil) : fd(r.end);
+  const endLab = long ? fd(r.tpUntil) : fd(r.end);
   const cols = `grid-template-columns:repeat(${yrs},1fr)`;
   const lanes = [];
   if (od) lanes.push(`<div class="lane-l">Damage to your ${noun}<small>Own damage · 1 year</small></div><div class="lane" style="${cols}"><div class="bar solid">1 year<span class="end-l">ends ${fd(r.end)}</span></div>${Array.from({ length: yrs - 1 }, () => '<div class="bar ghost">Renew every year</div>').join('')}</div>`);
-  if (r.tp) lanes.push(`<div class="lane-l">Other people, and you<small>Third party${r.cpa ? ' + you' : ''} · 1 year</small></div><div class="lane" style="${cols}"><div class="bar solid2" style="grid-column:1/${yrs + 1}">1 year<span class="end-l">ends ${fd(r.end)}</span></div></div>`);
+  if (r.tp && r.fresh && r.tpYrs > 1) lanes.push(`<div class="lane-l">Other people<small>Third party · ${r.tpYrs} years</small></div><div class="lane" style="${cols}"><div class="bar solid2" style="grid-column:1/${yrs + 1}">${r.tpYrs} years, paid now<span class="end-l">ends ${fd(r.tpUntil)}</span></div></div>`);
+  else if (r.tp) lanes.push(`<div class="lane-l">Other people, and you<small>Third party${r.cpa ? ' + you' : ''} · 1 year</small></div><div class="lane" style="${cols}"><div class="bar solid2" style="grid-column:1/${yrs + 1}">1 year<span class="end-l">ends ${fd(r.end)}</span></div></div>`);
   else if (r.saod) lanes.push(`<div class="lane-l">Other people<small>Third party · your existing cover</small></div><div class="lane" style="${cols}"><div class="bar solid2" style="grid-column:1/${yrs + 1}">${yrs} year${yrs > 1 ? 's' : ''} left<span class="end-l">ends ${fd(r.tpUntil)}</span></div></div>`);
   const alert = x.inspDue ? `<div class="alert">${docIc('i-camera')}<div><b>Own damage starts once the vehicle video is checked.</b> ${x.pol ? 'Record it in the NxSure app: all four sides' + (x.M.payd ? ', ending on the odometer' : '') + '.' : 'After paying, a short video of the vehicle on your phone.'}</div></div>`
-    : od ? `<div class="alert">${docIc('i-alert')}<div><b>Renew ${r.saod ? 'own damage ' : ''}by ${fd(r.end)}</b>, or ${r.saod ? 'repairs to your own ' + noun + ' stop' : 'your cover stops'}. We will remind you on WhatsApp.</div></div>` : `<div class="alert">${docIc('i-alert')}<div><b>Renew by ${fd(r.end)}.</b> Driving without third-party cover is against the law. We will remind you on WhatsApp.</div></div>`;
-  return `<div class="tl"><div class="tl-grid"><div class="small" style="font-weight:600;color:var(--ink2)">${lanes.length > 1 ? (r.saod ? 'Two covers, two end dates' : 'Both covers, one year') : 'Your cover'}</div>
+    : od ? `<div class="alert">${docIc('i-alert')}<div><b>Renew ${long ? 'own damage ' : ''}by ${fd(r.end)}</b>, or ${long ? 'repairs to your own ' + noun + ' stop' : 'your cover stops'}. We will remind you on WhatsApp.</div></div>` : `<div class="alert">${docIc('i-alert')}<div><b>Renew by ${fd(long ? r.tpUntil : r.end)}.</b> Driving without third-party cover is against the law. We will remind you on WhatsApp.</div></div>`;
+  return `<div class="tl"><div class="tl-grid"><div class="small" style="font-weight:600;color:var(--ink2)">${lanes.length > 1 ? (long ? 'Two covers, two end dates' : 'Both covers, one year') : 'Your cover'}</div>
     <div class="tl-axis" style="${cols}">${axis.map((a, i) => i === yrs - 1 ? `<span>${a}<em class="end" style="font-style:normal">${endLab}</em></span>` : `<span>${a}</span>`).join('')}</div>${lanes.join('')}</div>${alert}</div>`;
 }
 function docFacts(x, quote) {
@@ -6875,7 +6880,7 @@ function docFacts(x, quote) {
   const pay = od ? `<div class="fact"><div class="k">You pay first</div><div class="v num">${cd != null ? inr(ded) : vd ? inr(vd) : 'As per wording'}</div><div class="s">${cd != null || vd ? `of every claim${vd ? `, incl. ${inr(vd)} you chose` : ''}` : 'see the policy wording'}</div></div>`
     : `<div class="fact"><div class="k">Other people's property</div><div class="v num">${docEsc(CFG.motor.tppd[x.cls] || '')}</div><div class="s">injury or death: no limit</div></div>`;
   const tot = quote ? docQuoteTotal() : (S.paid && S.paid.amount) || r.total;
-  const paid = `<div class="fact"><div class="k">${quote ? 'Premium for a year' : 'You paid'}</div><div class="v num">${inr(tot)}</div><div class="s">GST included</div></div>`;
+  const paid = `<div class="fact"><div class="k">${quote ? (r.fresh ? 'Premium' : 'Premium for a year') : 'You paid'}</div><div class="v num">${inr(tot)}</div><div class="s">${r.fresh && r.tpYrs > 1 && r.tp ? `GST included · third party for ${r.tpYrs} years` : 'GST included'}</div></div>`;
   return `<div class="facts m-facts"><div class="fact plate-cell"><div class="plate"><i></i><span>${docEsc(M.reg.display)}</span></div><div class="s">${docEsc(`${v.make} ${v.model}`)} · ${v.regDate.getFullYear()}</div></div>${steal}${pay}${paid}</div>`;
 }
 const docQuoteTotal = () => { try { return mainTotal(S) + (typeof bundleSum === 'function' ? bundleSum(S).extras : 0); } catch (e) { return motorCalc(S.motor).total; } };
@@ -6927,8 +6932,8 @@ function docNcb(x) {
 }
 function docClaims(x) {
   const { M, r } = x;
-  return `<div class="box"><div class="sh">${docIc('i-history')}<h2>Claims on this ${x.noun}</h2><div class="aside">Last policy</div></div>
-    <div class="iib"><span class="okbadge lg" ${M.claimed ? 'style="background:var(--warn-m)"' : ''}>${docIc(M.claimed ? 'i-info' : 'i-check')}</span><div><b>${M.claimed ? 'A claim on the last policy' : 'No claim declared'}</b><span>${M.claimed ? 'So the no-claim bonus starts again at 0%.' : r.newNcb ? `So your no-claim bonus is now ${r.newNcb}%.` : 'Your no-claim bonus starts with this policy.'}</span></div></div></div>`;
+  return `<div class="box"><div class="sh">${docIc('i-history')}<h2>Claims on this ${x.noun}</h2><div class="aside">${M.isNew ? 'New vehicle' : 'Last policy'}</div></div>
+    <div class="iib"><span class="okbadge lg" ${M.claimed ? 'style="background:var(--warn-m)"' : ''}>${docIc(M.claimed ? 'i-info' : 'i-check')}</span><div><b>${M.isNew ? 'A new vehicle, no earlier policy' : M.claimed ? 'A claim on the last policy' : 'No claim declared'}</b><span>${M.claimed ? 'So the no-claim bonus starts again at 0%.' : r.newNcb ? `So your no-claim bonus is now ${r.newNcb}%.` : 'Your no-claim bonus starts with this policy.'}</span></div></div></div>`;
 }
 function docPayd(x) {
   const { M, r, cls, od } = x;
@@ -6955,7 +6960,7 @@ function docReceiptData(x, quote) {
     r.addons.forEach(a => sub.push([a.label, a.amt]));
     groups.push({ h: `Your ${noun}`, hs: 'own damage, 1 year', amt: r.od - (r.vdDisc || 0) - (r.paydAmt || 0) - r.ncbAmt - (r.aaAmt || 0) - (r.cbAmt || 0) - (r.mtAmt || 0) + r.addTotal, subs: sub });
   }
-  if (r.tp) groups.push({ h: 'Other people', hs: '1 year, regulator\'s price', amt: r.tp, subs: [r.llOcc ? [bike ? 'Legal liability to the pillion rider' : `Legal liability to ${r.pax} occupants`, r.llOcc] : null, r.ll ? ['Legal liability to a paid driver', r.ll] : null].filter(Boolean) });
+  if (r.tp) groups.push({ h: 'Other people', hs: `${r.fresh && r.tpYrs > 1 ? r.tpYrs + ' years' : '1 year'}, regulator's price`, amt: r.tp, subs: [r.llOcc ? [bike ? 'Legal liability to the pillion rider' : `Legal liability to ${r.pax} occupants`, r.llOcc] : null, r.ll ? ['Legal liability to a paid driver', r.ll] : null].filter(Boolean) });
   if (r.cpa) groups.push({ h: 'You, the driver', hs: 'accident, 1 year', amt: r.cpa, subs: [] });
   if (r.paPax) groups.push({ h: bike ? 'Pillion rider' : 'Passengers', hs: `accident, ${Math.min(M.paPax.n, r.pax)} × ${siLabel(M.paPax.si)}`, amt: r.paPax, subs: [] });
   groups.push({ h: 'GST 18%', hs: `CGST + SGST ${inr(r.gst / 2)} each`, amt: r.gst, subs: [] });
@@ -6976,8 +6981,9 @@ function docWho(x, quote) {
   const { v, M, k, D, name, mob, noun } = x;
   const addr = k.addr ? `${k.addr}, ${k.city || ''} ${k.pin || ''}`.replace(/\s+/g, ' ').trim() : D.addr ? `${D.addr}${D.pin ? ' ' + D.pin : ''}` : '';
   const eng = v.fuel === 'Electric' ? `${v.kw || ''} kW` : `${v.cc || ''} cc`;
-  const cells = [['Model', `${v.make} ${v.model}`], ['Variant', [v.variant, v.fuel, v.regDate.getFullYear()].filter(Boolean).join(' · ')], ['Engine', `${eng} · ${x.seats} seat${x.seats > 1 ? 's' : ''}`], ['Registered at', v.rto ? v.rto.label : '']];
+  const cells = [['Model', `${v.make} ${v.model}`], ['Variant', [v.variant, v.fuel, v.regDate.getFullYear()].filter(Boolean).join(' · ')], ['Engine', `${eng} · ${x.seats} seat${x.seats > 1 ? 's' : ''}`], [M.isNew ? 'Registering in' : 'Registered at', v.rto ? v.rto.label : '']];
   if (!quote) cells.push(['Engine no.', v.engine || ''], ['Chassis no.', v.chassis || '']);
+  else if (M.isNew) cells.push(['Chassis no.', v.chassis || ''], ['No-claim bonus', 'Starts with this policy']);
   else { const r = x.r; cells.push([r.breakIn ? 'Current cover expired' : 'Current cover ends', fd(fromIso(M.expiry))], ['No-claim bonus', M.claimed || r.lapsed > 90 ? 'Back to 0%' : `${M.curNcb}% now, ${r.newNcb}% with this`]); }
   const who = [['Owner', name || '—'], ['Nominee', x.r.cpa ? (M.nominee ? `${M.nominee} (${String(M.nomRel || 'Spouse').toLowerCase()})` : '—') : 'Not needed']];
   return `<div class="box"><div class="sh">${docIc('i-car')}<h2>Your ${noun} and you</h2></div><div class="g2">${cells.map(([a, b]) => `<div><span>${a}</span><b>${docEsc(b)}</b></div>`).join('')}${(quote ? (name ? [who[0]] : []) : who).map(([a, b]) => `<div class="sep"><span>${a}</span><b>${docEsc(b)}</b></div>`).join('')}${!quote && (addr || mob) ? `<div class="span2"><span>Address and mobile</span><b>${docEsc([addr, mob ? maskMobile(mob) : ''].filter(Boolean).join(' · '))}</b></div>` : ''}</div></div>`;
@@ -7024,7 +7030,7 @@ function docWaysList(x) {
     if (ds > 0 && !aaOk) ways.push(['i-card', 'Share a bank statement', `About ${inr(ds)} off, through an account aggregator`]);
     if (ds > 0 && !cbOk) ways.push(['i-chat', 'Share a credit report', `About ${inr(ds)} more off. A soft check: your score isn't affected`]);
   } catch (e) { /* not available here */ }
-  if (x.od && x.cls === 'car' && !M.payd) { const sv = docRound((r.od - (r.vdDisc || 0)) * 0.175 * (1 + CFG.motor.gst), 10); if (sv > 0) ways.push(['i-gauge', 'Pay as you drive', `Driven under 5,000 km a year? About ${inr(sv)} off own damage`]); }
+  if (x.od && x.cls === 'car' && !M.payd && !M.isNew) { const sv = docRound((r.od - (r.vdDisc || 0)) * 0.175 * (1 + CFG.motor.gst), 10); if (sv > 0) ways.push(['i-gauge', 'Pay as you drive', `Driven under 5,000 km a year? About ${inr(sv)} off own damage`]); }
   if (x.od && !M.vd && CFG.motor.vd[x.cls] && CFG.motor.vd[x.cls].length > 1) { const o = CFG.motor.vd[x.cls][1]; const sv = docRound(Math.min(r.od * o[1], o[2]) * (1 - r.newNcb / 100) * (1 + CFG.motor.gst)); if (sv > 0) ways.push(['i-scale', `A ${inr(o[0])} voluntary deductible`, `About ${inr(sv)} off. You pay the first ${inr(o[0] + (x.cd || 0))} of each claim`]); }
   return ways;
 }
@@ -7034,7 +7040,7 @@ function motorQuoteHtml() {
   const x = docData('quote'), { M, r, noun } = x, first = (x.name || '').split(' ')[0], tot = docQuoteTotal();
   const ref = M.quoteNo || 'Quote';
   const p1 = `<section class="page">${docHead(x, 'Your motor insurance quote', ref, 1)}
-    <div class="hero"><div class="hero-head"><h1>${docEsc(first ? `${first}, here's your ${noun} cover for ${inr(tot)} a year.` : `Your ${noun} cover: ${inr(tot)} a year.`)}</h1><span class="pill" style="background:var(--brand);color:#fff">${docIc('i-clock')}Valid 7 days</span></div>${docFacts(x, true)}${docTimeline(x)}</div>
+    <div class="hero"><div class="hero-head"><h1>${docEsc(first ? `${first}, here's your ${x.M.isNew ? 'new ' : ''}${noun} cover for ${inr(tot)}${x.M.isNew ? '' : ' a year'}.` : `Your ${x.M.isNew ? 'new ' : ''}${noun} cover: ${inr(tot)}${x.M.isNew ? '' : ' a year'}.`)}</h1><span class="pill" style="background:var(--brand);color:#fff">${docIc('i-clock')}Valid 7 days</span></div>${docFacts(x, true)}${docTimeline(x)}</div>
     ${docOwnDamage(x)}${docAddons(x, true)}${docPeople(x)}${docNever(x)}${docStrip(x, true)}</section>`;
   const ways = docWaysList(x);
   const waysBox = `<div class="box soft"><div class="sh">${docIc('i-spark')}<h2>Ways to pay less</h2></div>${ways.length ? `<ul class="gtk">${ways.map(([, t, s]) => `<li><b>${docEsc(t)}:</b> ${docEsc(s)}</li>`).join('')}</ul>` : '<p class="muted" style="font-size:11.5px">You already have the best price for these covers.</p>'}</div>`;
@@ -7232,10 +7238,11 @@ function motorDocPdf(kind) {
   // hero: the line, the facts, the two covers
   const pillTxt = quote ? 'Valid 7 days' : x.inspDue ? 'Video check due' : r.start > TODAY ? `Starts ${fd(r.start)}` : 'Active';
   const pillW = P.w(pillTxt, 7.5, true) + 16;
-  const h1 = quote ? (first ? `${first}, here's your ${noun} cover for ₹${Math.round(tot).toLocaleString('en-IN')} a year.` : `Your ${noun} cover: ₹${Math.round(tot).toLocaleString('en-IN')} a year.`) : (first ? `${first}, your ${r.age < 0.5 && !M.prev ? 'new ' : ''}${noun} is insured.` : `Your ${noun} is insured.`);
+  const yr = M.isNew ? '' : ' a year', nwv = M.isNew ? 'new ' : '';
+  const h1 = quote ? (first ? `${first}, here's your ${nwv}${noun} cover for ₹${Math.round(tot).toLocaleString('en-IN')}${yr}.` : `Your ${nwv}${noun} cover: ₹${Math.round(tot).toLocaleString('en-IN')}${yr}.`) : (first ? `${first}, your ${r.age < 0.5 && !M.prev ? 'new ' : ''}${noun} is insured.` : `Your ${noun} is insured.`);
   const h1L = P.wrap(h1, 17, true, Wd - 28 - pillW - 12);
   // the timeline's shape decides the hero's height
-  const yrs = r.saod ? Math.max(1, Math.min(5, Math.ceil((r.tpUntil - r.start) / (365.25 * 864e5)))) : 1;
+  const yrs = docTpYrs(r), long = docLongTp(r);
   const lanes = []; if (x.od) lanes.push('od'); if (r.tp || r.saod) lanes.push('tp');
   const tlH = 22 + lanes.length * 25 + 30;
   const heroH = 14 + h1L.length * 20 + 6 + 52 + 8 + tlH + 12;
@@ -7260,31 +7267,31 @@ function motorDocPdf(kind) {
   else fact(1, 'If stolen or written off', 'Not covered', 'third-party cover only', { muted: true });
   if (x.od) fact(2, 'You pay first', x.cd != null ? inr(x.ded) : x.vd ? inr(x.vd) : 'As per wording', x.cd != null || x.vd ? 'of every claim' : 'see the policy wording');
   else fact(2, 'Other people\'s property', String(CFG.motor.tppd[x.cls] || ''), 'injury or death: no limit');
-  fact(3, quote ? 'Premium for a year' : 'You paid', inr(tot), 'GST included');
+  fact(3, quote ? (M.isNew ? 'Premium' : 'Premium for a year') : 'You paid', inr(tot), r.fresh && r.tpYrs > 1 && r.tp ? `GST incl. · third party ${r.tpYrs} yrs` : 'GST included');
   // the two covers, side by side
   let ty = fy + 60;
   P.rr(L + 12, ty, Wd - 24, tlH, 9, '#FFFFFF', C.line, 0.7);
   const bx = L + 12 + 118, bw = R - 12 - 12 - bx, cw = bw / yrs;
-  P.t(L + 24, ty + 15, lanes.length > 1 ? (r.saod ? 'Two covers, two end dates' : 'Both covers, one year') : 'Your cover', { size: 7, bold: true, color: C.ink2 });
+  P.t(L + 24, ty + 15, lanes.length > 1 ? (long ? 'Two covers, two end dates' : 'Both covers, one year') : 'Your cover', { size: 7, bold: true, color: C.ink2 });
   for (let i = 0; i < yrs; i++) { P.line(bx + i * cw, ty + 8, bx + i * cw, ty + 18, C.line2, 0.6); P.t(bx + i * cw + 4, ty + 15, i === 0 ? fd(r.start) : `${MON[r.start.getMonth()]} ${r.start.getFullYear() + i}`, { size: 6.8, bold: true, color: C.ink3 }); }
-  P.t(bx + bw, ty + 15, r.saod ? fd(r.tpUntil) : fd(r.end), { size: 6.8, bold: true, color: C.ink3, align: 'right' }); P.line(bx + bw, ty + 8, bx + bw, ty + 18, C.line2, 0.6);
+  P.t(bx + bw, ty + 15, long ? fd(r.tpUntil) : fd(r.end), { size: 6.8, bold: true, color: C.ink3, align: 'right' }); P.line(bx + bw, ty + 8, bx + bw, ty + 18, C.line2, 0.6);
   let ly = ty + 22;
   lanes.forEach(k => {
     const od = k === 'od';
-    const lab = od ? (P.w(`Damage to your ${noun}`, 8, true) > 104 ? 'Damage to your vehicle' : `Damage to your ${noun}`) : r.saod ? 'Other people' : 'Other people, and you';
+    const lab = od ? (P.w(`Damage to your ${noun}`, 8, true) > 104 ? 'Damage to your vehicle' : `Damage to your ${noun}`) : long ? 'Other people' : 'Other people, and you';
     P.t(L + 24, ly + 9, lab, { size: 8, bold: true });
-    P.t(L + 24, ly + 18, od ? 'Own damage · 1 year' : r.saod ? 'Third party · your existing cover' : `Third party${r.cpa ? ' + you' : ''} · 1 year`, { size: 6.8, color: C.ink2 });
+    P.t(L + 24, ly + 18, od ? 'Own damage · 1 year' : r.saod ? 'Third party · your existing cover' : long ? `Third party · ${yrs} years` : `Third party${r.cpa ? ' + you' : ''} · 1 year`, { size: 6.8, color: C.ink2 });
     if (od) {
       P.rr(bx, ly + 2, cw - 3, 17, 4.5, C.brand); P.t(bx + 7, ly + 13.5, '1 year', { size: 7, bold: true, color: '#FFFFFF' }); P.t(bx + cw - 10, ly + 13.5, `ends ${fd(r.end)}`, { size: 7, color: '#FFFFFF', align: 'right' });
       for (let i = 1; i < yrs; i++) { P.rr(bx + i * cw, ly + 2, cw - 3, 17, 4.5, '#F7F5FF', '#C6BFF0', 0.9, { dash: '2.5 2' }); P.t(bx + i * cw + 7, ly + 13.5, 'Renew every year', { size: 7, bold: true, color: C.brandD }); }
     } else {
-      P.rr(bx, ly + 2, bw, 17, 4.5, C.brandD); P.t(bx + 7, ly + 13.5, r.saod ? `${yrs} year${yrs > 1 ? 's' : ''} left` : '1 year', { size: 7, bold: true, color: '#FFFFFF' }); P.t(bx + bw - 8, ly + 13.5, `ends ${fd(r.saod ? r.tpUntil : r.end)}`, { size: 7, color: '#FFFFFF', align: 'right' });
+      P.rr(bx, ly + 2, bw, 17, 4.5, C.brandD); P.t(bx + 7, ly + 13.5, r.saod ? `${yrs} year${yrs > 1 ? 's' : ''} left` : long ? `${yrs} years, paid now` : '1 year', { size: 7, bold: true, color: '#FFFFFF' }); P.t(bx + bw - 8, ly + 13.5, `ends ${fd(long ? r.tpUntil : r.end)}`, { size: 7, color: '#FFFFFF', align: 'right' });
     }
     ly += 25;
   });
   const al = x.inspDue ? [['Own damage starts once the vehicle video is checked.', true], [quote ? ' After paying, a short video of the vehicle on your phone.' : ` Record it in the NxSure app: all four sides${M.payd ? ', ending on the odometer' : ''}.`, false]]
-    : x.od ? [[`Renew ${r.saod ? 'own damage ' : ''}by ${fd(r.end)}`, true], [`, or ${r.saod ? `repairs to your own ${noun} stop` : 'your cover stops'}. We will remind you on WhatsApp.`, false]]
-      : [[`Renew by ${fd(r.end)}.`, true], [' Driving without third-party cover is against the law. We will remind you on WhatsApp.', false]];
+    : x.od ? [[`Renew ${long ? 'own damage ' : ''}by ${fd(r.end)}`, true], [`, or ${long ? `repairs to your own ${noun} stop` : 'your cover stops'}. We will remind you on WhatsApp.`, false]]
+      : [[`Renew by ${fd(long ? r.tpUntil : r.end)}.`, true], [' Driving without third-party cover is against the law. We will remind you on WhatsApp.', false]];
   P.rr(L + 24, ly + 2, Wd - 48, 21, 6, C.warnT);
   P.rich(L + 33, ly + 15.5, al.map(([t, b]) => [t, b, b ? '#6B3500' : C.warn]), 7.6, Wd - 66, 10, C.warn);
   y += heroH + 18;
@@ -7347,7 +7354,7 @@ function motorDocPdf(kind) {
     if (note) P.t(cx + 10, y + 51.5, note, { size: 6.4, color: C.ink3 });
   };
   const tpOn = !!(r.tp || r.saod);
-  card(0, `If your ${noun} hurts someone else`, tpOn, [['Injury or death', 'No limit'], ['Their property', String(CFG.motor.tppd[x.cls] || CFG.motor.tppd.car)]], r.saod ? `Under your existing long-term cover, till ${fd(r.tpUntil)}` : r.llOcc ? `${x.bike ? 'The pillion rider' : 'Your passengers'} too, if they claim against you` : r.ll ? 'Your paid driver too' : '', 'Not included');
+  card(0, `If your ${noun} hurts someone else`, tpOn, [['Injury or death', 'No limit'], ['Their property', String(CFG.motor.tppd[x.cls] || CFG.motor.tppd.car)]], r.saod ? `Under your existing long-term cover, till ${fd(r.tpUntil)}` : r.fresh && r.tpYrs > 1 && r.tp ? `For ${r.tpYrs} years, till ${fd(r.tpUntil)}` : r.llOcc ? `${x.bike ? 'The pillion rider' : 'Your passengers'} too, if they claim against you` : r.ll ? 'Your paid driver too' : '', 'Not included');
   card(1, 'If you are hurt while driving', !!r.cpa, r.cpa ? [['Death or permanent disability', '₹15,00,000']] : [[M.cpaHave ? 'Covered by your other policy' : 'Owner-driver accident cover', M.cpaHave ? 'Elsewhere' : 'Not covered']], '', M.cpaHave ? 'Your own cover' : 'Not included');
   card(2, x.bike ? 'Your pillion rider' : 'Your passengers', !!paN, paN ? [['Hurt or killed, each', siLabel(P2.si)], ...(x.bike ? [] : [['People', String(paN)]])] : [['Hurt or killed', 'Not covered']], '');
   y += 66;
@@ -7391,8 +7398,9 @@ function motorDocPdf(kind) {
   const details = (bx2, by, bw2, bh) => {
     const k = x.k, D0 = x.D, addr = k.addr ? `${k.addr}, ${k.city || ''} ${k.pin || ''}`.replace(/\s+/g, ' ').trim() : D0.addr || '';
     const eng = v.fuel === 'Electric' ? `${v.kw || ''} kW` : `${v.cc || ''} cc`;
-    const cells = [['Model', `${v.make} ${v.model}`], ['Variant', [v.variant, v.fuel, v.regDate.getFullYear()].filter(Boolean).join(' · ')], ['Engine', `${eng} · ${x.seats} seat${x.seats > 1 ? 's' : ''}`], ['Registered at', v.rto ? v.rto.label : '']];
+    const cells = [['Model', `${v.make} ${v.model}`], ['Variant', [v.variant, v.fuel, v.regDate.getFullYear()].filter(Boolean).join(' · ')], ['Engine', `${eng} · ${x.seats} seat${x.seats > 1 ? 's' : ''}`], [M.isNew ? 'Registering in' : 'Registered at', v.rto ? v.rto.label : '']];
     if (!quote) cells.push(['Engine no.', v.engine || ''], ['Chassis no.', v.chassis || ''], ['Owner', x.name || '—'], ['Nominee', r.cpa ? (M.nominee ? `${M.nominee} (${String(M.nomRel || 'Spouse').toLowerCase()})` : '—') : 'Not needed']);
+    else if (M.isNew) { cells.push(['Chassis no.', v.chassis || ''], ['No-claim bonus', 'Starts with this policy']); if (x.name) cells.push(['Owner', x.name]); }
     else { cells.push([r.breakIn ? 'Current cover expired' : 'Current cover ends', fd(fromIso(M.expiry))], ['No-claim bonus', M.claimed || r.lapsed > 90 ? 'Back to 0%' : `${M.curNcb}% now, ${r.newNcb}% with this`]); if (x.name) cells.push(['Owner', x.name]); }
     const rowsN = Math.ceil(cells.length / 2), extra = !quote && (addr || x.mob), hh = bh || (34 + rowsN * 25 + (extra ? 30 : 0) + 6);
     box(bx2, by, bw2, hh); boxHead(bx2, by, bw2, `Your ${noun} and you`);
@@ -7438,14 +7446,14 @@ function motorDocPdf(kind) {
     P.rich(bx2 + 12, yy + 7, [['Rule of thumb: ', true, C.ink], [N.lost ? `under about ${inr(N.thr)}, paying yourself costs less.` : `with the bonus protected, a claim costs you only the first ${inr(x.ded)} and any wear and tear.`, false]], 7.2, bw2 - 24, 9.5, C.ink2);
   };
   const claimsBox = (bx2, by, bw2) => {
-    box(bx2, by, bw2, 62); boxHead(bx2, by, bw2, `Claims on this ${noun}`, 'Last policy');
+    box(bx2, by, bw2, 62); boxHead(bx2, by, bw2, `Claims on this ${noun}`, M.isNew ? 'New vehicle' : 'Last policy');
     if (M.claimed) { P.circle(bx2 + 26, by + 43, 12, C.warnM); P.t(bx2 + 26, by + 47, '!', { size: 12, bold: true, color: '#FFFFFF', align: 'center' }); } else tick(bx2 + 26, by + 43, 12);
-    P.t(bx2 + 46, by + 40, M.claimed ? 'A claim on the last policy' : 'No claim declared', { size: 9.5, bold: true });
+    P.t(bx2 + 46, by + 40, M.isNew ? 'A new vehicle, no earlier policy' : M.claimed ? 'A claim on the last policy' : 'No claim declared', { size: 9.5, bold: true });
     P.t(bx2 + 46, by + 51, M.claimed ? 'So the no-claim bonus starts again at 0%.' : r.newNcb ? `So your no-claim bonus is now ${r.newNcb}%.` : 'Your no-claim bonus starts with this policy.', { size: 7.2, color: C.ink2 });
     return 62;
   };
   const paydBox = (bx2, by, bw2) => {
-    if (x.cls !== 'car' || !x.od) return 0;
+    if (x.cls !== 'car' || !x.od || (M.isNew && quote)) return 0;
     let txt, odo = null;
     if (M.payd) { odo = M.odo ? String(M.odo).padStart(6, '0').split('') : null; txt = odo ? [['That was your odometer when cover started. Own damage covers up to ', false], [`${(M.odo + M.payd).toLocaleString('en-IN')} km`, true], ['. Need more? Top up kilometres in the app any time.', false]] : [['Own damage covers ', false], [`${M.payd.toLocaleString('en-IN')} km`, true], [' this year, counted from the odometer in your vehicle video. Top up any time.', false]]; }
     else { const save = docRound((r.od - (r.vdDisc || 0)) * 0.175 * (1 + CFG.motor.gst), 100); if (save <= 0) return 0; txt = [['Drive under ', false], ['5,000 km', true], [` a year? Pick a kilometre plan ${quote ? 'before you buy' : 'when you renew'} and pay about `, false], [inr(save), true], [' less for own damage.', false]]; }

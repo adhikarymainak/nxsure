@@ -4223,17 +4223,74 @@ div.cc-mini{cursor:default}
 .mv-ol small{display:block;color:var(--p-ink3);font-size:12.5px}
 
 .mv-vid{display:grid;gap:12px}
-.mv-vidf{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:#0E0C1F}
+.mv-vidf{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:#0E0C1F;--vg:rgba(255,255,255,.9)}
 .mv-vidf video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .mv-vidf::before{content:"";position:absolute;inset:0;margin:auto;width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.35)}
 .mv-vid.on .mv-vidf::before{display:none}
-.mv-vidc{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;font-weight:600;white-space:nowrap}
+.mv-vidf.ended video{filter:brightness(.6) saturate(.8)}
+.mv-vidf[data-st=warn]{--vg:#FFB547}
+.mv-vidf[data-st=good],.mv-vidf[data-st=rec]{--vg:#3DDC97}
+/* the corners the vehicle should fill */
+.mv-vg{position:absolute;inset:29% 7% 16%;pointer-events:none;opacity:0;transition:opacity .2s}
+.mv-vid.on .mv-vg{opacity:1}
+.mv-vg i{position:absolute;width:28px;height:28px;border:3px solid var(--vg);transition:border-color .2s}
+.mv-vg i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0;border-top-left-radius:10px}
+.mv-vg i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0;border-top-right-radius:10px}
+.mv-vg i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0;border-bottom-left-radius:10px}
+.mv-vg i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0;border-bottom-right-radius:10px}
+.mv-vscan{position:absolute;left:7%;right:7%;top:29%;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent);opacity:0;pointer-events:none}
+.mv-vidf.scan .mv-vscan{opacity:.85;animation:mvscan 1.5s ease-in-out infinite alternate}
+@keyframes mvscan{to{top:84%}}
+/* the box round what the camera has found */
+.mv-vbox{position:absolute;left:50%;top:50%;width:0;height:0;border:2px solid var(--vb,#3DDC97);border-radius:10px;opacity:0;pointer-events:none;box-shadow:0 0 0 1px rgba(0,0,0,.25),inset 0 0 0 1px rgba(0,0,0,.15);transition:left .45s ease,top .45s ease,width .45s ease,height .45s ease,opacity .25s,border-color .2s}
+.mv-vbox.show{opacity:1}
+.mv-vbox.warn{--vb:#FFB547}
+.mv-vbox.show.dim{opacity:.3}
+.mv-vbox span{position:absolute;left:6px;top:6px;padding:2px 8px;border-radius:6px;background:var(--vb,#3DDC97);color:#0E0C1F;font-size:11.5px;font-weight:700;line-height:1.5;white-space:nowrap;max-width:calc(100% - 12px);overflow:hidden;text-overflow:ellipsis}
+.mv-vbox span:empty{display:none}
+/* what to do now */
+.mv-vmsg{position:absolute;left:10px;right:10px;top:12px;display:flex;gap:10px;align-items:center;padding:8px 12px 8px 8px;border-radius:12px;background:rgba(14,12,31,.8);color:#fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transform:translateY(-6px);transition:opacity .2s,transform .2s,background .2s;pointer-events:none}
+.mv-vmsg.show{opacity:1;transform:none}
+.mv-vmsg .pi{flex:none;width:32px;height:32px;padding:7px;border-radius:50%;background:rgba(255,255,255,.16);color:#fff}
+.mv-vmsg.warn{background:rgba(92,54,0,.88)}
+.mv-vmsg.warn .pi{background:#FFB547;color:#3A2200}
+.mv-vmsg.good{background:rgba(8,78,52,.88)}
+.mv-vmsg.good .pi{background:#3DDC97;color:#06301F}
+.mv-vmsg span{min-width:0}
+.mv-vmsg b{display:block;font-size:14.5px;line-height:1.3}
+.mv-vmsg small{display:block;font-size:12.5px;line-height:1.35;opacity:.9}
+.mv-vcd{position:absolute;inset:0;display:grid;place-items:center;font:700 76px/1 var(--p-font);color:#fff;text-shadow:0 4px 28px rgba(0,0,0,.55);pointer-events:none}
+.mv-vcd:empty{display:none}
+.mv-vbot{position:absolute;left:10px;right:10px;bottom:12px;display:flex;align-items:center;justify-content:center;gap:8px;pointer-events:none}
+.mv-vtag{flex:none;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:rgba(0,0,0,.62);color:#fff;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+.mv-vtag:empty{display:none}
+.mv-vtag i{width:8px;height:8px;border-radius:50%;background:#FF4D5E}
+.mv-vtag.rec i{animation:mvblink 1s steps(2,start) infinite}
+.mv-vtag.paused i{background:#FFB547}
+@keyframes mvblink{to{visibility:hidden}}
+.mv-vidc{min-width:0;display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:rgba(0,0,0,.62);color:#fff;font-size:12.5px;font-weight:600}
+.mv-vidc span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mv-vidc .pi{width:15px;height:15px;flex:none;color:#3DDC97}
 .mv-vidp{position:absolute;left:0;right:0;top:0;height:4px;background:rgba(255,255,255,.18)}
-.mv-vidp i{display:block;height:100%;width:0;background:#fff;transition:width .1s linear}
+.mv-vidp i{display:block;height:100%;width:0;background:#FF4D5E;transition:width .15s linear}
+/* the live checks under the picture */
+.mv-vchk{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.mv-vchk li{display:flex;align-items:center;gap:6px;min-width:0;padding:7px 9px;border-radius:10px;border:1px solid var(--p-line2);font-size:12px;color:var(--p-ink3);transition:background .2s,color .2s}
+.mv-vchk li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mv-vchk .pi{width:15px;height:15px;flex:none}
+.mv-vchk li.ok{background:var(--p-ok-soft);border-color:transparent;color:var(--p-ok)}
+.mv-vchk li.bad{background:var(--p-warn-soft);border-color:transparent;color:var(--p-warn)}
 .mv-cues{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .mv-cues li{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--p-line2);color:var(--p-ink3)}
 .mv-cues li.on{border-color:var(--p-ink);color:var(--p-ink);font-weight:600}
 .mv-cues li.ok{background:var(--p-ok-soft);border-color:transparent;color:var(--p-ok)}
+.mv-vok{list-style:none;margin:0;padding:0;display:grid;gap:7px;width:100%}
+.mv-vok li{display:flex;align-items:center;gap:9px;font-size:13.5px;color:var(--p-ink3)}
+.mv-vok li .spin{width:16px;height:16px;flex:none}
+.mv-vok li .pi{width:16px;height:16px;flex:none;color:var(--p-ok)}
+.mv-vok li.ok{color:var(--p-ink)}
+@media (max-width:640px){.mv-vidf{aspect-ratio:4/3}.mv-vchk{grid-template-columns:repeat(2,minmax(0,1fr))}.mv-vmsg b{font-size:14px}}
+@media (prefers-reduced-motion:reduce){.mv-vidf.scan .mv-vscan{animation:none;top:50%}.mv-vtag.rec i{animation:none}.mv-vbox,.mv-vmsg{transition:none}}
 .mv-vida{display:flex;flex-wrap:wrap;gap:8px}
 .mv-vida .pb{margin:0}
 .mv-vide{margin:0;color:var(--p-bad);font-size:13px}
@@ -4360,6 +4417,132 @@ body.mcl-open{overflow:hidden}
 @media (max-width:520px){.mcl{padding:0}.mcl-bar{width:100%;margin:0;padding:8px 12px;background:#15132A}.mcl-ph{width:100%;max-height:none;border-radius:0;border:0}}
 @media (max-width:860px){body.pf-on .p-ask{bottom:calc(78px + env(safe-area-inset-bottom))}}
 
+/* the agent's commission on the quote, and the opportunity */
+.mv-earnh{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.mv-earnh>div{min-width:0;flex:1 1 220px}
+.mv-earnh small{display:block;font-size:12.5px;font-weight:600;color:var(--p-ink3)}
+.mv-earnh b{display:block;font:600 24px/1.2 var(--p-font);letter-spacing:-.01em;color:var(--p-ok);margin:2px 0}
+.mv-earnh span{font-size:12.5px;color:var(--p-ink3)}
+.mv-earnh .pf-oi{background:var(--p-ok-soft);color:var(--p-ok)}
+.mv-earnp{flex:0 1 auto!important;text-align:right;padding-left:14px;border-left:1px solid var(--p-line)}
+.mv-earnp b{color:var(--p-brand,#5B3DF5)}
+.mv-opp{margin-top:14px;padding-top:14px;border-top:1px dashed var(--p-line2);display:grid;gap:10px}
+.mv-opph{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.mv-opph>b{display:flex;align-items:center;gap:8px;font-size:14px}
+.mv-opph .pi{width:18px;height:18px;color:var(--p-brand,#5B3DF5)}
+.mv-opph .pb{margin:0}
+.mv-oppl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.mv-oppl li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--p-line);border-radius:12px}
+.mv-oppl li>span:first-child b{display:block;font-size:13.5px}
+.mv-oppl li>span:first-child small{display:block;font-size:12px;color:var(--p-ink3);line-height:1.4}
+.mv-oppn{text-align:right;white-space:nowrap}
+.mv-oppn em{display:block;font-style:normal;font-size:12px;color:var(--p-ink3)}
+.mv-oppn b{display:block;font-size:13.5px;color:var(--p-ok)}
+.mv-oppl .pb{margin:0}
+.mv-oppnone{display:flex;align-items:center;gap:6px;margin:10px 0 0}
+.mv-oppnone .pi{width:16px;height:16px;color:var(--p-ok)}
+.mv-earns{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--p-ok-soft)}
+.mv-earns .pf-oi{background:var(--p-card);color:var(--p-ok);width:32px;height:32px}
+.mv-earns small{display:block;font-size:11.5px;font-weight:600;color:var(--p-ink3)}
+.mv-earns b{display:block;font-size:16px;color:var(--p-ok)}
+.mv-earnsp{margin-left:auto;text-align:right}
+.mv-earnsp b{color:var(--p-brand,#5B3DF5)}
+@media (max-width:640px){.mv-oppl li{grid-template-columns:minmax(0,1fr) auto}.mv-oppl li .pb{grid-column:1/-1;justify-self:start}.mv-earnp{text-align:left;padding-left:0;border-left:0;flex-basis:100%!important}}
+@media (max-width:1080px){.pf-side .mv-earns{grid-column:1/-1}}
+/* cross-sell at the end */
+.mv-xs{display:grid;gap:8px;margin-top:10px}
+.mv-xsi{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px;border:1px solid var(--p-line);border-radius:12px}
+.mv-xsi b{display:block;font-size:14px}
+.mv-xsi small{display:block;font-size:12.5px;color:var(--p-ink3);line-height:1.45}
+.mv-xsi em{display:inline-flex;align-items:center;gap:5px;margin-top:4px;font-style:normal;font-size:12px;font-weight:600;color:var(--p-ok)}
+.mv-xsi em .pi{width:14px;height:14px}
+.mv-xsi .pb{margin:0}
+.mv-xsi .pf-oi svg{width:20px;height:20px}
+@media (max-width:640px){.mv-xsi{grid-template-columns:auto minmax(0,1fr)}.mv-xsi .pb{grid-column:2;justify-self:start}}
+/* correcting the vehicle details */
+.mv-vedh{margin-top:12px;padding-top:12px;border-top:1px dashed var(--p-line2)}
+.mv-vedh b{display:block;font-size:13.5px}
+.mv-vedh small{display:block;font-size:12.5px;color:var(--p-ink3)}
+.mv-edbtn{color:var(--p-brand,#5B3DF5);font-weight:600}
+/* the agent's home: camera and mic */
+.st-quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.st-qb{display:flex;align-items:center;gap:14px;text-align:left;padding:16px 18px;border-radius:16px;border:1px solid var(--p-line);background:var(--p-card);color:var(--p-ink);font:inherit;cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .15s}
+.st-qb:hover{border-color:var(--p-brand,#5B3DF5);box-shadow:0 8px 22px -14px rgba(60,40,180,.45)}
+.st-qb:active{transform:scale(.99)}
+.st-qb:focus-visible{outline:2px solid var(--p-brand,#5B3DF5);outline-offset:2px}
+.st-qi{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--p-brand,#5B3DF5);color:#fff}
+.st-qi.mic{background:#0F8A5F}
+.st-qi .pi{width:24px;height:24px}
+.st-qb b{display:block;font-size:15.5px;line-height:1.3}
+.st-qb small{display:block;font-size:12.5px;color:var(--p-ink3);line-height:1.45;margin-top:2px}
+@media (max-width:640px){.st-quick{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.st-qb{flex-direction:column;align-items:flex-start;gap:10px;padding:14px}.st-qb small{display:none}.st-qi{width:42px;height:42px}}
+
+/* the camera sheet */
+.st-cam{display:grid;gap:12px}
+.st-camf{position:relative;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:#0E0C1F}
+.st-camf video,.st-camf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.st-camf img{object-fit:contain;background:#0E0C1F}
+.st-cam.shot video{display:none}
+.st-camg{position:absolute;inset:10% 8%;pointer-events:none}
+.st-camg i{position:absolute;width:26px;height:26px;border:3px solid rgba(255,255,255,.9)}
+.st-camg i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0;border-top-left-radius:8px}
+.st-camg i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0;border-top-right-radius:8px}
+.st-camg i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0;border-bottom-left-radius:8px}
+.st-camg i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0;border-bottom-right-radius:8px}
+.st-cam.shot .st-camg{display:none}
+.st-camt{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);padding:5px 12px;border-radius:999px;background:rgba(0,0,0,.62);color:#fff;font-size:12.5px;font-weight:600;white-space:nowrap;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis}
+.st-cam.off .st-camf{aspect-ratio:16/7}
+.st-cama{display:flex;flex-wrap:wrap;gap:8px}
+.st-cama .pb{margin:0}
+.st-cam p{margin:0}
+.st-camr{display:grid;gap:10px}
+.st-camr .pf-acts{margin:0}
+.st-res{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--p-sub);border:1px solid var(--p-line)}
+.st-res b{display:block;font-size:14.5px}
+.st-res small{display:block;font-size:12.5px;color:var(--p-ink2);line-height:1.5}
+.st-res.ok{background:var(--p-ok-soft);border-color:transparent}
+.st-res.ok .pf-oi{color:var(--p-ok);background:var(--p-card)}
+.st-res.warn{background:var(--p-warn-soft);border-color:transparent}
+.st-res.warn .pf-oi{color:var(--p-warn);background:var(--p-card)}
+
+/* the mic sheet */
+.st-mic{display:grid;justify-items:center;gap:14px;text-align:center;padding:6px 0 2px}
+.st-micb{position:relative;display:grid;place-items:center;width:88px;height:88px;border-radius:50%;border:0;background:#0F8A5F;color:#fff;cursor:pointer}
+.st-micb .pi{width:36px;height:36px;position:relative}
+.st-micr{position:absolute;inset:0;border-radius:50%;background:#0F8A5F;opacity:0}
+.st-mic.on .st-micr{animation:stpulse 1.3s ease-out infinite}
+@keyframes stpulse{from{transform:scale(1);opacity:.45}to{transform:scale(1.7);opacity:0}}
+.st-mict b{display:block;font-size:17px;line-height:1.35}
+.st-mict span{display:block;font-size:13px;color:var(--p-ink3);margin-top:2px}
+.st-mic.miss .st-mict span{color:var(--p-warn)}
+.st-micx{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.st-chip{border:1px solid var(--p-line2);background:var(--p-card);color:var(--p-ink2);border-radius:999px;padding:6px 12px;font:500 12.5px var(--p-font);cursor:pointer}
+.st-chip:hover{border-color:var(--p-ink3);color:var(--p-ink)}
+.st-micf{display:flex;gap:8px;width:100%}
+.st-micf input{flex:1;min-width:0;height:42px;padding:0 12px;border-radius:10px;border:1px solid var(--p-line2);background:var(--p-card);color:var(--p-ink);font:15px var(--p-font)}
+.st-micf .pb{margin:0}
+@media (prefers-reduced-motion:reduce){.st-mic.on .st-micr{animation:none;opacity:.25;transform:scale(1.3)}}
+
+/* settings */
+.st-langs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.st-lang{display:grid;gap:2px;text-align:left;padding:12px 14px;border-radius:12px;border:1px solid var(--p-line2);background:var(--p-card);color:var(--p-ink);font:inherit;cursor:pointer}
+.st-lang b{font-size:16px}
+.st-lang small{font-size:12px;color:var(--p-ink3)}
+.st-lang.on{border-color:var(--p-brand,#5B3DF5);box-shadow:inset 0 0 0 1px var(--p-brand,#5B3DF5);background:color-mix(in srgb,var(--p-brand,#5B3DF5) 6%,var(--p-card))}
+.st-theme span{display:inline-flex;align-items:center;gap:6px}
+.st-theme .pi{width:15px;height:15px}
+@media (max-width:640px){.st-langs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* phone sign-in */
+.lg-bio{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px 16px;border-radius:14px;border:0;background:var(--p-brand,#5B3DF5);color:#fff;font:inherit;cursor:pointer;margin:6px 0 4px}
+.lg-bio b{display:block;font-size:15.5px}
+.lg-bio small{display:block;font-size:12.5px;opacity:.85}
+.lg-bio>.pi{margin-left:auto;width:18px;height:18px}
+.lg-bioi{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.18)}
+.lg-bioi .pi{width:22px;height:22px}
+.lg-or{display:flex;align-items:center;gap:10px;margin:12px 0 4px;color:var(--p-ink3);font-size:12.5px}
+.lg-or::before,.lg-or::after{content:"";flex:1;height:1px;background:var(--p-line)}
+
 /* the document viewer, and phone fixes: no zoom on typing, the footer buttons always in view */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .docv{position:fixed;inset:0;z-index:140;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:#E4E2EC}
@@ -4372,7 +4555,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .docv-acts button{min-height:46px;padding:0 18px;border-radius:12px;border:1px solid #D9D6E6;background:#fff;color:#17142E;font:600 15px system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;cursor:pointer}
 .docv-acts .pri{background:#5B3DF5;border-color:#5B3DF5;color:#fff}
 body.docv-open{overflow:hidden}
-body.docv-open .pwa-tip,body.mcl-open .pwa-tip{display:none!important}
+body.docv-open .pwa-tip,body.mcl-open .pwa-tip,body:has(.p-layer) .pwa-tip{display:none!important}
 .jp-ban li.act{cursor:pointer;border-radius:10px;margin:0 -6px;padding:4px 6px;transition:background .15s}
 .jp-ban li.act:hover{background:rgba(23,20,46,.05)}
 .jp-ban li.act .jp-t{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
@@ -4526,6 +4709,13 @@ const CFG = {
       gcv: [[7500, 16049], [12000, 27186], [20000, 35313], [40000, 43950], [Infinity, 44242]],
       gcv3w: 4492,
       taxi: [[1000, 6040, 1162], [1500, 7940, 978], [Infinity, 10523, 1117]],
+    },
+    // a new private car pays third party for 3 years up front, a new two-wheeler for 5: IRDAI rates from 1 June 2022, before GST
+    tpLong: {
+      car: [[1000, 6521], [1500, 10640], [Infinity, 24596]],
+      carEV: [[30, 5543], [65, 9044], [Infinity, 20907]],
+      bike: [[75, 2901], [150, 3851], [350, 7365], [Infinity, 15117]],
+      bikeEV: [[3, 2466], [7, 3273], [16, 6260], [Infinity, 12849]],
     },
     tppd: { car: '₹7.5 lakh', bike: '₹1 lakh', gcv: '₹7.5 lakh', taxi: '₹7.5 lakh' },
     llDriver: 50, llOcc: 50,
@@ -4860,16 +5050,18 @@ function motorCalc(M, planOverride) {
   const C = CFG.motor, v = M.v, k = v.cls;
   const com = !!CLS[k].commercial;
   const plan = planOverride || M.plan;
-  const exp = fromIso(M.expiry) || addDays(TODAY, 1);
-  const lapsed = Math.max(0, Math.round((TODAY - exp) / DAY));
-  const breakIn = exp < TODAY;
-  const start = breakIn ? addDays(TODAY, 1) : addDays(exp, 1);
+  const fresh = !!M.isNew;
+  const exp = fresh ? addDays(TODAY, -1) : fromIso(M.expiry) || addDays(TODAY, 1);
+  const lapsed = fresh ? 0 : Math.max(0, Math.round((TODAY - exp) / DAY));
+  const breakIn = !fresh && exp < TODAY;
+  const start = fresh ? new Date(TODAY) : breakIn ? addDays(TODAY, 1) : addDays(exp, 1);
   const end = addDays(addYears(start, 1), -1);
   const age = Math.max(0, yrs(v.regDate, start));
-  const tpUntil = addDays(addYears(v.regDate, k === 'car' ? 3 : 5), -1);
-  const saod = !com && tpUntil >= start;
+  const tpYrs = fresh && !com ? (k === 'car' ? 3 : 5) : 1;
+  const tpUntil = fresh ? addDays(addYears(start, tpYrs), -1) : addDays(addYears(v.regDate, k === 'car' ? 3 : 5), -1);
+  const saod = !com && !fresh && tpUntil >= start;
   const ci = C.ncb.indexOf(Number(M.curNcb));
-  const newNcb = (M.claimed || lapsed > 90) ? 0 : C.ncb[Math.min((ci < 0 ? 0 : ci) + 1, 5)];
+  const newNcb = (fresh || M.claimed || lapsed > 90) ? 0 : C.ncb[Math.min((ci < 0 ? 0 : ci) + 1, 5)];
   const idvRec = Math.round(v.price * (1 - depFor(age)) / 1000) * 1000;
   const idvMin = Math.round(idvRec * 0.9 / 1000) * 1000, idvMax = Math.round(idvRec * 1.1 / 1000) * 1000;
   const idv = Math.min(idvMax, Math.max(idvMin, M.idv || idvRec));
@@ -4902,7 +5094,7 @@ function motorCalc(M, planOverride) {
       addons.push({ k: a.k, label: a.label, amt: addonAmt(a, k, idv, od, age), inc: inc.includes(a.k) });
     }
   }
-  if (!saod) tp = tpBase;
+  if (!saod) tp = tpYrs > 1 ? band(C.tpLong[k + (isEV ? 'EV' : '')], isEV ? v.kw : v.cc) : tpBase;
   if (com) ll = C.llDriver;
   // legal liability to occupants or the pillion rider goes with the third-party cover; passenger accident cover is optional
   const seats = vSeats(v), pax = Math.max(0, seats - 1);
@@ -4920,7 +5112,7 @@ function motorCalc(M, planOverride) {
   const addTotal = addons.reduce((s, a) => s + a.amt, 0);
   const net = odNet - aaAmt - cbAmt - mtAmt + addTotal + tp + ll + cpa + llOcc + paPax;
   const gst = Math.round(net * C.gst);
-  return { plan, kind: k, com, start, end, lapsed, breakIn, saod, tpUntil, newNcb, age, idvRec, idvMin, idvMax, idv, avail, plans, rate, od, vdDisc, paydAmt, ncbAmt, odNet, aaAmt, cbAmt, mtAmt, addons, addTotal, tp, tpBase, ll, llOcc, paPax, seats, pax, cpa, net, gst, total: net + gst };
+  return { plan, kind: k, com, fresh, tpYrs, start, end, lapsed, breakIn, saod, tpUntil, newNcb, age, idvRec, idvMin, idvMax, idv, avail, plans, rate, od, vdDisc, paydAmt, ncbAmt, odNet, aaAmt, cbAmt, mtAmt, addons, addTotal, tp, tpBase, ll, llOcc, paPax, seats, pax, cpa, net, gst, total: net + gst };
 }
 function planName(r) {
   if (r.com) return r.plan === 'tp' ? 'Liability only' : r.plan === 'b2b' ? 'Package with zero depreciation' : 'Package';
@@ -7038,9 +7230,13 @@ function docData(kind) {
   const ncbSteps = CFG.motor.ncb;
   return { M, v, r, k, D, cls, bike, com, noun, od, has, cd, vd, ded, name, mob, inspDue, seats, pax, ncbSteps, kind, pol: kind === 'policy', zd: has('zeroDep'), cons: has('consumables') };
 }
+// third party running longer than a year: the long-term cover bought with a vehicle, ours on a new vehicle or another insurer's
+const docLongTp = r => r.saod || !!(r.fresh && r.tp && r.tpYrs > 1);
+const docTpYrs = r => r.saod ? Math.max(1, Math.min(5, Math.ceil((r.tpUntil - r.start) / (365.25 * 864e5)))) : r.fresh && r.tp ? r.tpYrs : 1;
 function docPlanTitle(x) {
   const { r, cls, com } = x;
-  if (r.plan === 'tp') return com ? 'Commercial vehicle liability policy' : { car: 'Private car liability policy', bike: 'Two-wheeler liability policy' }[cls];
+  if (r.plan === 'tp') return com ? 'Commercial vehicle liability policy' : r.fresh ? { car: 'Private car long-term liability policy', bike: 'Two-wheeler long-term liability policy' }[cls] : { car: 'Private car liability policy', bike: 'Two-wheeler liability policy' }[cls];
+  if (r.fresh && r.tpYrs > 1) return { car: 'Private car bundled policy', bike: 'Two-wheeler bundled policy' }[cls];
   if (r.saod) return { car: 'Private car standalone own damage policy', bike: 'Two-wheeler standalone own damage policy' }[cls];
   return com ? (cls === 'gcv' ? 'Goods carrying vehicle package policy' : 'Passenger carrying vehicle package policy') : { car: 'Private car package policy', bike: 'Two-wheeler package policy' }[cls];
 }
@@ -7102,7 +7298,7 @@ function docPeople(x) {
   const tp = r.tp || r.saod;
   const c1 = `<div class="card${tp ? '' : ' off'}"><h3>If your ${noun} hurts someone else ${tp ? `<span class="tick">${docIc('i-check')}</span>` : '<span class="no">Not included</span>'}</h3>
     <div class="kv"><div><span class="k">Injury or death</span><span class="v">No limit</span></div><div><span class="k">Their property</span><span class="v num">${docEsc(CFG.motor.tppd[cls] || CFG.motor.tppd.car).replace('lakh', 'lakh')}</span></div></div>
-    ${r.saod ? `<span class="small">Under your existing long-term cover, till ${fd(r.tpUntil)}</span>` : r.llOcc ? `<span class="small">${bike ? 'The pillion rider' : 'Your passengers'} too, if they claim against you</span>` : r.ll ? '<span class="small">Your paid driver too</span>' : ''}</div>`;
+    ${r.saod ? `<span class="small">Under your existing long-term cover, till ${fd(r.tpUntil)}</span>` : r.fresh && r.tpYrs > 1 && r.tp ? `<span class="small">For ${r.tpYrs} years, till ${fd(r.tpUntil)}</span>` : r.llOcc ? `<span class="small">${bike ? 'The pillion rider' : 'Your passengers'} too, if they claim against you</span>` : r.ll ? '<span class="small">Your paid driver too</span>' : ''}</div>`;
   const c2 = r.cpa ? `<div class="card"><h3>If you are hurt while driving <span class="tick">${docIc('i-check')}</span></h3><div class="kv"><div><span class="k">Death or permanent disability</span><span class="v num">₹15,00,000</span></div></div></div>`
     : `<div class="card off"><h3>If you are hurt while driving <span class="no">${M.cpaHave ? 'Your own cover' : 'Not included'}</span></h3><div class="kv"><div><span class="k">${M.cpaHave ? 'Covered by your other policy' : 'Owner-driver accident cover'}</span><span class="v">${M.cpaHave ? 'Elsewhere' : 'Not covered'}</span></div></div></div>`;
   const c3 = paN ? `<div class="card"><h3>${bike ? 'Your pillion rider' : 'Your passengers'} <span class="tick">${docIc('i-check')}</span></h3><div class="kv"><div><span class="k">Hurt or killed, each</span><span class="v num">${siLabel(P2.si)}</span></div>${bike ? '' : `<div><span class="k">People</span><span class="v num">${paN}</span></div>`}</div></div>`
@@ -7116,17 +7312,18 @@ function docNever(x) {
 // own damage and third party side by side, with their end dates
 function docTimeline(x) {
   const { r, od, noun } = x;
-  const yrs = r.saod ? Math.max(1, Math.min(5, Math.ceil((r.tpUntil - r.start) / (365.25 * 864e5)))) : 1;
+  const yrs = docTpYrs(r), long = docLongTp(r);
   const axis = Array.from({ length: yrs }, (_, i) => i === 0 ? fd(r.start) : `${MON[r.start.getMonth()]} ${r.start.getFullYear() + i}`);
-  const endLab = r.saod ? fd(r.tpUntil) : fd(r.end);
+  const endLab = long ? fd(r.tpUntil) : fd(r.end);
   const cols = `grid-template-columns:repeat(${yrs},1fr)`;
   const lanes = [];
   if (od) lanes.push(`<div class="lane-l">Damage to your ${noun}<small>Own damage · 1 year</small></div><div class="lane" style="${cols}"><div class="bar solid">1 year<span class="end-l">ends ${fd(r.end)}</span></div>${Array.from({ length: yrs - 1 }, () => '<div class="bar ghost">Renew every year</div>').join('')}</div>`);
-  if (r.tp) lanes.push(`<div class="lane-l">Other people, and you<small>Third party${r.cpa ? ' + you' : ''} · 1 year</small></div><div class="lane" style="${cols}"><div class="bar solid2" style="grid-column:1/${yrs + 1}">1 year<span class="end-l">ends ${fd(r.end)}</span></div></div>`);
+  if (r.tp && r.fresh && r.tpYrs > 1) lanes.push(`<div class="lane-l">Other people<small>Third party · ${r.tpYrs} years</small></div><div class="lane" style="${cols}"><div class="bar solid2" style="grid-column:1/${yrs + 1}">${r.tpYrs} years, paid now<span class="end-l">ends ${fd(r.tpUntil)}</span></div></div>`);
+  else if (r.tp) lanes.push(`<div class="lane-l">Other people, and you<small>Third party${r.cpa ? ' + you' : ''} · 1 year</small></div><div class="lane" style="${cols}"><div class="bar solid2" style="grid-column:1/${yrs + 1}">1 year<span class="end-l">ends ${fd(r.end)}</span></div></div>`);
   else if (r.saod) lanes.push(`<div class="lane-l">Other people<small>Third party · your existing cover</small></div><div class="lane" style="${cols}"><div class="bar solid2" style="grid-column:1/${yrs + 1}">${yrs} year${yrs > 1 ? 's' : ''} left<span class="end-l">ends ${fd(r.tpUntil)}</span></div></div>`);
   const alert = x.inspDue ? `<div class="alert">${docIc('i-camera')}<div><b>Own damage starts once the vehicle video is checked.</b> ${x.pol ? 'Record it in the NxSure app: all four sides' + (x.M.payd ? ', ending on the odometer' : '') + '.' : 'After paying, a short video of the vehicle on your phone.'}</div></div>`
-    : od ? `<div class="alert">${docIc('i-alert')}<div><b>Renew ${r.saod ? 'own damage ' : ''}by ${fd(r.end)}</b>, or ${r.saod ? 'repairs to your own ' + noun + ' stop' : 'your cover stops'}. We will remind you on WhatsApp.</div></div>` : `<div class="alert">${docIc('i-alert')}<div><b>Renew by ${fd(r.end)}.</b> Driving without third-party cover is against the law. We will remind you on WhatsApp.</div></div>`;
-  return `<div class="tl"><div class="tl-grid"><div class="small" style="font-weight:600;color:var(--ink2)">${lanes.length > 1 ? (r.saod ? 'Two covers, two end dates' : 'Both covers, one year') : 'Your cover'}</div>
+    : od ? `<div class="alert">${docIc('i-alert')}<div><b>Renew ${long ? 'own damage ' : ''}by ${fd(r.end)}</b>, or ${long ? 'repairs to your own ' + noun + ' stop' : 'your cover stops'}. We will remind you on WhatsApp.</div></div>` : `<div class="alert">${docIc('i-alert')}<div><b>Renew by ${fd(long ? r.tpUntil : r.end)}.</b> Driving without third-party cover is against the law. We will remind you on WhatsApp.</div></div>`;
+  return `<div class="tl"><div class="tl-grid"><div class="small" style="font-weight:600;color:var(--ink2)">${lanes.length > 1 ? (long ? 'Two covers, two end dates' : 'Both covers, one year') : 'Your cover'}</div>
     <div class="tl-axis" style="${cols}">${axis.map((a, i) => i === yrs - 1 ? `<span>${a}<em class="end" style="font-style:normal">${endLab}</em></span>` : `<span>${a}</span>`).join('')}</div>${lanes.join('')}</div>${alert}</div>`;
 }
 function docFacts(x, quote) {
@@ -7136,7 +7333,7 @@ function docFacts(x, quote) {
   const pay = od ? `<div class="fact"><div class="k">You pay first</div><div class="v num">${cd != null ? inr(ded) : vd ? inr(vd) : 'As per wording'}</div><div class="s">${cd != null || vd ? `of every claim${vd ? `, incl. ${inr(vd)} you chose` : ''}` : 'see the policy wording'}</div></div>`
     : `<div class="fact"><div class="k">Other people's property</div><div class="v num">${docEsc(CFG.motor.tppd[x.cls] || '')}</div><div class="s">injury or death: no limit</div></div>`;
   const tot = quote ? docQuoteTotal() : (S.paid && S.paid.amount) || r.total;
-  const paid = `<div class="fact"><div class="k">${quote ? 'Premium for a year' : 'You paid'}</div><div class="v num">${inr(tot)}</div><div class="s">GST included</div></div>`;
+  const paid = `<div class="fact"><div class="k">${quote ? (r.fresh ? 'Premium' : 'Premium for a year') : 'You paid'}</div><div class="v num">${inr(tot)}</div><div class="s">${r.fresh && r.tpYrs > 1 && r.tp ? `GST included · third party for ${r.tpYrs} years` : 'GST included'}</div></div>`;
   return `<div class="facts m-facts"><div class="fact plate-cell"><div class="plate"><i></i><span>${docEsc(M.reg.display)}</span></div><div class="s">${docEsc(`${v.make} ${v.model}`)} · ${v.regDate.getFullYear()}</div></div>${steal}${pay}${paid}</div>`;
 }
 const docQuoteTotal = () => { try { return mainTotal(S) + (typeof bundleSum === 'function' ? bundleSum(S).extras : 0); } catch (e) { return motorCalc(S.motor).total; } };
@@ -7188,8 +7385,8 @@ function docNcb(x) {
 }
 function docClaims(x) {
   const { M, r } = x;
-  return `<div class="box"><div class="sh">${docIc('i-history')}<h2>Claims on this ${x.noun}</h2><div class="aside">Last policy</div></div>
-    <div class="iib"><span class="okbadge lg" ${M.claimed ? 'style="background:var(--warn-m)"' : ''}>${docIc(M.claimed ? 'i-info' : 'i-check')}</span><div><b>${M.claimed ? 'A claim on the last policy' : 'No claim declared'}</b><span>${M.claimed ? 'So the no-claim bonus starts again at 0%.' : r.newNcb ? `So your no-claim bonus is now ${r.newNcb}%.` : 'Your no-claim bonus starts with this policy.'}</span></div></div></div>`;
+  return `<div class="box"><div class="sh">${docIc('i-history')}<h2>Claims on this ${x.noun}</h2><div class="aside">${M.isNew ? 'New vehicle' : 'Last policy'}</div></div>
+    <div class="iib"><span class="okbadge lg" ${M.claimed ? 'style="background:var(--warn-m)"' : ''}>${docIc(M.claimed ? 'i-info' : 'i-check')}</span><div><b>${M.isNew ? 'A new vehicle, no earlier policy' : M.claimed ? 'A claim on the last policy' : 'No claim declared'}</b><span>${M.claimed ? 'So the no-claim bonus starts again at 0%.' : r.newNcb ? `So your no-claim bonus is now ${r.newNcb}%.` : 'Your no-claim bonus starts with this policy.'}</span></div></div></div>`;
 }
 function docPayd(x) {
   const { M, r, cls, od } = x;
@@ -7216,7 +7413,7 @@ function docReceiptData(x, quote) {
     r.addons.forEach(a => sub.push([a.label, a.amt]));
     groups.push({ h: `Your ${noun}`, hs: 'own damage, 1 year', amt: r.od - (r.vdDisc || 0) - (r.paydAmt || 0) - r.ncbAmt - (r.aaAmt || 0) - (r.cbAmt || 0) - (r.mtAmt || 0) + r.addTotal, subs: sub });
   }
-  if (r.tp) groups.push({ h: 'Other people', hs: '1 year, regulator\'s price', amt: r.tp, subs: [r.llOcc ? [bike ? 'Legal liability to the pillion rider' : `Legal liability to ${r.pax} occupants`, r.llOcc] : null, r.ll ? ['Legal liability to a paid driver', r.ll] : null].filter(Boolean) });
+  if (r.tp) groups.push({ h: 'Other people', hs: `${r.fresh && r.tpYrs > 1 ? r.tpYrs + ' years' : '1 year'}, regulator's price`, amt: r.tp, subs: [r.llOcc ? [bike ? 'Legal liability to the pillion rider' : `Legal liability to ${r.pax} occupants`, r.llOcc] : null, r.ll ? ['Legal liability to a paid driver', r.ll] : null].filter(Boolean) });
   if (r.cpa) groups.push({ h: 'You, the driver', hs: 'accident, 1 year', amt: r.cpa, subs: [] });
   if (r.paPax) groups.push({ h: bike ? 'Pillion rider' : 'Passengers', hs: `accident, ${Math.min(M.paPax.n, r.pax)} × ${siLabel(M.paPax.si)}`, amt: r.paPax, subs: [] });
   groups.push({ h: 'GST 18%', hs: `CGST + SGST ${inr(r.gst / 2)} each`, amt: r.gst, subs: [] });
@@ -7237,8 +7434,9 @@ function docWho(x, quote) {
   const { v, M, k, D, name, mob, noun } = x;
   const addr = k.addr ? `${k.addr}, ${k.city || ''} ${k.pin || ''}`.replace(/\s+/g, ' ').trim() : D.addr ? `${D.addr}${D.pin ? ' ' + D.pin : ''}` : '';
   const eng = v.fuel === 'Electric' ? `${v.kw || ''} kW` : `${v.cc || ''} cc`;
-  const cells = [['Model', `${v.make} ${v.model}`], ['Variant', [v.variant, v.fuel, v.regDate.getFullYear()].filter(Boolean).join(' · ')], ['Engine', `${eng} · ${x.seats} seat${x.seats > 1 ? 's' : ''}`], ['Registered at', v.rto ? v.rto.label : '']];
+  const cells = [['Model', `${v.make} ${v.model}`], ['Variant', [v.variant, v.fuel, v.regDate.getFullYear()].filter(Boolean).join(' · ')], ['Engine', `${eng} · ${x.seats} seat${x.seats > 1 ? 's' : ''}`], [M.isNew ? 'Registering in' : 'Registered at', v.rto ? v.rto.label : '']];
   if (!quote) cells.push(['Engine no.', v.engine || ''], ['Chassis no.', v.chassis || '']);
+  else if (M.isNew) cells.push(['Chassis no.', v.chassis || ''], ['No-claim bonus', 'Starts with this policy']);
   else { const r = x.r; cells.push([r.breakIn ? 'Current cover expired' : 'Current cover ends', fd(fromIso(M.expiry))], ['No-claim bonus', M.claimed || r.lapsed > 90 ? 'Back to 0%' : `${M.curNcb}% now, ${r.newNcb}% with this`]); }
   const who = [['Owner', name || '—'], ['Nominee', x.r.cpa ? (M.nominee ? `${M.nominee} (${String(M.nomRel || 'Spouse').toLowerCase()})` : '—') : 'Not needed']];
   return `<div class="box"><div class="sh">${docIc('i-car')}<h2>Your ${noun} and you</h2></div><div class="g2">${cells.map(([a, b]) => `<div><span>${a}</span><b>${docEsc(b)}</b></div>`).join('')}${(quote ? (name ? [who[0]] : []) : who).map(([a, b]) => `<div class="sep"><span>${a}</span><b>${docEsc(b)}</b></div>`).join('')}${!quote && (addr || mob) ? `<div class="span2"><span>Address and mobile</span><b>${docEsc([addr, mob ? maskMobile(mob) : ''].filter(Boolean).join(' · '))}</b></div>` : ''}</div></div>`;
@@ -7285,7 +7483,7 @@ function docWaysList(x) {
     if (ds > 0 && !aaOk) ways.push(['i-card', 'Share a bank statement', `About ${inr(ds)} off, through an account aggregator`]);
     if (ds > 0 && !cbOk) ways.push(['i-chat', 'Share a credit report', `About ${inr(ds)} more off. A soft check: your score isn't affected`]);
   } catch (e) { /* not available here */ }
-  if (x.od && x.cls === 'car' && !M.payd) { const sv = docRound((r.od - (r.vdDisc || 0)) * 0.175 * (1 + CFG.motor.gst), 10); if (sv > 0) ways.push(['i-gauge', 'Pay as you drive', `Driven under 5,000 km a year? About ${inr(sv)} off own damage`]); }
+  if (x.od && x.cls === 'car' && !M.payd && !M.isNew) { const sv = docRound((r.od - (r.vdDisc || 0)) * 0.175 * (1 + CFG.motor.gst), 10); if (sv > 0) ways.push(['i-gauge', 'Pay as you drive', `Driven under 5,000 km a year? About ${inr(sv)} off own damage`]); }
   if (x.od && !M.vd && CFG.motor.vd[x.cls] && CFG.motor.vd[x.cls].length > 1) { const o = CFG.motor.vd[x.cls][1]; const sv = docRound(Math.min(r.od * o[1], o[2]) * (1 - r.newNcb / 100) * (1 + CFG.motor.gst)); if (sv > 0) ways.push(['i-scale', `A ${inr(o[0])} voluntary deductible`, `About ${inr(sv)} off. You pay the first ${inr(o[0] + (x.cd || 0))} of each claim`]); }
   return ways;
 }
@@ -7295,7 +7493,7 @@ function motorQuoteHtml() {
   const x = docData('quote'), { M, r, noun } = x, first = (x.name || '').split(' ')[0], tot = docQuoteTotal();
   const ref = M.quoteNo || 'Quote';
   const p1 = `<section class="page">${docHead(x, 'Your motor insurance quote', ref, 1)}
-    <div class="hero"><div class="hero-head"><h1>${docEsc(first ? `${first}, here's your ${noun} cover for ${inr(tot)} a year.` : `Your ${noun} cover: ${inr(tot)} a year.`)}</h1><span class="pill" style="background:var(--brand);color:#fff">${docIc('i-clock')}Valid 7 days</span></div>${docFacts(x, true)}${docTimeline(x)}</div>
+    <div class="hero"><div class="hero-head"><h1>${docEsc(first ? `${first}, here's your ${x.M.isNew ? 'new ' : ''}${noun} cover for ${inr(tot)}${x.M.isNew ? '' : ' a year'}.` : `Your ${x.M.isNew ? 'new ' : ''}${noun} cover: ${inr(tot)}${x.M.isNew ? '' : ' a year'}.`)}</h1><span class="pill" style="background:var(--brand);color:#fff">${docIc('i-clock')}Valid 7 days</span></div>${docFacts(x, true)}${docTimeline(x)}</div>
     ${docOwnDamage(x)}${docAddons(x, true)}${docPeople(x)}${docNever(x)}${docStrip(x, true)}</section>`;
   const ways = docWaysList(x);
   const waysBox = `<div class="box soft"><div class="sh">${docIc('i-spark')}<h2>Ways to pay less</h2></div>${ways.length ? `<ul class="gtk">${ways.map(([, t, s]) => `<li><b>${docEsc(t)}:</b> ${docEsc(s)}</li>`).join('')}</ul>` : '<p class="muted" style="font-size:11.5px">You already have the best price for these covers.</p>'}</div>`;
@@ -7493,10 +7691,11 @@ function motorDocPdf(kind) {
   // hero: the line, the facts, the two covers
   const pillTxt = quote ? 'Valid 7 days' : x.inspDue ? 'Video check due' : r.start > TODAY ? `Starts ${fd(r.start)}` : 'Active';
   const pillW = P.w(pillTxt, 7.5, true) + 16;
-  const h1 = quote ? (first ? `${first}, here's your ${noun} cover for ₹${Math.round(tot).toLocaleString('en-IN')} a year.` : `Your ${noun} cover: ₹${Math.round(tot).toLocaleString('en-IN')} a year.`) : (first ? `${first}, your ${r.age < 0.5 && !M.prev ? 'new ' : ''}${noun} is insured.` : `Your ${noun} is insured.`);
+  const yr = M.isNew ? '' : ' a year', nwv = M.isNew ? 'new ' : '';
+  const h1 = quote ? (first ? `${first}, here's your ${nwv}${noun} cover for ₹${Math.round(tot).toLocaleString('en-IN')}${yr}.` : `Your ${nwv}${noun} cover: ₹${Math.round(tot).toLocaleString('en-IN')}${yr}.`) : (first ? `${first}, your ${r.age < 0.5 && !M.prev ? 'new ' : ''}${noun} is insured.` : `Your ${noun} is insured.`);
   const h1L = P.wrap(h1, 17, true, Wd - 28 - pillW - 12);
   // the timeline's shape decides the hero's height
-  const yrs = r.saod ? Math.max(1, Math.min(5, Math.ceil((r.tpUntil - r.start) / (365.25 * 864e5)))) : 1;
+  const yrs = docTpYrs(r), long = docLongTp(r);
   const lanes = []; if (x.od) lanes.push('od'); if (r.tp || r.saod) lanes.push('tp');
   const tlH = 22 + lanes.length * 25 + 30;
   const heroH = 14 + h1L.length * 20 + 6 + 52 + 8 + tlH + 12;
@@ -7521,31 +7720,31 @@ function motorDocPdf(kind) {
   else fact(1, 'If stolen or written off', 'Not covered', 'third-party cover only', { muted: true });
   if (x.od) fact(2, 'You pay first', x.cd != null ? inr(x.ded) : x.vd ? inr(x.vd) : 'As per wording', x.cd != null || x.vd ? 'of every claim' : 'see the policy wording');
   else fact(2, 'Other people\'s property', String(CFG.motor.tppd[x.cls] || ''), 'injury or death: no limit');
-  fact(3, quote ? 'Premium for a year' : 'You paid', inr(tot), 'GST included');
+  fact(3, quote ? (M.isNew ? 'Premium' : 'Premium for a year') : 'You paid', inr(tot), r.fresh && r.tpYrs > 1 && r.tp ? `GST incl. · third party ${r.tpYrs} yrs` : 'GST included');
   // the two covers, side by side
   let ty = fy + 60;
   P.rr(L + 12, ty, Wd - 24, tlH, 9, '#FFFFFF', C.line, 0.7);
   const bx = L + 12 + 118, bw = R - 12 - 12 - bx, cw = bw / yrs;
-  P.t(L + 24, ty + 15, lanes.length > 1 ? (r.saod ? 'Two covers, two end dates' : 'Both covers, one year') : 'Your cover', { size: 7, bold: true, color: C.ink2 });
+  P.t(L + 24, ty + 15, lanes.length > 1 ? (long ? 'Two covers, two end dates' : 'Both covers, one year') : 'Your cover', { size: 7, bold: true, color: C.ink2 });
   for (let i = 0; i < yrs; i++) { P.line(bx + i * cw, ty + 8, bx + i * cw, ty + 18, C.line2, 0.6); P.t(bx + i * cw + 4, ty + 15, i === 0 ? fd(r.start) : `${MON[r.start.getMonth()]} ${r.start.getFullYear() + i}`, { size: 6.8, bold: true, color: C.ink3 }); }
-  P.t(bx + bw, ty + 15, r.saod ? fd(r.tpUntil) : fd(r.end), { size: 6.8, bold: true, color: C.ink3, align: 'right' }); P.line(bx + bw, ty + 8, bx + bw, ty + 18, C.line2, 0.6);
+  P.t(bx + bw, ty + 15, long ? fd(r.tpUntil) : fd(r.end), { size: 6.8, bold: true, color: C.ink3, align: 'right' }); P.line(bx + bw, ty + 8, bx + bw, ty + 18, C.line2, 0.6);
   let ly = ty + 22;
   lanes.forEach(k => {
     const od = k === 'od';
-    const lab = od ? (P.w(`Damage to your ${noun}`, 8, true) > 104 ? 'Damage to your vehicle' : `Damage to your ${noun}`) : r.saod ? 'Other people' : 'Other people, and you';
+    const lab = od ? (P.w(`Damage to your ${noun}`, 8, true) > 104 ? 'Damage to your vehicle' : `Damage to your ${noun}`) : long ? 'Other people' : 'Other people, and you';
     P.t(L + 24, ly + 9, lab, { size: 8, bold: true });
-    P.t(L + 24, ly + 18, od ? 'Own damage · 1 year' : r.saod ? 'Third party · your existing cover' : `Third party${r.cpa ? ' + you' : ''} · 1 year`, { size: 6.8, color: C.ink2 });
+    P.t(L + 24, ly + 18, od ? 'Own damage · 1 year' : r.saod ? 'Third party · your existing cover' : long ? `Third party · ${yrs} years` : `Third party${r.cpa ? ' + you' : ''} · 1 year`, { size: 6.8, color: C.ink2 });
     if (od) {
       P.rr(bx, ly + 2, cw - 3, 17, 4.5, C.brand); P.t(bx + 7, ly + 13.5, '1 year', { size: 7, bold: true, color: '#FFFFFF' }); P.t(bx + cw - 10, ly + 13.5, `ends ${fd(r.end)}`, { size: 7, color: '#FFFFFF', align: 'right' });
       for (let i = 1; i < yrs; i++) { P.rr(bx + i * cw, ly + 2, cw - 3, 17, 4.5, '#F7F5FF', '#C6BFF0', 0.9, { dash: '2.5 2' }); P.t(bx + i * cw + 7, ly + 13.5, 'Renew every year', { size: 7, bold: true, color: C.brandD }); }
     } else {
-      P.rr(bx, ly + 2, bw, 17, 4.5, C.brandD); P.t(bx + 7, ly + 13.5, r.saod ? `${yrs} year${yrs > 1 ? 's' : ''} left` : '1 year', { size: 7, bold: true, color: '#FFFFFF' }); P.t(bx + bw - 8, ly + 13.5, `ends ${fd(r.saod ? r.tpUntil : r.end)}`, { size: 7, color: '#FFFFFF', align: 'right' });
+      P.rr(bx, ly + 2, bw, 17, 4.5, C.brandD); P.t(bx + 7, ly + 13.5, r.saod ? `${yrs} year${yrs > 1 ? 's' : ''} left` : long ? `${yrs} years, paid now` : '1 year', { size: 7, bold: true, color: '#FFFFFF' }); P.t(bx + bw - 8, ly + 13.5, `ends ${fd(long ? r.tpUntil : r.end)}`, { size: 7, color: '#FFFFFF', align: 'right' });
     }
     ly += 25;
   });
   const al = x.inspDue ? [['Own damage starts once the vehicle video is checked.', true], [quote ? ' After paying, a short video of the vehicle on your phone.' : ` Record it in the NxSure app: all four sides${M.payd ? ', ending on the odometer' : ''}.`, false]]
-    : x.od ? [[`Renew ${r.saod ? 'own damage ' : ''}by ${fd(r.end)}`, true], [`, or ${r.saod ? `repairs to your own ${noun} stop` : 'your cover stops'}. We will remind you on WhatsApp.`, false]]
-      : [[`Renew by ${fd(r.end)}.`, true], [' Driving without third-party cover is against the law. We will remind you on WhatsApp.', false]];
+    : x.od ? [[`Renew ${long ? 'own damage ' : ''}by ${fd(r.end)}`, true], [`, or ${long ? `repairs to your own ${noun} stop` : 'your cover stops'}. We will remind you on WhatsApp.`, false]]
+      : [[`Renew by ${fd(long ? r.tpUntil : r.end)}.`, true], [' Driving without third-party cover is against the law. We will remind you on WhatsApp.', false]];
   P.rr(L + 24, ly + 2, Wd - 48, 21, 6, C.warnT);
   P.rich(L + 33, ly + 15.5, al.map(([t, b]) => [t, b, b ? '#6B3500' : C.warn]), 7.6, Wd - 66, 10, C.warn);
   y += heroH + 18;
@@ -7608,7 +7807,7 @@ function motorDocPdf(kind) {
     if (note) P.t(cx + 10, y + 51.5, note, { size: 6.4, color: C.ink3 });
   };
   const tpOn = !!(r.tp || r.saod);
-  card(0, `If your ${noun} hurts someone else`, tpOn, [['Injury or death', 'No limit'], ['Their property', String(CFG.motor.tppd[x.cls] || CFG.motor.tppd.car)]], r.saod ? `Under your existing long-term cover, till ${fd(r.tpUntil)}` : r.llOcc ? `${x.bike ? 'The pillion rider' : 'Your passengers'} too, if they claim against you` : r.ll ? 'Your paid driver too' : '', 'Not included');
+  card(0, `If your ${noun} hurts someone else`, tpOn, [['Injury or death', 'No limit'], ['Their property', String(CFG.motor.tppd[x.cls] || CFG.motor.tppd.car)]], r.saod ? `Under your existing long-term cover, till ${fd(r.tpUntil)}` : r.fresh && r.tpYrs > 1 && r.tp ? `For ${r.tpYrs} years, till ${fd(r.tpUntil)}` : r.llOcc ? `${x.bike ? 'The pillion rider' : 'Your passengers'} too, if they claim against you` : r.ll ? 'Your paid driver too' : '', 'Not included');
   card(1, 'If you are hurt while driving', !!r.cpa, r.cpa ? [['Death or permanent disability', '₹15,00,000']] : [[M.cpaHave ? 'Covered by your other policy' : 'Owner-driver accident cover', M.cpaHave ? 'Elsewhere' : 'Not covered']], '', M.cpaHave ? 'Your own cover' : 'Not included');
   card(2, x.bike ? 'Your pillion rider' : 'Your passengers', !!paN, paN ? [['Hurt or killed, each', siLabel(P2.si)], ...(x.bike ? [] : [['People', String(paN)]])] : [['Hurt or killed', 'Not covered']], '');
   y += 66;
@@ -7652,8 +7851,9 @@ function motorDocPdf(kind) {
   const details = (bx2, by, bw2, bh) => {
     const k = x.k, D0 = x.D, addr = k.addr ? `${k.addr}, ${k.city || ''} ${k.pin || ''}`.replace(/\s+/g, ' ').trim() : D0.addr || '';
     const eng = v.fuel === 'Electric' ? `${v.kw || ''} kW` : `${v.cc || ''} cc`;
-    const cells = [['Model', `${v.make} ${v.model}`], ['Variant', [v.variant, v.fuel, v.regDate.getFullYear()].filter(Boolean).join(' · ')], ['Engine', `${eng} · ${x.seats} seat${x.seats > 1 ? 's' : ''}`], ['Registered at', v.rto ? v.rto.label : '']];
+    const cells = [['Model', `${v.make} ${v.model}`], ['Variant', [v.variant, v.fuel, v.regDate.getFullYear()].filter(Boolean).join(' · ')], ['Engine', `${eng} · ${x.seats} seat${x.seats > 1 ? 's' : ''}`], [M.isNew ? 'Registering in' : 'Registered at', v.rto ? v.rto.label : '']];
     if (!quote) cells.push(['Engine no.', v.engine || ''], ['Chassis no.', v.chassis || ''], ['Owner', x.name || '—'], ['Nominee', r.cpa ? (M.nominee ? `${M.nominee} (${String(M.nomRel || 'Spouse').toLowerCase()})` : '—') : 'Not needed']);
+    else if (M.isNew) { cells.push(['Chassis no.', v.chassis || ''], ['No-claim bonus', 'Starts with this policy']); if (x.name) cells.push(['Owner', x.name]); }
     else { cells.push([r.breakIn ? 'Current cover expired' : 'Current cover ends', fd(fromIso(M.expiry))], ['No-claim bonus', M.claimed || r.lapsed > 90 ? 'Back to 0%' : `${M.curNcb}% now, ${r.newNcb}% with this`]); if (x.name) cells.push(['Owner', x.name]); }
     const rowsN = Math.ceil(cells.length / 2), extra = !quote && (addr || x.mob), hh = bh || (34 + rowsN * 25 + (extra ? 30 : 0) + 6);
     box(bx2, by, bw2, hh); boxHead(bx2, by, bw2, `Your ${noun} and you`);
@@ -7699,14 +7899,14 @@ function motorDocPdf(kind) {
     P.rich(bx2 + 12, yy + 7, [['Rule of thumb: ', true, C.ink], [N.lost ? `under about ${inr(N.thr)}, paying yourself costs less.` : `with the bonus protected, a claim costs you only the first ${inr(x.ded)} and any wear and tear.`, false]], 7.2, bw2 - 24, 9.5, C.ink2);
   };
   const claimsBox = (bx2, by, bw2) => {
-    box(bx2, by, bw2, 62); boxHead(bx2, by, bw2, `Claims on this ${noun}`, 'Last policy');
+    box(bx2, by, bw2, 62); boxHead(bx2, by, bw2, `Claims on this ${noun}`, M.isNew ? 'New vehicle' : 'Last policy');
     if (M.claimed) { P.circle(bx2 + 26, by + 43, 12, C.warnM); P.t(bx2 + 26, by + 47, '!', { size: 12, bold: true, color: '#FFFFFF', align: 'center' }); } else tick(bx2 + 26, by + 43, 12);
-    P.t(bx2 + 46, by + 40, M.claimed ? 'A claim on the last policy' : 'No claim declared', { size: 9.5, bold: true });
+    P.t(bx2 + 46, by + 40, M.isNew ? 'A new vehicle, no earlier policy' : M.claimed ? 'A claim on the last policy' : 'No claim declared', { size: 9.5, bold: true });
     P.t(bx2 + 46, by + 51, M.claimed ? 'So the no-claim bonus starts again at 0%.' : r.newNcb ? `So your no-claim bonus is now ${r.newNcb}%.` : 'Your no-claim bonus starts with this policy.', { size: 7.2, color: C.ink2 });
     return 62;
   };
   const paydBox = (bx2, by, bw2) => {
-    if (x.cls !== 'car' || !x.od) return 0;
+    if (x.cls !== 'car' || !x.od || (M.isNew && quote)) return 0;
     let txt, odo = null;
     if (M.payd) { odo = M.odo ? String(M.odo).padStart(6, '0').split('') : null; txt = odo ? [['That was your odometer when cover started. Own damage covers up to ', false], [`${(M.odo + M.payd).toLocaleString('en-IN')} km`, true], ['. Need more? Top up kilometres in the app any time.', false]] : [['Own damage covers ', false], [`${M.payd.toLocaleString('en-IN')} km`, true], [' this year, counted from the odometer in your vehicle video. Top up any time.', false]]; }
     else { const save = docRound((r.od - (r.vdDisc || 0)) * 0.175 * (1 + CFG.motor.gst), 100); if (save <= 0) return 0; txt = [['Drive under ', false], ['5,000 km', true], [` a year? Pick a kilometre plan ${quote ? 'before you buy' : 'when you renew'} and pay about `, false], [inr(save), true], [' less for own damage.', false]]; }
@@ -18987,6 +19187,8 @@ const TICKETS = [['TK-30412', 'Commission for October not showing for 2 policies
 
 /* ================= NxSure Partners: icons and building blocks ================= */
 const PI = {
+  mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
   home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
   bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
@@ -19219,7 +19421,7 @@ V.home = () => {
   const chart = pcard('Premium by month', barChart(d.series, { fmt: fmtK, label: 'Premium by month against target' , legend: '<span><i class="lg-bar"></i>Premium</span><span><i class="lg-tg"></i>Target</span>' }), `<span class="pc-note">${esc(u.org)}</span>`);
   if (role === 'agent') {
     const ren = renewalsDue(30), earn = earnNow();
-    return { title: 'Home', html: `${head}${actStrip()}
+    return { title: 'Home', html: `${head}${stQuick()}${actStrip()}
       <div class="kpis">${kpi({ ic: 'rupee', label: 'Premium this month', value: fmtK(d.mtd), sub: `of ${fmtK(d.target)} target · ${pct}%`, prog: pct, status: paceStat(d.mtd, d.target), go: 'earnings' })}${kpi({ ic: 'doc', tint: 'info', label: 'Proposals open', value: c.props, sub: `${B.proposals.filter(p => p.status === 'With the customer').length} with customers, ${B.proposals.filter(p => p.status === 'Awaiting payment').length} awaiting payment`, go: 'leads' })}${kpi({ ic: 'renew', tint: 'warn', label: 'Renewals in 30 days', value: ren.length, sub: `${fmtK(ren.reduce((s, p) => s + p.premium, 0))} premium to keep`, go: 'renewals' })}${kpi({ ic: 'wallet', tint: 'ok', label: 'Earnings this month', value: inr(earn), sub: 'Credited on the 7th of next month', go: 'earnings' })}</div>
       <div class="grid2">${pcard('Your pipeline', funnel([['Draft', B.proposals.filter(p => p.status === 'Draft')], ['With the customer', B.proposals.filter(p => p.status === 'With the customer')], ['Awaiting payment or tests', B.proposals.filter(p => ['Awaiting payment', 'Tests booked', 'Verification call due'].includes(p.status))], ['Issued this month', B.proposals.filter(p => p.status === 'Issued')]]), `<button type="button" class="pc-link" data-nav="leads" data-lst="Proposal">Proposals in Leads${pi('chevR')}</button>`)}
         ${pcard('Renewals this week', listRen(renewalsDue(8).slice(0, 5)), `<button type="button" class="pc-link" data-nav="renewals">All renewals${pi('chevR')}</button>`)}</div>
@@ -20832,7 +21034,7 @@ PFV.done = () => {
       + (X.length ? pfCard('Also covered from today', `<dl class="pf-rows">${X.map(x => `<div><dt>${esc(x.name)}<small class="mono">${esc(x.no)}</small></dt><dd>${inr(x.total)}</dd></div>`).join('')}</dl>`) : '')
       + (insp ? pfCard('Vehicle inspection', S.motor.inspectedAt ? `<div class="pd-ok">${pi('check')}<span><b>Approved</b><small>Own-damage cover starts today</small></span></div>` : `<p class="p-muted">The previous policy lapsed, so own-damage cover starts after four photos of the vehicle: front, back and both sides.</p><label class="pb ghost">${pi('camera')}Upload 4 photos<input type="file" accept="image/*" multiple hidden data-x="insp"></label>`) : '')
       + `<div class="pf-two">${rec ? pfCard('The recording', `<div class="mylink"><span class="qr">${qrSvg(REC.link(rec.ref), '#15132A')}</span><span><b>${esc(rec.ref)}</b><p class="p-muted small">${mmss(rec.dur || 0)} of video and sound. The same QR code is in the policy document.</p></span></div>`) : ''}${pfCard('The NxSure app', `<div class="mylink"><span class="qr">${qrSvg(CFG.appUrl, '#15132A', 'QR code to get the NxSure app')}</span><span><b>Get ${esc(first(k.name))} on the app</b><p class="p-muted small">They scan this with their phone camera and log in with their mobile number.</p></span></div>`)}</div>`
-      + (xs ? pfCard('', `<div class="pf-xsell"><span class="pf-oi">${ndIco('heart')}</span><span><b>${aaDone(S) ? `Health cover, made for ${esc(first(k.name))}` : `Health cover for ${esc(first(k.name))}'s family`}</b><small>${S.needs && S.needs.healthLater ? 'They mentioned a condition, so it needs the full health questions. KYC and the bank statement are already done.' : aaDone(S) ? 'Pre-approved from what they shared. KYC and the bank statement are done, so it\'s quick.' : 'KYC is done, so it\'s quick.'}</small></span>${pbtn('Start a health quote', 'data-pa="xsell"', 'pri', 'chevR')}</div>`) : ''),
+      + (xs && !(S.pf && S.pf.mv2) ? pfCard('', `<div class="pf-xsell"><span class="pf-oi">${ndIco('heart')}</span><span><b>${aaDone(S) ? `Health cover, made for ${esc(first(k.name))}` : `Health cover for ${esc(first(k.name))}'s family`}</b><small>${S.needs && S.needs.healthLater ? 'They mentioned a condition, so it needs the full health questions. KYC and the bank statement are already done.' : aaDone(S) ? 'Pre-approved from what they shared. KYC and the bank statement are done, so it\'s quick.' : 'KYC is done, so it\'s quick.'}</small></span>${pbtn('Start a health quote', 'data-pa="xsell"', 'pri', 'chevR')}</div>`) : ''),
     next: null,
     foot: false,
     wire(api) {
@@ -21238,7 +21440,7 @@ function mvInit(M, keep) {
   M.paPax.n = Math.max(1, Math.min(M.paPax.n || pax, pax || 1));
   if (M.cpaHave === undefined) M.cpaHave = false;
   M.cpa = !M.cpaHave;
-  M.payd = M.v.cls === 'car' ? (M.payd || 0) : 0;
+  M.payd = M.v.cls === 'car' && !M.isNew ? (M.payd || 0) : 0;
   if (!keep) { M.plan = 'comp'; M.addons = new Set(mvBundles(M).rec.keys); }
   if (!r0.plans.tp && M.plan === 'tp') M.plan = 'comp';
   M.bundle = mvMatch(M);
@@ -21256,7 +21458,9 @@ function mvCoverHtml(M, o = {}) {
   const cu = !!o.cust, r = motorCalc(M), v = M.v, k = v.cls, bike = k === 'bike', com = !!CLS[k].commercial, noun = mvNoun(v);
   const exp = fromIso(M.expiry), pax = r.pax, owner = cu ? 'you' : 'the owner', src = cu ? '' : ', as per VAHAN', sec = cu ? 'mcl-sec' : 'pf-card';
   let n = 0;
-  const tp = r.saod
+  const tp = M.isNew
+    ? mvRow(++n, `Third-party cover, ${r.tpYrs} years`, `Required by law for a new ${noun}: ${r.tpYrs} years, paid now, till ${fd(r.tpUntil)}.`, `<span class="mv-amt">${inr(r.tp)}</span>${ppill('Required', 'info')}`)
+    : r.saod
     ? mvRow(++n, 'Third-party cover', `Not needed now. The long-term cover bought with the ${noun} runs till ${fd(r.tpUntil)}${src}.`, ppill('Active', 'ok'))
     : mvRow(++n, 'Third-party cover', `${r.breakIn ? `Expired on ${fd(exp)}` : `The current cover ends on ${fd(exp)}`}${src}. Required by law, so it's included.`, `<span class="mv-amt">${inr(r.tp)}</span>${ppill(r.breakIn ? 'Expired' : 'Required', r.breakIn ? 'bad' : 'info')}`);
   const llT = com ? 'Legal liability to a paid driver' : bike ? 'Legal liability to the pillion rider' : 'Legal liability to occupants';
@@ -21278,7 +21482,7 @@ function mvCoverHtml(M, o = {}) {
   const B = mvBundles(M), cur = M.plan === 'tp' ? 'none' : (M.bundle || mvMatch(M)), r0 = motorCalc(mvClone(M, { plan: 'comp' }));
   const custKeys = cur === 'custom' ? [...M.addons] : (M.customKeys || []), custFrom = cur !== 'custom' && !M.customKeys;
   const show = ADDONS.filter(a => r0.avail[a.k] && (B.pop.keys.includes(a.k) || B.rec.keys.includes(a.k) || custKeys.includes(a.k))).map(a => a.k);
-  const box = (id, name, note, keys, tag, from) => `<label class="mv-bx ${cur === id ? 'on' : ''}"><input type="radio" name="mv-bundle" value="${id}" ${cur === id ? 'checked' : ''}><span class="mv-bxh"><b>${name}</b>${tag ? `<em>${tag}</em>` : ''}</span><span class="mv-bxp">${from ? '<small>From </small>' : ''}${inr(mvTotal(M, { plan: 'comp', addons: new Set(keys) }))}<small> a year</small></span><small class="mv-bxn">${esc(note)}</small><ul class="mv-inc"><li class="y">Own damage: accident, fire, theft, floods</li>${show.map(a => `<li class="${keys.includes(a) ? 'y' : 'n'}">${esc(mvAdd(a).label)}</li>`).join('')}</ul></label>`;
+  const box = (id, name, note, keys, tag, from) => `<label class="mv-bx ${cur === id ? 'on' : ''}"><input type="radio" name="mv-bundle" value="${id}" ${cur === id ? 'checked' : ''}><span class="mv-bxh"><b>${name}</b>${tag ? `<em>${tag}</em>` : ''}</span><span class="mv-bxp">${from ? '<small>From </small>' : ''}${inr(mvTotal(M, { plan: 'comp', addons: new Set(keys) }))}<small>${M.isNew ? ' in all' : ' a year'}</small></span><small class="mv-bxn">${esc(note)}</small><ul class="mv-inc"><li class="y">Own damage: accident, fire, theft, floods</li>${show.map(a => `<li class="${keys.includes(a) ? 'y' : 'n'}">${esc(mvAdd(a).label)}</li>`).join('')}</ul></label>`;
   const custom = cur === 'custom' ? `<div class="pf-adds mv-adds">${ADDONS.filter(a => r0.avail[a.k]).map(a => `<label class="pf-add"><input type="checkbox" name="mv-addon" value="${a.k}" ${M.addons.has(a.k) ? 'checked' : ''}><span><b>${esc(a.label)}</b><small>${esc(a.desc)}</small></span><em>+${inr(addonAmt(a, k, r0.idv, r0.od, r0.age))}</em></label>`).join('')}</div>` : '';
   const skip = r0.plans.tp ? `<label class="mv-skip ${cur === 'none' ? 'on' : ''}"><input type="radio" name="mv-bundle" value="none" ${cur === 'none' ? 'checked' : ''}><span>Third-party only, no own-damage cover</span><b>${inr(mvTotal(M, { plan: 'tp' }))}</b></label>` : '';
   const idv = cur === 'none' ? '' : `<div class="mv-idv"><div class="mv-idvh"><span><b>Insured declared value (IDV)</b><small>What ${cu ? 'you get' : 'they get'} if the ${noun} is stolen or written off</small></span><label class="mv-idvin"><span>₹</span><input name="mv-idvn" inputmode="numeric" value="${r.idv.toLocaleString('en-IN')}" aria-label="IDV in rupees"></label></div><input type="range" name="mv-idv" min="${r.idvMin}" max="${r.idvMax}" step="1000" value="${r.idv}" aria-label="IDV"><small class="mv-idvr"><span>${inr(r.idvMin)}</span><span>Recommended ${inr(r.idvRec)}</span><span>${inr(r.idvMax)}</span></small></div>`;
@@ -21289,7 +21493,7 @@ function mvCoverHtml(M, o = {}) {
   let low = '';
   if (M.plan !== 'tp') {
     const base = mvTotal(M, { payd: 0 });
-    const payd = k === 'car' ? `<div class="mv-low"><div><b>Pay as you drive</b><small>Driven less, pays less on own damage. Third party, theft and total loss aren't limited, and kilometres can be topped up any time.</small></div>${pfSeg('mv-payd', [[0, 'Not needed'], ...[2500, 5000, 7500, 10000].map(km => [km, `Up to ${km.toLocaleString('en-IN')} km <em>−${inr(base - mvTotal(M, { payd: km }))}</em>`])], M.payd)}</div>` : '';
+    const payd = k === 'car' && !M.isNew ? `<div class="mv-low"><div><b>Pay as you drive</b><small>Driven less, pays less on own damage. Third party, theft and total loss aren't limited, and kilometres can be topped up any time.</small></div>${pfSeg('mv-payd', [[0, 'Not needed'], ...[2500, 5000, 7500, 10000].map(km => [km, `Up to ${km.toLocaleString('en-IN')} km <em>−${inr(base - mvTotal(M, { payd: km }))}</em>`])], M.payd)}</div>` : '';
     const vd = CFG.motor.vd[k].length > 1 ? `<div class="mv-low"><div><b>Voluntary deductible</b><small>${cu ? 'You pay' : 'They pay'} this much of each claim, for a lower premium.</small></div>${pfSeg('mv-vd', CFG.motor.vd[k].map(o2 => [o2[0], o2[0] ? inr(o2[0]) : 'None']), M.vd)}</div>` : '';
     if (payd || vd) low = `<section class="${sec} mv-sec"><div class="mv-sech"><b>Lower the premium</b></div>${payd}${vd}</section>`;
   }
@@ -21332,7 +21536,7 @@ function mvSumm(M, r, cu) {
   const out = [], k = M.v.cls;
   if (r.plan !== 'tp') out.push([`Own damage${M.bundle === 'pop' || M.bundle === 'rec' ? `, ${mvBundles(M)[M.bundle].name.toLowerCase()} pack` : ''}`, `Accident, fire, theft and floods. Insured value ${inr(r.idv)}`]);
   r.addons.forEach(a => out.push([a.label, mvAdd(a.k).desc]));
-  if (r.tp) out.push(['Third-party cover', 'Injury to others and damage to their property. Required by law']);
+  if (r.tp) out.push([M.isNew ? `Third-party cover, ${r.tpYrs} years` : 'Third-party cover', M.isNew ? `Injury to others and damage to their property, till ${fd(r.tpUntil)}. Required by law` : 'Injury to others and damage to their property. Required by law']);
   else if (r.saod) out.push(['Third-party cover', `Continues under ${cu ? 'your' : 'the'} existing cover till ${fd(r.tpUntil)}`]);
   if (r.ll) out.push(['Legal liability to a paid driver', '']);
   if (r.llOcc) out.push([k === 'bike' ? 'Legal liability to the pillion rider' : 'Legal liability to occupants', '']);
@@ -21428,12 +21632,13 @@ async function mvTryRead(which, file) {
 function mvFresh() { S.motor = newMotor(); S.motor.mv2 = true; S.pf.gs = null; S.pf.vedit = false; return S.motor; }
 function mvFoundHtml(note) {
   const M = S.motor, r = motorCalc(M), v = M.v;
+  if (M.isNew) return `<div class="pd-ok">${pi('check')}<span><b>${esc(v.make)} ${esc(v.model)} ${esc(v.variant || '')}</b><small>New, not registered yet · chassis ${esc(v.chassis)} · opening the quote</small></span></div>`;
   return `<div class="pd-ok">${pi('check')}<span><b>${esc(vName(v))} ${esc(v.variant || '')}</b><small>${esc(M.reg.display)} · current cover ${r.breakIn ? 'expired' : 'ends'} ${fd(fromIso(M.expiry))} · opening the quote</small></span></div>${note ? `<p class="small p-muted">${esc(note)}</p>` : ''}`;
 }
-async function mvReadPolicy(api, file) {
+async function mvReadPolicy(api, file, pre) {
   const box = api.main.querySelector('[data-x=vst]');
   box.innerHTML = '<div class="pf-busy"><span class="spin"></span>Reading the policy…</div>';
-  const R = await mvTryRead('policy', file); if (S.pf.step !== 'vehicle') return;
+  const R = pre || await mvTryRead('policy', file); if (S.pf.step !== 'vehicle') return;
   if (R.fail) { box.innerHTML = ''; api.err('That couldn\'t be read as a motor policy. Try a clearer photo, or type the vehicle number.'); return; }
   const d = R.d || samplePolicyDoc(), url = R.d && file ? URL.createObjectURL(file) : '';
   const L = [['veh', 'Vehicle'], ['pol', 'Current policy'], ['ncb', 'No-claim bonus'], ['cover', 'Covers and nominee'], ['prem', 'New quote']];
@@ -21457,10 +21662,10 @@ async function mvReadPolicy(api, file) {
   await sleep(REDUCED ? 40 : 700); if (url) URL.revokeObjectURL(url);
   if (S.pf.step === 'vehicle') FL.next();
 }
-async function mvReadRc(api, file) {
+async function mvReadRc(api, file, pre) {
   const box = api.main.querySelector('[data-x=vst]');
   box.innerHTML = '<div class="pf-busy"><span class="spin"></span>Reading the RC…</div>';
-  const R = await mvTryRead('rc', file); if (S.pf.step !== 'vehicle') return;
+  const R = pre || await mvTryRead('rc', file); if (S.pf.step !== 'vehicle') return;
   if (R.fail) { box.innerHTML = ''; api.err('That couldn\'t be read as an RC. Try a clearer photo, or type the vehicle number.'); return; }
   await sleep(REDUCED ? 40 : 800);
   const M = mvFresh();
@@ -21474,13 +21679,53 @@ async function mvReadRc(api, file) {
   box.innerHTML = mvFoundHtml(R.sample ? 'Document reading isn\'t switched on here, so a sample RC is read instead.' : '');
   await sleep(REDUCED ? 40 : 900); if (S.pf.step === 'vehicle') FL.next();
 }
+/* ---------------- a new vehicle with no number yet: the chassis and engine numbers ---------------- */
+// the first three characters of a chassis number name the maker
+const MV_WMI = { MA3: ['car', 'Maruti Suzuki'], MAL: ['car', 'Hyundai'], MAT: ['car', 'Tata'], MA1: ['car', 'Mahindra'], MAK: ['car', 'Honda'], MBJ: ['car', 'Toyota'], ME4: ['bike', 'Honda'], ME3: ['bike', 'Royal Enfield'], MD2: ['bike', 'Bajaj|KTM'], MD6: ['bike', 'TVS'], MBL: ['bike', 'Hero'] };
+// where it will be registered: the big eight cities are zone A for own-damage rates, the rest zone B
+const MV_CITIES = [['Mumbai', 'A'], ['New Delhi', 'A'], ['Bengaluru', 'A'], ['Chennai', 'A'], ['Hyderabad', 'A'], ['Kolkata', 'A'], ['Pune', 'A'], ['Ahmedabad', 'A'], ['Another city', 'B']];
+const mvChassis = s => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+function mvCityFor() { const t = `${(P.user && P.user.title) || ''} ${(P.user && P.user.org) || ''}`; const hit = MV_CITIES.find(([c]) => t.includes(c === 'Bengaluru' ? 'Bengal' : c)); return hit ? hit[0] : t.includes('Thane') ? 'Mumbai' : 'Mumbai'; }
+function mvRtoFor(city) { const c = MV_CITIES.find(x => x[0] === city) || MV_CITIES[0]; return { label: c[0] === 'Another city' ? 'Outside the big eight cities' : c[0], city: c[0] === 'Another city' ? null : c[0], zone: c[1] }; }
+function mvNewVehicle(ch, en, city) {
+  const h = hash(ch), w = MV_WMI[ch.slice(0, 3)];
+  const cls = w ? w[0] : (h % 10 < 7 ? 'car' : 'bike');
+  const pool = CATALOG[cls].map((x, i) => ({ x, i })).filter(o => !w || w[1].split('|').includes(o.x.make));
+  const pick = (pool.length ? pool : CATALOG[cls].map((x, i) => ({ x, i })))[(h >>> 3) % (pool.length || CATALOG[cls].length)];
+  const rto = mvRtoFor(city);
+  return { ...pick.x, cls, idx: pick.i, regDate: new Date(TODAY), rto, zone: rto.zone, chassis: ch, engine: en, financier: null };
+}
+function mvNewHtml() {
+  return `<div class="mv-new" data-x="mvnew" ${S.pf.mvNew ? '' : 'hidden'}><div class="mv-newh"><b>New vehicle, no number yet</b><small>The quote comes from the chassis and engine numbers. They are on the invoice, the sale certificate (Form 21) or the RC application (Form 20).</small></div>
+    <div class="pf-row">${fld('Chassis number', '<input name="mvn-ch" maxlength="20" placeholder="17 letters and numbers" autocomplete="off" spellcheck="false" autocapitalize="characters" class="mono">')}${fld('Engine number', '<input name="mvn-en" maxlength="20" placeholder="As on the invoice" autocomplete="off" spellcheck="false" autocapitalize="characters" class="mono">')}</div>
+    <div class="pf-acts">${pbtn('Get the quote', 'data-mv="newgo"', 'pri', 'search')}<button type="button" class="pf-alt" data-mv="newoff">${pi('undo')}<span>It has a number</span></button></div></div>`;
+}
+async function mvFindNew(api) {
+  const b = api.main, chI = b.querySelector('[name=mvn-ch]'), enI = b.querySelector('[name=mvn-en]'), ch = mvChassis(chI.value), en = mvChassis(enI.value);
+  if (!ch) { api.err('Enter the chassis number.'); chI.focus(); return; }
+  if (/[IOQ]/.test(ch)) { api.err('Chassis numbers don\'t use the letters I, O or Q. Check for the numbers 1 or 0.'); chI.focus(); return; }
+  if (ch.length !== 17) { api.err(`A chassis number has 17 letters and numbers. This one has ${ch.length}.`); chI.focus(); return; }
+  if (en.length < 5) { api.err(en ? 'That engine number looks too short. Check it on the invoice.' : 'Enter the engine number.'); enI.focus(); return; }
+  api.err('');
+  const st = b.querySelector('[data-x=vst]');
+  st.innerHTML = '<div class="pf-busy"><span class="spin"></span>Finding the vehicle from the chassis number…</div>';
+  await sleep(REDUCED ? 60 : 900); if (S.pf.step !== 'vehicle') return;
+  const M = mvFresh(), reg = { raw: 'NEW' + ch.slice(-8), bh: false, isNew: true, display: 'NEW' };
+  M.isNew = true; setVehicle(reg, mvNewVehicle(ch, en, mvCityFor()), null);
+  M.expiry = iso(TODAY); M.claimed = false; M.curNcb = 0; M.prev = null;
+  mvInit(M, false);
+  pfMark(`New vehicle from the chassis number: ${M.v.make} ${M.v.model}`); pfLive();
+  st.innerHTML = mvFoundHtml();
+  await sleep(REDUCED ? 40 : 650); if (S.pf.step === 'vehicle') FL.next();
+}
 PFV.vehicle = () => {
   const M = S.motor, v = M.v;
   return {
     html: pfCard('', `<div class="mv-start"><div><h2 class="mv-h">Start with the vehicle</h2><p class="p-muted">The number is enough. The vehicle and its current cover come from VAHAN, and the quote is ready straight away.</p></div>
-      <div class="mv-find"><label class="mv-plate"><span class="mv-ind" aria-hidden="true">IND</span><input name="reg" value="${esc(M.reg ? M.reg.display : S.pf.reg || '')}" placeholder="KA 01 AB 1234" maxlength="14" autocomplete="off" spellcheck="false" aria-label="Vehicle number"></label>${pbtn('Get the quote', 'data-mv="find"', 'pri', 'search')}</div>
+      <div class="mv-find"><label class="mv-plate"><span class="mv-ind" aria-hidden="true">IND</span><input name="reg" value="${esc(M.reg && !M.isNew ? M.reg.display : S.pf.reg || '')}" placeholder="KA 01 AB 1234" maxlength="14" autocomplete="off" spellcheck="false" aria-label="Vehicle number"></label>${pbtn('Get the quote', 'data-mv="find"', 'pri', 'search')}</div>
       <div class="mv-or"><span>or upload</span></div>
       <div class="mv-docs"><label class="mv-doc"><span class="pf-oi">${pi('doc')}</span><span><b>Last year's policy</b><small>Fastest: the same covers carry over</small></span><input type="file" accept="image/*,application/pdf" data-doc="policy" hidden></label><label class="mv-doc"><span class="pf-oi">${pi('car')}</span><span><b>Registration certificate</b><small>A photo of the RC</small></span><input type="file" accept="image/*,application/pdf" data-doc="rc" hidden></label></div>
+      <button type="button" class="pf-alt mv-newbtn" data-mv="newon" ${S.pf.mvNew ? 'hidden' : ''}>${pi('car')}<span>New vehicle, no number yet? Use the chassis and engine numbers</span></button>${mvNewHtml()}
       <div data-x="vst"></div></div>`, '', 'mv-startc'),
     next: 'See the quote', hide: !v,
     wire(api) {
@@ -21489,7 +21734,7 @@ PFV.vehicle = () => {
         const inp = box.querySelector('[name=reg]'), rr = parseReg(inp.value) || spokenReg(inp.value);
         if (!rr) { api.err(inp.value.trim() ? 'That doesn\'t look like a vehicle number. Try the format KA 01 AB 1234.' : 'Enter the vehicle number.'); return; }
         api.err('');
-        if (S.motor.v && S.motor.reg && S.motor.reg.raw === rr.raw) { FL.next(); return; }
+        if (S.motor.v && S.motor.reg && S.motor.reg.raw === rr.raw && !S.motor.isNew) { FL.next(); return; }
         st().innerHTML = '<div class="pf-busy"><span class="spin"></span>Checking VAHAN, the national vehicle register…</div>';
         await sleep(REDUCED ? 60 : 900); if (S.pf.step !== 'vehicle') return;
         const M2 = mvFresh(); setVehicle(rr, vahan(rr), null); mvVahanIns(M2); mvInit(M2, false);
@@ -21497,8 +21742,10 @@ PFV.vehicle = () => {
         st().innerHTML = mvFoundHtml();
         await sleep(REDUCED ? 40 : 650); if (S.pf.step === 'vehicle') FL.next();
       };
-      box.addEventListener('click', e => { const a = e.target.closest('[data-mv]'); if (!a) return; if (a.dataset.mv === 'find') find(); if (a.dataset.mv === 'sample') { api.err(''); mvReadPolicy(api, null); } });
-      box.addEventListener('keydown', e => { if (e.target.name === 'reg' && e.key === 'Enter') { e.preventDefault(); find(); } });
+      const newOn = on => { S.pf.mvNew = on; const p2 = box.querySelector('[data-x=mvnew]'), b2 = box.querySelector('.mv-newbtn'); if (p2) p2.hidden = !on; if (b2) b2.hidden = on; api.err(''); if (on) { const i = box.querySelector('[name=mvn-ch]'); if (i) i.focus(); } };
+      box.addEventListener('click', e => { const a = e.target.closest('[data-mv]'); if (!a) return; if (a.dataset.mv === 'find') find(); if (a.dataset.mv === 'sample') { api.err(''); mvReadPolicy(api, null); } if (a.dataset.mv === 'newon') newOn(true); if (a.dataset.mv === 'newoff') newOn(false); if (a.dataset.mv === 'newgo') mvFindNew(api); });
+      box.addEventListener('keydown', e => { if (e.target.name === 'reg' && e.key === 'Enter') { e.preventDefault(); find(); } if ((e.target.name === 'mvn-ch' || e.target.name === 'mvn-en') && e.key === 'Enter') { e.preventDefault(); mvFindNew(api); } });
+      box.addEventListener('input', e => { if (e.target.name === 'mvn-ch' || e.target.name === 'mvn-en') { const t = e.target, at = t.selectionStart; t.value = t.value.toUpperCase().replace(/[^A-Z0-9]/g, ''); try { t.setSelectionRange(at, at); } catch (x) { /* not a text field */ } } });
       box.addEventListener('change', async e => {
         const t = e.target; if (!t.dataset.doc || !t.files || !t.files[0]) return;
         const f = t.files[0], which = t.dataset.doc; t.value = ''; api.err('');
@@ -21511,13 +21758,25 @@ PFV.vehicle = () => {
 };
 
 /* ---------------- step 2: the quote ---------------- */
+// what VAHAN or the chassis number gave can be corrected by hand: the quote follows the corrected details
+function mvVehEditHtml(v) {
+  const ev = v.fuel === 'Electric';
+  return `<div class="mv-vedh"><b>Vehicle details</b><small>Change anything that isn't right. The quote updates as you go.</small></div>
+    <div class="pf-row mv-ved">${fld('Variant', `<input name="mvs-var" value="${esc(v.variant || '')}" maxlength="40" autocomplete="off">`)}${fld('Fuel', `<select name="mvs-fuel">${['Petrol', 'Diesel', 'CNG', 'Electric'].map(f => `<option ${v.fuel === f ? 'selected' : ''}>${f}</option>`).join('')}</select>`)}${fld(ev ? 'Motor power (kW)' : 'Engine (cc)', `<input name="mvs-cap" inputmode="decimal" value="${ev ? (v.kw || '') : (v.cc || '')}" maxlength="6">`)}${fld('Seats', `<input name="mvs-seats" inputmode="numeric" value="${vSeats(v)}" maxlength="2">`)}${M_REGDATE(v)}</div>`;
+}
+const M_REGDATE = v => S.motor && S.motor.isNew ? '' : fld('Registered on', `<input type="date" name="mvs-regd" value="${iso(v.regDate)}" max="${iso(TODAY)}">`);
+
 function mvStrip(M, r) {
   const v = M.v, ed = S.pf.vedit, exp = fromIso(M.expiry);
-  const src = M.fromDoc === 'policy' ? (M.docSample ? 'Sample policy' : 'From last year\'s policy') : M.fromDoc === 'rc' ? (M.docSample ? 'Sample RC' : 'From the RC') : 'VAHAN';
+  if (M.isNew) return pfCard('', `<div class="mv-vs"><span class="pf-plate">NEW</span><div class="mv-vsb"><b>${esc(v.make)} ${esc(v.model)} ${esc(v.variant || '')}</b><small>${esc(vSpec(v))} · ${esc(vClass(v))} · ${r.seats} seat${r.seats > 1 ? 's' : ''}</small></div>${ppill(M.vEdited ? 'Edited by you' : 'From the chassis number', 'info')}</div>
+    <div class="mv-facts"><span>Chassis <b class="mono">${esc(v.chassis)}</b></span><span>Engine <b class="mono">${esc(v.engine)}</b></span><span>Ex-showroom <b>${inr(v.price)}</b></span><span>Registering in <b>${esc(v.rto.city || 'another city')}</b></span><button type="button" class="pf-alt mv-edbtn" data-mvs="edit">${pi(ed ? 'check' : 'edit')}<span>${ed ? 'Done' : 'Details not right? Edit'}</span></button></div>
+    <div class="mv-carry">${pi('info')}<span>New ${esc(mvNoun(v))}: own damage for 1 year, third party for ${r.tpYrs} years as the law requires. No inspection needed, and the no-claim bonus starts with this policy.</span></div>
+    ${ed ? `<div class="pf-row mv-ved">${fld('Model', `<select name="mvs-model">${Object.entries(CATALOG).filter(([c]) => c === 'car' || c === 'bike').map(([c, l]) => `<optgroup label="${CLS[c].group}">${l.map((x, i) => `<option value="${c}:${i}" ${v.cls === c && v.idx === i ? 'selected' : ''}>${esc(x.make)} ${esc(x.model)} ${esc(x.variant)}</option>`).join('')}</optgroup>`).join('')}</select>`)}${fld('Ex-showroom price', `<input name="mvs-price" inputmode="numeric" value="${v.price.toLocaleString('en-IN')}">`)}${fld('Registering in', `<select name="mvs-city">${MV_CITIES.map(([c]) => `<option ${(v.rto.city || 'Another city') === c ? 'selected' : ''}>${c}</option>`).join('')}</select>`)}</div>${mvVehEditHtml(v)}` : ''}`, '', 'mv-strip');
+  const src = M.vEdited ? 'Edited by you' : M.fromDoc === 'policy' ? (M.docSample ? 'Sample policy' : 'From last year\'s policy') : M.fromDoc === 'rc' ? (M.docSample ? 'Sample RC' : 'From the RC') : 'VAHAN';
   return pfCard('', `<div class="mv-vs"><span class="pf-plate">${esc(M.reg.display)}</span><div class="mv-vsb"><b>${esc(vName(v))} ${esc(v.variant || '')}</b><small>${esc(vSpec(v))} · ${esc(vClass(v))} · ${r.seats} seat${r.seats > 1 ? 's' : ''}</small></div>${ppill(src, 'info')}</div>
-    <div class="mv-facts"><span>Current cover ${r.breakIn ? 'expired' : 'ends'} <b class="${r.breakIn ? 'txt-bad' : ''}">${fd(exp)}</b></span><span>No-claim bonus <b>${M.claimed || r.lapsed > 90 ? '0%' : `${M.curNcb}% → ${r.newNcb}%`}</b></span><span>Claim this year <b>${M.claimed ? 'Yes' : 'None'}</b></span><button type="button" class="pf-alt" data-mvs="edit">${pi('edit')}<span>${ed ? 'Done' : 'Change'}</span></button></div>
+    <div class="mv-facts"><span>Current cover ${r.breakIn ? 'expired' : 'ends'} <b class="${r.breakIn ? 'txt-bad' : ''}">${fd(exp)}</b></span><span>No-claim bonus <b>${M.claimed || r.lapsed > 90 ? '0%' : `${M.curNcb}% → ${r.newNcb}%`}</b></span><span>Claim this year <b>${M.claimed ? 'Yes' : 'None'}</b></span><button type="button" class="pf-alt mv-edbtn" data-mvs="edit">${pi(ed ? 'check' : 'edit')}<span>${ed ? 'Done' : 'Details not right? Edit'}</span></button></div>
     ${M.prev ? `<div class="mv-carry">${pi('check')}<span>Carried over from the ${esc(M.prev.insurer || 'previous')} policy: the same covers${M.nominee ? ` and the nominee, ${esc(M.nominee)}` : ''}${M.lost && M.lost.length ? `. ${esc(listText(M.lost))} can't be renewed at this age` : ''}.</span></div>` : ''}
-    ${ed ? `<div class="pf-row mv-ved">${fld('Current cover ends', `<input type="date" name="mvs-exp" value="${M.expiry}">`)}<div class="p-f"><span>A claim on it?</span>${pfSeg('mvs-claim', [['no', 'No'], ['yes', 'Yes']], M.claimed ? 'yes' : 'no')}</div><div class="p-f"><span>No-claim bonus on it</span>${pfSeg('mvs-ncb', CFG.motor.ncb.map(x => [x, x + '%']), M.curNcb)}</div>${fld('Model', `<select name="mvs-model">${modelOptions(M)}</select>`)}</div>` : ''}`, '', 'mv-strip');
+    ${ed ? `<div class="pf-row mv-ved">${fld('Current cover ends', `<input type="date" name="mvs-exp" value="${M.expiry}">`)}<div class="p-f"><span>A claim on it?</span>${pfSeg('mvs-claim', [['no', 'No'], ['yes', 'Yes']], M.claimed ? 'yes' : 'no')}</div><div class="p-f"><span>No-claim bonus on it</span>${pfSeg('mvs-ncb', CFG.motor.ncb.map(x => [x, x + '%']), M.curNcb)}</div>${fld('Model', `<select name="mvs-model">${modelOptions(M)}</select>`)}</div>${mvVehEditHtml(v)}` : ''}`, '', 'mv-strip');
 }
 function mvStripWire(api) {
   const M = S.motor, b = api.main;
@@ -21527,7 +21786,14 @@ function mvStripWire(api) {
     if (n === 'mvs-exp') { if (!t.value) return; M.expiry = t.value; }
     if (n === 'mvs-claim') M.claimed = t.value === 'yes';
     if (n === 'mvs-ncb') M.curNcb = Number(t.value);
-    if (n === 'mvs-model') { const keep = M.bundle; changeModel(t.value); mvInit(M, true); if (keep === 'pop' || keep === 'rec') { M.addons = new Set(mvBundles(M)[keep].keys); M.bundle = keep; } }
+    if (n === 'mvs-var') { M.v.variant = t.value.trim(); M.vEdited = true; }
+    if (n === 'mvs-fuel') { const was = M.v.fuel; M.v.fuel = t.value; if ((was === 'Electric') !== (t.value === 'Electric')) { if (t.value === 'Electric') { M.v.kw = M.v.kw || (M.v.cls === 'bike' ? 3 : 40); } else { M.v.cc = M.v.cc || (M.v.cls === 'bike' ? 110 : 1197); } } M.vEdited = true; M.idv = 0; M.idvTouched = false; mvInit(M, true); }
+    if (n === 'mvs-cap') { const x = Number(String(t.value).replace(/[^\d.]/g, '')); if (x > 0) { if (M.v.fuel === 'Electric') M.v.kw = x; else M.v.cc = Math.round(x); M.vEdited = true; } }
+    if (n === 'mvs-seats') { const x = Math.round(Number(String(t.value).replace(/\D/g, ''))); if (x >= 1 && x <= 60) { M.v.seats = x; M.vEdited = true; mvInit(M, true); } }
+    if (n === 'mvs-regd') { const d = fromIso(t.value); if (d && d <= TODAY) { M.v.regDate = d; M.vEdited = true; M.idv = 0; M.idvTouched = false; mvInit(M, true); } }
+    if (n === 'mvs-price') { const pr = Number(String(t.value).replace(/\D/g, '')); if (pr >= 20000) { M.v.price = pr; M.idvTouched = false; M.idv = 0; mvInit(M, true); } }
+    if (n === 'mvs-city') { M.v.rto = mvRtoFor(t.value); M.v.zone = M.v.rto.zone; }
+    if (n === 'mvs-model') { const keep = M.bundle; changeModel(t.value); M.vEdited = true; if (M.isNew) { M.v.regDate = new Date(TODAY); M.idv = 0; } mvInit(M, true); if (keep === 'pop' || keep === 'rec') { M.addons = new Set(mvBundles(M)[keep].keys); M.bundle = keep; } }
     S.pf.gs = null; api.repaint(); pfLive();
   });
 }
@@ -21535,20 +21801,74 @@ PFV.cover = () => {
   const M = S.motor; if (!M.mv2) mvInit(M, true);
   const r = motorCalc(M), x = dataSave(S), tot = mvTot(), lbl = t => `Continue · ${inr(t)}`;
   return {
-    html: mvStrip(M, r) + mvGoalHtml(M, tot) + mvCoverHtml(M, {}) + (x > 0 && mvLeft() ? `<p class="mv-tease">${pi('spark')}<span>Save <b>${mvLeftText(x)}</b> on the next screen, with ${mvLeftWhat()}.</span></p>` : ''),
+    html: mvStrip(M, r) + mvGoalHtml(M, tot) + mvCoverHtml(M, {}) + mvEarnHtml(M) + (x > 0 && mvLeft() ? `<p class="mv-tease">${pi('spark')}<span>Save <b>${mvLeftText(x)}</b> on the next screen, with ${mvLeftWhat()}.</span></p>` : ''),
     next: lbl(tot),
     wire(api) {
       pfLive();
-      mvCoverWire(api.main, M, () => { api.repaint(); pfLive(); }, () => { pfLive(); api.setNext(lbl(mvTot())); });
-      mvStripWire(api); mvGoalWire(api);
+      mvCoverWire(api.main, M, () => { api.repaint(); pfLive(); }, () => { pfLive(); mvEarnLive(); api.setNext(lbl(mvTot())); });
+      mvStripWire(api); mvGoalWire(api); mvEarnWire(api);
     },
     commit() {
-      const e = fromIso(M.expiry); if (!e) return 'Enter the date the current cover ends.';
-      if (e > addDays(TODAY, 90)) return 'A policy can be renewed up to 90 days before it ends. Check the end date.';
+      const e = fromIso(M.expiry); if (!M.isNew && !e) return 'Enter the date the current cover ends.';
+      if (!M.isNew && e > addDays(TODAY, 90)) return 'A policy can be renewed up to 90 days before it ends. Check the end date.';
       M.planChosen = true; M.addonsDone = true; M.confirmed = true; M.policyDone = true; S.pf.gs = null;
       pfMark(`Quote: ${planName(motorCalc(M))}, ${inr(mvTot())}`); return '';
     },
   };
+};
+
+/* ---------------- what the agent earns on the quote, and what more cover would add ---------------- */
+// commission at the motor rate in the agent's agreement, on the premium before GST, the same as the earnings statement
+const mvRate = () => ERATE.motor;
+const mvEarn = net => Math.round(Math.max(0, net) * mvRate() / 100);
+function mvOpps(M) {
+  const r = motorCalc(M), net0 = r.net, out = [], noun = mvNoun(M.v);
+  const add = (k, label, why, patch) => { const n = motorCalc(mvClone(M, patch)).net; if (n > net0 + 20) out.push({ k, label, why, patch, dp: Math.round((n - net0) * (1 + CFG.motor.gst)), de: mvEarn(n) - mvEarn(net0) }); };
+  const B = mvBundles(M);
+  if (M.plan === 'tp') add('od', 'Own-damage cover', `Repairs to the ${noun} after an accident, fire, theft or flood`, { plan: 'comp', addons: new Set(B.pop.keys) });
+  else {
+    if (!B.rec.keys.every(a => M.addons.has(a))) add('rec', 'The recommended pack', B.rec.note, { addons: new Set([...M.addons, ...B.rec.keys]) });
+    const r0 = motorCalc(mvClone(M, { plan: 'comp' })), inRec = M.bundle !== 'rec' && !B.rec.keys.every(a => M.addons.has(a));
+    ADDONS.filter(a => r0.avail[a.k] && !M.addons.has(a.k) && !(inRec && B.rec.keys.includes(a.k))).forEach(a => add('a:' + a.k, a.label, a.desc, { addons: new Set([...M.addons, a.k]) }));
+    if (r.idv < r.idvRec) add('idv', `Insured value back to ${inr(r.idvRec)}`, `The recommended value, for a fuller payout if the ${noun} is stolen or written off`, { idv: r.idvRec, idvTouched: true });
+  }
+  if (r.pax && !(M.paPax && M.paPax.on)) add('pa', M.v.cls === 'bike' ? 'Accident cover for the pillion rider' : 'Accident cover for passengers', `${M.v.cls === 'bike' ? 'The pillion rider' : `All ${r.pax} passengers`}, ₹1 lakh each, for death or permanent disability`, { paPax: { on: true, n: r.pax, si: 100000 } });
+  return out.sort((a, b) => b.de - a.de);
+}
+// everything on the list together
+function mvOppAll(M, list) {
+  const X = mvClone(M);
+  list.forEach(o => { const q = o.patch; if (q.plan) X.plan = q.plan; if (q.addons) X.addons = new Set([...X.addons, ...q.addons]); if (q.idv) { X.idv = q.idv; X.idvTouched = true; } if (q.paPax) X.paPax = Object.assign({}, q.paPax); });
+  return X;
+}
+function mvOppApply(M, X) { M.plan = X.plan; M.addons = new Set(X.addons); M.idv = X.idv; M.idvTouched = !!X.idvTouched; M.paPax = Object.assign({}, X.paPax); M.bundle = mvMatch(M); if (M.bundle === 'custom') M.customKeys = [...M.addons]; }
+function mvEarnHtml(M) {
+  const r = motorCalc(M), now = mvEarn(r.net), list = mvOpps(M), top = list.slice(0, 4), all = top.length ? motorCalc(mvOppAll(M, top)).net : r.net, pot = mvEarn(all);
+  const rows = top.map(o => `<li><span><b>${esc(o.label)}</b><small>${esc(o.why)}</small></span><span class="mv-oppn"><em>+${inr(o.dp)} premium</em><b>+${inr(o.de)} for you</b></span><button type="button" class="pb ghost sm" data-mve="${esc(o.k)}">${pi('plus')}Add</button></li>`).join('');
+  return pfCard('', `<div class="mv-earn" data-mvearn><div class="mv-earnh"><span class="pf-oi">${pi('wallet')}</span><div><small>Your commission on this quote</small><b data-earnnow>${inr(now)}</b><span>${mvRate()}% of <span data-earnbase>${inr(r.net)}</span>, the premium before GST, at your agreement rate for motor</span></div>${top.length ? `<div class="mv-earnp"><small>Potential</small><b>${inr(pot)}</b><span>+${inr(pot - now)} with the covers below</span></div>` : ''}</div>
+    ${top.length ? `<div class="mv-opp"><div class="mv-opph"><b>${pi('spark')}Opportunity: fuller cover for ${esc(pfFirst ? pfFirst() : 'the customer')}, more for you</b>${top.length > 1 ? pbtn(`Add all · +${inr(pot - now)} for you`, 'data-mve="all"', 'pri sm', 'plus') : ''}</div><ul class="mv-oppl">${rows}</ul><p class="small p-muted">Suggest only what suits them. Each cover says what it pays for, so it's easy to explain.</p></div>` : `<p class="small p-muted mv-oppnone">${pi('check')}This quote already has the fullest cover for this ${esc(mvNoun(M.v))}.</p>`}</div>`, '', 'mv-earnc');
+}
+function mvEarnWire(api) {
+  api.main.addEventListener('click', e => {
+    const b = e.target.closest('[data-mve]'); if (!b) return;
+    const M = S.motor, list = mvOpps(M).slice(0, 4), k = b.dataset.mve;
+    const pick = k === 'all' ? list : list.filter(o => o.k === k); if (!pick.length) return;
+    const was = mvEarn(motorCalc(M).net);
+    mvOppApply(M, mvOppAll(M, pick)); S.pf.gs = null;
+    const now = mvEarn(motorCalc(M).net);
+    pfMark(`Cover added from the opportunities: ${pick.map(o => o.label).join(', ')}`);
+    api.repaint(); pfLive(); toast(`Added ${pick.length > 1 ? `${pick.length} covers` : pick[0].label.toLowerCase()}. You earn ${inr(now)} now, ${inr(now - was)} more.`);
+  });
+}
+// the live numbers, while the insured value slider moves
+function mvEarnLive() { const b = $('[data-mvearn]'); if (!b || !S.motor) return; const r = motorCalc(S.motor), n = b.querySelector('[data-earnnow]'), x = b.querySelector('[data-earnbase]'); if (n) n.textContent = inr(mvEarn(r.net)); if (x) x.textContent = inr(r.net); }
+// the same, small, above the premium in the side panel
+const pfSideMv = pfSide;
+pfSide = function () {
+  const h = pfSideMv();
+  if (!mvOn() || !S.motor || !S.motor.v || S.paid) return h;
+  const r = motorCalc(S.motor), now = mvEarn(r.net), list = mvOpps(S.motor).slice(0, 4), pot = list.length ? mvEarn(motorCalc(mvOppAll(S.motor, list)).net) : now;
+  return `<div class="mv-earns"><span class="pf-oi">${pi('wallet')}</span><span><small>You earn</small><b>${inr(now)}</b></span>${pot > now ? `<span class="mv-earnsp"><small>Potential</small><b>${inr(pot)}</b></span>` : ''}</div>` + h;
 };
 
 /* ---------------- step 3: more discount, from a bank statement and a credit report ---------------- */
@@ -21645,41 +21965,202 @@ const pfPayBase = PFV.pay;
 PFV.pay = () => { const v = pfPayBase(); if (mvOn() && mvInspNeeded()) v.html += pfCard('', mvInspNote(S.motor)); return v; };
 
 /* ---------------- after payment: the vehicle video, then the policy ---------------- */
+// the camera finds the vehicle and checks the shot before anything is recorded, then guides the walk round it.
+// Light, glare, a covered lens, blur and shake are read from the camera picture itself.
+const mvOdo = M => 12000 + hash(M.reg.raw + 'odo') % 60000;
 const mvCues = M => ['Front, with the number plate', 'Right side', 'Back', 'Left side', M.payd ? 'Odometer, from inside' : 'Dashboard, engine on'];
+const mvCap = t => t.charAt(0).toUpperCase() + t.slice(1);
 function mvVideoHtml(cu) {
-  const cues = mvCues(S.motor);
-  return `<div class="mv-vid" data-mvv><div class="mv-vidf"><video muted playsinline autoplay></video><span class="mv-vidc" data-cue>${esc(cues[0])}</span><span class="mv-vidp"><i data-prog></i></span></div>
+  const M = S.motor, cues = mvCues(M), noun = mvNoun(M.v);
+  const chk = [['veh', 'car', mvCap(noun)], ['plate', 'search', 'Number plate'], ['light', 'sun', 'Light'], ['clear', 'camera', 'Clear and steady']];
+  return `<div class="mv-vid" data-mvv><div class="mv-vidf" data-st="idle"><video muted playsinline autoplay></video>
+      <div class="mv-vg" aria-hidden="true"><i></i><i></i><i></i><i></i></div><span class="mv-vscan" aria-hidden="true"></span>
+      <div class="mv-vbox" aria-hidden="true"><span data-boxl></span></div>
+      <div class="mv-vmsg" data-msg role="status" aria-live="polite"></div><span class="mv-vcd" data-cd aria-hidden="true"></span>
+      <div class="mv-vbot"><span class="mv-vtag" data-tag></span><span class="mv-vidc" data-cue>Point the camera at the ${esc(noun)}</span></div>
+      <span class="mv-vidp"><i data-prog></i></span></div>
+    <ul class="mv-vchk">${chk.map(([k, ic, t]) => `<li data-k="${k}" data-ic="${ic}" data-t="${esc(t)}">${pi(ic)}<span>${esc(t)}</span></li>`).join('')}</ul>
     <ol class="mv-cues">${cues.map((c, i) => `<li data-ci="${i}">${esc(c)}</li>`).join('')}</ol>
-    <div class="mv-vida"><button type="button" class="pb pri" data-mvv="rec">${pi('camera')}Start the video</button><label class="pb ghost">${pi('upload')}Upload a video<input type="file" accept="video/*" data-mvv="file" hidden></label></div>
-    <p class="mv-vide" data-mvve hidden></p><p class="small p-muted">${cu ? 'Walk slowly around the vehicle in daylight. About 15 seconds.' : 'They walk slowly around the vehicle in daylight. About 15 seconds.'}</p></div>`;
+    <div class="mv-vida"><button type="button" class="pb pri" data-mvv="rec">${pi('camera')}Start the camera</button><label class="pb ghost">${pi('upload')}Upload a video<input type="file" accept="video/*" data-mvv="file" hidden></label></div>
+    <p class="mv-vide" data-mvve hidden></p><p class="small p-muted">${cu ? `The camera finds your ${esc(noun)} first and tells you if you are too close, too far, or if it is too dark. Recording starts by itself once the shot is right. About 15 seconds.` : `The camera finds the ${esc(noun)} first and says if they are too close, too far, or if it is too dark. Recording starts by itself once the shot is right. About 15 seconds.`}</p></div>`;
 }
 function mvVideoWire(box, onDone) {
-  let stream = null, timer = 0;
-  const v = box.querySelector('video'), cue = box.querySelector('[data-cue]'), prog = box.querySelector('[data-prog]'), err = box.querySelector('[data-mvve]'), acts = box.querySelector('.mv-vida');
-  const stop = () => { clearInterval(timer); if (stream) stream.getTracks().forEach(t => t.stop()); stream = null; };
-  const check = async () => { stop(); acts.innerHTML = '<div class="pf-busy"><span class="spin"></span>Checking the video…</div>'; await sleep(REDUCED ? 60 : 1400); if (!box.isConnected) return; onDone(); };
+  const M = S.motor, q = s => box.querySelector(s), fr = q('.mv-vidf'), v = q('video');
+  const msg = q('[data-msg]'), tag = q('[data-tag]'), cd = q('[data-cd]'), bx = q('.mv-vbox'), bxl = q('[data-boxl]'), idc = q('[data-cue]'), prog = q('[data-prog]'), err = q('[data-mvve]'), acts = q('.mv-vida');
+  const cues = $$('[data-ci]', box), noun = mvNoun(M.v), model = M.v.model, plate = M.reg.display, odo = M.payd ? mvOdo(M) : 0, sp = REDUCED ? 0.08 : 1;
+  let stream = null, timer = 0, url = '', last = 0, prev = null, said = '', busy = false;
+  const cv = document.createElement('canvas'); cv.width = 256; cv.height = 144;
+  const cx = cv.getContext('2d', { willReadFrequently: true });
+  const stopCam = () => { clearInterval(timer); timer = 0; if (stream) stream.getTracks().forEach(t => t.stop()); stream = null; };
+  const stop = () => { stopCam(); if (url) URL.revokeObjectURL(url); url = ''; };
+
+  // what is said on the picture
+  const T = {
+    dark: ['moon', 'Too dark', 'Move to a brighter spot or switch on a light. Daylight works best.'],
+    blank: ['alert', `Can't see the ${noun}`, `Check nothing is covering the camera, then point it at the ${noun}.`],
+    glare: ['sun', 'Too much glare', 'Turn so the sun or the light is behind you.'],
+    blur: ['alert', 'Not clear', 'Hold the phone steady. If it stays blurry, wipe the lens.'],
+    shake: ['alert', 'Moving too fast', 'Walk slowly and keep the phone steady.'],
+    search: ['search', `Looking for your ${noun}`, 'Hold the phone up and keep it steady.'],
+    none: ['alert', `Can't see a ${noun}`, `Point the camera at your ${model}, with all of it in view.`],
+    close: ['alert', 'Too close', `Step back until the whole ${noun} fits inside the corners.`],
+    far: ['alert', 'Too far', `Come a few steps closer so the ${noun} fills the corners.`],
+    found: ['check', `Found your ${model}`, `Number plate ${plate} matches the policy.`],
+  };
+  const say = (k, tone) => {
+    const key = k ? tone + k[1] + k[2] : '';
+    if (key === said) return; said = key;
+    if (!k) { msg.className = 'mv-vmsg'; msg.innerHTML = ''; return; }
+    msg.className = 'mv-vmsg show ' + (tone || '');
+    msg.innerHTML = `${pi(k[0])}<span><b>${esc(k[1])}</b>${k[2] ? `<small>${esc(k[2])}</small>` : ''}</span>`;
+  };
+  const chip = (k, st, text) => {
+    const li = q(`.mv-vchk [data-k=${k}]`), key = st + '|' + (text || '');
+    if (!li || li.dataset.s === key) return; li.dataset.s = key; li.className = st;
+    li.innerHTML = pi(st === 'ok' ? 'check' : st === 'bad' ? 'alert' : li.dataset.ic) + `<span>${esc(text || li.dataset.t)}</span>`;
+  };
+  const BOX = { close: [2, 20, 96, 78], far: [41, 47, 18, 19], car: [9, 31, 82, 51], meter: [31, 37, 38, 38] };
+  const frame = (g, tone, label) => {
+    if (!g) { bx.classList.remove('show'); return; }
+    const [l, t, w, h] = g;
+    Object.assign(bx.style, { left: l + '%', top: t + '%', width: w + '%', height: h + '%' });
+    bx.className = `mv-vbox show ${tone || ''}`; bxl.textContent = label || '';
+  };
+  const ident = on => { idc.innerHTML = on ? `${pi('check')}<span>${esc(model)} · ${esc(plate)}</span>` : `<span>Point the camera at the ${esc(noun)}</span>`; idc.classList.toggle('ok', !!on); };
+
+  // the camera picture: brightness, glare, how much is in it, sharpness, and how much it moved since the last look
+  function read() {
+    if (!v.videoWidth || v.readyState < 2) return null;
+    const W = cv.width, H = cv.height, n = W * H;
+    try { cx.drawImage(v, 0, 0, W, H); } catch (e) { return null; }
+    const d = cx.getImageData(0, 0, W, H).data, y = new Float32Array(n);
+    let sum = 0, sq = 0, hot = 0;
+    for (let i = 0, p = 0; i < n; i++, p += 4) { const l = 0.299 * d[p] + 0.587 * d[p + 1] + 0.114 * d[p + 2]; y[i] = l; sum += l; sq += l * l; if (l > 247) hot++; }
+    const mean = sum / n, sd = Math.sqrt(Math.max(0, sq / n - mean * mean));
+    let ls = 0, ls2 = 0, m = 0;
+    for (let r = 1; r < H - 1; r++) for (let c = 1; c < W - 1; c++) { const i = r * W + c, L = 4 * y[i] - y[i - 1] - y[i + 1] - y[i - W] - y[i + W]; ls += L; ls2 += L * L; m++; }
+    const lap = ls2 / m - (ls / m) * (ls / m);
+    let diff = 0; if (prev) { for (let i = 0; i < n; i += 3) diff += Math.abs(y[i] - prev[i]); diff /= Math.ceil(n / 3); }
+    prev = y;
+    return { mean, sd, hot: hot / n, lap, diff };
+  }
+  // a problem counts once it has been seen for a moment, and clears a little faster than it builds
+  const cnt = { dark: 0, blank: 0, glare: 0, blur: 0, shake: 0 };
+  const seen = (k, on, need) => { cnt[k] = on ? Math.min(need + 3, cnt[k] + 1) : Math.max(0, cnt[k] - 2); return cnt[k] >= need; };
+  function problem(f) {
+    if (!f) return null;
+    const dark = seen('dark', f.mean < 45, 4), blank = seen('blank', f.sd < 9 && f.lap < 8, 4), glare = seen('glare', f.hot > 0.32, 4);
+    const blur = seen('blur', f.sd >= 9 && f.lap < 14, 5), shake = seen('shake', f.diff > 30, 3);
+    return dark ? 'dark' : blank ? 'blank' : glare ? 'glare' : blur ? 'blur' : shake ? 'shake' : null;
+  }
+
+  // the run: finding the vehicle, a countdown, then the walk round it
+  const FIND = [{ k: 'search', min: 1300, max: 1300 }, { k: 'none', min: 1700, max: 3200, move: true }, { k: 'close', min: 1700, max: 3200, move: true }, { k: 'far', min: 1700, max: 3200, move: true }, { k: 'found', min: 1600, max: 1600 }];
+  const REC = [];
+  cues.forEach((c, i) => {
+    if (i === 1) REC.push({ i, d: 1500, warn: ['alert', 'That is still the front', `Walk round to the right side of the ${noun}.`] });
+    if (i === cues.length - 1 && M.payd) REC.push({ i, d: 1300, warn: ['alert', 'Can\'t read the odometer', 'Bring the phone closer to the meter.'] });
+    REC.push({ i, d: 2800 });
+  });
+  const recAll = REC.reduce((a, x) => a + x.d, 0) * sp;
+  const R = { ph: 'idle', i: 0, t: 0, rec: 0, moved: false, still: 0, iss: null, issT: 0 };
+  const clock = ms => { const s = Math.floor(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+
+  function paintFind(k) {
+    fr.classList.toggle('scan', k === 'search' || k === 'none');
+    fr.dataset.st = k === 'found' ? 'good' : k === 'search' ? 'find' : 'warn';
+    say(T[k], k === 'found' ? 'good' : k === 'search' ? '' : 'warn');
+    frame(k === 'close' ? BOX.close : k === 'far' ? BOX.far : k === 'found' ? BOX.car : null, k === 'found' ? '' : 'warn', k === 'found' ? `${model} · ${plate}` : '');
+    if (k === 'found') { chip('veh', 'ok', model); chip('plate', 'ok', plate); ident(true); }
+  }
+  function stepFind() {
+    const s = FIND[R.i]; paintFind(s.k);
+    if (R.t >= s.max * sp || (s.move && R.t >= s.min * sp && R.still >= 3)) {
+      R.i++; R.t = 0; R.moved = false; R.still = 0;
+      if (R.i >= FIND.length) { R.ph = 'count'; R.t = 0; }
+    }
+  }
+  function stepCount() {
+    const n = 3 - Math.floor(R.t / (700 * sp));
+    if (n <= 0) { cd.textContent = ''; R.ph = 'rec'; R.rec = 0; fr.dataset.st = 'rec'; return; }
+    fr.dataset.st = 'good'; frame(BOX.car, '', `${model} · ${plate}`);
+    cd.textContent = n; say(['camera', 'Looks good', `Recording starts in ${n}. Start at the front, with the number plate showing.`], 'good');
+    tag.className = 'mv-vtag'; tag.textContent = 'Get ready';
+  }
+  function stepRec(dt) {
+    R.rec += dt;
+    let acc = 0, seg = REC[REC.length - 1];
+    for (const x of REC) { if (R.rec < acc + x.d * sp) { seg = x; break; } acc += x.d * sp; }
+    prog.style.width = Math.min(100, R.rec / recAll * 100) + '%';
+    tag.className = 'mv-vtag rec'; tag.innerHTML = `<i></i>REC ${clock(R.rec)}`;
+    cues.forEach((c, j) => { c.className = j < seg.i ? 'ok' : j === seg.i ? 'on' : ''; });
+    const end = seg.i === cues.length - 1, name = cues[seg.i].textContent, short = name.split(',')[0];
+    if (seg.warn) { fr.dataset.st = 'warn'; say(seg.warn, 'warn'); frame(end ? BOX.far : BOX.car, 'warn', end ? '' : 'Front'); }
+    else if (end) { fr.dataset.st = 'rec'; frame(BOX.meter, '', M.payd ? 'Odometer' : 'Dashboard'); say(M.payd ? ['check', `Odometer read: ${odo.toLocaleString('en-IN')} km`, 'Hold still for a moment.'] : ['camera', name, 'Hold still for a moment.'], M.payd ? 'good' : ''); }
+    else { const nx = cues[seg.i + 1].textContent, toEnd = seg.i + 1 === cues.length - 1; fr.dataset.st = 'rec'; frame(BOX.car, '', short); say(['camera', name, toEnd ? `Next: ${nx.toLowerCase()}.` : `Next: ${nx.split(',')[0].toLowerCase()}. Walk slowly.`], ''); }
+    if (R.rec >= recAll) { cues.forEach(c => { c.className = 'ok'; }); prog.style.width = '100%'; finish(false); }
+  }
+  function tick() {
+    if (!box.isConnected) { stop(); return; }
+    const now = performance.now(), dt = Math.min(400, now - last); last = now;
+    const f = read(), is = problem(f);
+    if (f) { if (f.diff > 7) { R.moved = true; R.still = 0; } else if (R.moved && f.diff < 5) R.still++; }
+    if (is && is === R.iss) R.issT += dt; else { R.iss = is; R.issT = 0; }
+    const hold = !!is;
+    // a problem that will not clear: offer the upload as well, so nobody is stuck
+    if (hold && R.issT > 8000 && acts.hidden) { const sb = q('[data-mvv=rec]'); if (sb) sb.hidden = true; acts.hidden = false; }
+    if (f) { chip('light', is === 'dark' || is === 'glare' ? 'bad' : 'ok'); chip('clear', /blur|shake|blank/.test(is || '') ? 'bad' : 'ok'); }
+    if (hold) {
+      say(T[is], 'warn'); fr.dataset.st = 'warn'; fr.classList.remove('scan'); bx.classList.add('dim');
+      if (R.ph === 'count') { R.t = 0; cd.textContent = ''; tag.textContent = ''; }
+      if (R.ph === 'rec') { tag.className = 'mv-vtag paused'; tag.innerHTML = '<i></i>Paused'; }
+      return;
+    }
+    bx.classList.remove('dim'); R.t += dt;
+    if (R.ph === 'find') stepFind(); else if (R.ph === 'count') stepCount(); else if (R.ph === 'rec') stepRec(dt);
+  }
+
+  // the check before the policy is issued
+  async function finish(file) {
+    if (busy) return; busy = true;
+    if (!file) {
+      // keep the last picture on screen once the camera is off
+      try { const pc = document.createElement('canvas'); pc.width = 640; pc.height = Math.round(640 * (v.videoHeight || 360) / (v.videoWidth || 640)); pc.getContext('2d').drawImage(v, 0, 0, pc.width, pc.height); v.poster = pc.toDataURL('image/jpeg', 0.75); } catch (e) { /* the frame goes dark instead */ }
+      stopCam(); v.srcObject = null; fr.classList.add('ended'); tag.className = 'mv-vtag'; tag.textContent = 'Recorded';
+    }
+    say(['search', 'Checking the video', file ? 'Finding the vehicle and the number plate.' : 'This takes a moment.'], '');
+    const items = [`${mvCap(noun)}: ${model}`, `Number plate ${plate} matches`, 'Front, both sides and the back', M.payd ? `Odometer ${odo.toLocaleString('en-IN')} km` : 'Dashboard'];
+    acts.hidden = false; acts.innerHTML = `<ul class="mv-vok">${items.map(t => `<li><span class="spin"></span><span>${esc(t)}</span></li>`).join('')}</ul>`;
+    for (const li of $$('li', acts)) { await sleep((file ? 650 : 300) * sp); if (!box.isConnected) return; li.className = 'ok'; li.firstElementChild.outerHTML = pi('check'); }
+    if (file) { chip('veh', 'ok', model); chip('plate', 'ok', plate); ident(true); frame(BOX.car, '', `${model} · ${plate}`); }
+    say(['check', 'Video checked', 'Issuing the policy.'], 'good');
+    await sleep(700 * sp); if (!box.isConnected) return; stop(); onDone();
+  }
+
   box.addEventListener('click', async e => {
-    if (!e.target.closest('[data-mvv=rec]')) return;
+    if (!e.target.closest('[data-mvv=rec]') || timer) return;
     err.hidden = true;
-    try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false }); }
-    catch (er) { err.hidden = false; err.textContent = 'The camera isn\'t available here. Upload a video instead.'; return; }
+    try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 } }, audio: false }); }
+    catch (er) { try { stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false }); } catch (er2) { stream = null; } }
+    if (!stream) { err.hidden = false; err.textContent = 'The camera isn\'t available here. Upload a video instead.'; return; }
     if (!box.isConnected) { stop(); return; }
     v.srcObject = stream; v.play().catch(() => { /* waits for a tap */ }); box.classList.add('on'); acts.hidden = true;
-    const cues = $$('[data-ci]', box), per = REDUCED ? 120 : 2800, t0 = performance.now(), all = per * cues.length;
-    timer = setInterval(() => {
-      if (!box.isConnected) { stop(); return; }
-      const g = performance.now() - t0, i = Math.min(cues.length - 1, Math.floor(g / per));
-      cues.forEach((c, j) => { c.className = j < i ? 'ok' : j === i ? 'on' : ''; });
-      cue.textContent = cues[i].textContent; prog.style.width = Math.min(100, g / all * 100) + '%';
-      if (g >= all) { cues.forEach(c => { c.className = 'ok'; }); acts.hidden = false; check(); }
-    }, 100);
+    chip('veh', '', ''); chip('plate', '', '');
+    R.ph = 'find'; R.i = 0; R.t = 0; last = performance.now();
+    timer = setInterval(tick, 150);
   });
-  box.addEventListener('change', e => { const t = e.target; if (t.dataset.mvv !== 'file' || !t.files || !t.files[0]) return; if (!/^video\//.test(t.files[0].type)) { err.hidden = false; err.textContent = 'That isn\'t a video. Try again.'; return; } check(); });
+  box.addEventListener('change', e => {
+    const t = e.target; if (t.dataset.mvv !== 'file' || !t.files || !t.files[0]) return;
+    if (!/^video\//.test(t.files[0].type)) { err.hidden = false; err.textContent = 'That isn\'t a video. Try again.'; return; }
+    err.hidden = true; stopCam();
+    url = URL.createObjectURL(t.files[0]); v.srcObject = null; v.src = url; v.loop = true; v.play().catch(() => { /* still checks */ });
+    box.classList.add('on'); fr.dataset.st = 'find'; finish(true);
+  });
   return stop;
 }
 function mvInspDone(by) {
   const M = S.motor; M.inspectedAt = new Date(); M.inspBy = by;
-  if (M.payd) M.odo = 12000 + hash(M.reg.raw + 'odo') % 60000;
+  if (M.payd) M.odo = mvOdo(M);
   pfMark(`Vehicle video checked${M.odo ? `, odometer ${M.odo.toLocaleString('en-IN')} km` : ''}: policy issued`);
   upsertJ(S, 'Issued');
 }
@@ -21705,10 +22186,23 @@ function mvAwaitView() {
     },
   };
 }
+// cross-sell once the policy is issued: KYC is done, so each one is quick
+function mvXsellHtml() {
+  const k = S.kyc, nm = k ? first(k.name) : 'the customer', X = S.extras || [];
+  const items = [];
+  if (!X.some(x => x.k === 'health')) items.push(['heart', `Health cover for ${nm}'s family`, aaDone(S) ? 'Pre-approved from the bank statement they shared, so it\'s quick.' : 'A family floater for hospital bills. KYC carries over.', ERATE.health, pbtn('Start a health quote', 'data-pa="xsell"', 'pri sm', 'chevR')]);
+  items.push(['home', `Home insurance for ${nm}`, 'The home and what\'s in it, against fire, flood, burglary and more.', ERATE.home, pbtn('Start a home quote', 'data-pnext="home"', 'ghost sm', 'chevR')]);
+  items.push(['send', 'Not today?', `Send ${nm} a link to look at both later. You still get the credit when they buy.`, 0, pbtn('Send a link', 'data-mvx="link"', 'ghost sm', 'wa')]);
+  return pfCard(`More for ${esc(nm)}`, `<p class="p-muted small">Customers who just bought motor cover are the easiest to talk to about the rest. KYC is done, so each takes a few minutes.</p><div class="mv-xs">${items.map(([ic, t, s2, rate, btn]) => `<div class="mv-xsi"><span class="pf-oi">${ic === 'heart' ? ndIco('heart') : pi(ic)}</span><span><b>${esc(t)}</b><small>${esc(s2)}</small>${rate ? `<em>${pi('wallet')}You earn ${rate}% of the premium</em>` : ''}</span>${btn}</div>`).join('')}</div>`, ppill('Cross-sell', 'brand'));
+}
 const pfDoneBase = PFV.done;
 PFV.done = () => {
   if (mvOn() && S.paid && mvInspNeeded() && !S.motor.inspectedAt) return mvAwaitView();
   const v = pfDoneBase(), M = S.motor;
+  if (mvOn() && S.paid) {
+    v.html = v.html.replace('<div class="pf-two">', mvXsellHtml() + '<div class="pf-two">');
+    const w0 = v.wire; v.wire = api => { if (w0) w0(api); api.main.addEventListener('click', e => { if (e.target.closest('[data-mvx=link]')) { const kk = S.kyc; simSms(`To ${(kk && kk.name) || 'the customer'}`, `Thanks for choosing NxSure for your ${mvNoun(S.motor.v)}. Health and home cover, priced for you: nxsure.in/x/${code(6)}`); toast('Link sent'); } }); };
+  }
   if (mvOn() && M && M.odo) v.html = v.html.replace('<div class="pf-two">', pfCard('Pay as you drive', `<div class="pd-ok">${pi('route')}<span><b>Odometer at the start: ${M.odo.toLocaleString('en-IN')} km</b><small>Covered up to ${(M.odo + M.payd).toLocaleString('en-IN')} km. Kilometres can be topped up any time in the app.</small></span></div>`) + '<div class="pf-two">');
   return v;
 };
@@ -21841,7 +22335,7 @@ MCLV.nominee = () => {
 };
 MCLV.accept = () => {
   const M = S.motor, r = motorCalc(M), C = S.mcl, k = S.kyc, decl = motorDecl(M, r);
-  const rows = [['Vehicle', `${M.reg.display}, ${vName(M.v)}`], ['Cover', `${planName(r)}${r.plan !== 'tp' ? `, IDV ${inr(r.idv)}` : ''}`], ['Period', `${fd(r.start)} to ${fd(r.end)}`], ['Policyholder', k ? k.name : ''], r.cpa ? ['Nominee', `${M.nominee || ''}${M.nomRel ? ` (${M.nomRel})` : ''}`] : null].filter(Boolean);
+  const rows = [['Vehicle', `${M.reg.display}, ${vName(M.v)}`], ['Cover', `${planName(r)}${r.plan !== 'tp' ? `, IDV ${inr(r.idv)}` : ''}`], ['Period', r.fresh && r.tpYrs > 1 && r.tp ? `Own damage ${fd(r.start)} to ${fd(r.end)}; third party till ${fd(r.tpUntil)}` : `${fd(r.start)} to ${fd(r.end)}`], ['Policyholder', k ? k.name : ''], r.cpa ? ['Nominee', `${M.nominee || ''}${M.nomRel ? ` (${M.nomRel})` : ''}`] : null].filter(Boolean);
   return {
     html: `<h2>Check and accept</h2><dl class="mcl-kv">${rows.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}<div class="tot"><dt>Premium</dt><dd data-mcltot>${inr(mvTot())}</dd></div></dl>
       ${mvInspNeeded(M) ? mvInspNote(M, true) : ''}
@@ -25607,11 +26101,299 @@ function withS(s, fn) { const k = S; S = s; try { return fn(); } finally { S = k
 const LOGIN = { step: 'who', kind: null, id: '', code: '', tries: 0 };
 
 /* ---------------- sign in ---------------- */
+/* ================= NxSure Partners: the agent's camera and mic, language, and phone sign-in =================
+   On the agent's home: a camera that works out what a document is and starts the right quote, and a mic that
+   takes a vehicle number or a plain instruction. In Settings: the language, chosen once and kept, and sign-in
+   with Face ID or a fingerprint on a phone. */
+
+/* ---------------- language: chosen once, kept for this partner on this device ---------------- */
+const ST_LANGS = [['en', 'English', 'English'], ['hi', 'हिन्दी', 'Hindi'], ['mr', 'मराठी', 'Marathi'], ['kn', 'ಕನ್ನಡ', 'Kannada'], ['ta', 'தமிழ்', 'Tamil'], ['te', 'తెలుగు', 'Telugu'], ['bn', 'বাংলা', 'Bengali'], ['gu', 'ગુજરાતી', 'Gujarati']];
+const ST_KEYS = ['Workspace', 'Home', 'Action Center', 'New policy', 'Leads', 'Customers and policies', 'Renewals', 'Servicing and claims', 'My business', 'Earnings', 'Campaigns', 'Learning and certification', 'Product library', 'Help and tickets', 'Profile, licence and my link', 'Settings', 'Showroom', 'Deliveries to insure', 'Leads and quotes', 'Service renewals', 'Workshop', 'Claims in the workshop', 'Ownership transfers and changes', 'Business', 'Payouts', 'Dealer profile and staff', 'Switch role', 'Sign out', 'Snap a document', 'Say it', 'Search customers, policies, leads…'];
+const ST_TR = {
+  hi: ['कार्यक्षेत्र', 'होम', 'एक्शन सेंटर', 'नई पॉलिसी', 'लीड्स', 'ग्राहक और पॉलिसियाँ', 'रिन्यूअल', 'सर्विसिंग और क्लेम', 'मेरा बिज़नेस', 'कमाई', 'कैंपेन', 'सीखना और सर्टिफ़िकेशन', 'प्रोडक्ट लाइब्रेरी', 'मदद और टिकट', 'प्रोफ़ाइल, लाइसेंस और मेरा लिंक', 'सेटिंग्स', 'शोरूम', 'बीमा के लिए डिलीवरी', 'लीड्स और कोटेशन', 'सर्विस रिन्यूअल', 'वर्कशॉप', 'वर्कशॉप में क्लेम', 'मालिकाना बदलाव और अन्य बदलाव', 'बिज़नेस', 'पेआउट', 'डीलर प्रोफ़ाइल और स्टाफ़', 'रोल बदलें', 'साइन आउट', 'दस्तावेज़ की फ़ोटो लें', 'बोलकर बताएँ', 'ग्राहक, पॉलिसी, लीड खोजें…'],
+  mr: ['कार्यक्षेत्र', 'होम', 'अॅक्शन सेंटर', 'नवी पॉलिसी', 'लीड्स', 'ग्राहक आणि पॉलिसी', 'नूतनीकरण', 'सर्व्हिसिंग आणि क्लेम', 'माझा व्यवसाय', 'कमाई', 'मोहिमा', 'शिक्षण आणि प्रमाणपत्र', 'उत्पादन माहिती', 'मदत आणि तिकिटे', 'प्रोफाइल, परवाना आणि माझी लिंक', 'सेटिंग्ज', 'शोरूम', 'विम्यासाठी डिलिव्हरी', 'लीड्स आणि कोटेशन', 'सर्व्हिस नूतनीकरण', 'वर्कशॉप', 'वर्कशॉपमधील क्लेम', 'मालकी हस्तांतरण आणि बदल', 'व्यवसाय', 'पेआउट', 'डीलर प्रोफाइल आणि कर्मचारी', 'भूमिका बदला', 'साइन आउट', 'कागदपत्राचा फोटो घ्या', 'बोलून सांगा', 'ग्राहक, पॉलिसी, लीड शोधा…'],
+  kn: ['ಕಾರ್ಯಕ್ಷೇತ್ರ', 'ಮುಖಪುಟ', 'ಆಕ್ಷನ್ ಸೆಂಟರ್', 'ಹೊಸ ಪಾಲಿಸಿ', 'ಲೀಡ್‌ಗಳು', 'ಗ್ರಾಹಕರು ಮತ್ತು ಪಾಲಿಸಿಗಳು', 'ನವೀಕರಣಗಳು', 'ಸೇವೆ ಮತ್ತು ಕ್ಲೈಮ್‌ಗಳು', 'ನನ್ನ ವ್ಯವಹಾರ', 'ಗಳಿಕೆ', 'ಅಭಿಯಾನಗಳು', 'ಕಲಿಕೆ ಮತ್ತು ಪ್ರಮಾಣೀಕರಣ', 'ಉತ್ಪನ್ನ ಮಾಹಿತಿ', 'ಸಹಾಯ ಮತ್ತು ಟಿಕೆಟ್‌ಗಳು', 'ಪ್ರೊಫೈಲ್, ಪರವಾನಗಿ ಮತ್ತು ನನ್ನ ಲಿಂಕ್', 'ಸೆಟ್ಟಿಂಗ್‌ಗಳು', 'ಶೋರೂಮ್', 'ವಿಮೆ ಮಾಡಬೇಕಾದ ಡೆಲಿವರಿಗಳು', 'ಲೀಡ್‌ಗಳು ಮತ್ತು ಕೋಟ್‌ಗಳು', 'ಸರ್ವಿಸ್ ನವೀಕರಣಗಳು', 'ವರ್ಕ್‌ಶಾಪ್', 'ವರ್ಕ್‌ಶಾಪ್‌ನಲ್ಲಿರುವ ಕ್ಲೈಮ್‌ಗಳು', 'ಮಾಲೀಕತ್ವ ವರ್ಗಾವಣೆ ಮತ್ತು ಬದಲಾವಣೆಗಳು', 'ವ್ಯವಹಾರ', 'ಪಾವತಿಗಳು', 'ಡೀಲರ್ ಪ್ರೊಫೈಲ್ ಮತ್ತು ಸಿಬ್ಬಂದಿ', 'ಪಾತ್ರ ಬದಲಿಸಿ', 'ಸೈನ್ ಔಟ್', 'ದಾಖಲೆಯ ಫೋಟೋ ತೆಗೆಯಿರಿ', 'ಮಾತನಾಡಿ ಹೇಳಿ', 'ಗ್ರಾಹಕರು, ಪಾಲಿಸಿಗಳು, ಲೀಡ್‌ಗಳನ್ನು ಹುಡುಕಿ…'],
+  ta: ['பணியிடம்', 'முகப்பு', 'செயல் மையம்', 'புதிய பாலிசி', 'லீட்கள்', 'வாடிக்கையாளர்கள் மற்றும் பாலிசிகள்', 'புதுப்பித்தல்கள்', 'சேவை மற்றும் க்ளைம்கள்', 'என் வணிகம்', 'வருமானம்', 'பிரச்சாரங்கள்', 'கற்றல் மற்றும் சான்றிதழ்', 'தயாரிப்பு நூலகம்', 'உதவி மற்றும் டிக்கெட்கள்', 'சுயவிவரம், உரிமம் மற்றும் என் இணைப்பு', 'அமைப்புகள்', 'ஷோரூம்', 'காப்பீடு செய்ய வேண்டிய டெலிவரிகள்', 'லீட்கள் மற்றும் மேற்கோள்கள்', 'சர்வீஸ் புதுப்பித்தல்கள்', 'பணிமனை', 'பணிமனையில் உள்ள க்ளைம்கள்', 'உரிமை மாற்றங்கள் மற்றும் திருத்தங்கள்', 'வணிகம்', 'கொடுப்பனவுகள்', 'டீலர் சுயவிவரம் மற்றும் ஊழியர்கள்', 'பங்கை மாற்று', 'வெளியேறு', 'ஆவணத்தைப் படம் எடுங்கள்', 'சொல்லுங்கள்', 'வாடிக்கையாளர்கள், பாலிசிகள், லீட்களைத் தேடுங்கள்…'],
+  te: ['కార్యస్థలం', 'హోమ్', 'యాక్షన్ సెంటర్', 'కొత్త పాలసీ', 'లీడ్స్', 'కస్టమర్లు మరియు పాలసీలు', 'రెన్యూవల్స్', 'సర్వీసింగ్ మరియు క్లెయిమ్‌లు', 'నా వ్యాపారం', 'సంపాదన', 'క్యాంపెయిన్‌లు', 'నేర్చుకోవడం మరియు సర్టిఫికేషన్', 'ప్రోడక్ట్ లైబ్రరీ', 'సహాయం మరియు టికెట్లు', 'ప్రొఫైల్, లైసెన్స్ మరియు నా లింక్', 'సెట్టింగ్‌లు', 'షోరూమ్', 'బీమా చేయాల్సిన డెలివరీలు', 'లీడ్స్ మరియు కోట్‌లు', 'సర్వీస్ రెన్యూవల్స్', 'వర్క్‌షాప్', 'వర్క్‌షాప్‌లోని క్లెయిమ్‌లు', 'యాజమాన్య బదిలీలు మరియు మార్పులు', 'వ్యాపారం', 'చెల్లింపులు', 'డీలర్ ప్రొఫైల్ మరియు సిబ్బంది', 'పాత్ర మార్చండి', 'సైన్ అవుట్', 'డాక్యుమెంట్ ఫోటో తీయండి', 'మాట్లాడి చెప్పండి', 'కస్టమర్లు, పాలసీలు, లీడ్స్ వెతకండి…'],
+  bn: ['কাজের জায়গা', 'হোম', 'অ্যাকশন সেন্টার', 'নতুন পলিসি', 'লিড', 'গ্রাহক ও পলিসি', 'রিনিউয়াল', 'সার্ভিসিং ও ক্লেম', 'আমার ব্যবসা', 'আয়', 'ক্যাম্পেন', 'শেখা ও সার্টিফিকেশন', 'প্রোডাক্ট লাইব্রেরি', 'সাহায্য ও টিকিট', 'প্রোফাইল, লাইসেন্স ও আমার লিঙ্ক', 'সেটিংস', 'শোরুম', 'বিমা করার ডেলিভারি', 'লিড ও কোটেশন', 'সার্ভিস রিনিউয়াল', 'ওয়ার্কশপ', 'ওয়ার্কশপে থাকা ক্লেম', 'মালিকানা বদল ও অন্যান্য পরিবর্তন', 'ব্যবসা', 'পেআউট', 'ডিলার প্রোফাইল ও কর্মী', 'ভূমিকা বদলান', 'সাইন আউট', 'নথির ছবি তুলুন', 'বলে দিন', 'গ্রাহক, পলিসি, লিড খুঁজুন…'],
+  gu: ['કાર્યક્ષેત્ર', 'હોમ', 'એક્શન સેન્ટર', 'નવી પોલિસી', 'લીડ્સ', 'ગ્રાહકો અને પોલિસીઓ', 'રિન્યુઅલ', 'સર્વિસિંગ અને ક્લેમ', 'મારો વ્યવસાય', 'કમાણી', 'કેમ્પેઇન', 'શીખવું અને સર્ટિફિકેશન', 'પ્રોડક્ટ લાઇબ્રેરી', 'મદદ અને ટિકિટ', 'પ્રોફાઇલ, લાઇસન્સ અને મારી લિંક', 'સેટિંગ્સ', 'શોરૂમ', 'વીમા માટેની ડિલિવરી', 'લીડ્સ અને ક્વોટ', 'સર્વિસ રિન્યુઅલ', 'વર્કશોપ', 'વર્કશોપમાંના ક્લેમ', 'માલિકી ટ્રાન્સફર અને ફેરફારો', 'વ્યવસાય', 'પેઆઉટ', 'ડીલર પ્રોફાઇલ અને સ્ટાફ', 'ભૂમિકા બદલો', 'સાઇન આઉટ', 'દસ્તાવેજનો ફોટો લો', 'બોલીને કહો', 'ગ્રાહકો, પોલિસી, લીડ્સ શોધો…'],
+};
+// Settings sits at the end of everyone's menu
+Object.values(NAV).forEach(gs => { const last = gs[gs.length - 1][1]; if (!last.some(x => x[0] === 'settings')) last.push(['settings', 'gear', 'Settings']); });
+const stStore = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { /* kept for this visit only */ } } };
+const stLangKey = () => 'nxp-lang:' + ((P.user && P.user.code) || 'device');
+function stLang() { const l = stStore.get(stLangKey()); return ST_LANGS.some(x => x[0] === l) ? l : 'en'; }
+function tr(s) { const l = stLang(); if (l === 'en' || !ST_TR[l]) return s; const i = ST_KEYS.indexOf(s); return i >= 0 && ST_TR[l][i] ? ST_TR[l][i] : s; }
+function stSetLang(l) { stStore.set(stLangKey(), l); document.documentElement.lang = l === 'en' ? 'en-IN' : l; }
+
+/* ---------------- sign-in with Face ID or a fingerprint, on a phone ---------------- */
+const stPhone = () => { try { return matchMedia('(max-width: 860px)').matches || matchMedia('(pointer: coarse)').matches; } catch (e) { return false; } };
+const stB64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const stUnB64 = s => { s = String(s).replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return Uint8Array.from(atob(s), c => c.charCodeAt(0)); };
+const stRnd = n => crypto.getRandomValues(new Uint8Array(n));
+function stBioName() { const ua = navigator.userAgent || ''; return /iPhone|iPad|iPod/.test(ua) ? 'Face ID' : /Android/.test(ua) ? 'fingerprint' : 'Face ID or fingerprint'; }
+async function stBioAvail() { try { return !!(window.PublicKeyCredential && PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable && await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()); } catch (e) { return false; } }
+function stBio() { try { const b = JSON.parse(stStore.get('nxp-bio') || 'null'); return b && b.id && ROLES[b.role] ? b : null; } catch (e) { return null; } }
+async function stBioSetUp() {
+  const u = P.user;
+  const cred = await navigator.credentials.create({ publicKey: { challenge: stRnd(32), rp: { name: 'NxSure Partners' }, user: { id: new TextEncoder().encode(u.code), name: u.code, displayName: u.who }, pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }], authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'preferred' }, timeout: 60000, attestation: 'none' } });
+  if (!cred) throw new Error('none');
+  stStore.set('nxp-bio', JSON.stringify({ id: stB64(cred.rawId), role: P.role, who: u.who, code: u.code, at: Date.now() }));
+}
+function stBioErr(e) { return e && e.name === 'NotAllowedError' ? `${mvCap(stBioName())} was cancelled or timed out. Try again, or sign in with a code.` : e && e.name === 'SecurityError' ? `${mvCap(stBioName())} works when the portal is opened on its own in your phone's browser, not inside another app.` : `${mvCap(stBioName())} isn't available on this phone. Sign in with a code.`; }
+async function stBioSignIn(say) {
+  const b = stBio(); if (!b) return;
+  try {
+    const a = await navigator.credentials.get({ publicKey: { challenge: stRnd(32), allowCredentials: [{ type: 'public-key', id: stUnB64(b.id), transports: ['internal'] }], userVerification: 'required', timeout: 60000 } });
+    if (a) signIn(b.role);
+  } catch (e) { if (say) say(stBioErr(e)); }
+}
+function stBioLoginHtml() {
+  const b = stBio(); if (!b || !stPhone()) return '';
+  return `<p class="p-err" data-err hidden></p><button type="button" class="lg-bio" data-bio="go"><span class="lg-bioi">${pi('key')}</span><span><b>Sign in as ${esc(b.who)}</b><small>With ${esc(stBioName())}</small></span>${pi('chevR')}</button><div class="lg-or"><span>or sign in another way</span></div>`;
+}
+// after signing in: the language the first time, then an offer to use Face ID next time, each asked once
+async function stAfterSignIn() {
+  if (!P.role) return;
+  if (!stStore.get(stLangKey())) { stLangAsk(); return; }
+  stBioOffer();
+}
+function stLangCards(cur) { return `<div class="st-langs" role="radiogroup" aria-label="Language">${ST_LANGS.map(([k, n, en]) => `<button type="button" role="radio" aria-checked="${k === cur}" class="st-lang ${k === cur ? 'on' : ''}" data-stlang="${k}"><b lang="${k}">${n}</b><small>${en}</small></button>`).join('')}</div>`; }
+function stLangAsk() {
+  pmodal('Choose your language', `<p class="p-muted">The menus use it from now on. You won't be asked again, and you can change it any time in Settings.</p>${stLangCards(stLang())}`);
+}
+async function stBioOffer() {
+  const b = stBio(), asked = stStore.get('nxp-bio-asked:' + P.user.code);
+  if (!stPhone() || asked || (b && b.code === P.user.code) || !(await stBioAvail())) return;
+  const nm = stBioName();
+  pmodal(`Sign in with ${nm} next time?`, `<p class="p-muted">Skip the code next time: your phone checks it's you with ${esc(nm)}. Your ${esc(nm)} stays on your phone; NxSure never sees it. You can turn this off in Settings.</p><p class="p-err" data-sterr hidden></p>`, pbtn('Not now', 'data-stbio="later"', 'ghost') + pbtn(`Turn on ${nm}`, 'data-stbio="on"', 'pri', 'key'));
+}
+
+/* ---------------- Settings ---------------- */
+V.settings = () => {
+  const b = stBio(), mine = b && b.code === P.user.code, nm = stBioName(), dark = THEME.dark();
+  const bio = !stPhone() ? `<p class="p-muted">On your phone, sign in once with the code. The portal then offers ${esc(nm)}, so you can skip the code next time.</p>`
+    : mine ? `<div class="pd-ok">${pi('check')}<span><b>${mvCap(nm)} is on for this phone</b><small>Set up ${fdS(new Date(b.at))}. Next time, tap "Sign in as ${esc(P.user.who)}".</small></span></div><div class="pc-acts">${pbtn(`Turn off ${nm}`, 'data-stbio="off"', 'ghost', 'x')}</div>`
+      : `<p class="p-muted">Skip the code: your phone checks it's you with ${esc(nm)}. It stays on your phone; NxSure never sees it.${b ? ` It's set up for ${esc(b.who)} on this phone now; turning it on for you replaces that.` : ''}</p><div class="pc-acts">${pbtn(`Turn on ${nm}`, 'data-stbio="on"', 'pri', 'key')}</div>`;
+  return { title: 'Settings', html: `${phead('Settings', 'Kept for you on this device')}
+    ${pcard('Language', `<p class="p-muted small">For the menus. Chosen once and kept; the screens inside are still in English for now.</p>${stLangCards(stLang())}`)}
+    <div class="grid2">${pcard(`Sign in with ${nm}`, `${bio}<p class="p-err" data-sterr hidden></p>`)}${pcard('Appearance', `<div class="pf-seg st-theme" role="radiogroup" aria-label="Theme">${[['light', 'Light', 'sun'], ['dark', 'Dark', 'moon']].map(([k, t, ic]) => `<label><input type="radio" name="st-theme" value="${k}" ${(k === 'dark') === dark ? 'checked' : ''}><span>${pi(ic)}${t}</span></label>`).join('')}</div>`)}</div>` };
+};
+document.addEventListener('click', async e => {
+  const l = e.target.closest && e.target.closest('[data-stlang]');
+  if (l && P.role) {
+    const first = !stStore.get(stLangKey()); stSetLang(l.dataset.stlang);
+    const nm = (ST_LANGS.find(x => x[0] === l.dataset.stlang) || [])[1];
+    if (first) { closeLayers(); render(); toast(`Language set to ${nm}. Change it any time in Settings.`); setTimeout(stBioOffer, 500); } else { render(); toast(`Language set to ${nm}`); }
+    return;
+  }
+  const b = e.target.closest && e.target.closest('[data-stbio]');
+  if (b && P.role) {
+    const k = b.dataset.stbio, err = (b.closest('.p-layer, .p-view') || document).querySelector('[data-sterr]');
+    const say = m => { if (err) { err.hidden = !m; err.textContent = m || ''; } else if (m) toast(m); };
+    if (k === 'later') { stStore.set('nxp-bio-asked:' + P.user.code, '1'); closeLayers(); toast('You can turn it on any time in Settings.'); }
+    if (k === 'off') { stStore.set('nxp-bio', null); render(); toast(`${mvCap(stBioName())} sign-in is off for this phone.`); }
+    if (k === 'on') {
+      if (!(await stBioAvail())) { say(`${mvCap(stBioName())} isn't set up on this phone, or this browser can't use it.`); return; }
+      try { await stBioSetUp(); stStore.set('nxp-bio-asked:' + P.user.code, '1'); closeLayers(); if (P.view === 'settings') render(); toast(`${mvCap(stBioName())} is on. Next time, sign in with one tap.`); }
+      catch (x) { say(stBioErr(x)); }
+    }
+  }
+});
+document.addEventListener('change', e => { const t = e.target; if (t.name === 'st-theme' && P.role) { if ((t.value === 'dark') !== THEME.dark()) { const tb = document.querySelector('[data-act=theme]'); if (tb) tb.click(); } } });
+
+/* ---------------- the agent's home: camera and mic ---------------- */
+function stQuick() {
+  return `<div class="st-quick"><button type="button" class="st-qb" data-stq="snap"><span class="st-qi">${pi('camera')}</span><span><b>${esc(tr('Snap a document'))}</b><small>A policy, RC, invoice or ID. It works out what it is and starts the right quote.</small></span></button>
+    <button type="button" class="st-qb" data-stq="mic"><span class="st-qi mic">${pi('mic')}</span><span><b>${esc(tr('Say it'))}</b><small>Say a vehicle number for a quick quote, or what you want to do.</small></span></button></div>`;
+}
+// waits for part of the screen to appear, then runs
+function stWhen(sel, fn, ms = 4000) { const t0 = Date.now(); const go = () => { const n = document.querySelector(sel); if (n) fn(n); else if (Date.now() - t0 < ms) setTimeout(go, 60); }; go(); }
+function stFlow(product) { closeLayers(); if (P.view === 'flow') FL.leave(); FL.open({ product }); }
+const stApi = () => { const main = document.querySelector('.pf [data-pfmain]'); return main ? { main, err: m => { const x = document.querySelector('.pf [data-pferr]'); if (x) { x.hidden = !m; x.textContent = m || ''; } } } : null; };
+function stQuoteReg(rr) { stFlow('motor'); stWhen('.pf[data-step="vehicle"] [name=reg]', inp => { inp.value = rr.display; const b = document.querySelector('.pf [data-mv=find]'); if (b) b.click(); }); }
+function stNewVehicle(ch, en) {
+  stFlow('motor');
+  stWhen('.pf[data-step="vehicle"] [data-mv=newon]', b => { b.click(); if (ch) { const c = document.querySelector('.pf [name=mvn-ch]'), n = document.querySelector('.pf [name=mvn-en]'); if (c) c.value = mvChassis(ch); if (n) n.value = mvChassis(en || ''); if (c && n && n.value) { const a = stApi(); if (a) mvFindNew(a); } } });
+}
+
+/* the camera: a photo of a document, read and sorted */
+function stDocPrompt() {
+  return `You are reading a photo an insurance agent in India took of a customer's document. Work out what the document is and read it.
+Reply with only a JSON object in this shape, using null for anything not on the document:
+{"readable": true, "doc_type": "motor_policy|rc|vehicle_invoice|health_policy|pan|aadhaar|driving_licence|other",
+ "registration_number": "string", "vehicle_type": "private_car|two_wheeler|goods_carrier|taxi|other", "make": "string", "model": "string", "variant": "string", "fuel": "Petrol|Diesel|CNG|Electric", "cc": number, "kw": number, "gvw": number, "seating_capacity": number, "wheels": number,
+ "registration_date": "YYYY-MM-DD", "manufacture_year": number, "chassis_number": "string", "engine_number": "string", "owner_name": "string", "address": "string", "pincode": "string", "mobile": "string", "email": "string", "financier": "string",
+ "insurer": "string", "policy_number": "string", "policy_start": "YYYY-MM-DD", "policy_end": "YYYY-MM-DD", "plan_type": "comprehensive|third_party|own_damage", "idv": number, "ncb_percent": number, "total_premium": number,
+ "addons": ["any of: zero_depreciation, engine_protect, battery_protect, consumables, return_to_invoice, roadside_assistance, ncb_protect, key_replacement, tyre_protect, personal_belongings"],
+ "nominee_name": "string", "nominee_relation": "string", "sum_insured": number, "people_covered": number, "person_name": "string"}
+Dates in Indian documents are day first. A vehicle_invoice is a dealer's tax invoice or sale certificate (Form 21) for a new vehicle, with chassis and engine numbers and no registration number yet. If the photo is unclear, set "readable": false.`;
+}
+function stSnap() {
+  const d = pmodal('Snap a document', `<div class="st-cam"><div class="st-camf"><video playsinline muted autoplay></video><img alt="The photo taken" hidden><div class="st-camg" aria-hidden="true"><i></i><i></i><i></i><i></i></div><span class="st-camt" data-camt>Fit the document inside the corners</span></div>
+    <div class="st-camr" data-camr role="status" aria-live="polite" hidden></div>
+    <div class="st-cama" data-cama><button type="button" class="pb pri" data-cam="shot">${pi('camera')}Take the picture</button><label class="pb ghost">${pi('upload')}Upload a photo<input type="file" accept="image/*" data-cam="file" hidden></label></div>
+    <p class="small p-muted" data-camh>Works with a motor policy, an RC, a new vehicle's invoice, a health policy, PAN or Aadhaar.</p></div>`);
+  const box = d.querySelector('.st-cam'), v = box.querySelector('video'), img = box.querySelector('img'), tip = box.querySelector('[data-camt]');
+  let stream = null, url = '';
+  const stop = () => { if (stream) stream.getTracks().forEach(t => t.stop()); stream = null; };
+  const watch = setInterval(() => { if (!d.isConnected) { clearInterval(watch); stop(); if (url) URL.revokeObjectURL(url); } }, 400);
+  (async () => {
+    try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 } }, audio: false }); }
+    catch (e) { try { stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false }); } catch (e2) { stream = null; } }
+    if (!d.isConnected) { stop(); return; }
+    if (stream) { v.srcObject = stream; v.play().catch(() => { /* waits for a tap */ }); box.classList.add('on'); }
+    else { box.classList.add('off'); tip.textContent = 'The camera isn\'t available here. Upload a photo instead.'; const s = box.querySelector('[data-cam=shot]'); if (s) s.hidden = true; }
+  })();
+  box.addEventListener('click', e => {
+    if (!e.target.closest('[data-cam=shot]') || !stream || !v.videoWidth) return;
+    const c = document.createElement('canvas'); c.width = v.videoWidth; c.height = v.videoHeight; c.getContext('2d').drawImage(v, 0, 0);
+    c.toBlob(bl => { if (bl) stRead(box, new File([bl], 'document.jpg', { type: 'image/jpeg' }), stop, u => { url = u; }); }, 'image/jpeg', 0.9);
+  });
+  box.addEventListener('change', e => { const t = e.target; if (t.dataset.cam === 'file' && t.files && t.files[0]) { stRead(box, t.files[0], stop, u => { url = u; }); t.value = ''; } });
+}
+async function stRead(box, file, stopCam, keepUrl) {
+  const img = box.querySelector('img'), out = box.querySelector('[data-camr]'), acts = box.querySelector('[data-cama]'), tip = box.querySelector('[data-camt]');
+  stopCam(); const u = /^image\//.test(file.type) ? URL.createObjectURL(file) : ''; keepUrl(u);
+  if (u) { img.src = u; img.hidden = false; } box.classList.add('shot'); tip.textContent = 'Reading…';
+  acts.hidden = true; out.hidden = false; out.innerHTML = '<div class="pf-busy"><span class="spin"></span>Working out what this is…</div>';
+  let d = null, sample = false;
+  const lim = await canRead();
+  if (lim && lim.mediaTypes.includes(file.type) && file.size <= (lim.maxInputBytes || Infinity)) {
+    try { d = await readImage(stDocPrompt(), file); } catch (e) { d = null; }
+    if (!d || d.readable === false) { stShow(box, 'unclear'); return; }
+  } else { await sleep(REDUCED ? 60 : 1200); d = Object.assign(samplePolicyDoc(), { doc_type: 'motor_policy' }); sample = true; }
+  if (!box.isConnected) return;
+  stShow(box, d, sample, file);
+}
+function stShow(box, d, sample, file) {
+  const out = box.querySelector('[data-camr]'), acts = box.querySelector('[data-cama]'), tip = box.querySelector('[data-camt]');
+  const card = (ic, t, s2, tone, btns) => `<div class="st-res ${tone || ''}"><span class="pf-oi">${pi(ic)}</span><span><b>${t}</b><small>${s2}</small></span></div>${btns ? `<div class="pf-acts">${btns}</div>` : ''}`;
+  const note = sample ? '<p class="small p-muted">Document reading isn\'t switched on here, so a sample policy is read instead.</p>' : '';
+  const again = pbtn('Take another', 'data-cam="again"', 'ghost', 'camera');
+  box.onclick = e => { if (e.target.closest('[data-cam=again]')) { closeLayers(); stSnap(); } const a = e.target.closest('[data-camgo]'); if (a) { closeLayers(); const k = a.dataset.camgo; if (k === 'motor' || k === 'health' || k === 'home') stFlow(k); } };
+  if (d === 'unclear') { tip.textContent = 'Not clear enough'; out.innerHTML = card('alert', 'That photo isn\'t clear enough to read', 'Hold the phone steady over the document, in good light, with all four corners inside the frame.', 'warn', again); return; }
+  const t = String(d.doc_type || 'other').toLowerCase(), reg = parseReg(d.registration_number || '');
+  const veh = [d.make, d.model].filter(Boolean).join(' ');
+  if ((t === 'motor_policy' || t === 'policy' || t === 'rc') && !reg) { tip.textContent = t === 'rc' ? 'Registration certificate' : 'Motor policy'; out.innerHTML = card('car', t === 'rc' ? 'Registration certificate' : `Motor policy${d.insurer ? `, ${esc(d.insurer)}` : ''}`, 'The vehicle number isn\'t readable. Type it on the next screen and the quote is ready straight away.', '', pbtn('Type the number', 'data-camgo="motor"', 'pri', 'chevR') + again); return; }
+  if (t === 'motor_policy' || t === 'policy') {
+    const end = fromIso(d.policy_end), days = end ? Math.round((end - TODAY) / DAY) : null;
+    const when = days == null ? 'end date not readable' : days < 0 ? `ended ${fd(end)}, ${-days} day${days < -1 ? 's' : ''} ago` : days === 0 ? 'ends today' : `ends ${fd(end)}, in ${days} day${days > 1 ? 's' : ''}`;
+    tip.textContent = 'Motor policy';
+    if (days != null && days > 90) { out.innerHTML = card('clock', `Motor policy${d.insurer ? `, ${esc(d.insurer)}` : ''}: not due yet`, `${esc([reg && reg.display, veh].filter(Boolean).join(' · '))}. It ${esc(when)}. Renewal quotes open 90 days before the end date.`, '', pbtn('Remind me 45 days before', 'data-cam="remind"', 'ghost', 'bell') + again) + note; box.querySelector('[data-cam=remind]').onclick = () => { closeLayers(); toast(`Reminder set for ${fd(addDays(end, -45))}`); }; return; }
+    out.innerHTML = card('car', `${days != null && days < 0 ? 'Lapsed' : 'Expiring'} motor policy${d.insurer ? `, ${esc(d.insurer)}` : ''}`, `${esc([reg && reg.display, veh].filter(Boolean).join(' · '))}. It ${esc(when)}. Making the renewal quote…`, 'ok') + note;
+    setTimeout(() => { if (!box.isConnected) return; closeLayers(); stFlow('motor'); stWhen('.pf[data-step="vehicle"] [data-x=vst]', () => { const a = stApi(); if (a) mvReadPolicy(a, sample ? null : file, { d: Object.assign({}, d, { doc_type: 'policy' }), sample }); }); }, REDUCED ? 60 : 1100);
+    return;
+  }
+  if (t === 'rc') {
+    tip.textContent = 'Registration certificate';
+    out.innerHTML = card('car', 'Registration certificate', `${esc([reg && reg.display, veh].filter(Boolean).join(' · ') || 'Vehicle details read')}. Checking VAHAN for the current cover and making the quote…`, 'ok');
+    setTimeout(() => { if (!box.isConnected) return; closeLayers(); stFlow('motor'); stWhen('.pf[data-step="vehicle"] [data-x=vst]', () => { const a = stApi(); if (a) mvReadRc(a, file, { d: Object.assign({}, d, { doc_type: 'rc' }), sample: false }); }); }, REDUCED ? 60 : 1100);
+    return;
+  }
+  if (t === 'vehicle_invoice') {
+    const ch = mvChassis(d.chassis_number), en = mvChassis(d.engine_number);
+    tip.textContent = 'New vehicle invoice';
+    out.innerHTML = card('car', `New ${esc(veh || 'vehicle')}, not registered yet`, ch ? `Chassis ${esc(ch)}${en ? `, engine ${esc(en)}` : ''}. Making the new-vehicle quote…` : 'The chassis number isn\'t readable. Type it on the next screen.', 'ok');
+    setTimeout(() => { if (!box.isConnected) return; closeLayers(); stNewVehicle(ch, en); }, REDUCED ? 60 : 1100);
+    return;
+  }
+  if (t === 'health_policy') {
+    tip.textContent = 'Health policy';
+    const end = fromIso(d.policy_end);
+    out.innerHTML = card('shield', `Health policy${d.insurer ? `, ${esc(d.insurer)}` : ''}`, `${d.sum_insured ? `Cover of ${esc(siLabel(d.sum_insured))}` : 'Cover read'}${d.people_covered ? ` for ${d.people_covered} ${d.people_covered > 1 ? 'people' : 'person'}` : ''}${end ? `, ends ${esc(fd(end))}` : ''}. Quote a health plan to renew or move it to NxSure.`, '', pbtn('Start a health quote', 'data-camgo="health"', 'pri', 'chevR') + again);
+    return;
+  }
+  if (t === 'pan' || t === 'aadhaar' || t === 'driving_licence') {
+    const nm = { pan: 'PAN card', aadhaar: 'Aadhaar', driving_licence: 'Driving licence' }[t];
+    tip.textContent = nm;
+    out.innerHTML = card('user', `${nm}${d.person_name || d.owner_name ? `: ${esc(d.person_name || d.owner_name)}` : ''}`, 'An ID for KYC. Start a quote for this customer, and the KYC step uses it.', '', pbtn('Motor quote', 'data-camgo="motor"', 'pri', 'car') + pbtn('Health quote', 'data-camgo="health"', 'ghost', 'shield'));
+    return;
+  }
+  tip.textContent = 'Not recognised';
+  out.innerHTML = card('alert', 'Not a document I can use for a quote', 'Try a motor policy, an RC, a new vehicle\'s invoice, a health policy, PAN or Aadhaar.', 'warn', again);
+}
+
+/* the mic: a vehicle number for a quote, or a plain instruction */
+const ST_NAV = [[/\brenewal|renew\b/, 'renewals', 'Renewals'], [/\blead/, 'leads', 'Leads'], [/earning|commission|payout|income|kamai/, 'earnings', 'Earnings'], [/customer|policies\b/, 'customers', 'Customers'], [/claim|servic/, 'servicing', 'Servicing and claims'], [/setting|language|face id|fingerprint/, 'settings', 'Settings'], [/action|task|to.?do/, 'actions', 'Action Center'], [/campaign/, 'campaigns', 'Campaigns'], [/learn|certif|training|course/, 'learning', 'Learning'], [/library|brochure|product info/, 'library', 'Product library'], [/help|ticket|support/, 'help', 'Help'], [/profile|licen[cs]e|my link/, 'profile', 'Profile'], [/\bhome\b|dashboard|start page/, 'home', 'Home']];
+function stFindReg(t) {
+  const w = String(t).toUpperCase().replace(/[^A-Z0-9' ]/g, ' ').split(/\s+/).filter(Boolean);
+  let best = null;
+  for (let i = 0; i < w.length; i++) for (let j = Math.min(w.length, i + 14); j > i; j--) { const r = spokenReg(w.slice(i, j).join(' ')); if (r && (!best || r.raw.length > best.raw.length)) best = r; }
+  return best && best.raw.length >= 6 ? best : null;
+}
+function stIntent(text) {
+  const low = String(text || '').toLowerCase();
+  const reg = stFindReg(text);
+  if (reg) return { k: 'reg', reg, say: `Getting the quote for ${reg.display}…` };
+  if (/\bnew (car|bike|vehicle|scooter|two.?wheeler)\b|no (number|registration)|not registered|chassis/.test(low)) return { k: 'new', say: 'Opening a new-vehicle quote…' };
+  if (/scan|camera|photo|picture|snap|click a/.test(low)) return { k: 'snap', say: 'Opening the camera…' };
+  if (/health|medical|mediclaim|hospital/.test(low)) return { k: 'flow', p: 'health', say: 'Starting a health quote…' };
+  if (/\b(home|house|flat)\b.*(insur|quote|cover|policy)|(insur|quote|cover|policy).*\b(home|house|flat)\b/.test(low)) return { k: 'flow', p: 'home', say: 'Starting a home quote…' };
+  if (/motor|car|bike|scooter|vehicle|two.?wheeler/.test(low) && /insur|quote|cover|policy|renew/.test(low)) return { k: 'flow', p: 'motor', say: 'Starting a motor quote. Say or type the vehicle number on the next screen.' };
+  const n = ST_NAV.find(([re]) => re.test(low));
+  if (n) return { k: 'nav', to: n[1], say: `Opening ${n[2]}…` };
+  return null;
+}
+function stDo(text, box) {
+  const msg = box && box.querySelector('[data-mict]'), it = stIntent(text);
+  if (!it) { if (msg) msg.innerHTML = `<b>"${esc(text)}"</b><span>I didn't catch something to do there. Try one of these, or say a vehicle number.</span>`; if (box) box.classList.add('miss'); return false; }
+  if (msg) msg.innerHTML = `<b>"${esc(text)}"</b><span>${esc(it.say)}</span>`;
+  if (box) box.classList.remove('miss');
+  setTimeout(() => {
+    if (it.k === 'reg') stQuoteReg(it.reg);
+    else if (it.k === 'new') stNewVehicle();
+    else if (it.k === 'snap') { closeLayers(); stSnap(); }
+    else if (it.k === 'flow') stFlow(it.p);
+    else if (it.k === 'nav') { closeLayers(); location.hash = it.to; }
+  }, REDUCED ? 40 : 700);
+  return true;
+}
+const ST_SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+function stSpeak() {
+  const ex = ['Quote for KA 03 GX 1822', 'New car, no number yet', 'Renewals due this week', 'Start a health quote', 'Scan a policy', 'My earnings'];
+  const d = pmodal('Say it', `<div class="st-mic"><button type="button" class="st-micb" data-mic="toggle" aria-label="Start or stop listening"><span class="st-micr" aria-hidden="true"></span>${pi('mic')}</button>
+    <div class="st-mict" data-mict role="status" aria-live="polite"><b>Tap the mic and speak</b><span>Say a vehicle number, or what you want to do.</span></div>
+    <div class="st-micx">${ex.map(t => `<button type="button" class="st-chip" data-micx="${esc(t)}">${esc(t)}</button>`).join('')}</div>
+    <form class="st-micf" data-micf><input name="say" autocomplete="off" placeholder="Or type it, like: quote for MH 12 AB 1234" aria-label="Type what you want to do"><button type="submit" class="pb ghost sm">Go</button></form></div>`);
+  const box = d.querySelector('.st-mic'), msg = box.querySelector('[data-mict]');
+  let r = null, done = false;
+  const stopRec = () => { if (r) { try { r.abort(); } catch (e) { /* stopped */ } } r = null; box.classList.remove('on'); };
+  const listen = () => {
+    if (!ST_SR) { msg.innerHTML = '<b>Voice isn\'t available in this browser</b><span>Type it below instead. Chrome, Edge and Safari have it.</span>'; box.querySelector('[name=say]').focus(); return; }
+    if (r) { stopRec(); return; }
+    done = false;
+    try { r = new ST_SR(); } catch (e) { msg.innerHTML = '<b>Voice isn\'t available here</b><span>Type it below instead.</span>'; return; }
+    r.lang = stLang() === 'hi' ? 'hi-IN' : 'en-IN'; r.interimResults = true; r.continuous = false; r.maxAlternatives = 1;
+    r.onstart = () => { box.classList.add('on'); msg.innerHTML = '<b>Listening…</b><span>Say a vehicle number, or what you want to do.</span>'; };
+    r.onresult = e => {
+      let fin = '', mid = '';
+      for (let i = e.resultIndex; i < e.results.length; i++) { const x = e.results[i]; if (x.isFinal) fin += x[0].transcript; else mid += x[0].transcript; }
+      if (mid && !fin) msg.innerHTML = `<b>${esc(mid)}</b><span>Listening…</span>`;
+      if (fin.trim() && !done) { done = true; stopRec(); stDo(fin.trim(), box); }
+    };
+    r.onerror = e => { box.classList.remove('on'); r = null; msg.innerHTML = e.error === 'not-allowed' || e.error === 'service-not-allowed' ? '<b>The microphone is blocked for this page</b><span>Allow it in the browser\'s site settings, or type it below.</span>' : e.error === 'no-speech' ? '<b>I didn\'t hear anything</b><span>Tap the mic and try again, or type it below.</span>' : '<b>Voice didn\'t work just now</b><span>Tap the mic to try again, or type it below.</span>'; };
+    r.onend = () => { box.classList.remove('on'); r = null; };
+    try { r.start(); } catch (e) { r = null; }
+  };
+  box.addEventListener('click', e => {
+    if (e.target.closest('[data-mic=toggle]')) listen();
+    const c = e.target.closest('[data-micx]'); if (c) { stopRec(); stDo(c.dataset.micx, box); }
+  });
+  box.querySelector('[data-micf]').addEventListener('submit', e => { e.preventDefault(); const v = e.target.elements.say.value.trim(); if (v) { stopRec(); stDo(v, box); } });
+  const watch = setInterval(() => { if (!d.isConnected) { clearInterval(watch); stopRec(); } }, 400);
+  listen();
+}
+document.addEventListener('click', e => {
+  const q = e.target.closest && e.target.closest('[data-stq]'); if (!q || !P.role) return;
+  if (q.dataset.stq === 'snap') stSnap(); else stSpeak();
+});
+
 function loginHtml() {
   const L = LOGIN;
   const cards = [['agent', 'user', 'Agent or POSP', 'Your licence code, then a one-time code to your mobile'], ['dealer', 'store', 'Motor dealer', 'Showroom, F&I and workshop staff added by your dealer'], ['staff', 'brief', 'NxSure employee', 'Agency, dealer or banca RM, or a channel manager. Your role comes from your employee ID.']];
   let right;
-  if (L.step === 'who') right = `<h2>Sign in</h2><p class="lg-sub">Who's signing in?</p><div class="lg-cards">${cards.map(([k, ic, t, s]) => `<button type="button" class="lg-card" data-kind="${k}"><span class="lg-ic">${pi(ic)}</span><span><b>${t}</b><small>${s}</small></span>${pi('chevR')}</button>`).join('')}</div>
+  if (L.step === 'who') right = `<h2>Sign in</h2>${stBioLoginHtml()}<p class="lg-sub">Who's signing in?</p><div class="lg-cards">${cards.map(([k, ic, t, s]) => `<button type="button" class="lg-card" data-kind="${k}"><span class="lg-ic">${pi(ic)}</span><span><b>${t}</b><small>${s}</small></span>${pi('chevR')}</button>`).join('')}</div>
     <div class="lg-demo"><span>Try a role</span>${Object.values(ROLES).map(r => `<button type="button" data-demo="${r.k}">${esc(r.label)}</button>`).join('')}</div>
     <p class="lg-note">${pi('shield')}Every sale is tagged to you, and health answers are recorded on video. You're signed out after 30 minutes without activity.</p>`;
   else if (L.step === 'id') {
@@ -25634,6 +26416,7 @@ function paintLogin() {
     if (!root.classList.contains('p-login')) return;
     const k = e.target.closest('[data-kind]'); if (k) { L.kind = k.dataset.kind; L.step = 'id'; L.id = ''; paintLogin(); return; }
     const dm = e.target.closest('[data-demo]'); if (dm) { signIn(dm.dataset.demo); return; }
+    const bb = e.target.closest('[data-bio]'); if (bb) { stBioSignIn(say); return; }
     const b = e.target.closest('[data-lg]'); if (!b) return;
     if (b.dataset.lg === 'back') { L.step = L.step === 'otp' ? 'id' : 'who'; paintLogin(); }
     if (b.dataset.lg === 'resend') sendCode();
@@ -25649,6 +26432,7 @@ function signIn(role) {
   CFG.agent = { name: P.user.who, code: P.user.code, mobile: P.user.mobile };
   P.view = 'home'; if (location.hash !== '#home') location.hash = 'home'; else render();
   toast(`Signed in as ${P.user.who}, ${P.user.label}`);
+  setTimeout(stAfterSignIn, 500);
 }
 function signOut() { try { sessionStorage.removeItem('nxp-role'); } catch (e) { /* storage unavailable */ } P.role = null; closeLayers(); location.hash = ''; paintLogin(); }
 
@@ -25659,14 +26443,14 @@ function render() {
   document.body.classList.toggle('pf-on', v === 'flow');
   const body = V[v]();
   root.className = 'p-shell';
-  const navHtml = NAV[P.role].map(([g, items]) => `<div class="ns-g">${esc(g)}</div>${items.map(([k, ic, t, n]) => { const cnt = n ? c[n] : 0; return `<a href="#${k}" class="${v === k ? 'on' : ''}" ${v === k ? 'aria-current="page"' : ''}>${pi(ic)}<span>${esc(t)}</span>${cnt ? `<em class="${n === 'act' || n === 'appr' ? 'hot' : ''}">${cnt}</em>` : ''}</a>`; }).join('')}`).join('');
+  const navHtml = NAV[P.role].map(([g, items]) => `<div class="ns-g">${esc(tr(g))}</div>${items.map(([k, ic, t, n]) => { const cnt = n ? c[n] : 0; return `<a href="#${k}" class="${v === k ? 'on' : ''}" ${v === k ? 'aria-current="page"' : ''}>${pi(ic)}<span>${esc(tr(t))}</span>${cnt ? `<em class="${n === 'act' || n === 'appr' ? 'hot' : ''}">${cnt}</em>` : ''}</a>`; }).join('')}`).join('');
   root.innerHTML = `<aside class="p-side" id="pside"><div class="ps-brand">${mark()}<span><b>NxSure Partners</b><small>${esc(u.org)}</small></span><button type="button" class="p-x ps-close" data-side="close" aria-label="Close menu">${pi('x')}</button></div>
       <nav class="ps-nav" aria-label="Main">${navHtml}</nav>
-      <div class="ps-foot"><div class="ps-me">${av(u.who)}<span><b>${esc(u.who)}</b><small>${esc(u.label)} · <span class="mono">${esc(u.code)}</span></small></span></div><button type="button" class="ps-link" data-act="switch">${pi('swap')}Switch role</button><button type="button" class="ps-link" data-act="signout">${pi('logout')}Sign out</button></div></aside>
+      <div class="ps-foot"><div class="ps-me">${av(u.who)}<span><b>${esc(u.who)}</b><small>${esc(u.label)} · <span class="mono">${esc(u.code)}</span></small></span></div><button type="button" class="ps-link" data-act="switch">${pi('swap')}${esc(tr('Switch role'))}</button><button type="button" class="ps-link" data-act="signout">${pi('logout')}${esc(tr('Sign out'))}</button></div></aside>
     <div class="p-scrim" data-side="close"></div>
     <div class="p-main">
       <header class="p-top"><button type="button" class="p-ib burger" data-side="open" aria-label="Open menu">${pi('menu')}</button>${mark('top')}
-        <div class="p-gs"><label>${pi('search')}<input id="gsIn" placeholder="${P.role === 'arm' ? 'Search agents, customers, policies…' : P.role === 'drm' ? 'Search dealers, vehicles, claims…' : 'Search customers, policies, leads…'}" autocomplete="off"><kbd>/</kbd></label><div class="gs-res" id="gsRes" hidden></div></div>
+        <div class="p-gs"><label>${pi('search')}<input id="gsIn" placeholder="${P.role === 'arm' ? 'Search agents, customers, policies…' : P.role === 'drm' ? 'Search dealers, vehicles, claims…' : tr('Search customers, policies, leads…')}" autocomplete="off"><kbd>/</kbd></label><div class="gs-res" id="gsRes" hidden></div></div>
         <span class="p-demo">Sample data</span>
         <button type="button" class="p-ib" data-act="theme" aria-label="Switch theme">${pi(THEME.dark() ? 'sun' : 'moon')}</button>
         <button type="button" class="p-ib bell" data-nav="actions" aria-label="Action Center">${pi('bell')}${c.act ? '<i></i>' : ''}</button>
