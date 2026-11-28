@@ -27075,7 +27075,9 @@ function waLink(qi) {
   const o = { n: Q.who, m: Q.mob, p: M.plan, a: [...M.addons], i: M.idvTouched ? r.idv : 0, v: Number(M.vd) || 0, pa: !!(M.paPax && M.paPax.on), ll: M.llOcc ? 1 : 0, c: M.cpaHave ? 1 : 0, vc: [M.v.cls, M.v.idx], ex: M.expiry, nb: M.curNcb, cl: M.claimed ? 1 : 0, ry: M.v.regDate.getFullYear() };
   if (M.isNew) { o.ch = M.v.chassis; o.en = M.v.engine; } else o.r = M.reg.display;
   const b = btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-  return new URL('motor.html?q=' + b, location.href).href;
+  // opened from the website it links next to itself; opened as a downloaded file it links to the live website
+  const base = /^https?:$/.test(location.protocol) ? new URL('motor.html', location.href).href : 'https://adhikarymainak.github.io/nxsure/motor.html';
+  return base + '?q=' + b;
 }
 function waShareText(qi) {
   const Q = WA.quotes[qi], s0 = S; S = Q.S;
