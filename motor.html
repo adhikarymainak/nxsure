@@ -4527,6 +4527,32 @@ button.mv-earnone .pi{width:13px;height:13px;vertical-align:-2px}
 .mv-regblk{display:contents}
 .mv-regblk[hidden]{display:none!important}
 p.mv-regblk{display:block}
+/* goal seek: a slider, with the premium and the commission against the quote */
+.mv-gs2{display:grid;gap:14px}
+.mv-gsh2{display:flex;gap:12px;align-items:flex-start}
+.mv-gsh2 b{display:block;font-size:15px}
+.mv-gsh2 small{display:block;font-size:12.5px;color:var(--p-ink3);line-height:1.5}
+.mv-gsr{position:relative;padding-top:4px}
+.mv-gsr input[type=range]{width:100%;accent-color:var(--p-brand);margin:0;height:28px}
+.mv-gsnow{position:absolute;top:2px;width:2px;height:22px;margin-left:-1px;background:var(--p-ink3);border-radius:1px;pointer-events:none;opacity:.55}
+.mv-gsends{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;font-size:12px;color:var(--p-ink3)}
+.mv-gsends b{display:block;font-size:12.5px;color:var(--p-ink2)}
+.mv-gsends span:last-child{text-align:right}
+.mv-gsends .mid{align-self:center;padding:2px 8px;border-radius:999px;background:var(--p-sub)}
+.mv-gsk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mv-gsk>div{padding:10px 12px;border-radius:12px;background:var(--p-sub)}
+.mv-gsk>div.mv-gske{background:var(--p-ok-soft)}
+.mv-gsk small{display:block;font-size:12px;font-weight:600;color:var(--p-ink3)}
+.mv-gsk b{display:block;font:600 20px/1.25 var(--p-font)}
+.mv-gsk em{font-style:normal;font-size:12.5px;font-weight:700}
+.mv-gsk em.up{color:var(--p-ok)}
+.mv-gsk em.down{color:var(--p-bad)}
+.mv-gsk em.eq{color:var(--p-ink3);font-weight:600}
+.mv-gsk>div:first-child em.up{color:var(--p-warn)}
+.mv-gsk>div:first-child em.down{color:var(--p-ok)}
+.mv-gsl{margin:0;padding-left:18px;font-size:13px;color:var(--p-ink2);display:grid;gap:2px}
+.mv-gs2 .pf-acts{margin:0}
+@media (max-width:520px){.mv-gsk{grid-template-columns:minmax(0,1fr)}}
 /* the agent's home: camera and mic */
 .st-quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 16px}
 .st-qb{display:flex;align-items:center;gap:14px;text-align:left;padding:16px 18px;border-radius:16px;border:1px solid var(--p-line);background:var(--p-card);color:var(--p-ink);font:inherit;cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .15s}
@@ -21865,25 +21891,54 @@ function mvSeek(M, target) {
   if (!ok && r0.plans.tp) tips.push(`Third-party only would be ${inr(mvTotal(M, { plan: 'tp' }))}.`);
   return { ok, same: false, total, ch, X, tip: tips.join(' ') };
 }
-function mvApply(M, X) { M.idv = X.idv; M.idvTouched = true; M.vd = X.vd; M.addons = new Set(X.addons); M.paPax = Object.assign({}, X.paPax); M.matchPct = X.matchPct || 0; M.llOcc = X.llOcc; M.bundle = mvMatch(M); if (M.bundle === 'custom') M.customKeys = [...M.addons]; }
+function mvApply(M, X) { M.plan = X.plan; M.idv = X.idv; M.idvTouched = true; M.vd = X.vd; M.addons = new Set(X.addons); M.paPax = Object.assign({}, X.paPax); M.matchPct = X.matchPct || 0; M.llOcc = X.llOcc; M.bundle = mvMatch(M); if (M.bundle === 'custom') M.customKeys = [...M.addons]; }
+// the slider's two ends: the lowest the rules allow, and the fullest cover on offer for this vehicle
+function mvGoalRange(M) {
+  const r = motorCalc(M), all = mvOpps(M), lo = Math.min(r.total, mvSeek(M, 1).total), hi = Math.max(r.total, all.length ? motorCalc(mvOppAll(M, all)).total : r.total);
+  return { lo, hi, cur: r.total, all };
+}
+// the covers for a premium on the slider: below the quote, fitted down; above it, the most useful covers added
+function mvGoalAt(M, target, G) {
+  const r = motorCalc(M);
+  if (Math.abs(target - r.total) <= 60) return { X: mvClone(M), total: r.total, ch: [] };
+  if (target < r.total) { const R = mvSeek(M, target); return { X: R.X, total: R.total, ch: R.ch, low: !R.ok }; }
+  let X = mvClone(M); const got = [];
+  for (const o of [...G.all].sort((x, y) => x.dp - y.dp)) { const T = mvOppAll(X, [o]); if (motorCalc(T).total <= target + 60) { X = T; got.push(o.label.toLowerCase()); } }
+  return { X, total: motorCalc(X).total, ch: got.length ? [`Added: ${listText(got)}`] : [] };
+}
+const mvPct = (a, b) => b ? Math.round((a - b) / b * 1000) / 10 : 0;
+function mvGoalOut(M, R) {
+  const web = !!window.NX_WEB, r0 = motorCalc(M), e0 = mvEarn(r0.net), e1 = mvEarn(motorCalc(R.X).net), dT = R.total - r0.total, dE = e1 - e0;
+  const delta = (d, pct) => d === 0 ? '<em class="eq">Same as the quote</em>' : `<em class="${d > 0 ? 'up' : 'down'}">${d > 0 ? '+' : '−'}${inr(Math.abs(d))} · ${d > 0 ? '+' : '−'}${Math.abs(pct)}%</em>`;
+  return `<div class="mv-gsk"><div><small>Premium</small><b>${inr(R.total)}</b>${delta(dT, mvPct(R.total, r0.total))}</div>${web ? '' : `<div class="mv-gske"><small>Your commission</small><b>${inr(e1)}</b>${delta(dE, mvPct(e1, e0))}</div>`}</div>
+    ${R.ch.length ? `<ul class="mv-gsl">${R.ch.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : `<p class="small p-muted">No change from the quote. Slide left for a lower premium, right for fuller cover.</p>`}${R.low ? `<p class="small p-muted">That's the lowest it goes within the underwriting rules.</p>` : ''}
+    ${dT !== 0 ? `<div class="pf-acts">${pbtn(`Apply · ${inr(R.total)}`, 'data-mvg="apply"', 'pri sm', 'check')}${pbtn('Back to the quote', 'data-mvg="reset"', 'ghost sm', 'undo')}</div>` : ''}`;
+}
 function mvGoalHtml(M, tot) {
-  const G = S.pf.gs, R = G && G.res;
-  const res = !R ? '' : `<div class="mv-gsres ${R.ok ? 'ok' : 'no'}"><div class="mv-gsh"><b>${R.same ? `Already within ${inr(G.target)}` : R.ok ? `Fits at ${inr(R.total)}` : `The lowest it goes is ${inr(R.total)}`}</b>${R.same ? '' : `<span>${inr(tot)} → ${inr(R.total)}</span>`}</div>
-    ${R.ch.length ? `<ul class="mv-gsl">${R.ch.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}${R.tip ? `<p class="small p-muted">${esc(R.tip)}</p>` : ''}
-    ${R.same ? '' : `<div class="pf-acts">${pbtn(R.ok ? 'Apply' : 'Apply the lowest', 'data-mvg="apply"', 'pri sm', 'check')}${pbtn('Cancel', 'data-mvg="cancel"', 'ghost sm')}</div>`}</div>`;
-  return pfCard('', `<div class="mv-gs"><span class="pf-oi">${pi('target')}</span><div class="mv-gsb"><b>${window.NX_WEB ? 'Set your budget' : 'Goal seek'}</b><small>${window.NX_WEB ? 'Premium too high? Enter what you\'d like to pay. The covers adjust to fit, within the underwriting rules.' : 'Premium too high? Enter what the customer wants to pay. The covers adjust to fit, within the underwriting rules.'}</small></div><div class="mv-gsi"><span>₹</span><input name="mvg-t" inputmode="numeric" placeholder="${(Math.round(tot * 0.85 / 100) * 100).toLocaleString('en-IN')}" value="${G ? G.target.toLocaleString('en-IN') : ''}" aria-label="${window.NX_WEB ? 'What you want to pay' : 'Premium they want to pay'}"><button type="button" class="pb ghost sm" data-mvg="go">Fit</button></div></div>${res}`, '', 'mv-gsc');
+  const web = !!window.NX_WEB, G = mvGoalRange(M), span = Math.max(1, G.hi - G.lo);
+  const t0 = S.pf.gs && S.pf.gs.target ? Math.min(G.hi, Math.max(G.lo, S.pf.gs.target)) : G.cur, at = (G.cur - G.lo) / span * 100;
+  const fixed = G.hi - G.lo < 100;
+  return pfCard('', `<div class="mv-gs2" data-mvgs><div class="mv-gsh2"><span class="pf-oi">${pi('target')}</span><div><b>${web ? 'Set your budget' : 'Goal seek'}</b><small>${fixed ? 'This quote is already as low and as full as the rules allow.' : web ? 'Slide to what you\'d like to pay. Left lowers the premium, right adds fuller cover. The covers adjust within the underwriting rules.' : 'Slide to the premium the customer wants. Left lowers it, right adds fuller cover. The covers adjust within the underwriting rules.'}</small></div></div>
+    ${fixed ? '' : `<div class="mv-gsr"><input type="range" name="mvg-r" min="${G.lo}" max="${G.hi}" step="50" value="${t0}" aria-label="${web ? 'What you want to pay' : 'Premium the customer wants'}" aria-valuetext="${inr(t0)}"><span class="mv-gsnow" style="left:${at}%" aria-hidden="true"></span><div class="mv-gsends"><span><b>${inr(G.lo)}</b><small>Lowest</small></span><span class="mid">Quote now ${inr(G.cur)}</span><span><b>${inr(G.hi)}</b><small>Fullest cover</small></span></div></div><div class="mv-gsout" data-mvgso></div>`}</div>`, '', 'mv-gsc');
 }
 function mvGoalWire(api) {
-  const M = S.motor, b = api.main;
-  const go = () => { const i = b.querySelector('[name=mvg-t]'), t = Number(String(i.value).replace(/\D/g, '')); if (!t || t < 500) { api.err(window.NX_WEB ? 'Enter what you\'d like to pay, like 12,000.' : 'Enter the premium the customer wants to pay, like 12,000.'); return; } api.err(''); S.pf.gs = { target: t, res: mvSeek(M, t) }; pfMark(`Goal seek to ${inr(t)}`); api.repaint(); };
-  b.addEventListener('click', e => {
+  const M = S.motor, box = api.main.querySelector('[data-mvgs]'); if (!box || !box.querySelector('[name=mvg-r]')) return;
+  const G = mvGoalRange(M), sl = box.querySelector('[name=mvg-r]'), out = box.querySelector('[data-mvgso]');
+  let R = null, raf = 0;
+  const paint = () => { const v = Number(sl.value); sl.setAttribute('aria-valuetext', inr(v)); R = mvGoalAt(M, v, G); out.innerHTML = mvGoalOut(M, R); };
+  sl.addEventListener('input', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(paint); });
+  box.addEventListener('click', e => {
     const a = e.target.closest('[data-mvg]'); if (!a) return;
-    if (a.dataset.mvg === 'go') go();
-    if (a.dataset.mvg === 'cancel') { S.pf.gs = null; api.repaint(); }
-    if (a.dataset.mvg === 'apply' && S.pf.gs) { const t = S.pf.gs.res.total; mvApply(M, S.pf.gs.res.X); S.pf.gs = null; pfMark(`Goal seek applied: ${inr(t)}`); api.repaint(); pfLive(); toast(`Covers adjusted: ${inr(t)} a year`); }
+    if (a.dataset.mvg === 'reset') { S.pf.gs = null; sl.value = G.cur; paint(); return; }
+    if (a.dataset.mvg === 'apply' && R) {
+      const e0 = mvEarn(motorCalc(M).net), t0 = motorCalc(M).total;
+      mvApply(M, R.X); S.pf.gs = null;
+      const e1 = mvEarn(motorCalc(M).net), t1 = motorCalc(M).total;
+      pfMark(`Goal seek applied: ${inr(t1)}`); api.repaint(); pfLive();
+      toast(window.NX_WEB ? `Covers adjusted: ${inr(t1)}` : `Premium ${inr(t1)} (${t1 >= t0 ? '+' : '−'}${Math.abs(mvPct(t1, t0))}%). Your commission ${inr(e1)} (${e1 >= e0 ? '+' : '−'}${Math.abs(mvPct(e1, e0))}%).`);
+    }
   });
-  b.addEventListener('input', e => { if (e.target.name === 'mvg-t') { const d = e.target.value.replace(/\D/g, ''); e.target.value = d ? Number(d).toLocaleString('en-IN') : ''; } });
-  b.addEventListener('keydown', e => { if (e.target.name === 'mvg-t' && e.key === 'Enter') { e.preventDefault(); go(); } });
+  paint();
 }
 
 /* ---------------- step 1: the vehicle ---------------- */
@@ -26688,8 +26743,25 @@ function stShow(box, d, sample, file) {
 
 /* the mic: a vehicle number for a quote, or a plain instruction */
 const ST_NAV = [[/\brenewal|renew\b/, 'renewals', 'Renewals'], [/\blead/, 'leads', 'Leads'], [/earning|commission|payout|income|kamai/, 'earnings', 'Earnings'], [/customer|policies\b/, 'customers', 'Customers'], [/claim|servic/, 'servicing', 'Servicing and claims'], [/setting|language|face id|fingerprint/, 'settings', 'Settings'], [/action|task|to.?do/, 'actions', 'Action Center'], [/campaign/, 'campaigns', 'Campaigns'], [/learn|certif|training|course/, 'learning', 'Learning'], [/library|brochure|product info/, 'library', 'Product library'], [/help|ticket|support/, 'help', 'Help'], [/profile|licen[cs]e|my link/, 'profile', 'Profile'], [/\bhome\b|dashboard|start page/, 'home', 'Home']];
+// how speech recognition writes a number plate out: letters as words, and numbers like "twelve" or "thirty four"
+const ST_LET = { AY: 'A', AYE: 'A', BEE: 'B', BE: 'B', SEE: 'C', SEA: 'C', CEE: 'C', DEE: 'D', EE: 'E', EFF: 'F', EF: 'F', GEE: 'G', JI: 'G', AITCH: 'H', EDGE: 'H', ETCH: 'H', EYE: 'I', JAY: 'J', KAY: 'K', OKAY: 'K', EL: 'L', ELL: 'L', EM: 'M', EN: 'N', PEE: 'P', PE: 'P', QUEUE: 'Q', CUE: 'Q', ARE: 'R', AR: 'R', ESS: 'S', ES: 'S', TEE: 'T', TEA: 'T', YOU: 'U', VEE: 'V', WE: 'V', EX: 'X', WHY: 'Y', ZED: 'Z', ZEE: 'Z' };
+const ST_TEEN = { TEN: 10, ELEVEN: 11, TWELVE: 12, THIRTEEN: 13, FOURTEEN: 14, FIFTEEN: 15, SIXTEEN: 16, SEVENTEEN: 17, EIGHTEEN: 18, NINETEEN: 19 };
+const ST_TENS = { TWENTY: 20, THIRTY: 30, FORTY: 40, FOURTY: 40, FIFTY: 50, SIXTY: 60, SEVENTY: 70, EIGHTY: 80, NINETY: 90 };
+const ST_ONE = { ONE: 1, TWO: 2, THREE: 3, FOUR: 4, FIVE: 5, SIX: 6, SEVEN: 7, EIGHT: 8, NINE: 9 };
+function stPlateWords(t) {
+  const w = String(t).toUpperCase().replace(/(\d)[.,](?=\d)/g, '$1').replace(/[^A-Z0-9' ]/g, ' ').replace(/'/g, '').split(/\s+/).filter(Boolean), out = [];
+  for (let i = 0; i < w.length; i++) {
+    const x = w[i];
+    if (ST_TEEN[x] != null) { out.push(String(ST_TEEN[x])); continue; }
+    if (ST_TENS[x] != null) { const n = ST_ONE[w[i + 1]]; if (n) { out.push(String(ST_TENS[x] + n)); i++; } else out.push(String(ST_TENS[x])); continue; }
+    if (x === 'HUNDRED' && out.length && /^\d$/.test(out[out.length - 1])) { out[out.length - 1] += '00'; continue; }
+    if (x === 'DOUBLE' && ST_LET[w[i + 1]]) { out.push(ST_LET[w[i + 1]].repeat(2)); i++; continue; }
+    out.push(ST_LET[x] || x);
+  }
+  return out;
+}
 function stFindReg(t) {
-  const w = String(t).toUpperCase().replace(/[^A-Z0-9' ]/g, ' ').split(/\s+/).filter(Boolean);
+  const w = stPlateWords(t);
   let best = null;
   for (let i = 0; i < w.length; i++) for (let j = Math.min(w.length, i + 14); j > i; j--) { const r = spokenReg(w.slice(i, j).join(' ')); if (r && (!best || r.raw.length > best.raw.length)) best = r; }
   return best && best.raw.length >= 6 ? best : null;
@@ -26755,7 +26827,7 @@ function stDo(text, box) {
     return true;
   }
   const msg = box && box.querySelector('[data-mict]'), it = stIntent(text);
-  if (!it) { if (msg) msg.innerHTML = `<b>"${esc(text)}"</b><span>I didn't catch something to do there. Try one of these, or say a vehicle number.</span>`; if (box) box.classList.add('miss'); return false; }
+  if (!it) { const plateish = /\d/.test(text) && /[a-z]/i.test(text) && String(text).trim().split(/\s+/).length <= 8; if (msg) msg.innerHTML = plateish ? `<b>"${esc(text)}"</b><span>That sounds like a vehicle number, but I couldn't read it. Say it slowly, letter by letter, like "M H 12 A B 1234", or type it below.</span>` : `<b>"${esc(text)}"</b><span>I didn't catch something to do there. Try one of these, or say a vehicle number.</span>`; if (box) box.classList.add('miss'); return false; }
   if (msg) msg.innerHTML = `<b>"${esc(text)}"</b><span>${esc(it.say)}</span>`;
   if (box) box.classList.remove('miss');
   setTimeout(() => {
