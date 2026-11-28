@@ -4064,6 +4064,301 @@ div.cc-mini{cursor:default}
 .p-modal .cc-use{margin:12px 0 0}
 @media (max-width:900px){.cc-how{grid-template-columns:1fr}.cc-how>.pc:first-child{grid-row:auto}}
 @media (max-width:560px){.cc-op{grid-template-columns:auto minmax(0,1fr)}.cc-op-r{grid-column:2;text-align:left;justify-items:start;max-width:none}.cc-op-a{justify-content:flex-start}.cc-cons{flex-wrap:wrap}.cc-two{grid-template-columns:1fr}.cc-rec{grid-template-columns:minmax(0,1fr)}.cc-rec .cc-pri{justify-self:start}.cc-rec-r{justify-items:start;text-align:left}.cc-ptsbar .cc-next{display:none}.cc-lv{grid-template-columns:1fr}}
+/* motor: from the vehicle number to the policy */
+.mv-startc{padding:24px}
+.mv-start{display:grid;gap:18px}
+.mv-h{font:600 20px/1.25 var(--p-font);margin:0 0 4px;letter-spacing:-.01em}
+.mv-start .p-muted{margin:0;max-width:62ch}
+.mv-find{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:stretch}
+.mv-find .pb{margin:0;padding:0 22px;font-size:14.5px;min-height:54px}
+.mv-plate{display:flex;align-items:stretch;border:2px solid var(--p-ink);border-radius:12px;background:#fff;overflow:hidden;min-height:54px}
+.mv-plate:focus-within{box-shadow:0 0 0 4px color-mix(in srgb,var(--p-brand) 22%,transparent)}
+.mv-ind{display:grid;place-items:center;width:40px;flex:none;background:#1F4FA8;color:#fff;font:700 11px/1 var(--p-font);letter-spacing:.06em}
+#papp .mv-plate input,.mv-plate input{flex:1;min-width:0;border:0!important;box-shadow:none!important;background:#fff!important;color:#111!important;border-radius:0!important;padding:0 14px!important;font:700 22px/1 var(--p-font)!important;letter-spacing:.08em;text-transform:uppercase}
+#papp .mv-plate input::placeholder{color:#B5B1BC;letter-spacing:.06em}
+.mv-or{display:flex;align-items:center;gap:12px;color:var(--p-ink3);font-size:12.5px}
+.mv-or::before,.mv-or::after{content:"";flex:1;height:1px;background:var(--p-line)}
+.mv-docs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mv-doc{display:flex;gap:12px;align-items:center;padding:14px 16px;border:1px solid var(--p-line2);border-radius:12px;cursor:pointer;transition:border-color .15s,background .15s}
+.mv-doc:hover{border-color:var(--p-ink3);background:var(--p-hover)}
+.mv-doc:focus-within{outline:2px solid var(--p-brand);outline-offset:2px}
+.mv-doc b{display:block;font-size:14px}
+.mv-doc small{display:block;color:var(--p-ink3);font-size:12.5px}
+.mv-samp{justify-self:start}
+.mv-rd{grid-template-columns:minmax(0,180px) minmax(0,1fr);margin-top:4px}
+.mv-rd .rd-list b{font-size:14px}
+.mv-rd .rd-list small{font-size:13px}
+
+.mv-strip{gap:12px}
+.mv-vs{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.mv-vsb{flex:1;min-width:180px}
+.mv-vsb b{display:block;font-size:15px}
+.mv-vsb small{color:var(--p-ink3);font-size:12.5px}
+.mv-facts{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;font-size:13px;color:var(--p-ink3);padding-top:12px;border-top:1px solid var(--p-line)}
+.mv-facts b{color:var(--p-ink);font-weight:600;margin-left:4px}
+.mv-facts .pf-alt{margin-left:auto}
+.mv-carry{display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border-radius:10px;background:var(--p-ok-soft);font-size:13px;color:var(--p-ink2)}
+.mv-carry .pi{color:var(--p-ok);width:16px;height:16px;margin-top:2px}
+
+.mv-gsc{padding:16px 20px;gap:12px}
+.mv-gs{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center}
+.mv-gsb b{display:block;font-size:14px}
+.mv-gsb small{display:block;color:var(--p-ink3);font-size:12.5px}
+.mv-gsi{display:flex;align-items:center;gap:6px;border:1px solid var(--p-line2);border-radius:10px;padding:3px 3px 3px 12px;background:var(--p-card)}
+.mv-gsi:focus-within{border-color:var(--p-ink)}
+.mv-gsi>span{color:var(--p-ink3);font-weight:600}
+#papp .mv-gsi input{border:0;box-shadow:none;padding:7px 4px;width:96px;font-weight:600;background:none}
+.mv-gsi .pb{margin:0}
+.mv-gsres{display:grid;gap:8px;padding:12px 14px;border-radius:12px;background:var(--p-sub)}
+.mv-gsres.ok{background:var(--p-ok-soft)}
+.mv-gsh{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.mv-gsh b{font-size:14.5px}
+.mv-gsh span{color:var(--p-ink2);font-size:13px;font-weight:600}
+.mv-gsl{margin:0;padding:0 0 0 18px;display:grid;gap:3px;font-size:13px;color:var(--p-ink2)}
+.mv-gsres p{margin:0}
+
+.mv-sec{gap:14px}
+.mv-sech{display:flex;gap:12px;align-items:center}
+.mv-sech b{display:block;font:600 15.5px/1.3 var(--p-font)}
+.mv-sech small{display:block;color:var(--p-ink3);font-size:12.5px}
+.mv-rows{display:grid}
+.mv-row{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--p-line)}
+.mv-row:first-child{border-top:0;padding-top:4px}
+.mv-row:last-child{padding-bottom:0}
+.mv-n{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1px solid var(--p-line2);font-size:12px;font-weight:600;color:var(--p-ink2);flex:none}
+.mv-n .pi{width:14px;height:14px}
+.mv-rh{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.mv-rh>b{font-size:14px;font-weight:600}
+.mv-ctl{display:flex;align-items:center;gap:8px;flex:none}
+.mv-rb>small{display:block;color:var(--p-ink3);font-size:12.5px;margin-top:3px;max-width:62ch}
+.mv-amt{font-weight:600;font-size:13.5px;color:var(--p-ink);white-space:nowrap}
+.mv-sw{position:relative;display:inline-flex;align-items:center;gap:10px;cursor:pointer}
+.mv-sw input{position:absolute;opacity:0;pointer-events:none}
+.mv-sw i{position:relative;width:38px;height:22px;border-radius:999px;background:var(--p-line2);transition:background .15s;flex:none}
+.mv-sw i::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s}
+.mv-sw input:checked~i{background:var(--p-ink)}
+.mv-sw input:checked~i::after{transform:translateX(16px);background:var(--p-card)}
+.mv-sw input:focus-visible~i{outline:2px solid var(--p-brand);outline-offset:2px}
+.mv-sw input:not(:checked)~.mv-amt,.mv-sw:has(input:not(:checked)) .mv-amt{color:var(--p-ink3);font-weight:500}
+.mv-q{display:grid;gap:8px;margin-top:10px}
+.mv-q>span{font-size:13px;color:var(--p-ink2)}
+.mv-q em{display:block;font-style:normal;color:var(--p-ink3);font-size:12px}
+.mv-pax{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.mv-step{display:inline-flex;align-items:center;border:1px solid var(--p-line2);border-radius:999px;background:var(--p-card)}
+.mv-step>span{padding-left:14px;font-size:13px;color:var(--p-ink3)}
+.mv-step button{width:34px;height:34px;border:0;background:none;font:600 17px var(--p-font);color:var(--p-ink);cursor:pointer;border-radius:50%}
+.mv-step button:disabled{color:var(--p-faint);cursor:default}
+.mv-step button:not(:disabled):hover{background:var(--p-sub)}
+.mv-step b{min-width:18px;text-align:center;font-size:14px}
+.mv-step small{padding-right:14px;font-size:12.5px;color:var(--p-ink3)}
+
+.mv-bxs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.mv-bx{position:relative;display:grid;gap:5px;align-content:start;padding:16px;border:1px solid var(--p-line2);border-radius:12px;cursor:pointer;transition:border-color .15s,background .15s}
+.mv-bx input{position:absolute;opacity:0;pointer-events:none}
+.mv-bx:hover{border-color:var(--p-ink3)}
+.mv-bx:has(input:checked){border-color:var(--p-ink);box-shadow:inset 0 0 0 1px var(--p-ink);background:var(--p-hover)}
+.mv-bx:has(input:focus-visible){outline:2px solid var(--p-brand);outline-offset:2px}
+.mv-bxh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mv-bxh b{font-size:14px}
+.mv-bxh em{font-style:normal;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:6px;background:var(--p-brand-soft);color:var(--p-brand-ink);white-space:nowrap}
+.mv-bxp{font:600 22px/1.25 var(--p-font);letter-spacing:-.01em}
+.mv-bxp small{font-size:12px;font-weight:500;color:var(--p-ink3)}
+.mv-bxn{color:var(--p-ink3);font-size:12.5px;line-height:1.4}
+.mv-inc{list-style:none;margin:8px 0 0;padding:10px 0 0;border-top:1px solid var(--p-line);display:grid;gap:5px}
+.mv-inc li{position:relative;padding-left:22px;font-size:13px;line-height:1.4;color:var(--p-ink)}
+.mv-inc li.y::before{content:"";position:absolute;left:3px;top:5px;width:9px;height:5px;border-left:2px solid var(--p-ok);border-bottom:2px solid var(--p-ok);transform:rotate(-45deg)}
+.mv-inc li.n{color:var(--p-faint)}
+.mv-inc li.n::before{content:"";position:absolute;left:3px;top:9px;width:9px;height:1.5px;background:var(--p-faint)}
+.mv-adds{margin-top:2px}
+.mv-skip{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 14px;border:1px dashed var(--p-line2);border-radius:10px;font-size:13px;color:var(--p-ink2);cursor:pointer}
+.mv-skip input{position:absolute;opacity:0;pointer-events:none}
+.mv-skip b{white-space:nowrap}
+.mv-skip:has(input:checked){border-style:solid;border-color:var(--p-ink);color:var(--p-ink);background:var(--p-hover)}
+.mv-skip:has(input:focus-visible){outline:2px solid var(--p-brand);outline-offset:2px}
+.mv-idv{display:grid;gap:8px;padding:14px 16px;border-radius:12px;background:var(--p-sub)}
+.mv-idvh{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.mv-idvh b{display:block;font-size:13.5px}
+.mv-idvh small{display:block;color:var(--p-ink3);font-size:12px}
+.mv-idvin{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--p-line2);border-radius:10px;background:var(--p-card);padding:0 4px 0 12px}
+.mv-idvin:focus-within{border-color:var(--p-ink)}
+.mv-idvin>span{color:var(--p-ink3);font-weight:600}
+#papp .mv-idvin input,.mv-idvin input{border:0!important;box-shadow:none!important;background:none!important;width:112px;padding:8px 6px!important;font:600 15px var(--p-font)!important;color:var(--p-ink);text-align:right;outline:none}
+.mv-idv input[type=range]{width:100%;accent-color:var(--p-ink);margin:0}
+.mv-idvr{display:flex;justify-content:space-between;gap:8px;color:var(--p-ink3);font-size:12px}
+.mv-low{display:grid;gap:10px;padding-top:14px;border-top:1px solid var(--p-line)}
+.mv-sech+.mv-low{border-top:0;padding-top:0}
+.mv-low b{display:block;font-size:14px}
+.mv-low small{display:block;color:var(--p-ink3);font-size:12.5px;max-width:64ch}
+.mv-low .pf-seg em{font-style:normal;color:var(--p-ok);font-weight:600;margin-left:6px}
+.mv-low .pf-seg input:checked+span em{color:inherit;opacity:.85}
+.mv-insp{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--p-warn-soft);border:1px solid color-mix(in srgb,var(--p-warn) 28%,transparent)}
+.mv-insp .pf-oi{background:var(--p-card);color:var(--p-warn);width:34px;height:34px}
+.mv-insp b{display:block;font-size:14px;color:var(--p-warn)}
+.mv-insp small{display:block;color:var(--p-ink2);font-size:12.5px;line-height:1.5}
+.pf-card>.mv-insp:only-child{margin:-4px}
+.mv-tease{display:flex;gap:10px;align-items:center;margin:0;padding:12px 16px;border-radius:12px;background:var(--p-brand-soft);color:var(--p-brand-ink);font-size:13.5px}
+.mv-tease .pi{width:17px;height:17px}
+
+.mv-dts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mv-dt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;padding:14px;border:1px solid var(--p-line2);border-radius:12px;background:var(--p-card);color:var(--p-ink);font:inherit;cursor:pointer;transition:border-color .15s,background .15s}
+.mv-dt:hover{border-color:var(--p-ink3)}
+.mv-dt.on{border-color:var(--p-ink);box-shadow:inset 0 0 0 1px var(--p-ink)}
+.mv-dt.done{border-color:color-mix(in srgb,var(--p-ok) 50%,var(--p-line));background:var(--p-ok-soft);box-shadow:none}
+.mv-dtb b{display:block;font-size:14px}
+.mv-dtb small{display:block;color:var(--p-ink3);font-size:12.5px;line-height:1.4}
+.mv-dto{display:inline-flex;align-items:center;gap:4px;font-weight:700;font-size:14px;color:var(--p-ok);white-space:nowrap}
+.mv-dto .pi{width:16px;height:16px}
+.mv-dp{display:grid;gap:10px;padding:14px 16px;border-radius:12px;background:var(--p-sub)}
+.mv-dp>b{font-size:13.5px}
+.mv-dp p{margin:0}
+
+.mv-linkbar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 16px;border:1px dashed var(--p-line2);border-radius:14px;background:var(--p-card)}
+.mv-linkbar b{display:block;font-size:14px}
+.mv-linkbar small{display:block;color:var(--p-ink3);font-size:12.5px}
+.mv-linkbar .pb{margin:0}
+.mv-ol{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:mv}
+.mv-ol li{position:relative;padding-left:36px;counter-increment:mv}
+.mv-ol li::before{content:counter(mv);position:absolute;left:0;top:0;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--p-ink);color:var(--p-card);font-size:12px;font-weight:600}
+.mv-ol b{display:block;font-size:14px}
+.mv-ol small{display:block;color:var(--p-ink3);font-size:12.5px}
+
+.mv-vid{display:grid;gap:12px}
+.mv-vidf{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:#0E0C1F}
+.mv-vidf video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mv-vidf::before{content:"";position:absolute;inset:0;margin:auto;width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.35)}
+.mv-vid.on .mv-vidf::before{display:none}
+.mv-vidc{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;font-weight:600;white-space:nowrap}
+.mv-vidp{position:absolute;left:0;right:0;top:0;height:4px;background:rgba(255,255,255,.18)}
+.mv-vidp i{display:block;height:100%;width:0;background:#fff;transition:width .1s linear}
+.mv-cues{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.mv-cues li{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--p-line2);color:var(--p-ink3)}
+.mv-cues li.on{border-color:var(--p-ink);color:var(--p-ink);font-weight:600}
+.mv-cues li.ok{background:var(--p-ok-soft);border-color:transparent;color:var(--p-ok)}
+.mv-vida{display:flex;flex-wrap:wrap;gap:8px}
+.mv-vida .pb{margin:0}
+.mv-vide{margin:0;color:var(--p-bad);font-size:13px}
+.mv-vid p{margin:0}
+
+@media (max-width:860px){.mv-bxs{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(230px,78%);overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 6px;margin:0 -2px;scrollbar-width:thin}.mv-bx{scroll-snap-align:start}}
+@media (max-width:640px){
+  .mv-startc{padding:18px}
+  .mv-find{grid-template-columns:minmax(0,1fr)}
+  .mv-docs,.mv-dts{grid-template-columns:minmax(0,1fr)}
+  .mv-rd{grid-template-columns:minmax(0,1fr)}.mv-rd .rd-doc{max-width:180px}
+  .mv-gs{grid-template-columns:auto minmax(0,1fr)}.mv-gsi{grid-column:1/-1}.mv-gsi input{flex:1}
+  .mv-linkbar{grid-template-columns:auto minmax(0,1fr)}.mv-linkbar .pb{grid-column:2;justify-self:start}
+  .mv-rh{align-items:flex-start}
+  .mv-facts .pf-alt{margin-left:0}
+}
+
+/* the customer's link, on their phone */
+body.mcl-open{overflow:hidden}
+.mcl{position:fixed;inset:0;z-index:120;display:grid;grid-template-rows:auto minmax(0,1fr);justify-items:center;padding:12px 16px 16px;background:rgba(14,12,24,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font:14px/1.5 var(--p-font);color:var(--p-ink);font-variant-numeric:tabular-nums}
+.mcl-bar{width:min(420px,100%);display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;color:#fff;font-size:13px;font-weight:600}
+.mcl-bar>span{display:inline-flex;align-items:center;gap:8px;min-width:0}
+.mcl-bar>span>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mcl-bar .pb{margin:0}
+.mcl-ph{width:min(420px,100%);height:100%;max-height:880px;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;background:var(--p-canvas);border-radius:28px;overflow:hidden;border:1px solid var(--p-line);box-shadow:0 30px 80px -30px rgba(0,0,0,.6)}
+.mcl-top{display:flex;align-items:center;gap:8px;padding:14px 18px;background:var(--p-card);border-bottom:1px solid var(--p-line)}
+.mcl-top .p-logo{width:26px;height:26px}
+.mcl-top b{font-size:15px;font-weight:700}
+.mcl-ref{margin-left:auto;font-size:11.5px;color:var(--p-ink3)}
+.mcl-prog ol{list-style:none;margin:0;padding:12px 18px 0;display:flex;gap:4px}
+.mcl-prog li{flex:1;display:grid;gap:4px;min-width:0}
+.mcl-prog i{display:block;height:3px;border-radius:2px;background:var(--p-line2)}
+.mcl-prog li.ok i{background:var(--p-ink)}
+.mcl-prog li.on i{background:var(--p-brand)}
+.mcl-prog span{font-size:10.5px;color:var(--p-ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mcl-prog li.on span{color:var(--p-ink);font-weight:600}
+.mcl-body{overflow-y:auto;overscroll-behavior:contain;padding:16px 16px 24px;display:grid;gap:14px;align-content:start}
+.mcl-body h2{font:600 21px/1.25 var(--p-font);margin:0;letter-spacing:-.01em}
+.mcl-hi{margin:0 0 -8px;color:var(--p-ink3);font-size:14px}
+.mcl-sub{margin:0;color:var(--p-ink2);font-size:13.5px}
+.mcl-veh{display:flex;gap:12px;align-items:center;padding:12px 14px;background:var(--p-card);border:1px solid var(--p-line);border-radius:14px}
+.mcl-veh b{display:block;font-size:14px}
+.mcl-veh small{display:block;color:var(--p-ink3);font-size:12.5px}
+.mcl-prem{display:grid;padding:16px 18px;border-radius:16px;background:var(--p-ink);color:var(--p-card)}
+.mcl-prem small{font-size:12px;opacity:.72}
+.mcl-prem b{font:600 30px/1.2 var(--p-font);letter-spacing:-.02em}
+.mcl-prem span{font-size:12.5px;opacity:.75}
+.mcl-cov{list-style:none;margin:0;padding:2px 14px;background:var(--p-card);border:1px solid var(--p-line);border-radius:14px}
+.mcl-cov li{position:relative;padding:10px 0 10px 26px;border-top:1px solid var(--p-line)}
+.mcl-cov li:first-child{border-top:0}
+.mcl-cov li::before{content:"";position:absolute;left:4px;top:16px;width:9px;height:5px;border-left:2px solid var(--p-ok);border-bottom:2px solid var(--p-ok);transform:rotate(-45deg)}
+.mcl-cov b{display:block;font-size:13.5px;font-weight:600}
+.mcl-cov small{display:block;color:var(--p-ink3);font-size:12.5px;line-height:1.4}
+.mcl-link{display:inline-flex;align-items:center;gap:8px;justify-self:start;border:0;background:none;padding:4px 0;color:var(--p-brand-ink);font:600 14px var(--p-font);cursor:pointer}
+.mcl-link .pi{width:16px;height:16px}
+.mcl-sec{display:grid;gap:12px;padding:14px 16px;background:var(--p-card);border:1px solid var(--p-line);border-radius:16px}
+.mcl-sec .mv-bxs{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(220px,84%);overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 6px;margin:0 -2px}
+.mcl-sec .mv-bx{scroll-snap-align:start}
+.mcl-sec .mv-rh{align-items:flex-start}
+.mcl .pf-seg span{padding:7px 12px}
+.mcl-foot{display:flex;align-items:center;gap:14px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--p-card);border-top:1px solid var(--p-line)}
+.mcl-foot:empty{display:none}
+.mcl-ft{display:grid;line-height:1.2}
+.mcl-ft small{font-size:11px;color:var(--p-ink3)}
+.mcl-ft b{font-size:17px;font-weight:700}
+.mcl-btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border:0;border-radius:14px;background:var(--p-ink);color:var(--p-card);font:600 15px var(--p-font);cursor:pointer}
+.mcl-btn:hover{background:var(--p-brand);color:#fff}
+.mcl-btn.sm{min-height:42px;font-size:14px;width:100%}
+.mcl-btn .pi{width:17px;height:17px}
+.mcl-ok{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:var(--p-ok-soft)}
+.mcl-ok>.pi{color:var(--p-ok);width:22px;height:22px}
+.mcl-ok b{display:block;font-size:14px}
+.mcl-ok small{display:block;color:var(--p-ink2);font-size:12.5px}
+.mcl-seg{display:flex;gap:6px}
+.mcl-seg label{position:relative;flex:1}
+.mcl-seg input{position:absolute!important;opacity:0!important;width:1px!important;height:1px!important;margin:0!important;pointer-events:none}
+.mcl-seg span{display:block;text-align:center;padding:10px 6px;border:1px solid var(--p-line2);border-radius:12px;background:var(--p-card);font-size:13.5px;font-weight:600;color:var(--p-ink2);cursor:pointer}
+.mcl-seg input:checked+span{background:var(--p-ink);border-color:var(--p-ink);color:var(--p-card)}
+.mcl-seg input:focus-visible+span{outline:2px solid var(--p-brand);outline-offset:2px}
+.mcl-f{display:grid;gap:6px}
+.mcl-f>span{font-size:12.5px;font-weight:600;color:var(--p-ink2)}
+.mcl input:not([type=checkbox]):not([type=radio]):not([type=range]),.mcl select{width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid var(--p-line2);border-radius:12px;background:var(--p-card);color:var(--p-ink);font:15px var(--p-font)}
+.mcl input:focus,.mcl select:focus{outline:none;border-color:var(--p-ink);box-shadow:0 0 0 3px color-mix(in srgb,var(--p-ink) 10%,transparent)}
+.mcl input:disabled{opacity:.7}
+.mcl input.up{text-transform:uppercase;letter-spacing:.04em}
+.mcl .otp{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.mcl .otp input{height:52px;max-width:none;padding:0!important;text-align:center;font:650 20px var(--p-font)!important}
+.mcl .mv-idvin input{width:112px}
+.mcl-err{margin:0;color:var(--p-bad);font-size:13px}
+.mcl-dt{background:var(--p-card);border:1px solid var(--p-line);border-radius:14px;overflow:hidden}
+.mcl-dt>button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:14px;border:0;background:none;text-align:left;font:inherit;color:var(--p-ink);cursor:pointer}
+.mcl-dt>button:disabled{cursor:default}
+.mcl-dt b{display:block;font-size:14px}
+.mcl-dt small{display:block;color:var(--p-ink3);font-size:12.5px}
+.mcl-dt em{display:inline-flex;align-items:center;gap:4px;font-style:normal;font-weight:700;font-size:14px;color:var(--p-ok);white-space:nowrap}
+.mcl-dt em .pi{width:16px;height:16px}
+.mcl-dt.on{border-color:var(--p-ink)}
+.mcl-dt.ok{background:var(--p-ok-soft);border-color:transparent}
+.mcl-pane{display:grid;gap:10px;padding:0 14px 14px}
+.mcl-fine{display:flex;gap:6px;align-items:flex-start;margin:0;font-size:12px;color:var(--p-ink3)}
+.mcl-fine .pi{width:15px;height:15px;flex:none;margin-top:1px}
+.mcl-agree{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;background:var(--p-card);border:1px solid var(--p-line);border-radius:14px;font-size:13.5px;color:var(--p-ink2);cursor:pointer}
+.mcl-agree input{width:18px;height:18px;margin:1px 0 0;accent-color:var(--p-ink);flex:none}
+.mcl-kv{margin:0;padding:2px 14px;background:var(--p-card);border:1px solid var(--p-line);border-radius:14px}
+.mcl-kv>div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--p-line);font-size:13.5px}
+.mcl-kv>div:first-child{border-top:0}
+.mcl-kv dt{color:var(--p-ink3);flex:none}
+.mcl-kv dd{margin:0;font-weight:600;text-align:right;min-width:0}
+.mcl-kv .tot dt,.mcl-kv .tot dd{color:var(--p-ink);font-weight:700;font-size:15px}
+.mcl-decl{background:var(--p-card);border:1px solid var(--p-line);border-radius:14px;padding:12px 14px}
+.mcl-decl summary{cursor:pointer;font-weight:600;font-size:13.5px}
+.mcl-decl ol{margin:10px 0 0;padding-left:18px;display:grid;gap:6px;font-size:12.5px;color:var(--p-ink2)}
+.mcl-pays{display:grid;gap:8px}
+.mcl-pay{display:flex;gap:12px;align-items:center;padding:14px;border:1px solid var(--p-line2);border-radius:14px;background:var(--p-card);cursor:pointer}
+.mcl-pay input{width:18px;height:18px;margin:0;accent-color:var(--p-ink)}
+.mcl-pay b{display:block;font-size:14px}
+.mcl-pay small{display:block;color:var(--p-ink3);font-size:12.5px}
+.mcl-pay:has(input:checked){border-color:var(--p-ink);box-shadow:inset 0 0 0 1px var(--p-ink)}
+.mcl-done{display:grid;justify-items:center;gap:6px;text-align:center;padding:12px 0 4px}
+.mcl-done p{margin:0}
+.mcl-dic{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--p-ok-soft);color:var(--p-ok);margin-bottom:6px}
+.mcl-dic .pi{width:32px;height:32px}
+.mcl .mv-insp{background:var(--p-warn-soft)}
+@media (max-width:520px){.mcl{padding:0}.mcl-bar{width:100%;margin:0;padding:8px 12px;background:#15132A}.mcl-ph{width:100%;max-height:none;border-radius:0;border:0}}
+@media (max-width:860px){body.pf-on .p-ask{bottom:calc(78px + env(safe-area-inset-bottom))}}
 </style>
 </head>
 <body>
@@ -4204,7 +4499,9 @@ const CFG = {
       taxi: [[1000, 6040, 1162], [1500, 7940, 978], [Infinity, 10523, 1117]],
     },
     tppd: { car: '₹7.5 lakh', bike: '₹1 lakh', gcv: '₹7.5 lakh', taxi: '₹7.5 lakh' },
-    llDriver: 50,
+    llDriver: 50, llOcc: 50,
+    // accident cover for unnamed passengers: rupees for each ₹1,000 of cover, per person
+    paPax: { car: 0.5, bike: 0.7 },
     cpa: { car: 375, bike: 330, gcv: 375, taxi: 375 },
     // rows: vehicle age up to 5 / 5-10 / over 10 years; cols: engine band (car: ≤1000, ≤1500, >1500 cc; bike: ≤150, ≤350, >350 cc)
     odRate: {
@@ -4521,6 +4818,15 @@ function addonAmt(a, kind, idv, od, age) {
   return a.rate[k2] ? Math.round(idv * a.rate[k2](age) / 100) : 0;
 }
 
+function vSeats(v) {
+  if (!v) return 0;
+  if (v.seats) return v.seats;
+  if (v.cls === 'bike') return 2;
+  if (v.cls === 'taxi') return (v.pax || 4) + 1;
+  if (v.cls === 'gcv') return v.wheels === 3 ? 1 : 2;
+  return /Innova|XUV700/.test(v.model || '') ? 7 : 5;
+}
+function paydPct(km) { return ({ 2500: 0.25, 5000: 0.175, 7500: 0.10, 10000: 0.05 })[km] || 0; }
 function motorCalc(M, planOverride) {
   const C = CFG.motor, v = M.v, k = v.cls;
   const com = !!CLS[k].commercial;
@@ -4545,7 +4851,7 @@ function motorCalc(M, planOverride) {
   if (k === 'gcv') tpBase = v.wheels === 3 ? C.tp.gcv3w : band(C.tp.gcv, v.gvw);
   else if (k === 'taxi') { const row = C.tp.taxi.find(x => v.cc <= x[0]); tpBase = row[1] + row[2] * (v.pax || 4); }
   else tpBase = band(C.tp[k + (isEV ? 'EV' : '')], isEV ? v.kw : v.cc);
-  let od = 0, vdDisc = 0, ncbAmt = 0, tp = 0, cpa = 0, rate = 0, ll = 0;
+  let od = 0, vdDisc = 0, ncbAmt = 0, tp = 0, cpa = 0, rate = 0, ll = 0, paydAmt = 0, llOcc = 0, paPax = 0;
   const addons = [];
   if (plan !== 'tp') {
     const row = age <= 5 ? 0 : age <= 10 ? 1 : 2;
@@ -4558,7 +4864,8 @@ function motorCalc(M, planOverride) {
     od = Math.round(idv * rate / 100 * (1 - C.odDiscount[k]));
     const vdo = C.vd[k].find(o => o[0] === Number(M.vd)) || [0, 0, 0];
     vdDisc = Math.round(Math.min(od * vdo[1], vdo[2]));
-    ncbAmt = Math.round((od - vdDisc) * newNcb / 100);
+    paydAmt = M.mv2 && k === 'car' && M.payd ? Math.round(od * paydPct(M.payd)) : 0;
+    ncbAmt = Math.round((od - vdDisc - paydAmt) * newNcb / 100);
     const inc = plan === 'b2b' ? B2B_INC(v) : [];
     const chosen = new Set([...M.addons, ...inc]);
     for (const a of ADDONS) {
@@ -4568,17 +4875,23 @@ function motorCalc(M, planOverride) {
   }
   if (!saod) tp = tpBase;
   if (com) ll = C.llDriver;
+  // legal liability to occupants or the pillion rider goes with the third-party cover; passenger accident cover is optional
+  const seats = vSeats(v), pax = Math.max(0, seats - 1);
+  if (M.mv2) {
+    if (!saod && !com && M.llOcc && pax) llOcc = C.llOcc * pax;
+    if (M.paPax && M.paPax.on && pax) paPax = Math.round(Math.min(Math.max(1, M.paPax.n || 1), pax) * M.paPax.si / 1000 * (k === 'bike' ? C.paPax.bike : C.paPax.car));
+  }
   // owner-driver accident cover is for a person: a vehicle owned by an institution doesn't have it
   if (M.cpa && !(S && S.kycFor && S.kycFor.kind === 'org' && S.kycFor.prod === 'motor')) cpa = C.cpa[k];
-  const odNet = od - vdDisc - ncbAmt;
+  const odNet = od - vdDisc - paydAmt - ncbAmt;
   // 5% off the own-damage premium for sharing the bank statement, and 5% more for the credit report
   const aaAmt = M.aaDisc ? Math.round(Math.max(0, odNet) * 0.05) : 0, cbAmt = M.cbDisc ? Math.round(Math.max(0, odNet) * 0.05) : 0;
   // a renewal priced to come in under last year's premium: a share off own damage only, set when underwriting allows it
   const mtAmt = M.matchPct ? Math.round(Math.max(0, odNet - aaAmt - cbAmt) * Math.min(M.matchPct, 0.2)) : 0;
   const addTotal = addons.reduce((s, a) => s + a.amt, 0);
-  const net = odNet - aaAmt - cbAmt - mtAmt + addTotal + tp + ll + cpa;
+  const net = odNet - aaAmt - cbAmt - mtAmt + addTotal + tp + ll + cpa + llOcc + paPax;
   const gst = Math.round(net * C.gst);
-  return { plan, kind: k, com, start, end, lapsed, breakIn, saod, tpUntil, newNcb, age, idvRec, idvMin, idvMax, idv, avail, plans, rate, od, vdDisc, ncbAmt, odNet, aaAmt, cbAmt, mtAmt, addons, addTotal, tp, tpBase, ll, cpa, net, gst, total: net + gst };
+  return { plan, kind: k, com, start, end, lapsed, breakIn, saod, tpUntil, newNcb, age, idvRec, idvMin, idvMax, idv, avail, plans, rate, od, vdDisc, paydAmt, ncbAmt, odNet, aaAmt, cbAmt, mtAmt, addons, addTotal, tp, tpBase, ll, llOcc, paPax, seats, pax, cpa, net, gst, total: net + gst };
 }
 function planName(r) {
   if (r.com) return r.plan === 'tp' ? 'Liability only' : r.plan === 'b2b' ? 'Package with zero depreciation' : 'Package';
@@ -4591,6 +4904,9 @@ function motorCovered(M, r) {
   if (r.ll) out.push('Legal liability to a paid driver');
   if (r.saod) out.push(`Third-party cover continues under your existing policy till ${fd(r.tpUntil)}`);
   if (r.cpa) out.push('Owner-driver accident cover of ₹15 lakh');
+  if (r.llOcc) out.push(M.v.cls === 'bike' ? 'Legal liability to the pillion rider' : `Legal liability to ${r.pax} occupants`);
+  if (r.paPax) out.push(`Accident cover for ${Math.min(M.paPax.n, r.pax)} passenger${Math.min(M.paPax.n, r.pax) > 1 ? 's' : ''}, ${siLabel(M.paPax.si)} each`);
+  if (r.paydAmt) out.push(`Pay as you drive: own damage for up to ${Number(M.payd).toLocaleString('en-IN')} km in the year, which can be topped up`);
   for (const a of r.addons) out.push(`${a.label}: ${ADDONS.find(x => x.k === a.k).desc.toLowerCase()}`);
   return out;
 }
@@ -4969,14 +5285,17 @@ function motorBreakRows(M, r) {
   if (r.plan !== 'tp') {
     rows.push(['Own damage premium', inr(r.od)]);
     if (r.vdDisc) rows.push([`Voluntary deductible of ${inr(M.vd)}`, '- ' + inr(r.vdDisc)]);
+    if (r.paydAmt) rows.push([`Pay as you drive, up to ${Number(M.payd).toLocaleString('en-IN')} km`, '- ' + inr(r.paydAmt)]);
     if (r.ncbAmt) rows.push([`No-claim bonus ${r.newNcb}%`, '- ' + inr(r.ncbAmt)]);
     if (r.aaAmt) rows.push(['Bank statement discount, 5%', '- ' + inr(r.aaAmt)]);
     if (r.cbAmt) rows.push(['Credit report discount, 5%', '- ' + inr(r.cbAmt)]);
-    if (r.mtAmt) rows.push(['Renewal price match', '- ' + inr(r.mtAmt)]);
+    if (r.mtAmt) rows.push([M.mv2 ? `Underwriter discount, ${Math.round(Math.min(M.matchPct, 0.2) * 100)}%` : 'Renewal price match', '- ' + inr(r.mtAmt)]);
     r.addons.forEach(a => rows.push([a.label + (a.inc ? ' (in plan)' : ''), inr(a.amt)]));
   }
   if (r.tp) rows.push(['Third-party premium (fixed by law)', inr(r.tp)]);
   if (r.ll) rows.push(['Legal liability to a paid driver', inr(r.ll)]);
+  if (r.llOcc) rows.push([M.v.cls === 'bike' ? 'Legal liability to the pillion rider' : `Legal liability to ${r.pax} occupants`, inr(r.llOcc)]);
+  if (r.paPax) rows.push([`Passenger accident cover, ${Math.min(M.paPax.n, r.pax)} × ${siLabel(M.paPax.si)}`, inr(r.paPax)]);
   if (r.cpa) rows.push(['Owner-driver accident cover, ₹15 lakh', inr(r.cpa)]);
   rows.push({ cells: ['Net premium', inr(r.net)], bold: true });
   rows.push(['GST at 18%', inr(r.gst)]);
@@ -17496,7 +17815,7 @@ let MARKN = 0;
 const mark = (cls = '') => `<span class="p-logo ${cls}">${LOGO.replace(/lgN/g, 'lgP' + (++MARKN))}</span>`;
 const av = (name, sz = '') => `<span class="p-av ${sz}">${esc(String(name).split(' ').filter(Boolean).slice(0, 2).map(x => x[0]).join('').toUpperCase())}</span>`;
 const ppill = (t, k = 'mute') => `<span class="pp ${k}">${esc(t)}</span>`;
-const STATUS_K = { 'Draft': 'mute', 'With the underwriter': 'info', 'Terms ready': 'warn', 'With the customer': 'info', 'Link sent': 'info', 'Awaiting payment': 'warn', 'Tests booked': 'warn', 'Issued': 'ok', 'Verification call due': 'bad', 'Photo check due': 'warn', 'Done': 'ok', 'Under review': 'info', 'Waiting': 'warn', 'New': 'brand', 'Contacted': 'info', 'Quoted': 'warn', 'Won': 'ok', 'Lost': 'mute', 'To insure': 'warn', 'Quote sent': 'info', 'Insured': 'ok', 'Chose another insurer': 'mute', 'Live': 'ok', 'Scheduled': 'info', 'Open': 'warn', 'Resolved': 'ok', 'Valid': 'ok', 'Renewal due': 'bad', 'Active': 'ok', 'Inactive 30 days': 'bad', 'active': 'ok', 'lapsed': 'bad' };
+const STATUS_K = { 'Draft': 'mute', 'With the underwriter': 'info', 'Terms ready': 'warn', 'With the customer': 'info', 'Link sent': 'info', 'Awaiting payment': 'warn', 'Tests booked': 'warn', 'Issued': 'ok', 'Verification call due': 'bad', 'Photo check due': 'warn', 'Vehicle video due': 'warn', 'Done': 'ok', 'Under review': 'info', 'Waiting': 'warn', 'New': 'brand', 'Contacted': 'info', 'Quoted': 'warn', 'Won': 'ok', 'Lost': 'mute', 'To insure': 'warn', 'Quote sent': 'info', 'Insured': 'ok', 'Chose another insurer': 'mute', 'Live': 'ok', 'Scheduled': 'info', 'Open': 'warn', 'Resolved': 'ok', 'Valid': 'ok', 'Renewal due': 'bad', 'Active': 'ok', 'Inactive 30 days': 'bad', 'active': 'ok', 'lapsed': 'bad' };
 const spill = t => ppill(t, STATUS_K[t] || 'mute');
 const fdS = d => d ? d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : '';
 const ago = d => { const m = Math.round((Date.now() - d) / 60000); return m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} d ago`; };
@@ -17866,8 +18185,8 @@ const hubLoad0 = loadRole;
 loadRole = function (role) { hubLoad0(role); earnSeed(); renSeed(); cmpSeed(); };
 
 /* ================= leads: one pipeline, from the first call to the policy ================= */
-const PROP_NEXT = { 'Draft': 'Continue the proposal', 'Link sent': 'See if they\'ve started', 'With the customer': 'Remind them to accept and pay', 'Awaiting payment': 'Resend the payment link', 'Tests booked': 'Medical tests are booked', 'Photo check due': 'NxSure is checking the photo', 'Verification call due': 'Book the recorded call', 'With the underwriter': 'Wait for the terms', 'Terms ready': 'Go over the terms with them', 'Issued': 'Policy issued' };
-const PROP_SCORE = { 'Draft': 55, 'Link sent': 50, 'With the customer': 72, 'Awaiting payment': 86, 'Tests booked': 80, 'Photo check due': 92, 'Verification call due': 88, 'With the underwriter': 70, 'Terms ready': 78, 'Issued': 100 };
+const PROP_NEXT = { 'Draft': 'Continue the proposal', 'Link sent': 'See if they\'ve started', 'With the customer': 'Remind them to accept and pay', 'Awaiting payment': 'Resend the payment link', 'Tests booked': 'Medical tests are booked', 'Photo check due': 'NxSure is checking the photo', 'Vehicle video due': 'Waiting for the vehicle video', 'Verification call due': 'Book the recorded call', 'With the underwriter': 'Wait for the terms', 'Terms ready': 'Go over the terms with them', 'Issued': 'Policy issued' };
+const PROP_SCORE = { 'Draft': 55, 'Link sent': 50, 'With the customer': 72, 'Awaiting payment': 86, 'Tests booked': 80, 'Photo check due': 92, 'Vehicle video due': 94, 'Verification call due': 88, 'With the underwriter': 70, 'Terms ready': 78, 'Issued': 100 };
 const teamAgent = id => { const A = (P.d.agents || []).filter(a => a.mtd > 0); return A.length ? A[hash(String(id)) % A.length].name : ''; };
 function pipeRows() {
   const B = book(), arm = P.role === 'arm', srcs = [...new Set(B.leads.map(l => l.source))];
@@ -18501,7 +18820,7 @@ HX.learn = id => {
    the customer journey, opened from here to show what they see. */
 const PF_STEPS = {
   // after KYC: the discount tiles and consents; for health, the declaration, the photo, then cover made for them
-  motor: [['start', 'Setup'], ['vehicle', 'Vehicle'], ['cover', 'Cover'], ['customer', 'Customer and KYC'], ['data', 'Discounts'], ['offers', 'Made for them'], ['xsetup', 'Extra covers'], ['hdecl', 'Health declaration'], ['photo', 'Photo'], ['review', 'Review and consent'], ['pay', 'Checks and payment']],
+  motor: [['vehicle', 'Vehicle'], ['cover', 'Quote'], ['mdisc', 'More discount'], ['customer', 'KYC and nominee'], ['offers', 'Made for them'], ['xsetup', 'Extra covers'], ['hdecl', 'Health declaration'], ['photo', 'Photo'], ['review', 'Review and consent'], ['pay', 'Payment']],
   health: [['start', 'Setup'], ['people', 'People and plan'], ['customer', 'Customer and KYC'], ['data', 'Discounts'], ['health', 'Health details'], ['family', 'Family and wellness'], ['scan', 'Face scan'], ['assess', 'Assessment'], ['photo', 'Photo'], ['offers', 'Made for them'], ['xsetup', 'Extra covers'], ['review', 'Review and consent'], ['pay', 'Checks and payment']],
 };
 const pfFirst = () => { const n = (S.kyc && S.kyc.name) || (S.sent && S.sent.name) || (S.pfKyc && S.pfKyc.doc && S.pfKyc.doc.f && S.pfKyc.doc.f.name); return n ? first(n) : 'the customer'; };
@@ -18511,6 +18830,7 @@ function pfSteps() {
   if (pfIsProp()) return pfPropSteps();
   const mot = S.product === 'motor';
   return PF_STEPS[S.product].filter(([id]) => {
+    if (mot && S.pf && S.pf.mv2) { if (id === 'mdisc') return !!(S.motor && S.motor.v && S.motor.plan !== 'tp'); if (id === 'offers') return aaDone(S) || bureauDone(S); }
     // health: the photo is taken here only when the proposal goes straight through; otherwise Nyra takes it on the video exam
     if (id === 'photo') return !pfRem() && !(S.photo && S.photo.by === 'vmer') && (mot ? hasHealthExtra(S) : !hNstp(S.health) || !!(S.health.vmer && S.health.vmer.done && !S.photo));
     if (id === 'hdecl') return mot && hasHealthExtra(S);
@@ -18540,7 +18860,8 @@ const FL = {
       if (S.product === 'motor') S.motor = newMotor();
       else if (isSme(S.product)) { S.biz = newBiz(S.product); S.seen.add('product'); }
       else { S.health = newHealth(); S.health.si = 1000000; S.health.tier = 'plus'; }
-      S.pf = { step: 'start', done: new Set(), reg: o.reg || '' };
+      S.pf = { step: S.product === 'motor' ? 'vehicle' : 'start', done: new Set(), reg: o.reg || '' };
+      if (S.product === 'motor') { S.pf.mv2 = true; S.motor.mv2 = true; S.mode = 'assisted'; }
     }
     S.cur = S.pf.step;
     if (location.hash !== '#flow') location.hash = 'flow'; else render();
@@ -18565,7 +18886,7 @@ const FL = {
     if (FACE.hold) faceHold(false);
     if (REC.cur && !JX.isOpen()) REC.stop(S.paid ? 'paid' : 'closed');
     S.recAsked = false;
-    if (S.product && !S.paid && !S.sent && S.pf.step !== 'start') upsertJ(S, pfIsProp() && S.biz.submittedAt ? (S.biz.terms ? 'Terms ready' : 'With the underwriter') : 'Draft');
+    if (S.product && !S.paid && !S.sent && S.pf.step !== 'start' && !(S.product === 'motor' && !(S.motor && S.motor.v))) upsertJ(S, pfIsProp() && S.biz.submittedAt ? (S.biz.terms ? 'Terms ready' : 'With the underwriter') : 'Draft');
   },
 };
 let pfPainting = false, pfDown = false, pfPend = false;
@@ -18597,7 +18918,7 @@ V.flow = () => {
   const ref = prop ? (S.biz.proposalNo || S.biz.quoteNo || '') : mot ? (S.motor.quoteNo || '') : (S.health.quoteNo || '');
   const who = prop && S.biz.who === 'biz' && S.biz.src ? (S.biz.src.gst.trade || S.biz.src.gst.legal) : S.kyc ? S.kyc.name : S.sent ? S.sent.name : 'New customer';
   const head = `<div class="pf-head"><div><span class="pf-kick">New ${PF_PKICK[S.product] || 'policy'}${ref ? ` · <span class="mono">${esc(ref)}</span>` : ''}</span><h1>${esc(who)}</h1>
-    <p>${S.mode === 'assisted' ? 'With the customer' : S.mode === 'remote' ? 'Customer not present: they finish on a link' : 'Setting up'}${REC.cur && REC.cur.s === S ? ` · <span class="pf-rec"><i></i><span data-rect>Recording ${mmss((performance.now() - REC.cur.t0) / 1000)}</span></span>` : S.verifyCall ? ' · <span class="txt-bad">Not recorded: a verification call is due</span>' : ''}</p></div>
+    <p>${S.pf.mv2 && S.mode !== 'remote' ? (S.motor && S.motor.v ? `${esc(S.motor.reg.display)} · ${esc(vName(S.motor.v))}` : 'Motor quote') : S.mode === 'assisted' ? 'With the customer' : S.mode === 'remote' ? 'Customer not present: they finish on a link' : 'Setting up'}${REC.cur && REC.cur.s === S ? ` · <span class="pf-rec"><i></i><span data-rect>Recording ${mmss((performance.now() - REC.cur.t0) / 1000)}</span></span>` : S.verifyCall ? ' · <span class="txt-bad">Not recorded: a verification call is due</span>' : ''}</p></div>
     <div class="ph-a">${S.paid || id === 'sent' ? pbtn('Leads', 'data-nav="leads"', 'ghost', 'target') : pbtn('Save and exit', 'data-pf="exit"', 'ghost', 'logout')}</div></div>`;
   const rail = id === 'done' || id === 'sent' ? '' : `<ol class="pf-steps">${steps.map(([s, t], j) => `<li class="${j < i ? 'done' : j === i ? 'now' : ''}">${j < i ? `<button type="button" data-pfgo="${s}">${pi('check')}<span>${esc(t)}</span></button>` : `<span><b>${j + 1}</b><span>${esc(t)}</span></span>`}</li>`).join('')}</ol>`;
   const v = PFV[id] ? PFV[id]() : prop && STEP[id] ? pfEngView(id) : { html: '' };
@@ -18642,7 +18963,7 @@ function pfSide() {
   const ph = S.photo ? (S.photo.match ? (photoAllOk(S) ? 'All faces matched' : 'To take again') : S.photo.by === 'vmer' ? 'Taken on the video exam' : 'Taken') : (mot && !hasHealthExtra(S)) ? 'Not needed' : vmL ? `On the video exam, ${vmSlotText(S.health.vmer)}` : vmN ? 'On the video exam' : pfRem() ? 'Taken by the customer on the link' : 'Not yet';
   return `<div class="pf-sum ${p ? '' : 'empty'}"><small>${p ? (p.from ? 'Premium, from' : 'Premium') : 'Premium'}</small><b>${p ? inr(p.total) : '—'}</b><span>${p ? esc(p.sub) : mot ? 'Appears once the vehicle is found' : 'Appears as you fill in the plan'}</span></div>
     ${p && p.rows ? `<dl class="pf-rows">${p.rows.map(x => { const c = x.cells || x; return `<div class="${x.bold ? 'tot' : String(c[1]).startsWith('-') ? 'neg' : ''}"><dt>${esc(String(c[0]).replace(/^You\b/, pfFirst()))}</dt><dd>${esc(c[1])}</dd></div>`; }).join('')}</dl>` : ''}
-    <dl class="pf-meta">${[['Customer', k ? `${esc(k.name)}<small>${esc(maskMobile(k.mobile))} · ${esc(kycLabel(k))}${k.idType === "doc" ? ", document check due" : " verified"}</small>` : 'KYC not done yet'], mot && !hasHealthExtra(S) && !REC.forS(S) ? null : ['Recording', REC.cur && REC.cur.s === S ? `<span class="pf-rec"><i></i>${esc(REC.cur.ref)}</span>` : (REC.forS(S) ? `Saved, ${esc(REC.forS(S).ref)}` : S.verifyCall ? 'Not recorded: verification call due' : mot ? 'Starts at the health questions' : 'Not started')], ['Bank statement', aaDone(S) ? 'Shared' : S.aa && S.aa.decision === 'no' ? 'Not shared' : '—'], ['Credit report', bureauDone(S) ? 'Shared' : S.bureau && S.bureau.phase === 'skip' ? 'Not shared' : '—'], ph === 'Not needed' ? null : ['Photo', ph]].filter(Boolean).map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
+    <dl class="pf-meta">${[['Customer', k ? `${esc(k.name)}<small>${esc(maskMobile(k.mobile))} · ${esc(kycLabel(k))}${k.idType === "doc" ? ", document check due" : " verified"}</small>` : 'KYC not done yet'], mot && !hasHealthExtra(S) && !REC.forS(S) ? null : ['Recording', REC.cur && REC.cur.s === S ? `<span class="pf-rec"><i></i>${esc(REC.cur.ref)}</span>` : (REC.forS(S) ? `Saved, ${esc(REC.forS(S).ref)}` : S.verifyCall ? 'Not recorded: verification call due' : mot ? 'Starts at the health questions' : 'Not started')], ['Bank statement', aaDone(S) ? 'Shared' : S.aa && S.aa.decision === 'no' ? 'Not shared' : '—'], ['Credit report', bureauDone(S) ? 'Shared' : S.bureau && S.bureau.phase === 'skip' ? 'Not shared' : '—'], ph === 'Not needed' ? null : ['Photo', ph], S.pf.mv2 && typeof mvInspNeeded === 'function' && mvInspNeeded() ? ['Inspection', S.motor.inspectedAt ? 'Vehicle video checked' : 'Vehicle video after payment'] : null].filter(Boolean).map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
     ${p && !p.from && !S.paid ? pbtn('Download quote', 'data-act="pfquote"', 'ghost sm', 'download') : ''}`;
 }
 function pfLive() { const s = $('[data-pfside]'); if (s) s.innerHTML = pfSide(); }
@@ -19149,7 +19470,7 @@ PFV.review = () => {
   if (prop) {
     const b = S.biz, T = b.terms; sum = pfPropSum(b, smeCalc());
     if (T) extra += pfCard('The underwriter\'s terms', `<ol class="pf-decl">${T.conds.map(x => `<li>${esc(x)}</li>`).join('')}</ol><p class="p-muted small">Valid till ${fd(T.validTill)}. ${esc(T.by)}. ${esc(pfFirst())} accepts these with the declarations.</p>`, ppill('Final', 'ok'));
-  } else if (mot) { const M = S.motor, r = motorCalc(M), v = M.v; sum = kv([['Vehicle', `${esc(vName(v))} ${esc(v.variant || '')}<small class="sub">${esc(M.reg.display)}, ${esc(vClass(v))}</small>`], ['Cover', `${esc(planName(r))}<small class="sub">${r.plan === 'tp' ? '' : `IDV ${inr(r.idv)}, `}${fd(r.start)} to ${fd(r.end)}</small>`], ['Add-ons', esc(r.addons.map(a => a.label).join(', ') || 'None')], ['Policyholder', `${esc(k.name)}<small class="sub">${esc(k.addr)}, ${esc(k.city)} ${esc(k.pin)}</small>`], r.cpa ? ['Nominee', `${esc(M.nominee)} (${esc(M.nomRel || 'Spouse')})`] : ['', '']]); }
+  } else if (mot) { const M = S.motor, r = motorCalc(M), v = M.v; sum = kv([['Vehicle', `${esc(vName(v))} ${esc(v.variant || '')}<small class="sub">${esc(M.reg.display)}, ${esc(vClass(v))}</small>`], ['Cover', `${esc(planName(r))}<small class="sub">${r.plan === 'tp' ? '' : `IDV ${inr(r.idv)}, `}${fd(r.start)} to ${fd(r.end)}</small>`], ['Add-ons', esc(r.addons.map(a => a.label).join(', ') || 'None')], ['Other covers', esc(typeof mvOtherCovers === 'function' ? mvOtherCovers(M, r) : '')], ['Policyholder', `${esc(k.name)}<small class="sub">${esc(k.addr)}, ${esc(k.city)} ${esc(k.pin)}</small>`], r.cpa ? ['Nominee', `${esc(M.nominee)} (${esc(M.nomRel || 'Spouse')})`] : ['', '']]); }
   else {
     const H = S.health, others = active(H).filter(m => m.rel !== 'self');
     sum = kv([['Plan', `NxSure Health ${TIERS[H.tier].name}, ${siLabel(H.si)}<small class="sub">${active(H).length < 2 ? 'Individual' : H.type === 'floater' ? 'One cover for the family' : 'Cover for each person'}, ${H.term} year${H.term > 1 ? 's' : ''}</small>`], ['People', active(H).map(m => `${esc(relLabel(H, m) === 'You' ? k.name : relLabel(H, m))}, ${m.age} ${pfPill(m)}`).join('<br>')], ['Policyholder', `${esc(k.name)}<small class="sub">${esc(k.addr)}, ${esc(k.city)} ${esc(k.pin)}</small>`]]);
@@ -19238,7 +19559,7 @@ PFV.pay = () => {
       const ref = 'NX-PL-' + code(6);
       finishPayment(got, tot, ref); fitRedeem(S, gross, ref);
       const pend = S.health && S.product === 'health' && active(S.health).some(m => m.status === 'pending');
-      upsertJ(S, S.photoReview ? 'Photo check due' : pend ? 'Tests booked' : S.verifyCall ? 'Verification call due' : 'Issued');
+      upsertJ(S, S.pf.mv2 && mvInspNeeded() ? 'Vehicle video due' : S.photoReview ? 'Photo check due' : pend ? 'Tests booked' : S.verifyCall ? 'Verification call due' : 'Issued');
       return '';
     },
   };
@@ -19296,7 +19617,7 @@ PFV.done = () => {
 /* sending a proposal, or a link to buy, to the customer */
 function pfSendModal(kind) {
   return new Promise(resolve => {
-    const k = S.kyc, nm0 = (S.sent && S.sent.name) || (k && k.name) || '', mob0 = (S.sent && S.sent.to) || (k && k.mobile) || '';
+    const k = S.kyc, D0 = S.docOwner || {}, nm0 = (S.sent && S.sent.name) || (k && k.name) || D0.name || '', mob0 = (S.sent && S.sent.to) || (k && k.mobile) || D0.mobile || S.mvMob || '';
     const T = kind === 'proposal' ? ['Send the proposal', 'They check it, accept the declarations with a one-time code and pay. The policy is issued as soon as they pay.'] : ['Send the customer a link', 'They buy on their own phone. The sale stays tagged to you, and you see how far they get.'];
     const d = pmodal(T[0], `<p class="p-muted">${T[1]}</p><div class="pf-row">${fld('Customer\'s name', `<input name="nm" value="${esc(nm0)}" autocomplete="off">`)}${fld('Mobile', `<input name="mob" value="${esc(mob0)}" inputmode="numeric" maxlength="10">`)}</div>
       <div class="p-f"><span>Send by</span>${pfSeg('via', [['WhatsApp', 'WhatsApp'], ['SMS', 'SMS'], ['Email', 'Email']], 'WhatsApp')}</div><label class="p-f" data-em hidden><span>Email</span><input name="em" type="email" value="${esc((k && k.email) || '')}"></label>
@@ -19615,6 +19936,757 @@ PFV.offers = () => {
     },
   };
 };
+
+/* ================= NxSure Partners: motor, from the vehicle number to the policy =================
+   No setup questions. The number (or last year's policy, or the RC) brings the vehicle and its current cover from
+   VAHAN, and the quote is ready with the usual choices made. Covers are set out in order: third party, legal
+   liability, owner-driver accident cover, passengers, then own damage. The customer can finish on a link. */
+
+const mvOn = () => !!(S && S.pf && S.pf.mv2 && S.product === 'motor');
+const mvNoun = v => CLS[v.cls].noun;
+const mvTot = () => mainTotal(S) + bundleSum(S).extras;
+const mvLeft = () => (aaDone(S) ? 0 : 1) + (bureauDone(S) ? 0 : 1);
+const mvLeftText = x => { const n = mvLeft(); return `${n > 1 ? 'up to ' : ''}${inr(x * n)} more`; };
+const mvLeftWhat = cu => mvLeft() > 1 ? `${cu ? 'your' : 'a'} bank statement or ${cu ? 'your' : 'a'} credit report` : aaDone(S) ? `${cu ? 'your' : 'their'} credit report` : `${cu ? 'your' : 'their'} bank statement`;
+function mvClone(M, patch) { return Object.assign({}, M, { addons: new Set(M.addons), paPax: Object.assign({}, M.paPax || {}) }, patch || {}); }
+const mvTotal = (M, patch) => motorCalc(mvClone(M, patch)).total;
+const mvAdd = k => ADDONS.find(a => a.k === k);
+
+// a lapsed policy, or kilometres to start counting from: the vehicle is seen on video before the policy is issued
+function mvInspNeeded(M) { M = M || (S && S.motor); if (!M || !M.v) return false; const r = motorCalc(M); return r.plan !== 'tp' && (r.breakIn || (r.kind === 'car' && !!M.payd)); }
+function mvInspWhy(M) {
+  const r = motorCalc(M), w = [];
+  if (r.breakIn) w.push(`the last policy lapsed on ${fd(fromIso(M.expiry))}`);
+  if (r.kind === 'car' && M.payd) w.push('pay as you drive counts from the odometer reading');
+  return w;
+}
+function mvInspNote(M, cu) {
+  const w = mvInspWhy(M).join(', and ');
+  return `<div class="mv-insp"><span class="pf-oi">${pi('camera')}</span><span><b>Pre-inspection needed</b><small>${esc(w.charAt(0).toUpperCase() + w.slice(1))}. After paying, ${cu ? 'you take' : 'the customer takes'} a short video of the vehicle on ${cu ? 'your' : 'their'} phone${M.payd ? ', ending on the odometer' : ''}. The policy is issued once it's checked.</small></span></div>`;
+}
+
+// what VAHAN gives with the number: when the current cover ends
+function mvVahanIns(M) {
+  const h = hash('ins' + M.reg.raw), lapsed = h % 10 < 2;
+  M.expiry = iso(lapsed ? addDays(TODAY, -(4 + (h >>> 4) % 50)) : addDays(TODAY, 2 + (h >>> 4) % 40));
+  M.claimed = false;
+}
+
+/* ---------------- the own-damage bundles ---------------- */
+function mvBundles(M) {
+  const r = motorCalc(mvClone(M, { plan: 'comp' })), a = r.avail, eng = M.v.fuel === 'Electric' ? 'battery' : 'engine', bike = M.v.cls === 'bike';
+  const only = ks => [...new Set(ks.filter(k => k && a[k]))];
+  const pop = only(a.zeroDep ? (bike ? ['zeroDep', 'rsa'] : ['zeroDep', 'consumables', 'rsa']) : ['consumables', 'rsa', 'key']);
+  const rec = only(a.zeroDep ? ['zeroDep', eng, 'consumables', 'rsa', bike ? null : 'key', r.age <= 3 ? 'rti' : null, r.newNcb >= 25 ? 'ncbProtect' : null] : [eng, 'consumables', 'rsa', 'key', 'ncbProtect']);
+  const noun = mvNoun(M.v), age = Math.floor(r.age);
+  return {
+    pop: { id: 'pop', name: 'Most bought', note: `The add-ons most often taken for a ${noun} like this`, keys: pop },
+    rec: { id: 'rec', name: 'Recommended', note: a.zeroDep ? `Fuller cover while the ${noun} is ${age < 1 ? 'new' : `${age} year${age > 1 ? 's' : ''} old`}` : `Strong cover for an older ${noun}`, keys: rec },
+  };
+}
+const mvSame = (a, b) => a.length === b.length && a.every(x => b.includes(x));
+function mvMatch(M) { if (M.plan === 'tp') return 'none'; const B = mvBundles(M), cur = [...M.addons]; return mvSame(cur, B.rec.keys) ? 'rec' : mvSame(cur, B.pop.keys) ? 'pop' : 'custom'; }
+
+// the quote's starting point: from a policy, the same covers; otherwise the recommended ones
+function mvInit(M, keep) {
+  M.mv2 = true;
+  if (M.plan === 'b2b') { B2B_INC(M.v).forEach(a => M.addons.add(a)); M.plan = 'comp'; }
+  const r0 = motorCalc(mvClone(M, { plan: 'comp' }));
+  M.addons = new Set([...M.addons].filter(a => r0.avail[a]));
+  if (M.llOcc === undefined) M.llOcc = !keep;
+  const pax = Math.max(0, vSeats(M.v) - 1);
+  M.paPax = M.paPax || { on: false, n: pax, si: 100000 };
+  M.paPax.n = Math.max(1, Math.min(M.paPax.n || pax, pax || 1));
+  if (M.cpaHave === undefined) M.cpaHave = false;
+  M.cpa = !M.cpaHave;
+  M.payd = M.v.cls === 'car' ? (M.payd || 0) : 0;
+  if (!keep) { M.plan = 'comp'; M.addons = new Set(mvBundles(M).rec.keys); }
+  if (!r0.plans.tp && M.plan === 'tp') M.plan = 'comp';
+  M.bundle = mvMatch(M);
+  M.planChosen = true; M.addonsDone = true;
+  if (!M.idvTouched) M.idv = r0.idvRec;
+  M.quoteNo = M.quoteNo || 'NX-MQ-' + code(6);
+}
+
+/* ---------------- the covers, for the agent and for the customer ---------------- */
+function mvRow(n, title, sub, ctl, body = '') {
+  return `<div class="mv-row"><span class="mv-n">${n}</span><div class="mv-rb"><div class="mv-rh"><b>${title}</b><span class="mv-ctl">${ctl}</span></div>${sub ? `<small>${sub}</small>` : ''}${body}</div></div>`;
+}
+const mvSw = (name, on, amt, label) => `<label class="mv-sw"><span class="mv-amt">${amt}</span><input type="checkbox" name="${name}" ${on ? 'checked' : ''} aria-label="${esc(label)}"><i aria-hidden="true"></i></label>`;
+function mvCoverHtml(M, o = {}) {
+  const cu = !!o.cust, r = motorCalc(M), v = M.v, k = v.cls, bike = k === 'bike', com = !!CLS[k].commercial, noun = mvNoun(v);
+  const exp = fromIso(M.expiry), pax = r.pax, owner = cu ? 'you' : 'the owner', src = cu ? '' : ', as per VAHAN', sec = cu ? 'mcl-sec' : 'pf-card';
+  let n = 0;
+  const tp = r.saod
+    ? mvRow(++n, 'Third-party cover', `Not needed now. The long-term cover bought with the ${noun} runs till ${fd(r.tpUntil)}${src}.`, ppill('Active', 'ok'))
+    : mvRow(++n, 'Third-party cover', `${r.breakIn ? `Expired on ${fd(exp)}` : `The current cover ends on ${fd(exp)}`}${src}. Required by law, so it's included.`, `<span class="mv-amt">${inr(r.tp)}</span>${ppill(r.breakIn ? 'Expired' : 'Required', r.breakIn ? 'bad' : 'info')}`);
+  const llT = com ? 'Legal liability to a paid driver' : bike ? 'Legal liability to the pillion rider' : 'Legal liability to occupants';
+  const ll = com ? mvRow(++n, llT, 'Required for a commercial vehicle.', `<span class="mv-amt">${inr(r.ll)}</span>`)
+    : r.saod ? mvRow(++n, llT, `It goes with the third-party cover, which runs till ${fd(r.tpUntil)}.`, ppill('Not needed', 'mute'))
+      : !pax ? '' : mvRow(++n, llT, bike ? `If the pillion rider is hurt and makes a claim against ${owner}.` : `If any of the ${pax} passengers is hurt and makes a claim against ${owner}.`, mvSw('mv-ll', M.llOcc, inr(CFG.motor.llOcc * pax), llT));
+  const org = S.kycFor && S.kycFor.kind === 'org' && S.kycFor.prod === 'motor';
+  const cpa = org ? mvRow(++n, 'Owner-driver accident cover', 'Not for a vehicle owned by a company or firm.', ppill('Not needed', 'mute'))
+    : mvRow(++n, 'Owner-driver accident cover, ₹15 lakh', M.cpaHave ? `Not needed, as ${cu ? 'you already have' : 'they already have'} it.` : `Required by law, unless ${cu ? 'you already have' : 'the owner already has'} it.`, M.cpaHave ? ppill(cu ? 'You have it' : 'Has it', 'mute') : `<span class="mv-amt">${inr(CFG.motor.cpa[k])}</span>${ppill('Required', 'info')}`,
+      `<div class="mv-q"><span>${cu ? 'Do you already have it?' : 'Do they already have it?'} <em>With another vehicle's policy, or a personal accident policy of ₹15 lakh or more.</em></span>${pfSeg('mv-cpa', [['no', 'No, add it'], ['yes', cu ? 'Yes, I have it' : 'Yes, they have it']], M.cpaHave ? 'yes' : 'no')}</div>`);
+  const P2 = M.paPax, rate = bike ? CFG.motor.paPax.bike : CFG.motor.paPax.car, paCost = Math.round(Math.min(P2.n, pax) * P2.si / 1000 * rate);
+  const pa = !pax ? '' : mvRow(++n, bike ? 'Accident cover for the pillion rider' : 'Accident cover for passengers',
+    P2.on ? `${bike ? 'The pillion rider' : `${P2.n} passenger${P2.n > 1 ? 's' : ''}`}, ${siLabel(P2.si)} each, for death or permanent disability.` : `Optional. ${bike ? 'The pillion rider' : `Up to ${pax} passengers, as many as the seats`}, for death or permanent disability.`,
+    mvSw('mv-pa', P2.on, inr(paCost), 'Accident cover for passengers'),
+    P2.on ? `<div class="mv-pax">${bike || pax < 2 ? '' : `<div class="mv-step" role="group" aria-label="Passengers covered"><span>Passengers</span><button type="button" data-mv="pax-" aria-label="One fewer" ${P2.n <= 1 ? 'disabled' : ''}>−</button><b>${P2.n}</b><button type="button" data-mv="pax+" aria-label="One more" ${P2.n >= pax ? 'disabled' : ''}>+</button><small>of ${pax}</small></div>`}${pfSeg('mv-pasi', [[100000, '₹1 lakh each'], [200000, '₹2 lakh each']], P2.si)}</div>` : '');
+  const liab = `<section class="${sec} mv-sec"><div class="mv-sech"><b>Liability and accident cover</b></div><div class="mv-rows">${tp}${ll}${cpa}${pa}</div></section>`;
+
+  // own damage: three boxes, each with its price and exactly what's in it
+  const B = mvBundles(M), cur = M.plan === 'tp' ? 'none' : (M.bundle || mvMatch(M)), r0 = motorCalc(mvClone(M, { plan: 'comp' }));
+  const custKeys = cur === 'custom' ? [...M.addons] : (M.customKeys || []), custFrom = cur !== 'custom' && !M.customKeys;
+  const show = ADDONS.filter(a => r0.avail[a.k] && (B.pop.keys.includes(a.k) || B.rec.keys.includes(a.k) || custKeys.includes(a.k))).map(a => a.k);
+  const box = (id, name, note, keys, tag, from) => `<label class="mv-bx ${cur === id ? 'on' : ''}"><input type="radio" name="mv-bundle" value="${id}" ${cur === id ? 'checked' : ''}><span class="mv-bxh"><b>${name}</b>${tag ? `<em>${tag}</em>` : ''}</span><span class="mv-bxp">${from ? '<small>From </small>' : ''}${inr(mvTotal(M, { plan: 'comp', addons: new Set(keys) }))}<small> a year</small></span><small class="mv-bxn">${esc(note)}</small><ul class="mv-inc"><li class="y">Own damage: accident, fire, theft, floods</li>${show.map(a => `<li class="${keys.includes(a) ? 'y' : 'n'}">${esc(mvAdd(a).label)}</li>`).join('')}</ul></label>`;
+  const custom = cur === 'custom' ? `<div class="pf-adds mv-adds">${ADDONS.filter(a => r0.avail[a.k]).map(a => `<label class="pf-add"><input type="checkbox" name="mv-addon" value="${a.k}" ${M.addons.has(a.k) ? 'checked' : ''}><span><b>${esc(a.label)}</b><small>${esc(a.desc)}</small></span><em>+${inr(addonAmt(a, k, r0.idv, r0.od, r0.age))}</em></label>`).join('')}</div>` : '';
+  const skip = r0.plans.tp ? `<label class="mv-skip ${cur === 'none' ? 'on' : ''}"><input type="radio" name="mv-bundle" value="none" ${cur === 'none' ? 'checked' : ''}><span>Third-party only, no own-damage cover</span><b>${inr(mvTotal(M, { plan: 'tp' }))}</b></label>` : '';
+  const idv = cur === 'none' ? '' : `<div class="mv-idv"><div class="mv-idvh"><span><b>Insured declared value (IDV)</b><small>What ${cu ? 'you get' : 'they get'} if the ${noun} is stolen or written off</small></span><label class="mv-idvin"><span>₹</span><input name="mv-idvn" inputmode="numeric" value="${r.idv.toLocaleString('en-IN')}" aria-label="IDV in rupees"></label></div><input type="range" name="mv-idv" min="${r.idvMin}" max="${r.idvMax}" step="1000" value="${r.idv}" aria-label="IDV"><small class="mv-idvr"><span>${inr(r.idvMin)}</span><span>Recommended ${inr(r.idvRec)}</span><span>${inr(r.idvMax)}</span></small></div>`;
+  const od = `<section class="${sec} mv-sec"><div class="mv-sech"><span class="mv-n">${++n}</span><div><b>Own damage</b><small>Damage to ${cu ? 'your' : 'the'} ${noun} itself. Pick a pack, or mix and match.</small></div></div>
+    <div class="mv-bxs">${box('pop', B.pop.name, B.pop.note, B.pop.keys)}${box('rec', B.rec.name, B.rec.note, B.rec.keys, 'Our pick')}${box('custom', 'Customise', custFrom ? 'Own damage alone. Add only the add-ons they need.' : 'Mix and match the add-ons below', custKeys, '', custFrom)}</div>
+    ${custom}${skip}${idv}${mvInspNeeded(M) ? mvInspNote(M, cu) : ''}</section>`;
+
+  let low = '';
+  if (M.plan !== 'tp') {
+    const base = mvTotal(M, { payd: 0 });
+    const payd = k === 'car' ? `<div class="mv-low"><div><b>Pay as you drive</b><small>Driven less, pays less on own damage. Third party, theft and total loss aren't limited, and kilometres can be topped up any time.</small></div>${pfSeg('mv-payd', [[0, 'Not needed'], ...[2500, 5000, 7500, 10000].map(km => [km, `Up to ${km.toLocaleString('en-IN')} km <em>−${inr(base - mvTotal(M, { payd: km }))}</em>`])], M.payd)}</div>` : '';
+    const vd = CFG.motor.vd[k].length > 1 ? `<div class="mv-low"><div><b>Voluntary deductible</b><small>${cu ? 'You pay' : 'They pay'} this much of each claim, for a lower premium.</small></div>${pfSeg('mv-vd', CFG.motor.vd[k].map(o2 => [o2[0], o2[0] ? inr(o2[0]) : 'None']), M.vd)}</div>` : '';
+    if (payd || vd) low = `<section class="${sec} mv-sec"><div class="mv-sech"><b>Lower the premium</b></div>${payd}${vd}</section>`;
+  }
+  return liab + od + low;
+}
+// one set of listeners for the covers, on a box that stays put
+function mvCoverWire(root, M, paint, live) {
+  root.addEventListener('input', e => {
+    const t = e.target;
+    if (t.name === 'mv-idv') { M.idv = Number(t.value); M.idvTouched = true; const x = root.querySelector('[name=mv-idvn]'); if (x) x.value = motorCalc(M).idv.toLocaleString('en-IN'); if (live) live(); }
+    if (t.name === 'mv-idvn') t.value = t.value.replace(/[^\d,]/g, '');
+  });
+  root.addEventListener('change', e => {
+    const t = e.target, n = t.name; if (!n || !n.startsWith('mv-')) return;
+    if (n === 'mv-idvn') { const r = motorCalc(M), x = Number(t.value.replace(/\D/g, '')); M.idv = Math.min(r.idvMax, Math.max(r.idvMin, x || r.idvRec)); M.idvTouched = true; }
+    if (n === 'mv-ll') M.llOcc = t.checked;
+    if (n === 'mv-cpa') { M.cpaHave = t.value === 'yes'; M.cpa = !M.cpaHave; }
+    if (n === 'mv-pa') M.paPax.on = t.checked;
+    if (n === 'mv-pasi') M.paPax.si = Number(t.value);
+    if (n === 'mv-bundle') {
+      const B = mvBundles(M);
+      if (M.bundle === 'custom') M.customKeys = [...M.addons];
+      if (t.value === 'none') M.plan = 'tp';
+      else { M.plan = 'comp'; M.addons = new Set(t.value === 'custom' ? (M.customKeys || []) : B[t.value].keys); }
+      M.bundle = t.value;
+    }
+    if (n === 'mv-addon') { if (t.checked) M.addons.add(t.value); else M.addons.delete(t.value); M.bundle = 'custom'; M.customKeys = [...M.addons]; }
+    if (n === 'mv-payd') M.payd = Number(t.value);
+    if (n === 'mv-vd') M.vd = Number(t.value);
+    if (S.pf) S.pf.gs = null;
+    paint();
+  });
+  root.addEventListener('click', e => {
+    const b = e.target.closest('[data-mv="pax+"],[data-mv="pax-"]'); if (!b) return;
+    M.paPax.n = Math.max(1, Math.min(motorCalc(M).pax, M.paPax.n + (b.dataset.mv === 'pax+' ? 1 : -1))); paint();
+  });
+}
+// what's covered, in a line each
+function mvSumm(M, r, cu) {
+  const out = [], k = M.v.cls;
+  if (r.plan !== 'tp') out.push([`Own damage${M.bundle === 'pop' || M.bundle === 'rec' ? `, ${mvBundles(M)[M.bundle].name.toLowerCase()} pack` : ''}`, `Accident, fire, theft and floods. Insured value ${inr(r.idv)}`]);
+  r.addons.forEach(a => out.push([a.label, mvAdd(a.k).desc]));
+  if (r.tp) out.push(['Third-party cover', 'Injury to others and damage to their property. Required by law']);
+  else if (r.saod) out.push(['Third-party cover', `Continues under ${cu ? 'your' : 'the'} existing cover till ${fd(r.tpUntil)}`]);
+  if (r.ll) out.push(['Legal liability to a paid driver', '']);
+  if (r.llOcc) out.push([k === 'bike' ? 'Legal liability to the pillion rider' : 'Legal liability to occupants', '']);
+  if (r.cpa) out.push(['Owner-driver accident cover', '₹15 lakh']);
+  if (r.paPax) out.push([k === 'bike' ? 'Accident cover for the pillion rider' : 'Accident cover for passengers', `${Math.min(M.paPax.n, r.pax)} × ${siLabel(M.paPax.si)}`]);
+  if (r.paydAmt) out.push(['Pay as you drive', `Up to ${M.payd.toLocaleString('en-IN')} km in the year`]);
+  if (r.vdDisc) out.push(['Voluntary deductible', `${inr(M.vd)} of each claim`]);
+  return out;
+}
+function mvOtherCovers(M, r) {
+  const k = M.v.cls, o = [];
+  if (r.llOcc) o.push(k === 'bike' ? 'Legal liability to the pillion rider' : `Legal liability to ${r.pax} occupants`);
+  if (r.paPax) o.push(`Passenger accident cover, ${Math.min(M.paPax.n, r.pax)} × ${siLabel(M.paPax.si)}`);
+  if (r.paydAmt) o.push(`Pay as you drive, up to ${M.payd.toLocaleString('en-IN')} km`);
+  if (r.mtAmt && M.mv2) o.push(`Underwriter discount, ${Math.round(Math.min(M.matchPct, 0.2) * 100)}% on own damage`);
+  return o.join(' · ');
+}
+
+/* ---------------- goal seek: the covers fitted to a premium ---------------- */
+function mvSeek(M, target) {
+  const X = mvClone(M), C = CFG.motor, k = M.v.cls, tot = () => motorCalc(X).total, fit = () => tot() <= target;
+  const t0 = tot();
+  if (t0 <= target) return { ok: true, same: true, total: t0, ch: [], X };
+  const r0 = motorCalc(X), od = X.plan !== 'tp', vds = C.vd[k].map(o => o[0]);
+  // the highest insured value between lo and hi that fits
+  const maxIdv = (lo, hi) => { X.idv = hi; if (fit()) return; X.idv = lo; if (!fit()) return; for (;;) { const mid = lo + Math.max(1000, Math.floor((hi - lo) / 2000) * 1000); if (mid >= hi) break; X.idv = mid; if (fit()) lo = mid; else hi = mid; } X.idv = lo; };
+  // the insured value as low as the rules allow for its age, a higher deductible, then optional covers, least essential first
+  const vdUpTo = cap => { for (const a of vds.filter(a => a > (Number(X.vd) || 0) && a <= cap)) { X.vd = a; if (fit()) break; } };
+  const gone = [], drop = ks => { for (const a of ks) { if (fit()) break; if (X.addons.has(a)) { X.addons.delete(a); gone.push(a); } } };
+  if (od) maxIdv(r0.idvMin, r0.idv);
+  if (!fit() && od) vdUpTo(vds[Math.floor((vds.length - 1) / 2)]);
+  if (!fit() && X.paPax && X.paPax.on) X.paPax.on = false;
+  if (!fit()) drop(['belongings', 'key', 'tyre', 'rti', 'ncbProtect', 'consumables', 'rsa']);
+  if (!fit() && od) vdUpTo(Infinity);
+  if (!fit()) drop(['engine', 'battery', 'zeroDep']);
+  if (!fit() && X.llOcc && motorCalc(X).llOcc) X.llOcc = false;
+  if (fit()) {
+    // then give back whatever still fits, the most useful first
+    for (const a of gone.slice().reverse()) { X.addons.add(a); if (!fit()) X.addons.delete(a); }
+    if (M.llOcc && !X.llOcc) { X.llOcc = true; if (!fit()) X.llOcc = false; }
+    if (M.paPax && M.paPax.on && !X.paPax.on) { X.paPax.on = true; if (!fit()) X.paPax.on = false; }
+    for (const a of vds.filter(a => a >= (Number(M.vd) || 0) && a < (Number(X.vd) || 0))) { const was = X.vd; X.vd = a; if (fit()) break; X.vd = was; }
+    if (od && X.idv < r0.idv) maxIdv(X.idv, r0.idv);
+  } else if (od) {
+    // last, the underwriter's discount on own damage, within the 20% the rules allow
+    let p = Number(X.matchPct) || 0; while (p < 0.2 && !fit()) { p = Math.round((p + 0.01) * 100) / 100; X.matchPct = p; }
+  }
+  const r1 = motorCalc(X), ch = [];
+  if (r1.idv !== r0.idv) ch.push(`Insured value ${inr(r0.idv)} → ${inr(r1.idv)}`);
+  if ((Number(X.vd) || 0) !== (Number(M.vd) || 0)) ch.push(`Voluntary deductible of ${inr(X.vd)}`);
+  if (M.paPax && M.paPax.on && !X.paPax.on) ch.push('Passenger accident cover taken off');
+  const off = [...M.addons].filter(a => r0.avail[a] && !X.addons.has(a));
+  if (off.length) ch.push(`Taken off: ${listText(off.map(a => mvAdd(a).label.toLowerCase()))}`);
+  if (r0.llOcc && !r1.llOcc) ch.push(`${k === 'bike' ? 'Legal liability to the pillion rider' : 'Legal liability to occupants'} taken off`);
+  if ((Number(X.matchPct) || 0) > (Number(M.matchPct) || 0)) ch.push(`Underwriter discount of ${Math.round(X.matchPct * 100)}% on own damage`);
+  const total = r1.total, ok = total <= target, tips = [];
+  if (k === 'car' && !X.payd && od) { const t2 = motorCalc(mvClone(X, { payd: 5000 })).total; if (t2 < total) tips.push(`If the car is driven under 5,000 km a year, pay as you drive brings it to ${inr(t2)}.`); }
+  if (!ok && r0.plans.tp) tips.push(`Third-party only would be ${inr(mvTotal(M, { plan: 'tp' }))}.`);
+  return { ok, same: false, total, ch, X, tip: tips.join(' ') };
+}
+function mvApply(M, X) { M.idv = X.idv; M.idvTouched = true; M.vd = X.vd; M.addons = new Set(X.addons); M.paPax = Object.assign({}, X.paPax); M.matchPct = X.matchPct || 0; M.llOcc = X.llOcc; M.bundle = mvMatch(M); if (M.bundle === 'custom') M.customKeys = [...M.addons]; }
+function mvGoalHtml(M, tot) {
+  const G = S.pf.gs, R = G && G.res;
+  const res = !R ? '' : `<div class="mv-gsres ${R.ok ? 'ok' : 'no'}"><div class="mv-gsh"><b>${R.same ? `Already within ${inr(G.target)}` : R.ok ? `Fits at ${inr(R.total)}` : `The lowest it goes is ${inr(R.total)}`}</b>${R.same ? '' : `<span>${inr(tot)} → ${inr(R.total)}</span>`}</div>
+    ${R.ch.length ? `<ul class="mv-gsl">${R.ch.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}${R.tip ? `<p class="small p-muted">${esc(R.tip)}</p>` : ''}
+    ${R.same ? '' : `<div class="pf-acts">${pbtn(R.ok ? 'Apply' : 'Apply the lowest', 'data-mvg="apply"', 'pri sm', 'check')}${pbtn('Cancel', 'data-mvg="cancel"', 'ghost sm')}</div>`}</div>`;
+  return pfCard('', `<div class="mv-gs"><span class="pf-oi">${pi('target')}</span><div class="mv-gsb"><b>Goal seek</b><small>Premium too high? Enter what the customer wants to pay. The covers adjust to fit, within the underwriting rules.</small></div><div class="mv-gsi"><span>₹</span><input name="mvg-t" inputmode="numeric" placeholder="${(Math.round(tot * 0.85 / 100) * 100).toLocaleString('en-IN')}" value="${G ? G.target.toLocaleString('en-IN') : ''}" aria-label="Premium they want to pay"><button type="button" class="pb ghost sm" data-mvg="go">Fit</button></div></div>${res}`, '', 'mv-gsc');
+}
+function mvGoalWire(api) {
+  const M = S.motor, b = api.main;
+  const go = () => { const i = b.querySelector('[name=mvg-t]'), t = Number(String(i.value).replace(/\D/g, '')); if (!t || t < 500) { api.err('Enter the premium the customer wants to pay, like 12,000.'); return; } api.err(''); S.pf.gs = { target: t, res: mvSeek(M, t) }; pfMark(`Goal seek to ${inr(t)}`); api.repaint(); };
+  b.addEventListener('click', e => {
+    const a = e.target.closest('[data-mvg]'); if (!a) return;
+    if (a.dataset.mvg === 'go') go();
+    if (a.dataset.mvg === 'cancel') { S.pf.gs = null; api.repaint(); }
+    if (a.dataset.mvg === 'apply' && S.pf.gs) { const t = S.pf.gs.res.total; mvApply(M, S.pf.gs.res.X); S.pf.gs = null; pfMark(`Goal seek applied: ${inr(t)}`); api.repaint(); pfLive(); toast(`Covers adjusted: ${inr(t)} a year`); }
+  });
+  b.addEventListener('input', e => { if (e.target.name === 'mvg-t') { const d = e.target.value.replace(/\D/g, ''); e.target.value = d ? Number(d).toLocaleString('en-IN') : ''; } });
+  b.addEventListener('keydown', e => { if (e.target.name === 'mvg-t' && e.key === 'Enter') { e.preventDefault(); go(); } });
+}
+
+/* ---------------- step 1: the vehicle ---------------- */
+async function mvTryRead(which, file) {
+  if (file && /^image\//.test(file.type)) {
+    const lim = await canRead();
+    if (lim && lim.mediaTypes.includes(file.type) && file.size <= (lim.maxInputBytes || Infinity)) {
+      try { const d = await readImage(motorDocPrompt(which), file); if (d && d.readable !== false && parseReg(d.registration_number || '')) return { d, sample: false }; } catch (e) { /* not readable */ }
+      return { fail: true };
+    }
+  }
+  return { d: null, sample: true };
+}
+function mvFresh() { S.motor = newMotor(); S.motor.mv2 = true; S.pf.gs = null; S.pf.vedit = false; return S.motor; }
+function mvFoundHtml(note) {
+  const M = S.motor, r = motorCalc(M), v = M.v;
+  return `<div class="pd-ok">${pi('check')}<span><b>${esc(vName(v))} ${esc(v.variant || '')}</b><small>${esc(M.reg.display)} · current cover ${r.breakIn ? 'expired' : 'ends'} ${fd(fromIso(M.expiry))} · opening the quote</small></span></div>${note ? `<p class="small p-muted">${esc(note)}</p>` : ''}`;
+}
+async function mvReadPolicy(api, file) {
+  const box = api.main.querySelector('[data-x=vst]');
+  box.innerHTML = '<div class="pf-busy"><span class="spin"></span>Reading the policy…</div>';
+  const R = await mvTryRead('policy', file); if (S.pf.step !== 'vehicle') return;
+  if (R.fail) { box.innerHTML = ''; api.err('That couldn\'t be read as a motor policy. Try a clearer photo, or type the vehicle number.'); return; }
+  const d = R.d || samplePolicyDoc(), url = R.d && file ? URL.createObjectURL(file) : '';
+  const L = [['veh', 'Vehicle'], ['pol', 'Current policy'], ['ncb', 'No-claim bonus'], ['cover', 'Covers and nominee'], ['prem', 'New quote']];
+  box.innerHTML = `<div class="rd mv-rd" aria-live="polite"><div class="rd-doc"><div class="rd-page">${url ? `<img src="${url}" alt="The uploaded policy">` : policySvg(d)}<span class="rd-scan" aria-hidden="true"></span></div></div><div><ol class="rd-list">${L.map(([k, l]) => `<li data-k="${k}"><span class="rd-ic" aria-hidden="true"></span><span><b>${l}</b><small></small></span></li>`).join('')}</ol>${R.sample ? '<p class="small p-muted">Document reading isn\'t switched on here, so a sample policy is read instead.</p>' : ''}</div></div>`;
+  const reg = parseReg(d.registration_number);
+  d._from = 'policy';
+  const M = mvFresh();
+  setVehicle(reg, vehicleFromDoc(d, reg), d);
+  if (num(d.seating_capacity)) M.v.seats = Number(d.seating_capacity);
+  M.docSample = R.sample;
+  if (!M.prev) mvVahanIns(M);
+  mvInit(M, !!M.prev);
+  const r = motorCalc(M), exp = fromIso(M.expiry), save = M.prev && M.prev.premium > r.total ? M.prev.premium - r.total : 0;
+  const msg = { veh: `${reg.display} · ${M.v.make} ${M.v.model} ${M.v.variant || ''}`.trim(), pol: `${M.prev ? (M.prev.insurer || 'Previous insurer') + ', ' : ''}${r.breakIn ? 'expired' : 'ends'} ${fd(exp)}`, ncb: r.newNcb ? `${M.curNcb}% now, ${r.newNcb}% on renewal` : `${M.curNcb}% now`, cover: `${planName(r)}${r.addons.length ? `, ${r.addons.length} add-on${r.addons.length > 1 ? 's' : ''}` : ''}${M.nominee ? `, nominee ${M.nominee}` : ''}`, prem: `${inr(r.total)} a year${save ? `, ${inr(save)} less than last year` : ''}` };
+  const hl = k => box.querySelector(`.rd-hl rect[data-k=${k}]`), li = k => box.querySelector(`.rd-list li[data-k=${k}]`);
+  const mk = (k, cls, m) => { const x = li(k), h = hl(k); if (!x) return; x.className = cls; if (m != null) x.querySelector('small').textContent = m; if (cls === 'ok') x.querySelector('.rd-ic').innerHTML = ICO.check; if (h) h.setAttribute('class', cls); };
+  const pace = REDUCED ? 40 : 420;
+  for (const [k] of L) { if (S.pf.step !== 'vehicle') return; mk(k, 'on'); await sleep(pace); mk(k, 'ok', msg[k]); }
+  const rd = box.querySelector('.rd'); if (rd) rd.classList.add('done');
+  pfMark('Vehicle and covers read from last year\'s policy'); pfLive();
+  await sleep(REDUCED ? 40 : 700); if (url) URL.revokeObjectURL(url);
+  if (S.pf.step === 'vehicle') FL.next();
+}
+async function mvReadRc(api, file) {
+  const box = api.main.querySelector('[data-x=vst]');
+  box.innerHTML = '<div class="pf-busy"><span class="spin"></span>Reading the RC…</div>';
+  const R = await mvTryRead('rc', file); if (S.pf.step !== 'vehicle') return;
+  if (R.fail) { box.innerHTML = ''; api.err('That couldn\'t be read as an RC. Try a clearer photo, or type the vehicle number.'); return; }
+  await sleep(REDUCED ? 40 : 800);
+  const M = mvFresh();
+  if (R.d) { const reg = parseReg(R.d.registration_number); R.d._from = 'rc'; setVehicle(reg, vehicleFromDoc(R.d, reg), R.d); if (num(R.d.seating_capacity)) M.v.seats = Number(R.d.seating_capacity); }
+  else { const reg = parseReg('MH12QE7741'); setVehicle(reg, vahan(reg, { cls: 'car', idx: CATALOG.car.findIndex(x => x.model === 'Nexon EV') }), null); M.docSample = true; }
+  M.fromDoc = 'rc';
+  box.innerHTML = '<div class="pf-busy"><span class="spin"></span>Checking VAHAN for the current cover…</div>';
+  await sleep(REDUCED ? 40 : 700); if (S.pf.step !== 'vehicle') return;
+  mvVahanIns(M); mvInit(M, false);
+  pfMark(`Vehicle read from the RC: ${M.reg.display}`); pfLive();
+  box.innerHTML = mvFoundHtml(R.sample ? 'Document reading isn\'t switched on here, so a sample RC is read instead.' : '');
+  await sleep(REDUCED ? 40 : 900); if (S.pf.step === 'vehicle') FL.next();
+}
+PFV.vehicle = () => {
+  const M = S.motor, v = M.v;
+  return {
+    html: pfCard('', `<div class="mv-start"><div><h2 class="mv-h">Start with the vehicle</h2><p class="p-muted">The number is enough. The vehicle and its current cover come from VAHAN, and the quote is ready straight away.</p></div>
+      <div class="mv-find"><label class="mv-plate"><span class="mv-ind" aria-hidden="true">IND</span><input name="reg" value="${esc(M.reg ? M.reg.display : S.pf.reg || '')}" placeholder="KA 01 AB 1234" maxlength="14" autocomplete="off" spellcheck="false" aria-label="Vehicle number"></label>${pbtn('Get the quote', 'data-mv="find"', 'pri', 'search')}</div>
+      <div class="mv-or"><span>or upload</span></div>
+      <div class="mv-docs"><label class="mv-doc"><span class="pf-oi">${pi('doc')}</span><span><b>Last year's policy</b><small>Fastest: the same covers carry over</small></span><input type="file" accept="image/*,application/pdf" data-doc="policy" hidden></label><label class="mv-doc"><span class="pf-oi">${pi('car')}</span><span><b>Registration certificate</b><small>A photo of the RC</small></span><input type="file" accept="image/*,application/pdf" data-doc="rc" hidden></label></div>
+      <button type="button" class="pf-alt mv-samp" data-mv="sample">${pi('spark')}<span>No document to hand? Try a sample policy</span></button><div data-x="vst"></div></div>`, '', 'mv-startc'),
+    next: 'See the quote', hide: !v,
+    wire(api) {
+      const box = api.main, st = () => box.querySelector('[data-x=vst]');
+      const find = async () => {
+        const inp = box.querySelector('[name=reg]'), rr = parseReg(inp.value) || spokenReg(inp.value);
+        if (!rr) { api.err(inp.value.trim() ? 'That doesn\'t look like a vehicle number. Try the format KA 01 AB 1234.' : 'Enter the vehicle number.'); return; }
+        api.err('');
+        if (S.motor.v && S.motor.reg && S.motor.reg.raw === rr.raw) { FL.next(); return; }
+        st().innerHTML = '<div class="pf-busy"><span class="spin"></span>Checking VAHAN, the national vehicle register…</div>';
+        await sleep(REDUCED ? 60 : 900); if (S.pf.step !== 'vehicle') return;
+        const M2 = mvFresh(); setVehicle(rr, vahan(rr), null); mvVahanIns(M2); mvInit(M2, false);
+        pfMark(`Vehicle found on VAHAN: ${rr.display}`); pfLive();
+        st().innerHTML = mvFoundHtml();
+        await sleep(REDUCED ? 40 : 650); if (S.pf.step === 'vehicle') FL.next();
+      };
+      box.addEventListener('click', e => { const a = e.target.closest('[data-mv]'); if (!a) return; if (a.dataset.mv === 'find') find(); if (a.dataset.mv === 'sample') { api.err(''); mvReadPolicy(api, null); } });
+      box.addEventListener('keydown', e => { if (e.target.name === 'reg' && e.key === 'Enter') { e.preventDefault(); find(); } });
+      box.addEventListener('change', async e => {
+        const t = e.target; if (!t.dataset.doc || !t.files || !t.files[0]) return;
+        const f = t.files[0], which = t.dataset.doc; t.value = ''; api.err('');
+        if (which === 'policy') await mvReadPolicy(api, f); else await mvReadRc(api, f);
+      });
+      if (!v && window.matchMedia('(hover:hover)').matches) { const i = box.querySelector('[name=reg]'); if (i) i.focus({ preventScroll: true }); }
+    },
+    commit() { if (!S.motor.v) return 'Enter the vehicle number first.'; if (!S.motor.mv2) mvInit(S.motor, false); return ''; },
+  };
+};
+
+/* ---------------- step 2: the quote ---------------- */
+function mvStrip(M, r) {
+  const v = M.v, ed = S.pf.vedit, exp = fromIso(M.expiry);
+  const src = M.fromDoc === 'policy' ? (M.docSample ? 'Sample policy' : 'From last year\'s policy') : M.fromDoc === 'rc' ? (M.docSample ? 'Sample RC' : 'From the RC') : 'VAHAN';
+  return pfCard('', `<div class="mv-vs"><span class="pf-plate">${esc(M.reg.display)}</span><div class="mv-vsb"><b>${esc(vName(v))} ${esc(v.variant || '')}</b><small>${esc(vSpec(v))} · ${esc(vClass(v))} · ${r.seats} seat${r.seats > 1 ? 's' : ''}</small></div>${ppill(src, 'info')}</div>
+    <div class="mv-facts"><span>Current cover ${r.breakIn ? 'expired' : 'ends'} <b class="${r.breakIn ? 'txt-bad' : ''}">${fd(exp)}</b></span><span>No-claim bonus <b>${M.claimed || r.lapsed > 90 ? '0%' : `${M.curNcb}% → ${r.newNcb}%`}</b></span><span>Claim this year <b>${M.claimed ? 'Yes' : 'None'}</b></span><button type="button" class="pf-alt" data-mvs="edit">${pi('edit')}<span>${ed ? 'Done' : 'Change'}</span></button></div>
+    ${M.prev ? `<div class="mv-carry">${pi('check')}<span>Carried over from the ${esc(M.prev.insurer || 'previous')} policy: the same covers${M.nominee ? ` and the nominee, ${esc(M.nominee)}` : ''}${M.lost && M.lost.length ? `. ${esc(listText(M.lost))} can't be renewed at this age` : ''}.</span></div>` : ''}
+    ${ed ? `<div class="pf-row mv-ved">${fld('Current cover ends', `<input type="date" name="mvs-exp" value="${M.expiry}">`)}<div class="p-f"><span>A claim on it?</span>${pfSeg('mvs-claim', [['no', 'No'], ['yes', 'Yes']], M.claimed ? 'yes' : 'no')}</div><div class="p-f"><span>No-claim bonus on it</span>${pfSeg('mvs-ncb', CFG.motor.ncb.map(x => [x, x + '%']), M.curNcb)}</div>${fld('Model', `<select name="mvs-model">${modelOptions(M)}</select>`)}</div>` : ''}`, '', 'mv-strip');
+}
+function mvStripWire(api) {
+  const M = S.motor, b = api.main;
+  b.addEventListener('click', e => { if (e.target.closest('[data-mvs=edit]')) { S.pf.vedit = !S.pf.vedit; api.repaint(); } });
+  b.addEventListener('change', e => {
+    const t = e.target, n = t.name; if (!n || !n.startsWith('mvs-')) return;
+    if (n === 'mvs-exp') { if (!t.value) return; M.expiry = t.value; }
+    if (n === 'mvs-claim') M.claimed = t.value === 'yes';
+    if (n === 'mvs-ncb') M.curNcb = Number(t.value);
+    if (n === 'mvs-model') { const keep = M.bundle; changeModel(t.value); mvInit(M, true); if (keep === 'pop' || keep === 'rec') { M.addons = new Set(mvBundles(M)[keep].keys); M.bundle = keep; } }
+    S.pf.gs = null; api.repaint(); pfLive();
+  });
+}
+PFV.cover = () => {
+  const M = S.motor; if (!M.mv2) mvInit(M, true);
+  const r = motorCalc(M), x = dataSave(S), tot = mvTot(), lbl = t => `Continue · ${inr(t)}`;
+  return {
+    html: mvStrip(M, r) + mvGoalHtml(M, tot) + mvCoverHtml(M, {}) + (x > 0 && mvLeft() ? `<p class="mv-tease">${pi('spark')}<span>Save <b>${mvLeftText(x)}</b> on the next screen, with ${mvLeftWhat()}.</span></p>` : ''),
+    next: lbl(tot),
+    wire(api) {
+      pfLive();
+      mvCoverWire(api.main, M, () => { api.repaint(); pfLive(); }, () => { pfLive(); api.setNext(lbl(mvTot())); });
+      mvStripWire(api); mvGoalWire(api);
+    },
+    commit() {
+      const e = fromIso(M.expiry); if (!e) return 'Enter the date the current cover ends.';
+      if (e > addDays(TODAY, 90)) return 'A policy can be renewed up to 90 days before it ends. Check the end date.';
+      M.planChosen = true; M.addonsDone = true; M.confirmed = true; M.policyDone = true; S.pf.gs = null;
+      pfMark(`Quote: ${planName(motorCalc(M))}, ${inr(mvTot())}`); return '';
+    },
+  };
+};
+
+/* ---------------- step 3: more discount, from a bank statement and a credit report ---------------- */
+PFV.mdisc = () => {
+  const D = S.dataPick = S.dataPick || { aa: false, cb: false, none: false, set: false };
+  const A = S.aa = S.aa || { phase: 'bank' }, B = S.bureau = S.bureau || { phase: 'ask' };
+  const x = dataSave(S), aaOk = aaDone(S), cbOk = bureauDone(S), mob = () => (S.kyc && S.kyc.mobile) || S.mvMob || (S.docOwner && S.docOwner.mobile) || '';
+  const bk = () => AA_BANKS.find(y => y[0] === A.bank) || AA_BANKS[1];
+  const tile = (k, ic, t, s2, ok) => `<button type="button" class="mv-dt ${D[k] ? 'on' : ''} ${ok ? 'done' : ''}" data-mvd="${k}" aria-pressed="${!!D[k]}"><span class="pf-oi">${ic}</span><span class="mv-dtb"><b>${t}</b><small>${s2}</small></span><span class="mv-dto">${ok ? `${pi('check')}${inr(x)} off` : `−${inr(x)}`}</span></button>`;
+  const needMob = !S.kyc && ((D.aa && !aaOk) || (D.cb && !cbOk));
+  let aa = '', cb = '';
+  if (D.aa) {
+    if (aaOk) aa = `<div class="pd-ok">${pi('check')}<span><b>Shared from ${esc(bk()[1])} ••••${esc(A.acct)}</b><small>12 months, through an account aggregator.</small></span></div>`;
+    else if (A.phase === 'fetch') aa = '<div class="pf-busy"><span class="spin"></span>Fetching 12 months of transactions…</div>';
+    else if (A.phase === 'code') aa = pfCodeHtml('aa', `Ask ${esc(pfFirst())} for the code sent to ${esc(maskMobile(mob()))}`, 'share their bank statement', mob());
+    else aa = `<div class="pf-row">${fld('Their main bank', `<select name="mvd-bank">${AA_BANKS.map(([y, nm]) => `<option value="${y}" ${A.bank === y ? 'selected' : ''}>${esc(nm)}</option>`).join('')}</select>`)}</div><p class="small p-muted">Spending categories only: fuel and FASTag, EMIs, travel, salary. Consent can be withdrawn any time.</p><div class="pf-acts">${pbtn('Send the consent request', 'data-mvp="aago"', 'pri sm', 'send')}</div>`;
+  }
+  if (D.cb) {
+    if (cbOk) cb = `<div class="pd-ok">${pi('check')}<span><b>Fetched with consent</b><small>${esc(B.report.ref)}. A soft check, so the score isn't affected.</small></span></div>`;
+    else if (B.phase === 'fetch') cb = '<div class="pf-busy"><span class="spin"></span>Fetching the credit report…</div>';
+    else if (B.phase === 'code') cb = pfCodeHtml('cb', `Ask ${esc(pfFirst())} for the code sent to ${esc(maskMobile(mob()))}`, 'share their credit report', mob());
+    else cb = `<label class="pf-agree"><input type="checkbox" name="mvd-cbok" ${B.agreed ? 'checked' : ''}><span>${esc(pfFirst() === 'the customer' ? 'The customer' : pfFirst())} agrees to ${esc(CFG.insurer)} fetching their credit report from CRIF High Mark, to underwrite this proposal. Valid for 6 months.</span></label><div class="pf-acts">${pbtn('Send the consent code', 'data-mvp="cbgo"', 'pri sm', 'send')}</div>`;
+  }
+  const any = aaOk || cbOk;
+  return {
+    html: pfCard(x ? `Save up to ${inr(x * 2)} more` : 'More discount', `<p class="p-muted">Two optional data points, each 5% off the own-damage premium. The customer approves each with a code on their phone.</p>
+      <div class="mv-dts">${tile('aa', ICO_BANK, 'Bank statement', 'Through an account aggregator. 12 months from one account.', aaOk)}${tile('cb', ICO_SCORE, 'Credit report', 'From CRIF. A soft check: the credit score isn\'t affected.', cbOk)}</div>
+      ${needMob ? fld('Customer\'s mobile, for the consent code', `<input name="mvd-mob" value="${esc(mob())}" inputmode="numeric" maxlength="10" placeholder="98xxxxxx10" autocomplete="off">`) : ''}
+      ${D.aa && !aaOk ? `<div class="mv-dp"><b>Bank statement</b>${aa}</div>` : ''}${D.cb && !cbOk ? `<div class="mv-dp"><b>Credit report</b>${cb}</div>` : ''}`, (D.aa && !aaOk) || (D.cb && !cbOk) ? pbtn('Skip', 'data-mvp="skip"', 'ghost sm', 'chevR') : ''),
+    next: any || D.aa || D.cb ? 'Continue' : 'Skip for now',
+    wire(api) {
+      const b = api.main;
+      const mobOk = () => { const m = mob(); if (/^[6-9]\d{9}$/.test(m)) return m; api.err('Enter the customer\'s 10-digit mobile number for the consent code.'); return ''; };
+      const aaFetch = () => { A.phase = 'fetch'; api.repaint(); setTimeout(() => { if (A.phase !== 'fetch') return; A.insights = aaRead(); A.fetchedAt = new Date(); A.decision = 'yes'; A.phase = 'done'; A.answers = A.answers || {}; dataFlags(S); if (S.work && !S.work.employer) S.work.employer = A.insights.salary.employer; pfMark('Bank statement shared: 5% off own damage'); if (S.pf.step === 'mdisc') { api.repaint(); pfLive(); } }, REDUCED ? 60 : 1400); };
+      const cbFetch = () => { B.consentAt = new Date(); B.phase = 'fetch'; api.repaint(); setTimeout(() => { if (B.phase !== 'fetch') return; B.report = bureauRead(S); B.phase = 'done'; dataFlags(S); pfMark('Credit report fetched with consent: 5% off own damage'); if (S.pf.step === 'mdisc') { api.repaint(); pfLive(); } }, REDUCED ? 60 : 1200); };
+      const custView = k => k === 'aa' ? { title: 'Share your bank statement', intro: `NxSure takes 5% off your own-damage premium for 12 months of statements from ${esc(bk()[1])}, through an RBI-regulated account aggregator. Your bank login is never shared.`, list: [['Purpose', 'Underwriting your insurance'], ['Period', `${fd(addDays(addYears(TODAY, -1), 1))} to ${fd(TODAY)}`]], cta: 'Approve with a code', from: 'Account Aggregator', msg: `is your code to approve sharing your ${bk()[1]} statement with ${CFG.insurer}.`, mobile: mob(), onDone: () => { pfMark('Customer approved the bank statement on their phone'); A.acct = A.acct || String(1000 + (hash(mob() + A.bank) % 9000)); aaFetch(); } }
+        : { title: 'Share your credit report', intro: 'Another 5% off. A soft check: your credit score isn\'t affected.', list: [['What we see', 'Loans, cards and repayment record'], ['Valid for', '6 months']], consent: `I agree to ${CFG.insurer} fetching my credit report from CRIF High Mark, to underwrite this proposal.`, cta: 'Approve with a code', msg: `is your code to let ${CFG.insurer} fetch your credit report. It doesn't affect your credit score.`, mobile: mob(), onDone: () => { pfMark('Customer approved the credit report on their phone'); cbFetch(); } };
+      b.addEventListener('click', e => {
+        const t = e.target.closest('[data-mvd]');
+        if (t) { const k = t.dataset.mvd; D[k] = !D[k]; if (!D[k] && k === 'aa' && aaOk) S.aa = { phase: 'bank', decision: 'no' }; if (!D[k] && k === 'cb' && cbOk) S.bureau = { phase: 'skip' }; dataFlags(S); api.err(''); api.repaint(); pfLive(); return; }
+        const pl = e.target.closest('[data-pl]'); if (pl) { const k = pl.dataset.pl, m = mobOk(); if (!m) return; if (k === 'aa') { A.bank = A.bank || 'HDFC'; A.phase = 'code'; } else B.phase = 'code'; pfLinkSend(k, m, k === 'aa' ? 'share your bank statement' : 'share your credit report'); api.repaint(); return; }
+        const pv = e.target.closest('[data-plv]'); if (pv) { pfCustSheet(custView(pv.dataset.plv)); return; }
+        const a = e.target.closest('[data-mvp]'); if (!a) return;
+        if (a.dataset.mvp === 'skip') { D.aa = D.cb = false; D.none = true; D.set = true; if (!aaDone(S)) S.aa = { phase: 'bank', decision: 'no' }; if (!bureauDone(S)) S.bureau = { phase: 'skip' }; dataFlags(S); pfMark('More discount skipped'); FL.next(); return; }
+        if (a.dataset.mvp === 'aago') { const m = mobOk(); if (!m) return; api.err(''); A.bank = (b.querySelector('[name=mvd-bank]') || { value: 'HDFC' }).value; A.acct = String(1000 + (hash(m + A.bank) % 9000)); A.consentId = 'NX-AA-' + code(8); A.phase = 'code'; if (S.pfCodes) delete S.pfCodes.aa; api.repaint(); }
+        if (a.dataset.mvp === 'cbgo') { const m = mobOk(); if (!m) return; if (!B.agreed) { api.err('Tick the box once the customer agrees.'); return; } api.err(''); B.phase = 'code'; if (S.pfCodes) delete S.pfCodes.cb; api.repaint(); }
+      });
+      b.addEventListener('input', e => { if (e.target.name === 'mvd-mob') { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 10); S.mvMob = e.target.value; S.docOwner = Object.assign({}, S.docOwner || {}, { mobile: S.mvMob }); } });
+      b.addEventListener('change', e => { if (e.target.name === 'mvd-cbok') B.agreed = e.target.checked; if (e.target.name === 'mvd-bank') A.bank = e.target.value; });
+      if (D.aa && A.phase === 'code' && !pfLinkOf('aa')) pfCode(api, 'aa', 'Account Aggregator', `is your code to share 12 months of your ${bk()[1]} statement with ${CFG.insurer}.`, aaFetch);
+      if (D.cb && B.phase === 'code' && !pfLinkOf('cb')) pfCode(api, 'cb', 'CRIF High Mark', `is your code to let ${CFG.insurer} fetch your credit report. It doesn't affect your credit score.`, cbFetch);
+    },
+    commit() {
+      if (D.aa && !aaDone(S)) return A.phase === 'fetch' ? 'Still fetching the bank statement. Give it a moment.' : 'Finish the bank statement consent, or tap it again to leave it out.';
+      if (D.cb && !bureauDone(S)) return B.phase === 'fetch' ? 'Still fetching the credit report. Give it a moment.' : 'Finish the credit report consent, or tap it again to leave it out.';
+      D.set = true; D.none = !D.aa && !D.cb;
+      if (!D.aa) S.aa = { phase: 'bank', decision: 'no' };
+      if (!D.cb) S.bureau = { phase: 'skip' };
+      dataFlags(S); return '';
+    },
+  };
+};
+
+/* ---------------- step 4: KYC and nominee, or a link for the customer to finish ---------------- */
+const pfCustomerBase = PFV.customer;
+PFV.customer = () => {
+  if (!mvOn()) return pfCustomerBase();
+  if (S.pf.via === 'link' && !S.kyc) return mvLinkView();
+  const v = pfCustomerBase();
+  if (S.kyc) return v;
+  const bar = `<div class="mv-linkbar"><span class="pf-oi">${pi('send')}</span><span><b>Customer not with you?</b><small>Send a link. They do KYC, add a nominee, accept with a code and pay on their phone.</small></span>${pbtn('Send a link', 'data-mvk="link"', 'ghost sm', 'link')}</div>`;
+  const w = v.wire;
+  return Object.assign({}, v, { html: bar + v.html, wire(api) { api.main.addEventListener('click', e => { if (e.target.closest('[data-mvk=link]')) { S.pf.via = 'link'; pfMark('Agent chose to send the customer a link'); api.repaint(); } }); if (w) w.call(v, api); } });
+};
+function mvLinkView() {
+  const M = S.motor, x = dataSave(S), more = x > 0 && mvLeft() > 0;
+  return {
+    html: pfCard('Send it to the customer', `<p class="p-muted">They open the link on their phone, then:</p><ol class="mv-ol"><li><b>Check the quote</b><small>They can change the covers, and the price updates as they go.</small></li><li><b>Verify KYC</b><small>PAN, Aadhaar or DigiLocker, with a code to their mobile.</small></li>${more ? `<li><b>Save ${mvLeftText(x)}</b><small>By sharing ${mvLeftWhat()}, if they want to.</small></li>` : ''}<li><b>Add a nominee, accept with a code and pay</b><small>${mvInspNeeded(M) ? 'Then a short video of the vehicle, and the policy is issued.' : 'The policy is issued as soon as they pay.'}</small></li></ol>
+      <button type="button" class="pf-alt" data-mvk="here">${pi('users')}<span>The customer is with you after all? Do KYC here</span></button>`, ppill(inr(mvTot()), 'brand')),
+    next: 'Send the link',
+    wire(api) { api.main.addEventListener('click', e => { if (e.target.closest('[data-mvk=here]')) { S.pf.via = ''; api.repaint(); } }); },
+    async commit() {
+      const r = await pfSendModal('proposal'); if (!r) return 'STAY';
+      S.mode = 'remote'; S.pf.done.add('customer'); S.motor.agreedTotal = motorCalc(S.motor).total; S.mcl = null; S.custSeen = false; S.custOk = null;
+      FL.go('sent'); return 'STAY';
+    },
+  };
+}
+
+/* ---------------- review and payment: the inspection, said plainly ---------------- */
+const pfReviewBase = PFV.review;
+PFV.review = () => { const v = pfReviewBase(); if (mvOn() && mvInspNeeded()) v.html = pfCard('', mvInspNote(S.motor)) + v.html; return v; };
+const pfPayBase = PFV.pay;
+PFV.pay = () => { const v = pfPayBase(); if (mvOn() && mvInspNeeded()) v.html += pfCard('', mvInspNote(S.motor)); return v; };
+
+/* ---------------- after payment: the vehicle video, then the policy ---------------- */
+const mvCues = M => ['Front, with the number plate', 'Right side', 'Back', 'Left side', M.payd ? 'Odometer, from inside' : 'Dashboard, engine on'];
+function mvVideoHtml(cu) {
+  const cues = mvCues(S.motor);
+  return `<div class="mv-vid" data-mvv><div class="mv-vidf"><video muted playsinline autoplay></video><span class="mv-vidc" data-cue>${esc(cues[0])}</span><span class="mv-vidp"><i data-prog></i></span></div>
+    <ol class="mv-cues">${cues.map((c, i) => `<li data-ci="${i}">${esc(c)}</li>`).join('')}</ol>
+    <div class="mv-vida"><button type="button" class="pb pri" data-mvv="rec">${pi('camera')}Start the video</button><label class="pb ghost">${pi('upload')}Upload a video<input type="file" accept="video/*" data-mvv="file" hidden></label></div>
+    <p class="mv-vide" data-mvve hidden></p><p class="small p-muted">${cu ? 'Walk slowly around the vehicle in daylight. About 15 seconds.' : 'They walk slowly around the vehicle in daylight. About 15 seconds.'}</p></div>`;
+}
+function mvVideoWire(box, onDone) {
+  let stream = null, timer = 0;
+  const v = box.querySelector('video'), cue = box.querySelector('[data-cue]'), prog = box.querySelector('[data-prog]'), err = box.querySelector('[data-mvve]'), acts = box.querySelector('.mv-vida');
+  const stop = () => { clearInterval(timer); if (stream) stream.getTracks().forEach(t => t.stop()); stream = null; };
+  const check = async () => { stop(); acts.innerHTML = '<div class="pf-busy"><span class="spin"></span>Checking the video…</div>'; await sleep(REDUCED ? 60 : 1400); if (!box.isConnected) return; onDone(); };
+  box.addEventListener('click', async e => {
+    if (!e.target.closest('[data-mvv=rec]')) return;
+    err.hidden = true;
+    try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false }); }
+    catch (er) { err.hidden = false; err.textContent = 'The camera isn\'t available here. Upload a video instead.'; return; }
+    if (!box.isConnected) { stop(); return; }
+    v.srcObject = stream; v.play().catch(() => { /* waits for a tap */ }); box.classList.add('on'); acts.hidden = true;
+    const cues = $$('[data-ci]', box), per = REDUCED ? 120 : 2800, t0 = performance.now(), all = per * cues.length;
+    timer = setInterval(() => {
+      if (!box.isConnected) { stop(); return; }
+      const g = performance.now() - t0, i = Math.min(cues.length - 1, Math.floor(g / per));
+      cues.forEach((c, j) => { c.className = j < i ? 'ok' : j === i ? 'on' : ''; });
+      cue.textContent = cues[i].textContent; prog.style.width = Math.min(100, g / all * 100) + '%';
+      if (g >= all) { cues.forEach(c => { c.className = 'ok'; }); acts.hidden = false; check(); }
+    }, 100);
+  });
+  box.addEventListener('change', e => { const t = e.target; if (t.dataset.mvv !== 'file' || !t.files || !t.files[0]) return; if (!/^video\//.test(t.files[0].type)) { err.hidden = false; err.textContent = 'That isn\'t a video. Try again.'; return; } check(); });
+  return stop;
+}
+function mvInspDone(by) {
+  const M = S.motor; M.inspectedAt = new Date(); M.inspBy = by;
+  if (M.payd) M.odo = 12000 + hash(M.reg.raw + 'odo') % 60000;
+  pfMark(`Vehicle video checked${M.odo ? `, odometer ${M.odo.toLocaleString('en-IN')} km` : ''}: policy issued`);
+  upsertJ(S, 'Issued');
+}
+function mvVideoLink() { simSms(`To ${(S.kyc && S.kyc.name) || 'the customer'}`, `Last step for your NxSure policy: a 15-second video of your vehicle. nxsure.in/v/${code(6)}`); }
+function mvAwaitView() {
+  const M = S.motor, nm = pfFirst(), w = mvInspWhy(M).join(', and ');
+  return {
+    html: pfCard('Payment received', `<div class="pd-note">${pi('clock')}<span><b>${inr(S.paid.amount)} paid · ${esc(S.paid.method)}</b><br>The policy is issued once the vehicle video is checked.</span></div>`, ppill('Video due', 'warn'))
+      + pfCard('Vehicle video', `<p class="p-muted">${esc(w.charAt(0).toUpperCase() + w.slice(1))}, so ${esc(nm)} records a short video on their phone: all four sides${M.payd ? ', then the odometer' : ''}. The link went by SMS and WhatsApp.</p><div class="pf-acts">${pbtn('Record it here with them', 'data-mvi="here"', 'pri', 'camera')}${pbtn('See what they see', 'data-mvi="cust"', 'ghost', 'mobile')}${pbtn('Send the link again', 'data-mvi="send"', 'ghost', 'send')}</div>`),
+    next: null, foot: false,
+    wire(api) {
+      if (!S.pf.vidSent) { S.pf.vidSent = true; mvVideoLink(); upsertJ(S, 'Vehicle video due'); }
+      api.main.addEventListener('click', e => {
+        const a = e.target.closest('[data-mvi]'); if (!a) return;
+        if (a.dataset.mvi === 'send') { mvVideoLink(); toast('Link sent again'); }
+        if (a.dataset.mvi === 'cust') mclOpen('video');
+        if (a.dataset.mvi === 'here') {
+          const d = pmodal('Vehicle video', mvVideoHtml(false));
+          const stop = mvVideoWire(d.querySelector('[data-mvv]'), () => { closeLayers(); mvInspDone('agent'); FL.go('done'); });
+          const watch = setInterval(() => { if (!d.isConnected) { clearInterval(watch); stop(); } }, 400);
+        }
+      });
+    },
+  };
+}
+const pfDoneBase = PFV.done;
+PFV.done = () => {
+  if (mvOn() && S.paid && mvInspNeeded() && !S.motor.inspectedAt) return mvAwaitView();
+  const v = pfDoneBase(), M = S.motor;
+  if (mvOn() && M && M.odo) v.html = v.html.replace('<div class="pf-two">', pfCard('Pay as you drive', `<div class="pd-ok">${pi('route')}<span><b>Odometer at the start: ${M.odo.toLocaleString('en-IN')} km</b><small>Covered up to ${(M.odo + M.payd).toLocaleString('en-IN')} km. Kilometres can be topped up any time in the app.</small></span></div>`) + '<div class="pf-two">');
+  return v;
+};
+
+/* ---------------- the customer's link, on their own phone ---------------- */
+const MCL_STEPS = [['quote', 'Quote'], ['kyc', 'KYC'], ['save', 'Save'], ['nominee', 'Nominee'], ['accept', 'Accept'], ['pay', 'Pay'], ['video', 'Video'], ['done', 'Done']];
+function mclSteps() {
+  const C = S.mcl, r = motorCalc(S.motor);
+  return MCL_STEPS.filter(([id]) => id === 'kyc' ? !C.kycBefore : id === 'save' ? (!C.saveBefore && dataSave(S) > 0) : id === 'nominee' ? r.cpa : id === 'video' ? mvInspNeeded() || !!S.motor.inspectedAt : true);
+}
+const mclBtn = (t, a, k = '') => `<button type="button" class="mcl-btn ${k}" data-mcl="${a}">${t}</button>`;
+const mclFt = (t, a) => `<span class="mcl-ft"><small>Premium</small><b data-mcltot>${inr(mvTot())}</b></span>${mclBtn(t, a)}`;
+function mclErr(m) { const e = $('#mcl [data-mcle]'); if (!e) { if (m) toast(m); return; } e.hidden = !m; e.textContent = m || ''; }
+function mclOpen(at) {
+  if (!S.mcl) S.mcl = { step: 'quote', edit: false, kycBefore: !!S.kyc, saveBefore: aaDone(S) && bureauDone(S), k: { type: 'pan', id: '', phase: 'id' }, pay: 'upi' };
+  const C = S.mcl;
+  if (at) C.step = at; else if (S.paid) C.step = mvInspNeeded() && !S.motor.inspectedAt ? 'video' : 'done';
+  if (!S.custSeen) { S.custSeen = true; pfMark('Customer opened the link'); }
+  const old = $('#mcl'); if (old) old.remove();
+  const nm = first((S.sent && S.sent.name) || (S.kyc && S.kyc.name) || 'The customer');
+  const d = el(`<div id="mcl" class="mcl" role="dialog" aria-modal="true" aria-label="What ${esc(nm)} sees"><div class="mcl-bar"><span>${pi('mobile')}<span>What ${esc(nm)} sees on their phone</span></span><button type="button" class="pb ghost sm" data-mcl="close">${pi('x')}Close</button></div><div class="mcl-ph"><div class="mcl-top">${mark()}<b>NxSure</b><span class="mcl-ref">${esc(S.motor.quoteNo || '')}</span></div><div class="mcl-prog" data-mclp></div><div class="mcl-body" data-mclb></div><div class="mcl-foot" data-mclf></div></div></div>`);
+  document.body.appendChild(d); document.body.classList.add('mcl-open');
+  mvCoverWire(d.querySelector('[data-mclb]'), S.motor, () => mclRender(), () => mclLive());
+  d.addEventListener('click', mclClick); d.addEventListener('change', mclChange); d.addEventListener('input', mclInput);
+  d.addEventListener('keydown', e => { if (e.key === 'Escape') mclClose(); });
+  mclRender();
+  setTimeout(() => { const b = d.querySelector('.mcl-btn'); if (b) b.focus({ preventScroll: true }); }, 60);
+}
+function mclClose() {
+  const d = $('#mcl'); if (d) d.remove();
+  document.body.classList.remove('mcl-open'); $$('.sim-sms').forEach(x => x.remove());
+  if (S.mclStop) { S.mclStop(); S.mclStop = null; }
+  if (S.pf) { S.pf.step = S.paid ? 'done' : 'sent'; S.cur = S.pf.step; }
+  if (S.sent) upsertJ(S);
+  if (P.view === 'flow') pfPaint(); else render();
+}
+function mclLive() { $$('#mcl [data-mcltot]').forEach(x => { x.textContent = inr(mvTot()); }); }
+function mclGo(id) { if (S.mclStop) { S.mclStop(); S.mclStop = null; } S.mcl.step = id; mclRender(true); }
+function mclNext() { const s = mclSteps(), i = s.findIndex(x => x[0] === S.mcl.step); mclGo((s[i + 1] || s[s.length - 1])[0]); }
+function mclRender(top) {
+  const d = $('#mcl'); if (!d) return;
+  const C = S.mcl, steps = mclSteps();
+  if (!steps.some(x => x[0] === C.step)) { const all = MCL_STEPS.map(x => x[0]), at = all.indexOf(C.step); C.step = (steps.find(x => all.indexOf(x[0]) > at) || steps[0])[0]; }
+  const i = steps.findIndex(x => x[0] === C.step), V = MCLV[C.step]();
+  d.querySelector('[data-mclp]').innerHTML = C.step === 'done' ? '' : `<ol>${steps.filter(x => x[0] !== 'done').map((x, j) => `<li class="${j < i ? 'ok' : j === i ? 'on' : ''}"><i></i><span>${esc(x[1])}</span></li>`).join('')}</ol>`;
+  const body = d.querySelector('[data-mclb]'), y = body.scrollTop;
+  body.innerHTML = V.html; d.querySelector('[data-mclf]').innerHTML = V.foot || '';
+  body.scrollTop = top ? 0 : y;
+  if (V.wire) V.wire(body);
+}
+const MCLV = {};
+MCLV.quote = () => {
+  const M = S.motor, C = S.mcl, r = motorCalc(M), v = M.v, nm = first((S.sent && S.sent.name) || '');
+  const head = `<p class="mcl-hi">Hi ${esc(nm || 'there')},</p><h2>Your ${esc(mvNoun(v))} insurance is ready</h2><p class="mcl-sub">${C.edit ? 'Change anything you like. The price updates as you go.' : `${esc(P.user.who)} from NxSure prepared it. Check it, change it if you like, and you're covered in a few minutes.`}</p>`;
+  const veh = `<div class="mcl-veh"><span class="pf-plate">${esc(M.reg.display)}</span><span><b>${esc(vName(v))}</b><small>${esc([v.variant, v.fuel].filter(Boolean).join(' · '))}</small></span></div>`;
+  const prem = C.edit ? '' : `<div class="mcl-prem"><small>For a year, with GST</small><b data-mcltot>${inr(mvTot())}</b><span>${fd(r.start)} to ${fd(r.end)}</span></div>`;
+  const body = C.edit ? mvCoverHtml(M, { cust: true }) : `<ul class="mcl-cov">${mvSumm(M, r, true).map(([t, s2]) => `<li><b>${esc(t)}</b>${s2 ? `<small>${esc(s2)}</small>` : ''}</li>`).join('')}</ul>${mvInspNeeded(M) ? mvInspNote(M, true) : ''}<button type="button" class="mcl-link" data-mcl="edit">${pi('edit')}Change covers</button>`;
+  return { html: head + veh + prem + body, foot: mclFt(C.edit ? 'Done' : 'Continue', C.edit ? 'editdone' : 'next') };
+};
+MCLV.kyc = () => {
+  const K = S.mcl.k, k = S.kyc;
+  if (k) return { html: `<h2>Identity verified</h2><div class="mcl-ok">${pi('shield')}<span><b>${esc(k.name)}</b><small>${esc(kycLabel(k))} ${esc(k.idMasked)}</small></span></div>`, foot: mclFt('Continue', 'next') };
+  const D = ID[K.type];
+  return {
+    html: `<h2>Verify your identity</h2><p class="mcl-sub">It takes a minute. Your name, date of birth and address come straight from the source.</p>
+      <div class="mcl-seg">${[['pan', 'PAN'], ['aadhaar', 'Aadhaar'], ['digilocker', 'DigiLocker']].map(([t, l]) => `<label><input type="radio" name="mclk" value="${t}" ${K.type === t ? 'checked' : ''} ${K.phase !== 'id' ? 'disabled' : ''}><span>${l}</span></label>`).join('')}</div>
+      <label class="mcl-f"><span>${K.type === 'digilocker' ? 'Mobile or Aadhaar linked to DigiLocker' : D.label + ' number'}</span><input name="mclkid" value="${esc(K.id)}" placeholder="${D.ph}" autocomplete="off" ${K.type === 'pan' ? 'class="up"' : 'inputmode="numeric"'} ${K.phase !== 'id' ? 'disabled' : ''}></label>
+      ${K.phase === 'code' ? `<div class="mcl-f"><span>Enter the code sent to ${esc(maskMobile(S.sent.to))}</span><div data-mclotp>${otpRow()}</div></div>` : ''}
+      ${K.phase === 'busy' ? '<div class="pf-busy"><span class="spin"></span>Fetching your KYC record…</div>' : ''}<p class="mcl-err" data-mcle hidden></p>`,
+    foot: K.phase === 'id' ? mclFt('Get the code', 'kycgo') : '',
+    wire(body) {
+      if (K.phase !== 'code') return;
+      const fresh = !K.code; if (fresh) K.code = String(100000 + Math.floor(Math.random() * 900000));
+      const ctl = otpInputs(body.querySelector('[data-mclotp] .otp'), async val => {
+        if (val !== K.code) { mclErr('That code isn\'t right.'); ctl.clear(); return; }
+        $$('.sim-sms').forEach(x => x.remove()); K.phase = 'busy'; mclRender(); await sleep(REDUCED ? 60 : 900);
+        const own = S.docOwner && S.docOwner.name;
+        S.kyc = { ...kycRecord(K.type, K.idn, null), idType: K.type, idMasked: D.mask(K.idn), verified: true };
+        S.kyc.mobile = S.sent.to; if (!own) S.kyc.name = titleCase(S.sent.name);
+        if (K.type === 'digilocker') { S.kyc.dg = dgDocs(S, S.kyc); S.kyc.idMasked = S.kyc.dg.docs[0].detail; }
+        K.phase = 'done'; pfMark(`Customer verified KYC on the link with ${kycLabel(S.kyc)}`); upsertJ(S); mclNext();
+      });
+      if (fresh) simSms(K.type === 'aadhaar' ? 'UIDAI' : K.type === 'digilocker' ? 'DigiLocker' : 'NxSure', `${K.code} is your code to share your KYC with ${CFG.insurer}.`, () => ctl.fill(K.code));
+      const f = body.querySelector('[data-mclotp] input'); if (f) f.focus({ preventScroll: true });
+    },
+  };
+};
+MCLV.save = () => {
+  const C = S.mcl, x = dataSave(S), A = S.aa = S.aa || { phase: 'bank' }, B = S.bureau = S.bureau || { phase: 'ask' }, aaOk = aaDone(S), cbOk = bureauDone(S), w = C.sv;
+  const bk = AA_BANKS.find(y => y[0] === A.bank) || AA_BANKS[1];
+  const pane = k => {
+    const ok = k === 'aa' ? aaOk : cbOk, busy = (k === 'aa' ? A : B).phase === 'fetch';
+    if (ok || w !== k) return '';
+    if (busy) return `<div class="pf-busy"><span class="spin"></span>${k === 'aa' ? 'Fetching your statement…' : 'Fetching your credit report…'}</div>`;
+    const body = k === 'aa' ? `<label class="mcl-f"><span>Your main bank</span><select name="mclbank">${AA_BANKS.map(([y, nm]) => `<option value="${y}" ${A.bank === y ? 'selected' : ''}>${esc(nm)}</option>`).join('')}</select></label><p class="mcl-fine">12 months of statements, through an RBI-regulated account aggregator. Spending categories only. Your bank login is never shared, and you can withdraw consent any time.</p>`
+      : `<label class="mcl-agree"><input type="checkbox" name="mclcb" ${B.agreed ? 'checked' : ''}><span>I agree to ${esc(CFG.insurer)} fetching my credit report from CRIF High Mark, to underwrite this proposal. It doesn't affect my credit score.</span></label>`;
+    return `<div class="mcl-pane">${body}${C.svCode ? `<div class="mcl-f"><span>Enter the code sent to ${esc(maskMobile(S.sent.to))}</span><div data-mclotp>${otpRow()}</div></div>` : `<button type="button" class="mcl-btn sm" data-mcl="svgo">Approve with a code</button>`}</div>`;
+  };
+  const tile = (k, ic, t, s2, ok) => `<div class="mcl-dt ${ok ? 'ok' : w === k ? 'on' : ''}"><button type="button" data-mcl="sv-${k}" ${ok ? 'disabled' : ''}><span class="pf-oi">${ic}</span><span><b>${t}</b><small>${s2}</small></span><em>${ok ? `${pi('check')}${inr(x)} off` : `−${inr(x)}`}</em></button>${pane(k)}</div>`;
+  return {
+    html: `<h2>${mvLeft() ? `Save ${mvLeftText(x)}` : 'Both discounts applied'}</h2><p class="mcl-sub">Optional. Each one takes 5% off the own-damage premium.</p>${tile('aa', ICO_BANK, 'Share your bank statement', 'Through an account aggregator', aaOk)}${tile('cb', ICO_SCORE, 'Share your credit report', 'A soft check from CRIF', cbOk)}<p class="mcl-err" data-mcle hidden></p>`,
+    foot: mclFt(aaOk || cbOk ? 'Continue' : 'Skip', 'next'),
+    wire(body) {
+      if (!C.svCode || !w) return;
+      const fresh = !C.svCodeV; if (fresh) C.svCodeV = String(100000 + Math.floor(Math.random() * 900000));
+      const ctl = otpInputs(body.querySelector('[data-mclotp] .otp'), val => {
+        if (val !== C.svCodeV) { mclErr('That code isn\'t right.'); ctl.clear(); return; }
+        $$('.sim-sms').forEach(s2 => s2.remove()); C.svCode = false; C.svCodeV = null;
+        const k = w, mob = S.sent.to;
+        if (k === 'aa') { A.bank = A.bank || 'HDFC'; A.acct = String(1000 + (hash(mob + A.bank) % 9000)); A.consentId = 'NX-AA-' + code(8); A.phase = 'fetch'; }
+        else { B.agreed = true; B.consentAt = new Date(); B.phase = 'fetch'; }
+        mclRender();
+        setTimeout(() => {
+          if (k === 'aa') { A.insights = aaRead(); A.fetchedAt = new Date(); A.decision = 'yes'; A.phase = 'done'; A.answers = A.answers || {}; }
+          else { B.report = bureauRead(S); B.phase = 'done'; }
+          dataFlags(S); C.sv = null; pfMark(k === 'aa' ? 'Customer shared the bank statement on the link: 5% off' : 'Customer shared the credit report on the link: 5% off');
+          if ($('#mcl') && S.mcl.step === 'save') mclRender(); toast(`${inr(x)} off`);
+        }, REDUCED ? 60 : 1300);
+      });
+      if (fresh) simSms(w === 'aa' ? 'Account Aggregator' : 'CRIF High Mark', `${C.svCodeV} is your code to ${w === 'aa' ? `share your ${bk[1]} statement` : 'share your credit report'} with ${CFG.insurer}.`, () => ctl.fill(C.svCodeV));
+    },
+  };
+};
+MCLV.nominee = () => {
+  const M = S.motor;
+  return {
+    html: `<h2>Who's your nominee?</h2><p class="mcl-sub">For the ₹15 lakh owner-driver accident cover.</p><label class="mcl-f"><span>Full name</span><input name="mcln" value="${esc(M.nominee || '')}" autocomplete="off"></label><label class="mcl-f"><span>Relation</span><select name="mclr">${NOM_RELS.map(x => `<option ${x === (M.nomRel || 'Spouse') ? 'selected' : ''}>${x}</option>`).join('')}</select></label><label class="mcl-f"><span>Email for the policy copy (optional)</span><input type="email" name="mcle" value="${esc(M.email || '')}" autocomplete="off"></label><p class="mcl-err" data-mcle hidden></p>`,
+    foot: mclFt('Continue', 'nomgo'),
+  };
+};
+MCLV.accept = () => {
+  const M = S.motor, r = motorCalc(M), C = S.mcl, k = S.kyc, decl = motorDecl(M, r);
+  const rows = [['Vehicle', `${M.reg.display}, ${vName(M.v)}`], ['Cover', `${planName(r)}${r.plan !== 'tp' ? `, IDV ${inr(r.idv)}` : ''}`], ['Period', `${fd(r.start)} to ${fd(r.end)}`], ['Policyholder', k ? k.name : ''], r.cpa ? ['Nominee', `${M.nominee || ''}${M.nomRel ? ` (${M.nomRel})` : ''}`] : null].filter(Boolean);
+  return {
+    html: `<h2>Check and accept</h2><dl class="mcl-kv">${rows.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}<div class="tot"><dt>Premium</dt><dd data-mcltot>${inr(mvTot())}</dd></div></dl>
+      ${mvInspNeeded(M) ? mvInspNote(M, true) : ''}
+      <details class="mcl-decl"><summary>Read the declarations (${decl.length})</summary><ol>${decl.map(x => `<li>${esc(x)}</li>`).join('')}</ol></details>
+      ${S.custOk ? `<div class="mcl-ok">${pi('check')}<span><b>Accepted with a code</b><small>${esc(fdt(S.custOk.at))}</small></span></div>` : `<label class="mcl-agree"><input type="checkbox" name="mcla" ${C.agree ? 'checked' : ''} ${C.otp ? 'disabled' : ''}><span>I've read the declarations and accept them. What's in this proposal is true, to the best of my knowledge.</span></label>`}
+      ${C.otp && !S.custOk ? `<div class="mcl-f"><span>Enter the code sent to ${esc(maskMobile(S.sent.to))}</span><div data-mclotp>${otpRow()}</div></div>` : ''}<p class="mcl-err" data-mcle hidden></p>`,
+    foot: S.custOk ? mclFt('Continue to payment', 'next') : C.otp ? '' : mclFt('Accept with a code', 'acc'),
+    wire(body) {
+      if (!C.otp || S.custOk) return;
+      const fresh = !C.accCode; if (fresh) C.accCode = String(100000 + Math.floor(Math.random() * 900000));
+      const ctl = otpInputs(body.querySelector('[data-mclotp] .otp'), val => {
+        if (val !== C.accCode) { mclErr('That code isn\'t right.'); ctl.clear(); return; }
+        $$('.sim-sms').forEach(x => x.remove());
+        S.custOk = { at: new Date(), mobile: S.sent.to }; M.agreed = true; M.agreedTotal = motorCalc(M).total; C.otp = false;
+        pfMark('Customer accepted the proposal with a one-time code'); upsertJ(S); mclNext();
+      });
+      if (fresh) simSms('NxSure', `${C.accCode} is your code to accept your NxSure proposal for ${inr(mvTot())}.`, () => ctl.fill(C.accCode));
+      const f = body.querySelector('[data-mclotp] input'); if (f) f.focus({ preventScroll: true });
+    },
+  };
+};
+MCLV.pay = () => {
+  const C = S.mcl, tot = mvTot();
+  return {
+    html: `<h2>Pay ${inr(tot)}</h2><p class="mcl-sub">${mvInspNeeded() ? 'After paying, a short video of the vehicle, and your policy is issued.' : 'Your policy is issued as soon as you pay.'}</p>
+      <div class="mcl-pays">${[['upi', 'UPI', 'Any UPI app'], ['card', 'Card', 'Debit or credit card'], ['nb', 'Net banking', 'All major banks']].map(([v, t, s2]) => `<label class="mcl-pay"><input type="radio" name="mclpay" value="${v}" ${C.pay === v ? 'checked' : ''} ${C.paying ? 'disabled' : ''}><span><b>${t}</b><small>${s2}</small></span></label>`).join('')}</div>
+      ${C.paying ? '<div class="pf-busy"><span class="spin"></span>Waiting for the payment…</div>' : ''}<p class="mcl-fine">${pi('shield')}Paid straight to ${esc(CFG.insurer)}. ${esc(P.user.who)} never collects cash.</p>`,
+    foot: C.paying ? '' : mclFt(`Pay ${inr(tot)}`, 'pay'),
+  };
+};
+MCLV.video = () => {
+  const M = S.motor, w = mvInspWhy(M).join(', and ');
+  if (M.inspectedAt) return { html: `<h2>Video checked</h2><div class="mcl-ok">${pi('check')}<span><b>Thanks, that's all</b><small>${esc(fdt(M.inspectedAt))}</small></span></div>`, foot: mclFt('See your policy', 'next') };
+  return {
+    html: `<h2>Last step: a video of your ${esc(mvNoun(M.v))}</h2><p class="mcl-sub">${esc(w.charAt(0).toUpperCase() + w.slice(1))}. Your policy is issued once the video is checked.</p>${mvVideoHtml(true)}`,
+    foot: '',
+    wire(body) { S.mclStop = mvVideoWire(body.querySelector('[data-mvv]'), () => { S.mclStop = null; mvInspDone('customer'); mclGo('done'); }); },
+  };
+};
+MCLV.done = () => {
+  const M = S.motor, r = motorCalc(M);
+  return {
+    html: `<div class="mcl-done"><span class="mcl-dic">${pi('shield')}</span><h2>You're insured</h2><p>Policy <b>${esc(M.policyNo || '')}</b></p><p class="mcl-sub">${esc(M.reg.display)} · ${fd(r.start)} to ${fd(r.end)}</p></div>
+      ${M.odo ? `<div class="mcl-ok">${pi('route')}<span><b>Odometer ${M.odo.toLocaleString('en-IN')} km</b><small>Pay as you drive: covered up to ${(M.odo + M.payd).toLocaleString('en-IN')} km. Top up any time in the app.</small></span></div>` : ''}
+      <p class="mcl-sub">The policy is on its way to ${esc(maskMobile(S.sent ? S.sent.to : (S.kyc && S.kyc.mobile) || ''))} on WhatsApp${M.email ? ` and to ${esc(M.email)}` : ''}.</p>`,
+    foot: mclBtn(`${pi('download')}Download the policy`, 'pdf'),
+  };
+};
+async function mclClick(e) {
+  const a = e.target.closest('[data-mcl]'); if (!a || a.disabled) return;
+  const C = S.mcl, M = S.motor, k = a.dataset.mcl;
+  if (k === 'close') { mclClose(); return; }
+  if (k === 'edit') { C.edit = true; mclRender(true); return; }
+  if (k === 'editdone') { C.edit = false; pfMark(`Customer changed the covers on the link: ${inr(mvTot())}`); upsertJ(S); mclRender(true); return; }
+  if (k === 'next') { if (C.step === 'quote') C.edit = false; mclNext(); return; }
+  if (k === 'kycgo') { const D = ID[C.k.type], v = D.norm(C.k.id || ''), m = D.check(v); if (m) { mclErr(m); return; } C.k.idn = v; C.k.phase = 'code'; C.k.code = null; mclRender(); return; }
+  if (k.startsWith('sv-')) { const w = k.slice(3); C.sv = C.sv === w ? null : w; C.svCode = false; C.svCodeV = null; mclRender(); return; }
+  if (k === 'svgo') { if (C.sv === 'cb' && !S.bureau.agreed) { mclErr('Tick the box to give your consent first.'); return; } C.svCode = true; C.svCodeV = null; mclRender(); return; }
+  if (k === 'nomgo') { if (!/^[A-Za-z][A-Za-z .']{2,}$/.test((M.nominee || '').trim())) { mclErr('Enter your nominee\'s full name.'); return; } M.nominee = M.nominee.trim().replace(/\s+/g, ' '); mclNext(); return; }
+  if (k === 'acc') { if (!C.agree) { mclErr('Tick the box to accept the declarations first.'); return; } C.otp = true; C.accCode = null; mclRender(); return; }
+  if (k === 'pay') {
+    C.paying = true; mclRender(); await sleep(REDUCED ? 80 : 1700); if (!$('#mcl')) { C.paying = false; return; }
+    const tot = mvTot(), got = { method: { upi: 'UPI, on the customer\'s phone', card: 'Card, on the customer\'s phone', nb: 'Net banking, on the customer\'s phone' }[C.pay], txn: digits(12), at: new Date() };
+    finishPayment(got, tot, 'NX-PL-' + code(6)); C.paying = false;
+    pfMark(`Customer paid ${inr(tot)} on the link`); upsertJ(S, mvInspNeeded() ? 'Vehicle video due' : 'Issued'); mclNext(); return;
+  }
+  if (k === 'pdf') { saveFile(`NxSure-policy-${String(M.policyNo).replace(/\//g, '-')}.pdf`, motorPdf('policy')); }
+}
+function mclChange(e) {
+  const t = e.target, C = S.mcl, M = S.motor;
+  if (t.name === 'mclk') { C.k.type = t.value; C.k.id = ''; C.k.phase = 'id'; mclRender(); }
+  if (t.name === 'mcla') C.agree = t.checked;
+  if (t.name === 'mclpay') C.pay = t.value;
+  if (t.name === 'mclr') M.nomRel = t.value;
+  if (t.name === 'mclbank') S.aa.bank = t.value;
+  if (t.name === 'mclcb') S.bureau.agreed = t.checked;
+}
+function mclInput(e) {
+  const t = e.target, C = S.mcl, M = S.motor;
+  if (t.name === 'mclkid') C.k.id = t.value;
+  if (t.name === 'mcln') M.nominee = t.value;
+  if (t.name === 'mcle') M.email = t.value.trim();
+  mclErr('');
+}
 
 /* ================= NxSure Partners: home, shop and business covers =================
    The website's own steps for these run here, inside the stepped form: public records, the place and where it is on
@@ -23473,7 +24545,7 @@ function openRow(go) {
 const PROP_STEPS = ['Quote and answers', 'Recorded', 'Accepted by the customer', 'Paid', 'Policy issued'];
 function propDrawer(p) {
   if (!p) return;
-  const at = { 'Draft': 0, 'With the underwriter': 1, 'Terms ready': 2, 'With the customer': 2, 'Link sent': 1, 'Awaiting payment': 3, 'Tests booked': 4, 'Photo check due': 4, 'Verification call due': 5, 'Issued': 5 }[p.status] || 0, pr = isPropT(p.type);
+  const at = { 'Draft': 0, 'With the underwriter': 1, 'Terms ready': 2, 'With the customer': 2, 'Link sent': 1, 'Awaiting payment': 3, 'Tests booked': 4, 'Photo check due': 4, 'Vehicle video due': 4, 'Verification call due': 5, 'Issued': 5 }[p.status] || 0, pr = isPropT(p.type);
   // motor isn't recorded on video, so its timeline has no recording step
   const mot = ['car', 'bike', 'cv'].includes(p.type) && !p.withHealth;
   const rows = PROP_STEPS.map((s, i) => ({ s, i })).filter(x => !(mot && x.i === 1)), at2 = mot && at >= 2 ? at - 1 : at;
@@ -23698,6 +24770,7 @@ const JX = {
   isOpen: () => !$('#jx').hidden,
   cust(on) {
     if (!on) { JX.close(); return; }
+    if (S && S.pf && S.pf.mv2 && typeof mclOpen === 'function') { mclOpen(); return; }
     CFG.channel = 'cust'; S.custSeen = true; S.custOk = null;
     $('#jxCust').hidden = false; $('#jxCustT').textContent = `This is what ${first((S.sent && S.sent.name) || (S.kyc && S.kyc.name) || 'the customer')} sees after opening your link.`;
     $('#jx').hidden = false; document.body.classList.add('jx-open'); closeRail(); closePop();
