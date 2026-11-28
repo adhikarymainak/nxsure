@@ -6961,7 +6961,8 @@ function docReceiptData(x, quote) {
     if (r.cbAmt) sub.push(['Credit report discount', -r.cbAmt]);
     if (r.mtAmt) sub.push([M.mv2 ? 'Underwriter discount' : 'Renewal price match', -r.mtAmt]);
     r.addons.forEach(a => sub.push([a.label, a.amt]));
-    groups.push({ h: `Your ${noun}`, hs: 'own damage, 1 year', amt: r.od - (r.vdDisc || 0) - (r.paydAmt || 0) - r.ncbAmt - (r.aaAmt || 0) - (r.cbAmt || 0) - (r.mtAmt || 0) + r.addTotal, subs: sub });
+    if (r.gsAmt) sub.push([r.gsAmt < 0 ? 'Special discount' : 'Loading on own damage', r.gsAmt]);
+    groups.push({ h: `Your ${noun}`, hs: 'own damage, 1 year', amt: r.od - (r.vdDisc || 0) - (r.paydAmt || 0) - r.ncbAmt - (r.aaAmt || 0) - (r.cbAmt || 0) - (r.mtAmt || 0) + r.addTotal + (r.gsAmt || 0), subs: sub });
   }
   if (r.tp) groups.push({ h: 'Other people', hs: `${r.fresh && r.tpYrs > 1 ? r.tpYrs + ' years' : '1 year'}, regulator's price`, amt: r.tp, subs: [r.llOcc ? [bike ? 'Legal liability to the pillion rider' : `Legal liability to ${r.pax} occupants`, r.llOcc] : null, r.ll ? ['Legal liability to a paid driver', r.ll] : null].filter(Boolean) });
   if (r.cpa) groups.push({ h: 'You, the driver', hs: 'accident, 1 year', amt: r.cpa, subs: [] });
