@@ -5812,6 +5812,7 @@ STEP.product = {
   cmd(t) { const l = t.toLowerCase(); if (/\bshop\b|kirana|\bstore\b|shopkeeper/.test(l) && typeof SME !== 'undefined' && SME.shop && CFG.channel !== 'agent') { pickProduct('shop'); return ''; } if (/\bhome\b|house|flat|apartment/.test(l) && typeof SME !== 'undefined' && SME.home) { pickProduct('home'); return ''; } if (/health|medic|family|parent|mediclaim/.test(l)) { pickProduct('health'); return ''; } if (/motor|car|bike|scooter|vehicle|truck|taxi|two.?wheeler|lorry/.test(l)) { pickProduct('motor'); return ''; } return null; },
 };
 function pickProduct(p) {
+  if (p === 'motor' && !(S.motor && S.motor.reg)) { location.href = 'motor.html'; return; }
   if (S.product && S.product !== p) { S.seen = new Set(['product']); S.furthest = 'product'; S.kycUi = null; }
   S.product = p;
   if (typeof isSme === 'function' && isSme(p) && (!S.biz || S.biz.p !== p)) S.biz = newBiz(p);
@@ -18614,9 +18615,11 @@ if (!window.__jx) window.__jx = () => ({ cur: S && S.cur, product: S && S.produc
 /* ================= website: the buy journey opens as a full-screen layer ================= */
 HOOKS.closed = [];
 REC.linkable = true;
+const webMotorUrl = o => 'motor.html' + (o.reg ? '?reg=' + encodeURIComponent(o.reg) : o.doc ? '?doc=' + encodeURIComponent(o.doc) : '');
 const JX = {
   open(o = {}) {
     if (o.lead) { JX.resume(o.lead); return; }
+    if (o.product === 'motor') { location.href = webMotorUrl(o); return; }
     const jx = $('#jx');
     // a vehicle number that already has a saved quote picks that quote up
     if (o.reg) {

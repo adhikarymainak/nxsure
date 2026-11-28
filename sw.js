@@ -1,6 +1,6 @@
 /* NxSure offline worker: keeps the website, the partner portal, the workbench and the ops control tower on the device, so they open instantly and work offline. */
-const CACHE = 'nxsure-app-7865bed8ba';
-const FILES = ["./", "./index.html", "./partners.html", "./ops.html", "./control-tower.html", "./manifest.webmanifest", "./partners.webmanifest", "./apple-touch-icon.png", "./favicon-32.png", "./icon-192.png", "./icon-512.png", "./icon.svg", "./maskable-192.png", "./maskable-512.png"];
+const CACHE = 'nxsure-app-2799c4e3f0';
+const FILES = ["./", "./index.html", "./partners.html", "./motor.html", "./ops.html", "./control-tower.html", "./manifest.webmanifest", "./partners.webmanifest", "./apple-touch-icon.png", "./favicon-32.png", "./icon-192.png", "./icon-512.png", "./icon.svg", "./maskable-192.png", "./maskable-512.png"];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

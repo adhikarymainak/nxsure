@@ -4652,6 +4652,48 @@ body{background:radial-gradient(900px 520px at 100% -8%,rgba(108,82,255,.10),tra
 /* headings in the website's weight and spacing */
 .ph h1{font-weight:700;letter-spacing:-.03em}
 .pf-card h2,.pc h2,.pc>h3{letter-spacing:-.015em}
+/* ================= nxsure.in: the motor journey page ================= */
+body.nx-web{min-height:100vh}
+.nx-web .pwa-tip{display:none!important}
+.wq-top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:16px;padding:12px max(16px,calc((100vw - 1180px)/2));background:color-mix(in srgb,var(--p-card) 88%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--p-line)}
+.wq-logo{display:inline-flex;align-items:center;gap:8px;color:var(--p-ink);text-decoration:none;font:700 19px var(--p-font);letter-spacing:-.02em}
+.wq-logo b{color:var(--p-brand)}
+.wq-logo .p-logo{width:30px;height:30px}
+.wq-steps{list-style:none;margin:0 auto;padding:0;display:flex;gap:4px;min-width:0;overflow-x:auto;scrollbar-width:none}
+.wq-steps::-webkit-scrollbar{display:none}
+.wq-steps button{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:6px 10px;border-radius:999px;font:600 12.5px var(--p-font);color:var(--p-ink3);white-space:nowrap;cursor:pointer}
+.wq-steps button:disabled{cursor:default}
+.wq-steps i{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--p-line2);font-style:normal;font-size:11px}
+.wq-steps .pi{width:16px;height:16px;color:var(--p-ok)}
+.wq-steps li.on button{background:var(--p-brand-soft);color:var(--p-brand-ink)}
+.wq-steps li.on i{border-color:var(--p-brand);background:var(--p-brand);color:#fff}
+.wq-steps li.ok button{color:var(--p-ink2)}
+.wq-steps li.ok button:not(:disabled):hover{background:var(--p-sub)}
+.wq-save{flex:none}
+.wq-main{max-width:1180px;margin:0 auto;padding:24px 16px 120px}
+.wq-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+.wq-grid[hidden]{display:none}
+.wq-col .pf{display:grid;gap:16px}
+.wq-col [data-pfmain]{display:grid;gap:16px}
+.wq-side{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto}
+.wq-side .pf-meta{display:none!important}
+.wq-side[hidden]{display:none}
+.wq-hello h1{margin:0;font:700 clamp(24px,3vw,34px)/1.15 var(--p-font);letter-spacing:-.03em}
+.wq-hello p{margin:6px 0 0;color:var(--p-ink2);font-size:15px}
+.wq-foot{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.wq-foot .pb{margin:0}
+.wq-dl{display:flex}
+.wq-hint{outline:2px solid var(--p-brand);outline-offset:3px;animation:mvflash 1.6s ease-out 2}
+/* the steps after the quote: the customer-link screens, as a page */
+.nx-web .mcl{position:static;inset:auto;z-index:auto;display:block;padding:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.nx-web .mcl-bar,.nx-web .mcl-prog,.nx-web .mcl-top{display:none}
+.nx-web .mcl-ph{width:100%;max-width:720px;height:auto;max-height:none;margin:0 auto;border-radius:24px;box-shadow:var(--p-shadow);background:var(--p-canvas)}
+.nx-web .mcl-body{overflow:visible;padding:22px 22px 26px}
+.nx-web .mcl-foot{position:sticky;bottom:0;border-radius:0 0 24px 24px}
+.nx-web .mcl-btn{border-radius:999px;background:var(--p-brand);box-shadow:0 8px 18px -10px rgba(91,61,245,.75)}
+@media (max-width:1080px){.wq-grid{grid-template-columns:minmax(0,1fr)}.wq-side{position:static;order:-1;max-height:none}}
+@media (max-width:760px){.wq-top{gap:10px;padding:10px 16px;flex-wrap:wrap}.wq-steps{order:3;width:100%;margin:0}.wq-save span{display:none}.wq-save{margin-left:auto}.wq-main{padding-top:16px}
+  .nx-web .mcl-ph{border-radius:20px}.nx-web .mcl-body{padding:16px}.nx-web .mcl-foot{position:fixed;left:0;right:0;bottom:0;border-radius:0;z-index:40;box-shadow:0 -10px 24px -18px rgba(23,21,31,.4)}.nx-web .wq-mcl{padding-bottom:80px}}
 
 /* the document viewer, and phone fixes: no zoom on typing, the footer buttons always in view */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -21495,6 +21537,7 @@ PFV.offers = () => {
    VAHAN, and the quote is ready with the usual choices made. Covers are set out in order: third party, legal
    liability, owner-driver accident cover, passengers, then own damage. The customer can finish on a link. */
 
+const mvNext = () => (window.NX_WEB ? webGo('quote') : FL.next());
 const mvOn = () => !!(S && S.pf && S.pf.mv2 && S.product === 'motor');
 const mvNoun = v => CLS[v.cls].noun;
 const mvTot = () => mainTotal(S) + bundleSum(S).extras;
@@ -21715,11 +21758,11 @@ function mvGoalHtml(M, tot) {
   const res = !R ? '' : `<div class="mv-gsres ${R.ok ? 'ok' : 'no'}"><div class="mv-gsh"><b>${R.same ? `Already within ${inr(G.target)}` : R.ok ? `Fits at ${inr(R.total)}` : `The lowest it goes is ${inr(R.total)}`}</b>${R.same ? '' : `<span>${inr(tot)} → ${inr(R.total)}</span>`}</div>
     ${R.ch.length ? `<ul class="mv-gsl">${R.ch.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}${R.tip ? `<p class="small p-muted">${esc(R.tip)}</p>` : ''}
     ${R.same ? '' : `<div class="pf-acts">${pbtn(R.ok ? 'Apply' : 'Apply the lowest', 'data-mvg="apply"', 'pri sm', 'check')}${pbtn('Cancel', 'data-mvg="cancel"', 'ghost sm')}</div>`}</div>`;
-  return pfCard('', `<div class="mv-gs"><span class="pf-oi">${pi('target')}</span><div class="mv-gsb"><b>Goal seek</b><small>Premium too high? Enter what the customer wants to pay. The covers adjust to fit, within the underwriting rules.</small></div><div class="mv-gsi"><span>₹</span><input name="mvg-t" inputmode="numeric" placeholder="${(Math.round(tot * 0.85 / 100) * 100).toLocaleString('en-IN')}" value="${G ? G.target.toLocaleString('en-IN') : ''}" aria-label="Premium they want to pay"><button type="button" class="pb ghost sm" data-mvg="go">Fit</button></div></div>${res}`, '', 'mv-gsc');
+  return pfCard('', `<div class="mv-gs"><span class="pf-oi">${pi('target')}</span><div class="mv-gsb"><b>${window.NX_WEB ? 'Set your budget' : 'Goal seek'}</b><small>${window.NX_WEB ? 'Premium too high? Enter what you\'d like to pay. The covers adjust to fit, within the underwriting rules.' : 'Premium too high? Enter what the customer wants to pay. The covers adjust to fit, within the underwriting rules.'}</small></div><div class="mv-gsi"><span>₹</span><input name="mvg-t" inputmode="numeric" placeholder="${(Math.round(tot * 0.85 / 100) * 100).toLocaleString('en-IN')}" value="${G ? G.target.toLocaleString('en-IN') : ''}" aria-label="${window.NX_WEB ? 'What you want to pay' : 'Premium they want to pay'}"><button type="button" class="pb ghost sm" data-mvg="go">Fit</button></div></div>${res}`, '', 'mv-gsc');
 }
 function mvGoalWire(api) {
   const M = S.motor, b = api.main;
-  const go = () => { const i = b.querySelector('[name=mvg-t]'), t = Number(String(i.value).replace(/\D/g, '')); if (!t || t < 500) { api.err('Enter the premium the customer wants to pay, like 12,000.'); return; } api.err(''); S.pf.gs = { target: t, res: mvSeek(M, t) }; pfMark(`Goal seek to ${inr(t)}`); api.repaint(); };
+  const go = () => { const i = b.querySelector('[name=mvg-t]'), t = Number(String(i.value).replace(/\D/g, '')); if (!t || t < 500) { api.err(window.NX_WEB ? 'Enter what you\'d like to pay, like 12,000.' : 'Enter the premium the customer wants to pay, like 12,000.'); return; } api.err(''); S.pf.gs = { target: t, res: mvSeek(M, t) }; pfMark(`Goal seek to ${inr(t)}`); api.repaint(); };
   b.addEventListener('click', e => {
     const a = e.target.closest('[data-mvg]'); if (!a) return;
     if (a.dataset.mvg === 'go') go();
@@ -21772,7 +21815,7 @@ async function mvReadPolicy(api, file, pre) {
   const rd = box.querySelector('.rd'); if (rd) rd.classList.add('done');
   pfMark('Vehicle and covers read from last year\'s policy'); pfLive();
   await sleep(REDUCED ? 40 : 700); if (url) URL.revokeObjectURL(url);
-  if (S.pf.step === 'vehicle') FL.next();
+  if (S.pf.step === 'vehicle') mvNext();
 }
 async function mvReadRc(api, file, pre) {
   const box = api.main.querySelector('[data-x=vst]');
@@ -21789,7 +21832,7 @@ async function mvReadRc(api, file, pre) {
   mvVahanIns(M); mvInit(M, false);
   pfMark(`Vehicle read from the RC: ${M.reg.display}`); pfLive();
   box.innerHTML = mvFoundHtml(R.sample ? 'Document reading isn\'t switched on here, so a sample RC is read instead.' : '');
-  await sleep(REDUCED ? 40 : 900); if (S.pf.step === 'vehicle') FL.next();
+  await sleep(REDUCED ? 40 : 900); if (S.pf.step === 'vehicle') mvNext();
 }
 /* ---------------- a new vehicle with no number yet: the chassis and engine numbers ---------------- */
 // the first three characters of a chassis number name the maker
@@ -21868,7 +21911,7 @@ async function mvFindNew(api, inv) {
   mvInit(M, false);
   pfMark(`New vehicle from the chassis number: ${M.v.make} ${M.v.model}`); pfLive();
   st.innerHTML = mvFoundHtml();
-  await sleep(REDUCED ? 40 : 650); if (S.pf.step === 'vehicle') FL.next();
+  await sleep(REDUCED ? 40 : 650); if (S.pf.step === 'vehicle') mvNext();
 }
 PFV.vehicle = () => {
   const M = S.motor, v = M.v;
@@ -21886,13 +21929,13 @@ PFV.vehicle = () => {
         const inp = box.querySelector('[name=reg]'), rr = parseReg(inp.value) || spokenReg(inp.value);
         if (!rr) { api.err(inp.value.trim() ? 'That doesn\'t look like a vehicle number. Try the format KA 01 AB 1234.' : 'Enter the vehicle number.'); return; }
         api.err('');
-        if (S.motor.v && S.motor.reg && S.motor.reg.raw === rr.raw && !S.motor.isNew) { FL.next(); return; }
+        if (S.motor.v && S.motor.reg && S.motor.reg.raw === rr.raw && !S.motor.isNew) { mvNext(); return; }
         st().innerHTML = '<div class="pf-busy"><span class="spin"></span>Checking VAHAN, the national vehicle register…</div>';
         await sleep(REDUCED ? 60 : 900); if (S.pf.step !== 'vehicle') return;
         const M2 = mvFresh(); setVehicle(rr, vahan(rr), null); mvVahanIns(M2); mvInit(M2, false);
         pfMark(`Vehicle found on VAHAN: ${rr.display}`); pfLive();
         st().innerHTML = mvFoundHtml();
-        await sleep(REDUCED ? 40 : 650); if (S.pf.step === 'vehicle') FL.next();
+        await sleep(REDUCED ? 40 : 650); if (S.pf.step === 'vehicle') mvNext();
       };
       const newOn = on => { S.pf.mvNew = on; const p2 = box.querySelector('[data-x=mvnew]'), b2 = box.querySelector('.mv-newbtn'); if (p2) p2.hidden = !on; if (b2) b2.hidden = on; api.err(''); if (on) { const i = box.querySelector('[name=mvn-ch]'); if (i) i.focus(); } };
       box.addEventListener('click', e => { const a = e.target.closest('[data-mv]'); if (!a) return; if (a.dataset.mv === 'find') find(); if (a.dataset.mv === 'sample') { api.err(''); mvReadPolicy(api, null); } if (a.dataset.mv === 'newon') newOn(true); if (a.dataset.mv === 'newoff') newOn(false); if (a.dataset.mv === 'newgo') mvFindNew(api); });
@@ -22060,7 +22103,7 @@ function mvEarnLive() { const b = $('[data-mvearn]'); if (!b || !S.motor) return
 const pfSideMv = pfSide;
 pfSide = function () {
   const h = pfSideMv();
-  if (!mvOn() || !S.motor || !S.motor.v || S.paid) return h;
+  if (window.NX_WEB || !mvOn() || !S.motor || !S.motor.v || S.paid) return h;
   const r = motorCalc(S.motor), now = mvEarn(r.net), list = mvOpps(S.motor).slice(0, 4), pot = list.length ? mvEarn(motorCalc(mvOppAll(S.motor, list)).net) : now;
   const can = S.pf.step === 'cover';
   const how = pot > now ? `<div class="mv-earnhow"><b>How to earn ${inr(pot - now)} more</b><ul>${list.map(o => `<li><span>${esc(o.label)}<small>+${inr(o.dp)} premium</small></span><em>+${inr(o.de)}</em>${can ? `<button type="button" class="mv-addl" data-mve="${esc(o.k)}" aria-label="Add ${esc(o.label)}">${pi('plus')}</button>` : ''}</li>`).join('')}</ul>${can && list.length > 1 ? `<button type="button" class="pb ghost sm" data-mve="all">${pi('plus')}Add all</button>` : ''}<small class="mv-earnsm">${can ? 'Offer what suits the customer.' : 'Go back to the quote to add these.'}</small></div>
@@ -22426,7 +22469,7 @@ PFV.done = () => {
 const MCL_STEPS = [['quote', 'Quote'], ['kyc', 'KYC'], ['save', 'Save'], ['nominee', 'Nominee'], ['accept', 'Accept'], ['pay', 'Pay'], ['video', 'Video'], ['done', 'Done']];
 function mclSteps() {
   const C = S.mcl, r = motorCalc(S.motor);
-  return MCL_STEPS.filter(([id]) => id === 'kyc' ? !C.kycBefore : id === 'save' ? (!C.saveBefore && dataSave(S) > 0) : id === 'nominee' ? r.cpa : id === 'video' ? mvInspNeeded() || !!S.motor.inspectedAt : true);
+  return MCL_STEPS.filter(([id]) => id === 'quote' ? !window.NX_WEB : id === 'kyc' ? !C.kycBefore : id === 'save' ? (!C.saveBefore && dataSave(S) > 0) : id === 'nominee' ? r.cpa : id === 'video' ? mvInspNeeded() || !!S.motor.inspectedAt : true);
 }
 const mclBtn = (t, a, k = '') => `<button type="button" class="mcl-btn ${k}" data-mcl="${a}">${t}</button>`;
 const mclFt = (t, a) => `<span class="mcl-ft"><small>Premium</small><b data-mcltot>${inr(mvTot())}</b></span>${mclBtn(t, a)}`;
@@ -22439,7 +22482,7 @@ function mclOpen(at) {
   const old = $('#mcl'); if (old) old.remove();
   const nm = first((S.sent && S.sent.name) || (S.kyc && S.kyc.name) || 'The customer');
   const d = el(`<div id="mcl" class="mcl" role="dialog" aria-modal="true" aria-label="What ${esc(nm)} sees"><div class="mcl-bar"><span>${pi('mobile')}<span>What ${esc(nm)} sees on their phone</span></span><button type="button" class="pb ghost sm" data-mcl="close">${pi('x')}Close</button></div><div class="mcl-ph"><div class="mcl-top">${mark()}<b>NxSure</b><span class="mcl-ref">${esc(S.motor.quoteNo || '')}</span></div><div class="mcl-prog" data-mclp></div><div class="mcl-body" data-mclb></div><div class="mcl-foot" data-mclf></div></div></div>`);
-  document.body.appendChild(d); document.body.classList.add('mcl-open');
+  if (window.NX_WEB && $('[data-wmcl]')) $('[data-wmcl]').appendChild(d); else { document.body.appendChild(d); document.body.classList.add('mcl-open'); }
   mvCoverWire(d.querySelector('[data-mclb]'), S.motor, () => mclRender(), () => mclLive());
   d.addEventListener('click', mclClick); d.addEventListener('change', mclChange); d.addEventListener('input', mclInput);
   d.addEventListener('keydown', e => { if (e.key === 'Escape') mclClose(); });
@@ -22447,6 +22490,7 @@ function mclOpen(at) {
   setTimeout(() => { const b = d.querySelector('.mcl-btn'); if (b) b.focus({ preventScroll: true }); }, 60);
 }
 function mclClose() {
+  if (window.NX_WEB) { if (S.mclStop) { S.mclStop(); S.mclStop = null; } const d0 = $('#mcl'); if (d0) d0.remove(); webGo('quote'); return; }
   const d = $('#mcl'); if (d) d.remove();
   document.body.classList.remove('mcl-open'); $$('.sim-sms').forEach(x => x.remove());
   if (S.mclStop) { S.mclStop(); S.mclStop = null; }
@@ -22467,6 +22511,7 @@ function mclRender(top) {
   body.innerHTML = V.html; d.querySelector('[data-mclf]').innerHTML = V.foot || '';
   body.scrollTop = top ? 0 : y;
   if (V.wire) V.wire(body);
+  if (window.NX_WEB) webSteps();
 }
 const MCLV = {};
 MCLV.quote = () => {
@@ -22496,7 +22541,7 @@ MCLV.kyc = () => {
         $$('.sim-sms').forEach(x => x.remove()); K.phase = 'busy'; mclRender(); await sleep(REDUCED ? 60 : 900);
         const own = S.docOwner && S.docOwner.name;
         S.kyc = { ...kycRecord(K.type, K.idn, null), idType: K.type, idMasked: D.mask(K.idn), verified: true };
-        S.kyc.mobile = S.sent.to; if (!own) S.kyc.name = titleCase(S.sent.name);
+        S.kyc.mobile = S.sent.to; if (!own && S.sent.name) S.kyc.name = titleCase(S.sent.name);
         if (K.type === 'digilocker') { S.kyc.dg = dgDocs(S, S.kyc); S.kyc.idMasked = S.kyc.dg.docs[0].detail; }
         K.phase = 'done'; pfMark(`Customer verified KYC on the link with ${kycLabel(S.kyc)}`); upsertJ(S); mclNext();
       });
@@ -22577,7 +22622,7 @@ MCLV.pay = () => {
   return {
     html: `<h2>Pay ${inr(tot)}</h2><p class="mcl-sub">${mvInspNeeded() ? 'After paying, a short video of the vehicle, and your policy is issued.' : 'Your policy is issued as soon as you pay.'}</p>
       <div class="mcl-pays">${[['upi', 'UPI', 'Any UPI app'], ['card', 'Card', 'Debit or credit card'], ['nb', 'Net banking', 'All major banks']].map(([v, t, s2]) => `<label class="mcl-pay"><input type="radio" name="mclpay" value="${v}" ${C.pay === v ? 'checked' : ''} ${C.paying ? 'disabled' : ''}><span><b>${t}</b><small>${s2}</small></span></label>`).join('')}</div>
-      ${C.paying ? '<div class="pf-busy"><span class="spin"></span>Waiting for the payment…</div>' : ''}<p class="mcl-fine">${pi('shield')}Paid straight to ${esc(CFG.insurer)}. ${esc(P.user.who)} never collects cash.</p>`,
+      ${C.paying ? '<div class="pf-busy"><span class="spin"></span>Waiting for the payment…</div>' : ''}<p class="mcl-fine">${pi('shield')}Paid straight to ${esc(CFG.insurer)}.${P.user ? ` ${esc(P.user.who)} never collects cash.` : ' Nobody from NxSure will ask you for cash.'}</p>`,
     foot: C.paying ? '' : mclFt(`Pay ${inr(tot)}`, 'pay'),
   };
 };
@@ -26651,6 +26696,115 @@ document.addEventListener('click', e => {
   if (q.dataset.stq === 'snap') stSnap(); else stSpeak();
 });
 
+/* ================= nxsure.in: the motor journey for customers =================
+   It starts like the agent's journey: the vehicle number, last year's policy, the RC, or a new vehicle's invoice,
+   then the same quote, without the agent's commission. The customer then carries on alone: discounts, KYC,
+   nominee, OTP consent, payment and the vehicle video. "Save and send me a link" is on every screen. */
+const W = { step: 'vehicle' };
+function webStart() {
+  S = fresh(); S.product = 'motor'; S.seen.add('product'); S.motor = newMotor(); S.motor.mv2 = true;
+  S.pf = { step: 'vehicle', done: new Set(['start']), mv2: true, reg: '' }; S.mode = 'remote'; S.cur = 'vehicle';
+  CFG.channel = 'web'; CFG.agent = null;
+  document.body.classList.add('nx-web');
+}
+function webRender() {
+  if (!S || !S.pf || !S.pf.mv2) webStart();
+  const root = $('#papp'); if (!root) return;
+  root.className = 'wq-app';
+  root.innerHTML = `<header class="wq-top"><a class="wq-logo" href="index.html" aria-label="NxSure home">${mark()}<span>Nx<b>Sure</b></span></a><ol class="wq-steps" data-wsteps aria-label="Steps"></ol><button type="button" class="pb ghost sm wq-save" data-web="save">${pi('send')}<span>Save and send me a link</span></button></header>
+    <main class="wq-main"><div class="wq-grid" data-wgrid><div class="wq-col" data-wmain></div><aside class="pf-side wq-side" data-pfside hidden></aside></div><div class="wq-mcl" data-wmcl></div></main>`;
+  webPaint();
+}
+function webSteps() {
+  const box = $('[data-wsteps]'); if (!box) return;
+  const later = S.mcl ? mclSteps().filter(x => x[0] !== 'done') : [['kyc', 'KYC'], ['accept', 'Accept'], ['pay', 'Pay']];
+  const all = [['vehicle', 'Vehicle'], ['quote', 'Quote'], ...later], cur = W.step === 'mcl' ? (S.mcl && S.mcl.step) : W.step, at = all.findIndex(x => x[0] === cur);
+  box.innerHTML = cur === 'done' ? '' : all.map(([k, l], i) => `<li class="${i < at ? 'ok' : i === at ? 'on' : ''}"><button type="button" data-wgo="${k}" ${i < at && !S.paid && (k === 'vehicle' || k === 'quote') ? '' : 'disabled'}>${i < at ? pi('check') : `<i>${i + 1}</i>`}<span>${esc(l)}</span></button></li>`).join('');
+}
+function webGo(step) {
+  if (S.paid && (step === 'vehicle' || step === 'quote')) return;
+  W.step = step; S.pf.step = step === 'quote' ? 'cover' : step;
+  if (step === 'quote' && S.motor && S.motor.v && !S.motor.mv2) mvInit(S.motor, true);
+  const m = $('#mcl'); if (m && step !== 'mcl') m.remove();
+  webPaint(); window.scrollTo({ top: 0, behavior: 'auto' });
+}
+function webApi(main) {
+  return { main, err: m => { const x = main.parentElement.querySelector('[data-pferr]'); if (x) { x.hidden = !m; x.textContent = m || ''; } }, repaint: webPaint, setNext: t => { const n = $('[data-wnext]'); if (n) n.querySelector('span').textContent = t; } };
+}
+function webPaint() {
+  const host = $('[data-wmain]'), side = $('[data-pfside]'), grid = $('[data-wgrid]'); if (!host) return;
+  webSteps();
+  if (W.step === 'mcl') { grid.hidden = true; return; }
+  grid.hidden = false;
+  const M = S.motor;
+  if (W.step === 'vehicle') {
+    const V = PFV.vehicle();
+    host.innerHTML = `<div class="pf" data-step="vehicle"><div class="wq-hello"><h1>Car, two-wheeler or commercial vehicle insurance</h1><p>Your price in a minute, from the vehicle number. Then buy it here: no calls, no paperwork.</p></div><div data-pfmain>${V.html}</div><p class="p-err" data-pferr hidden></p>${M && M.v ? `<div class="pf-foot wq-foot"><span></span><button type="button" class="pb pri" data-wnext data-web="toquote"><span>See the quote</span>${pi('chevR')}</button></div>` : ''}</div>`;
+    side.hidden = true;
+    V.wire(webApi(host.querySelector('[data-pfmain]')));
+    return;
+  }
+  // the quote: the same as the agent's, in the customer's words, without commission
+  if (!M.mv2) mvInit(M, true);
+  const r = motorCalc(M), x = dataSave(S), tot = mvTot();
+  host.innerHTML = `<div class="pf" data-step="cover"><div data-pfmain>${mvStrip(M, r)}${mvGoalHtml(M, tot)}${mvCoverHtml(M, { cust: true })}${x > 0 && mvLeft() ? `<p class="mv-tease">${pi('spark')}<span>Save <b>${mvLeftText(x)}</b> on the next screen, with ${mvLeftWhat(true)}.</span></p>` : ''}<div class="wq-dl"><button type="button" class="pf-alt" data-web="quotepdf">${pi('download')}<span>Download this quote</span></button></div></div>
+    <p class="p-err" data-pferr hidden></p><div class="pf-foot wq-foot"><button type="button" class="pb ghost" data-web="back">${pi('chevL')}<span>Back</span></button><button type="button" class="pb pri" data-wnext data-web="continue"><span>Continue · ${inr(tot)}</span>${pi('chevR')}</button></div></div>`;
+  side.hidden = false; side.innerHTML = pfSide();
+  const main = host.querySelector('[data-pfmain]'), api = webApi(main);
+  mvCoverWire(main, M, () => webPaint(), () => { side.innerHTML = pfSide(); api.setNext(`Continue · ${inr(mvTot())}`); });
+  mvStripWire(api); mvGoalWire(api);
+}
+// a mobile number, asked once: for the codes, the policy, and to save the quote
+function webMobile(why, then) {
+  if (S.sent && S.sent.to) { then(S.sent.to); return; }
+  const d = pmodal('Your mobile number', `<p class="p-muted">${esc(why)}</p>${fld('Mobile number', '<input name="wmob" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="10 digits">')}<p class="p-err" data-werr hidden></p>`, pbtn('Continue', 'data-web="mobok"', 'pri', 'chevR'));
+  const inp = d.querySelector('[name=wmob]'), err = d.querySelector('[data-werr]');
+  const ok = () => { const v = inp.value.replace(/\D/g, ''); if (!/^[6-9]\d{9}$/.test(v)) { err.hidden = false; err.textContent = 'Enter a 10-digit Indian mobile number.'; inp.focus(); return; } S.sent = Object.assign(S.sent || {}, { to: v, name: (S.sent && S.sent.name) || '' }); closeLayers(); then(v); };
+  d.addEventListener('click', e => { if (e.target.closest('[data-web=mobok]')) ok(); });
+  inp.addEventListener('input', () => { inp.value = inp.value.replace(/\D/g, '').slice(0, 10); err.hidden = true; });
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); ok(); } });
+  setTimeout(() => inp.focus(), 50);
+}
+function webSave() {
+  const M = S.motor;
+  if (!M || !M.v) { toast('Enter your vehicle number first. The quote is saved once it\'s ready.'); return; }
+  webMobile('We send you a link to pick up exactly where you left off, on any device.', to => {
+    simSms('NxSure', `Your NxSure ${mvNoun(M.v)} quote for ${M.reg.display} is saved at ${inr(mvTot())}. Pick up where you left off: nxsure.in/m/${code(6)}`);
+    toast(`Saved. A link is on its way to ${maskMobile(to)}.`);
+  });
+}
+function webContinue() {
+  const M = S.motor, e = fromIso(M.expiry), err = m => { const x = $('[data-wmain] [data-pferr]'); if (x) { x.hidden = !m; x.textContent = m || ''; } };
+  if (!M.isNew && !e) { err('Enter the date your current cover ends.'); return; }
+  if (!M.isNew && e > addDays(TODAY, 90)) { err('A policy can be renewed up to 90 days before it ends. Check the end date.'); return; }
+  M.planChosen = true; M.addonsDone = true; M.confirmed = true; M.policyDone = true; S.pf.gs = null;
+  webMobile('For the one-time codes and your policy. We don\'t call unless you ask us to.', () => {
+    if (!S.mcl) S.mcl = { step: 'kyc', edit: false, kycBefore: !!S.kyc, saveBefore: aaDone(S) && bureauDone(S), k: { type: 'pan', id: '', phase: 'id' }, pay: 'upi' };
+    W.step = 'mcl'; webPaint();
+    const first = mclSteps()[0]; mclOpen(first ? first[0] : 'kyc');
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  });
+}
+document.addEventListener('click', e => {
+  if (!window.NX_WEB) return;
+  const a = e.target.closest('[data-web]'), g = e.target.closest('[data-wgo]');
+  if (g && !g.disabled) { webGo(g.dataset.wgo); return; }
+  if (!a) return;
+  const k = a.dataset.web;
+  if (k === 'save') webSave();
+  if (k === 'toquote') webGo('quote');
+  if (k === 'back') webGo('vehicle');
+  if (k === 'continue') webContinue();
+  if (k === 'quotepdf') docOpen('quote');
+});
+// opened with a number, a document to upload, or a new vehicle
+function webBoot() {
+  const q = new URLSearchParams(location.search), reg = q.get('reg'), doc = q.get('doc');
+  if (reg) setTimeout(() => { const i = $('.pf [name=reg]'), b = $('.pf [data-mv=find]'); if (i && b) { i.value = reg; b.click(); } }, 60);
+  else if (q.get('new')) setTimeout(() => { const b = $('.pf [data-mv=newon]'); if (b) b.click(); }, 60);
+  else if (doc) setTimeout(() => { const t = $(`.pf [data-doc=${doc === 'rc' ? 'rc' : 'policy'}]`); const lab = t && t.closest('label'); if (lab) { lab.classList.add('wq-hint'); lab.scrollIntoView({ block: 'center' }); } }, 60);
+}
+
 function loginHtml() {
   const L = LOGIN;
   const cards = [['agent', 'user', 'Agent or POSP', 'Your licence code, then a one-time code to your mobile'], ['dealer', 'store', 'Motor dealer', 'Showroom, F&I and workshop staff added by your dealer'], ['staff', 'brief', 'NxSure employee', 'Agency, dealer or banca RM, or a channel manager. Your role comes from your employee ID.']];
@@ -26700,6 +26854,7 @@ function signOut() { try { sessionStorage.removeItem('nxp-role'); } catch (e) { 
 
 /* ---------------- the shell ---------------- */
 function render() {
+  if (window.NX_WEB) { if ($('#papp .wq-top')) webPaint(); else webRender(); return; }
   if (!P.role) { paintLogin(); return; }
   const v = (V[P.view] ? P.view : 'home'), c = counts(), u = P.user, root = $('#papp');
   document.body.classList.toggle('pf-on', v === 'flow');
@@ -26728,6 +26883,7 @@ function render() {
 }
 function route() {
   const h = (location.hash || '').slice(1);
+  if (window.NX_WEB) { if (!$('#papp .wq-top')) { webRender(); webBoot(); } return; }
   if (!P.role) { paintLogin(); return; }
   const was = P.view;
   // Proposals are part of Leads now: an old link opens Leads on the proposals
@@ -27148,7 +27304,7 @@ function jxDoneExtra() {
   document.addEventListener('input', e => { if (e.target.matches('[data-q]')) { P.f.q = e.target.value; const pos = e.target.selectionStart; render(); const i = $('[data-q]'); if (i) { i.focus(); i.setSelectionRange(pos, pos); } } });
   document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('[data-row]')) openRow(e.target.dataset.row); });
   addEventListener('hashchange', route);
-  try { const r = sessionStorage.getItem('nxp-role'); if (r && ROLES[r]) { loadRole(r); CFG.agent = { name: P.user.who, code: P.user.code, mobile: P.user.mobile }; } } catch (e) { /* storage unavailable */ }
+  try { const r = sessionStorage.getItem('nxp-role'); if (r && ROLES[r] && !window.NX_WEB) { loadRole(r); CFG.agent = { name: P.user.who, code: P.user.code, mobile: P.user.mobile }; } } catch (e) { /* storage unavailable */ }
   route();
 })();
 
