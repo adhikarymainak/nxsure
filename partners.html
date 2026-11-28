@@ -4464,6 +4464,64 @@ body.mcl-open{overflow:hidden}
 .mv-vedh b{display:block;font-size:13.5px}
 .mv-vedh small{display:block;font-size:12.5px;color:var(--p-ink3)}
 .mv-edbtn{color:var(--p-brand,#5B3DF5);font-weight:600}
+
+/* a new vehicle: upload the invoice, or type the numbers */
+.mv-new{display:grid;gap:14px;padding:16px;border:1px solid var(--p-line);border-radius:14px;background:var(--p-sub)}
+.mv-newh b{display:block;font-size:15px}
+.mv-newh small{display:block;font-size:12.5px;color:var(--p-ink3);line-height:1.5;margin-top:2px}
+.mv-new .mv-inv{background:var(--p-card)}
+.mv-new .pf-row{margin:0}
+.mv-new .pf-acts{margin:10px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.mv-new .pf-acts .pb{margin:0}
+
+/* the side panel: scrolls on its own when it's taller than the screen */
+@media (min-width:1081px){.pf-sidecol{max-height:calc(100vh - 100px);max-height:calc(100dvh - 100px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-bottom:4px}}
+/* how to reach the potential commission */
+.mv-earnsw{display:grid;gap:8px}
+.mv-earnhow{display:grid;gap:8px;padding:10px 12px;border:1px dashed color-mix(in srgb,var(--p-ok) 40%,transparent);border-radius:12px}
+.mv-earnhow>b{font-size:13px}
+.mv-earnhow ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.mv-earnhow li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;font-size:12.5px}
+.mv-earnhow li small{display:block;font-size:11.5px;color:var(--p-ink3)}
+.mv-earnhow li em{font-style:normal;font-weight:700;color:var(--p-ok)}
+.mv-addl{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1px solid var(--p-line2);background:var(--p-card);color:var(--p-ink);cursor:pointer}
+.mv-addl:hover{border-color:var(--p-ok);color:var(--p-ok)}
+.mv-addl .pi{width:14px;height:14px}
+.mv-earnhow .pb{margin:0;justify-self:start}
+.mv-earnsm{font-size:11.5px;color:var(--p-ink3)}
+.mv-earnone{display:none;margin:0;font-size:12.5px;color:var(--p-ink2)}
+@media (max-width:1080px){.pf-side .mv-earnsw{grid-column:1/-1}.pf-side .mv-earnhow{display:none}.pf-side .mv-earnone{display:block}}
+
+/* the potential links to the opportunity */
+button.mv-earnsp{border:0;background:none;padding:4px 6px;margin:-4px -6px -4px auto;border-radius:8px;font:inherit;color:inherit;cursor:pointer;text-align:right}
+button.mv-earnsp:hover,button.mv-earnsp:focus-visible{background:color-mix(in srgb,var(--p-brand,#5B3DF5) 10%,transparent)}
+button.mv-earnsp:focus-visible{outline:2px solid var(--p-brand,#5B3DF5);outline-offset:1px}
+.mv-earnsp em{display:inline-flex;align-items:center;gap:2px;font-style:normal;font-size:11.5px;font-weight:600;color:var(--p-brand-ink,#4A2FD8)}
+.mv-earnsp em .pi{width:12px;height:12px}
+button.mv-earnone{border:0;background:none;padding:0;font:inherit;font-size:12.5px;color:var(--p-brand-ink,#4A2FD8);text-align:left;cursor:pointer;align-items:center;gap:4px}
+button.mv-earnone .pi{width:13px;height:13px;vertical-align:-2px}
+@media (max-width:1080px){.pf-side button.mv-earnone{display:inline}}
+.mv-flash{animation:mvflash 1.6s ease-out}
+@keyframes mvflash{0%,30%{box-shadow:0 0 0 3px color-mix(in srgb,var(--p-ok) 55%,transparent)}100%{box-shadow:0 0 0 0 transparent}}
+@media (prefers-reduced-motion:reduce){.mv-flash{animation:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--p-ok) 55%,transparent)}}
+.mv-earnp{max-width:240px}.mv-earnp span{display:block;line-height:1.4}
+
+/* the model: search with suggestions, next to the list */
+.mv-modelf{grid-column:1/-1}
+.mv-mrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.mv-mq{position:relative}
+.mv-mq input{width:100%;padding-left:34px!important}
+.mv-mqi{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--p-ink3);display:flex;pointer-events:none}
+.mv-mqi .pi{width:16px;height:16px}
+.mv-mql{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:30;list-style:none;margin:0;padding:4px;background:var(--p-card);border:1px solid var(--p-line2);border-radius:12px;box-shadow:0 14px 34px -14px rgba(20,16,50,.35);max-height:280px;overflow:auto}
+.mv-mql li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;padding:8px 10px;border-radius:8px;cursor:pointer}
+.mv-mql li b{font-size:13.5px}
+.mv-mql li span{grid-column:1;font-size:12px;color:var(--p-ink3)}
+.mv-mql li em{grid-row:1/3;grid-column:2;align-self:center;font-style:normal;font-size:11.5px;color:var(--p-ink3)}
+.mv-mql li.on,.mv-mql li:hover{background:var(--p-sub)}
+.mv-mql li.none{cursor:default;color:var(--p-ink3);font-size:12.5px}
+.mv-lt{font-style:normal;font-size:11.5px;color:var(--p-ink3)}
+@media (max-width:640px){.mv-mrow{grid-template-columns:minmax(0,1fr)}}
 /* the agent's home: camera and mic */
 .st-quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 16px}
 .st-qb{display:flex;align-items:center;gap:14px;text-align:left;padding:16px 18px;border-radius:16px;border:1px solid var(--p-line);background:var(--p-card);color:var(--p-ink);font:inherit;cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .15s}
@@ -4542,6 +4600,58 @@ body.mcl-open{overflow:hidden}
 .lg-bioi .pi{width:22px;height:22px}
 .lg-or{display:flex;align-items:center;gap:10px;margin:12px 0 4px;color:var(--p-ink3);font-size:12.5px}
 .lg-or::before,.lg-or::after{content:"";flex:1;height:1px;background:var(--p-line)}
+
+/* the mic in the top bar */
+.st-topmic{color:#0F8A5F}
+/* ================= one brand with nxsure.in =================
+   The partner portal uses the website's typeface, colours, rounded cards and pill buttons, so an agent or broker
+   sees the same NxSure the customer sees. */
+:root{
+  --p-font:"NxDisplay",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --p-canvas:#F6F5FB;--p-card:#FFFFFF;--p-sub:#F4F2FC;--p-hover:#F9F8FE;--p-line:#E7E4F4;--p-line2:#D6D2EA;
+  --p-ink:#16142B;--p-ink2:#4F4B70;--p-ink3:#6E6A90;--p-faint:#A29EC0;
+  --p-side:#16142B;--p-side2:#24204A;--p-side-ink:#DCD8F2;--p-side-mute:#9590B8;
+  --p-today:#16142B;
+  --p-brand:#5B3DF5;--p-brand-ink:#4A2FE0;--p-brand-soft:#EFEBFF;--p-accent:#8B74FF;
+  --p-ok:#0B7F64;--p-ok-soft:#DDF7EE;--p-warn:#9A5800;--p-warn-soft:#FFF0D6;--p-bad:#C93838;--p-bad-soft:#FDE7E7;
+  --p-pri:#5B3DF5;--p-pri-ink:#FFFFFF;--p-pri-h:#4A2FE0;
+  --p-shadow:0 1px 2px rgba(22,20,43,.04),0 10px 26px -18px rgba(60,40,160,.28);
+  --viz-bar:#5B3DF5;--viz-grid:#ECEAF6;--viz-tg:#16142B;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --p-canvas:#0E0D19;--p-card:#17152A;--p-sub:#1C1A31;--p-hover:#1F1C36;--p-line:#2C2947;--p-line2:#3A3660;
+  --p-ink:#F2F0FF;--p-ink2:#ADA9D0;--p-ink3:#8E8AB5;--p-faint:#6B678F;
+  --p-side:#0B0A15;--p-side2:#1C1A31;--p-today:#1C1A31;--p-today-line:#2C2947;
+  --p-brand:#7C66FF;--p-brand-ink:#B3A6FF;--p-brand-soft:#26214D;--p-accent:#9F8DFF;
+  --p-ok:#3FE0B5;--p-ok-soft:#113A30;--p-warn:#F5C462;--p-warn-soft:#3A2C10;--p-bad:#F59A92;--p-bad-soft:#3F1C1B;
+  --p-pri:#7C66FF;--p-pri-ink:#FFFFFF;--p-pri-h:#6A52F5;
+  --p-shadow:0 1px 2px rgba(0,0,0,.3),0 12px 28px -18px rgba(0,0,0,.7);
+  --viz-bar:#9F8DFF;--viz-grid:#262340;--viz-tg:#F2F0FF;}}
+:root[data-theme="dark"]{
+  --p-canvas:#0E0D19;--p-card:#17152A;--p-sub:#1C1A31;--p-hover:#1F1C36;--p-line:#2C2947;--p-line2:#3A3660;
+  --p-ink:#F2F0FF;--p-ink2:#ADA9D0;--p-ink3:#8E8AB5;--p-faint:#6B678F;
+  --p-side:#0B0A15;--p-side2:#1C1A31;--p-today:#1C1A31;--p-today-line:#2C2947;
+  --p-brand:#7C66FF;--p-brand-ink:#B3A6FF;--p-brand-soft:#26214D;--p-accent:#9F8DFF;
+  --p-ok:#3FE0B5;--p-ok-soft:#113A30;--p-warn:#F5C462;--p-warn-soft:#3A2C10;--p-bad:#F59A92;--p-bad-soft:#3F1C1B;
+  --p-pri:#7C66FF;--p-pri-ink:#FFFFFF;--p-pri-h:#6A52F5;
+  --p-shadow:0 1px 2px rgba(0,0,0,.3),0 12px 28px -18px rgba(0,0,0,.7);
+  --viz-bar:#9F8DFF;--viz-grid:#262340;--viz-tg:#F2F0FF;
+}
+/* the website's soft glow behind the content */
+body{background:radial-gradient(900px 520px at 100% -8%,rgba(108,82,255,.10),transparent 60%),radial-gradient(760px 480px at -10% 105%,rgba(20,184,146,.08),transparent 60%),var(--p-canvas);background-attachment:fixed}
+/* rounder cards with the same soft shadow */
+.pc,.pf-card,.pf-side,.mcl-ph{border-radius:20px;box-shadow:var(--p-shadow)}
+.kpis{border-radius:20px;box-shadow:var(--p-shadow)}
+/* pill buttons, bold, as on the website */
+.pb{border-radius:999px;font-weight:650;padding:10px 18px}
+.pb.sm{padding:7px 14px}
+.pb.pri{box-shadow:0 8px 18px -10px rgba(91,61,245,.75)}
+.pb.pri:hover{box-shadow:0 12px 22px -10px rgba(91,61,245,.85)}
+:root[data-theme="dark"] .pb.pri:hover{color:#FFFFFF}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .pb.pri:hover{color:#FFFFFF}}
+/* headings in the website's weight and spacing */
+.ph h1{font-weight:700;letter-spacing:-.03em}
+.pf-card h2,.pc h2,.pc>h3{letter-spacing:-.015em}
 
 /* the document viewer, and phone fixes: no zoom on typing, the footer buttons always in view */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -5058,7 +5168,7 @@ function motorCalc(M, planOverride) {
   const end = addDays(addYears(start, 1), -1);
   const age = Math.max(0, yrs(v.regDate, start));
   const tpYrs = fresh && !com ? (k === 'car' ? 3 : 5) : 1;
-  const tpUntil = fresh ? addDays(addYears(start, tpYrs), -1) : addDays(addYears(v.regDate, k === 'car' ? 3 : 5), -1);
+  const tpUntil = fresh ? addDays(addYears(start, tpYrs), -1) : M.tpExpiry && fromIso(M.tpExpiry) ? fromIso(M.tpExpiry) : addDays(addYears(v.regDate, k === 'car' ? 3 : 5), -1);
   const saod = !com && !fresh && tpUntil >= start;
   const ci = C.ncb.indexOf(Number(M.curNcb));
   const newNcb = (fresh || M.claimed || lapsed > 90) ? 0 : C.ncb[Math.min((ci < 0 ? 0 : ci) + 1, 5)];
@@ -5918,7 +6028,7 @@ function priceInfo() {
   }
   if (S.product === 'motor' && S.motor && S.motor.v) {
     const M = S.motor;
-    if (M.planChosen) { const r = motorCalc(M), t = r.total + B.extras; return { total: t, from: false, sub: B.items.length ? `for 1 year, with ${B.items.length} more cover${B.items.length > 1 ? 's' : ''}` : 'for 1 year, with 18% GST', rows: bx(motorBreakRows(M, r)).concat([{ cells: ['Total', inr(t)], bold: true }]) }; }
+    if (M.planChosen) { const r = motorCalc(M), t = r.total + B.extras; return { total: t, from: false, sub: r.fresh && r.tpYrs > 1 && r.tp ? `1 year own damage, ${r.tpYrs} years third party, with 18% GST` : B.items.length ? `for 1 year, with ${B.items.length} more cover${B.items.length > 1 ? 's' : ''}` : 'for 1 year, with 18% GST', rows: bx(motorBreakRows(M, r)).concat([{ cells: ['Total', inr(t)], bold: true }]) }; }
     const r0 = motorCalc(M, 'comp'), best = ['tp', 'comp', 'b2b'].filter(p => r0.plans[p]).map(p => motorCalc(M, p)).sort((a, b) => a.total - b.total)[0];
     return { total: best.total, from: true, sub: `a year for ${{ tp: best.com ? 'liability-only' : 'third-party', comp: best.saod ? 'own-damage' : best.com ? 'package' : 'comprehensive', b2b: 'bumper-to-bumper' }[best.plan]} cover, with GST`, rows: null };
   }
@@ -7233,6 +7343,8 @@ function docData(kind) {
 // third party running longer than a year: the long-term cover bought with a vehicle, ours on a new vehicle or another insurer's
 const docLongTp = r => r.saod || !!(r.fresh && r.tp && r.tpYrs > 1);
 const docTpYrs = r => r.saod ? Math.max(1, Math.min(5, Math.ceil((r.tpUntil - r.start) / (365.25 * 864e5)))) : r.fresh && r.tp ? r.tpYrs : 1;
+// the current cover's end: one date, or own damage and third party apart when they differ
+function docEnds(M, r) { const od = fromIso(M.expiry), tp = M.tpExpiry ? fromIso(M.tpExpiry) : r.saod ? r.tpUntil : od; return +tp === +od ? [[r.breakIn ? 'Current cover expired' : 'Current cover ends', fd(od)]] : [[r.breakIn ? 'Own damage expired' : 'Own damage ends', fd(od)], ['Third party ends', fd(tp)]]; }
 function docPlanTitle(x) {
   const { r, cls, com } = x;
   if (r.plan === 'tp') return com ? 'Commercial vehicle liability policy' : r.fresh ? { car: 'Private car long-term liability policy', bike: 'Two-wheeler long-term liability policy' }[cls] : { car: 'Private car liability policy', bike: 'Two-wheeler liability policy' }[cls];
@@ -7437,7 +7549,7 @@ function docWho(x, quote) {
   const cells = [['Model', `${v.make} ${v.model}`], ['Variant', [v.variant, v.fuel, v.regDate.getFullYear()].filter(Boolean).join(' · ')], ['Engine', `${eng} · ${x.seats} seat${x.seats > 1 ? 's' : ''}`], [M.isNew ? 'Registering in' : 'Registered at', v.rto ? v.rto.label : '']];
   if (!quote) cells.push(['Engine no.', v.engine || ''], ['Chassis no.', v.chassis || '']);
   else if (M.isNew) cells.push(['Chassis no.', v.chassis || ''], ['No-claim bonus', 'Starts with this policy']);
-  else { const r = x.r; cells.push([r.breakIn ? 'Current cover expired' : 'Current cover ends', fd(fromIso(M.expiry))], ['No-claim bonus', M.claimed || r.lapsed > 90 ? 'Back to 0%' : `${M.curNcb}% now, ${r.newNcb}% with this`]); }
+  else { const r = x.r; cells.push(...docEnds(M, r), ['No-claim bonus', M.claimed || r.lapsed > 90 ? 'Back to 0%' : `${M.curNcb}% now, ${r.newNcb}% with this`]); }
   const who = [['Owner', name || '—'], ['Nominee', x.r.cpa ? (M.nominee ? `${M.nominee} (${String(M.nomRel || 'Spouse').toLowerCase()})` : '—') : 'Not needed']];
   return `<div class="box"><div class="sh">${docIc('i-car')}<h2>Your ${noun} and you</h2></div><div class="g2">${cells.map(([a, b]) => `<div><span>${a}</span><b>${docEsc(b)}</b></div>`).join('')}${(quote ? (name ? [who[0]] : []) : who).map(([a, b]) => `<div class="sep"><span>${a}</span><b>${docEsc(b)}</b></div>`).join('')}${!quote && (addr || mob) ? `<div class="span2"><span>Address and mobile</span><b>${docEsc([addr, mob ? maskMobile(mob) : ''].filter(Boolean).join(' · '))}</b></div>` : ''}</div></div>`;
 }
@@ -7854,7 +7966,7 @@ function motorDocPdf(kind) {
     const cells = [['Model', `${v.make} ${v.model}`], ['Variant', [v.variant, v.fuel, v.regDate.getFullYear()].filter(Boolean).join(' · ')], ['Engine', `${eng} · ${x.seats} seat${x.seats > 1 ? 's' : ''}`], [M.isNew ? 'Registering in' : 'Registered at', v.rto ? v.rto.label : '']];
     if (!quote) cells.push(['Engine no.', v.engine || ''], ['Chassis no.', v.chassis || ''], ['Owner', x.name || '—'], ['Nominee', r.cpa ? (M.nominee ? `${M.nominee} (${String(M.nomRel || 'Spouse').toLowerCase()})` : '—') : 'Not needed']);
     else if (M.isNew) { cells.push(['Chassis no.', v.chassis || ''], ['No-claim bonus', 'Starts with this policy']); if (x.name) cells.push(['Owner', x.name]); }
-    else { cells.push([r.breakIn ? 'Current cover expired' : 'Current cover ends', fd(fromIso(M.expiry))], ['No-claim bonus', M.claimed || r.lapsed > 90 ? 'Back to 0%' : `${M.curNcb}% now, ${r.newNcb}% with this`]); if (x.name) cells.push(['Owner', x.name]); }
+    else { cells.push(...docEnds(M, r), ['No-claim bonus', M.claimed || r.lapsed > 90 ? 'Back to 0%' : `${M.curNcb}% now, ${r.newNcb}% with this`]); if (x.name) cells.push(['Owner', x.name]); }
     const rowsN = Math.ceil(cells.length / 2), extra = !quote && (addr || x.mob), hh = bh || (34 + rowsN * 25 + (extra ? 30 : 0) + 6);
     box(bx2, by, bw2, hh); boxHead(bx2, by, bw2, `Your ${noun} and you`);
     const gw = (bw2 - 24 - 10) / 2;
@@ -21462,7 +21574,7 @@ function mvCoverHtml(M, o = {}) {
     ? mvRow(++n, `Third-party cover, ${r.tpYrs} years`, `Required by law for a new ${noun}: ${r.tpYrs} years, paid now, till ${fd(r.tpUntil)}.`, `<span class="mv-amt">${inr(r.tp)}</span>${ppill('Required', 'info')}`)
     : r.saod
     ? mvRow(++n, 'Third-party cover', `Not needed now. The long-term cover bought with the ${noun} runs till ${fd(r.tpUntil)}${src}.`, ppill('Active', 'ok'))
-    : mvRow(++n, 'Third-party cover', `${r.breakIn ? `Expired on ${fd(exp)}` : `The current cover ends on ${fd(exp)}`}${src}. Required by law, so it's included.`, `<span class="mv-amt">${inr(r.tp)}</span>${ppill(r.breakIn ? 'Expired' : 'Required', r.breakIn ? 'bad' : 'info')}`);
+    : (() => { const tpE = mvTpEnd(M, r), gone = tpE < TODAY; return mvRow(++n, 'Third-party cover', `${gone ? `Expired on ${fd(tpE)}` : `The current cover ends on ${fd(tpE)}`}${src}. Required by law, so it's included.`, `<span class="mv-amt">${inr(r.tp)}</span>${ppill(gone ? 'Expired' : 'Required', gone ? 'bad' : 'info')}`); })();
   const llT = com ? 'Legal liability to a paid driver' : bike ? 'Legal liability to the pillion rider' : 'Legal liability to occupants';
   const ll = com ? mvRow(++n, llT, 'Required for a commercial vehicle.', `<span class="mv-amt">${inr(r.ll)}</span>`)
     : r.saod ? mvRow(++n, llT, `It goes with the third-party cover, which runs till ${fd(r.tpUntil)}.`, ppill('Not needed', 'mute'))
@@ -21633,7 +21745,7 @@ function mvFresh() { S.motor = newMotor(); S.motor.mv2 = true; S.pf.gs = null; S
 function mvFoundHtml(note) {
   const M = S.motor, r = motorCalc(M), v = M.v;
   if (M.isNew) return `<div class="pd-ok">${pi('check')}<span><b>${esc(v.make)} ${esc(v.model)} ${esc(v.variant || '')}</b><small>New, not registered yet · chassis ${esc(v.chassis)} · opening the quote</small></span></div>`;
-  return `<div class="pd-ok">${pi('check')}<span><b>${esc(vName(v))} ${esc(v.variant || '')}</b><small>${esc(M.reg.display)} · current cover ${r.breakIn ? 'expired' : 'ends'} ${fd(fromIso(M.expiry))} · opening the quote</small></span></div>${note ? `<p class="small p-muted">${esc(note)}</p>` : ''}`;
+  return `<div class="pd-ok">${pi('check')}<span><b>${esc(vName(v))} ${esc(v.variant || '')}</b><small>${esc(M.reg.display)} · own damage ${r.breakIn ? 'expired' : 'ends'} ${fd(fromIso(M.expiry))}${+mvTpEnd(M, r) !== +fromIso(M.expiry) ? `, third party ends ${fd(mvTpEnd(M, r))}` : ''} · opening the quote</small></span></div>${note ? `<p class="small p-muted">${esc(note)}</p>` : ''}`;
 }
 async function mvReadPolicy(api, file, pre) {
   const box = api.main.querySelector('[data-x=vst]');
@@ -21696,11 +21808,50 @@ function mvNewVehicle(ch, en, city) {
   return { ...pick.x, cls, idx: pick.i, regDate: new Date(TODAY), rto, zone: rto.zone, chassis: ch, engine: en, financier: null };
 }
 function mvNewHtml() {
-  return `<div class="mv-new" data-x="mvnew" ${S.pf.mvNew ? '' : 'hidden'}><div class="mv-newh"><b>New vehicle, no number yet</b><small>The quote comes from the chassis and engine numbers. They are on the invoice, the sale certificate (Form 21) or the RC application (Form 20).</small></div>
+  return `<div class="mv-new" data-x="mvnew" ${S.pf.mvNew ? '' : 'hidden'}><div class="mv-newh"><b>New vehicle, no number yet</b><small>The quote comes from the chassis and engine numbers. Upload the invoice and they're read from it, or type them from the invoice, the sale certificate (Form 21) or the RC application (Form 20).</small></div>
+    <label class="mv-doc mv-inv"><span class="pf-oi">${pi('doc')}</span><span><b>Upload the vehicle invoice</b><small>A photo of the dealer's invoice. The chassis and engine numbers are read from it, and the quote follows.</small></span><input type="file" accept="image/*,application/pdf" data-doc="invoice" hidden></label>
+    <div class="mv-or"><span>or type them</span></div>
     <div class="pf-row">${fld('Chassis number', '<input name="mvn-ch" maxlength="20" placeholder="17 letters and numbers" autocomplete="off" spellcheck="false" autocapitalize="characters" class="mono">')}${fld('Engine number', '<input name="mvn-en" maxlength="20" placeholder="As on the invoice" autocomplete="off" spellcheck="false" autocapitalize="characters" class="mono">')}</div>
     <div class="pf-acts">${pbtn('Get the quote', 'data-mv="newgo"', 'pri', 'search')}<button type="button" class="pf-alt" data-mv="newoff">${pi('undo')}<span>It has a number</span></button></div></div>`;
 }
-async function mvFindNew(api) {
+const MV_INV_PROMPT = `You are reading a photo of an Indian dealer's tax invoice or sale certificate (Form 21) for a new vehicle, uploaded to get an insurance quote before the vehicle is registered.
+Reply with only a JSON object in this shape, using null for anything not on the document:
+{"readable": true, "doc_type": "vehicle_invoice|other", "chassis_number": "string", "engine_number": "string", "make": "string", "model": "string", "variant": "string", "fuel": "Petrol|Diesel|CNG|Electric", "cc": number, "kw": number, "vehicle_type": "private_car|two_wheeler|other", "ex_showroom_price": number, "invoice_date": "YYYY-MM-DD", "dealer_name": "string", "buyer_name": "string", "city": "string"}
+The chassis number is also called the VIN or frame number and has 17 characters. The ex-showroom price is the vehicle's price before registration, insurance and accessories. If the photo is not a vehicle invoice or is unclear, set "readable": false.`;
+// a sample invoice, for when document reading isn't switched on
+function mvSampleInvoice() { const t = String(Date.now()).slice(-6); return { readable: true, doc_type: 'vehicle_invoice', chassis_number: 'MA3EWDE1S00' + t, engine_number: 'K12NP' + t + '7', make: 'Maruti Suzuki', model: 'Swift', variant: 'VXi', fuel: 'Petrol', cc: 1197, ex_showroom_price: 679000 }; }
+// what the invoice says about the vehicle wins over what the chassis number suggests
+function mvFromInvoice(v, d) {
+  if (!d) return;
+  const want = `${d.make || ''} ${d.model || ''}`.toLowerCase();
+  let hit = false;
+  if (d.model) for (const c of ['car', 'bike']) { const i = CATALOG[c].findIndex(x => want.includes(x.model.toLowerCase())); if (i >= 0) { Object.assign(v, CATALOG[c][i], { cls: c, idx: i }); hit = true; break; } }
+  if (!hit && d.make && d.model) { v.make = String(d.make).slice(0, 30); v.model = String(d.model).slice(0, 30); }
+  if (d.variant) v.variant = String(d.variant).slice(0, 40);
+  if (/^(Petrol|Diesel|CNG|Electric)$/.test(d.fuel || '')) v.fuel = d.fuel;
+  if (num(d.cc) && d.cc > 40) v.cc = Math.round(d.cc);
+  if (num(d.kw) && d.kw > 0) v.kw = Number(d.kw);
+  if (num(d.ex_showroom_price) && d.ex_showroom_price >= 20000) v.price = Math.round(d.ex_showroom_price);
+  if (d.city) { const c = MV_CITIES.find(([n]) => n !== 'Another city' && String(d.city).toLowerCase().includes(n.toLowerCase().slice(0, 5))); if (c) { v.rto = mvRtoFor(c[0]); v.zone = v.rto.zone; } }
+}
+async function mvReadInvoice(api, file) {
+  const b = api.main, st = b.querySelector('[data-x=vst]'), chI = b.querySelector('[name=mvn-ch]'), enI = b.querySelector('[name=mvn-en]');
+  st.innerHTML = '<div class="pf-busy"><span class="spin"></span>Reading the invoice…</div>';
+  let d = null, sample = false;
+  const lim = await canRead();
+  if (lim) {
+    if (!/^image\//.test(file.type)) { st.innerHTML = ''; api.err('Take a photo of the invoice instead: a PDF can\'t be read here. Or type the numbers.'); return; }
+    if (!lim.mediaTypes.includes(file.type) || file.size > (lim.maxInputBytes || Infinity)) { st.innerHTML = ''; api.err('That photo can\'t be read. Try a JPG or PNG photo of the invoice, or type the numbers.'); return; }
+    try { d = await readImage(MV_INV_PROMPT, file); } catch (e) { d = null; }
+    if (!d || d.readable === false || !mvChassis(d.chassis_number)) { st.innerHTML = ''; api.err('The chassis number couldn\'t be read from that photo. Try a clearer one, or type the numbers.'); return; }
+  } else { await sleep(REDUCED ? 60 : 900); d = mvSampleInvoice(); sample = true; }
+  if (S.pf.step !== 'vehicle') return;
+  chI.value = mvChassis(d.chassis_number); enI.value = mvChassis(d.engine_number || '');
+  st.innerHTML = `<div class="pd-ok">${pi('check')}<span><b>Read from the invoice</b><small>Chassis ${esc(chI.value)}${enI.value ? ` · engine ${esc(enI.value)}` : ''}${d.model ? ` · ${esc([d.make, d.model, d.variant].filter(Boolean).join(' '))}` : ''}</small></span></div>${sample ? '<p class="small p-muted">Document reading isn\'t switched on here, so a sample invoice is read instead.</p>' : ''}`;
+  await sleep(REDUCED ? 40 : 800); if (S.pf.step !== 'vehicle') return;
+  mvFindNew(api, d);
+}
+async function mvFindNew(api, inv) {
   const b = api.main, chI = b.querySelector('[name=mvn-ch]'), enI = b.querySelector('[name=mvn-en]'), ch = mvChassis(chI.value), en = mvChassis(enI.value);
   if (!ch) { api.err('Enter the chassis number.'); chI.focus(); return; }
   if (/[IOQ]/.test(ch)) { api.err('Chassis numbers don\'t use the letters I, O or Q. Check for the numbers 1 or 0.'); chI.focus(); return; }
@@ -21711,7 +21862,8 @@ async function mvFindNew(api) {
   st.innerHTML = '<div class="pf-busy"><span class="spin"></span>Finding the vehicle from the chassis number…</div>';
   await sleep(REDUCED ? 60 : 900); if (S.pf.step !== 'vehicle') return;
   const M = mvFresh(), reg = { raw: 'NEW' + ch.slice(-8), bh: false, isNew: true, display: 'NEW' };
-  M.isNew = true; setVehicle(reg, mvNewVehicle(ch, en, mvCityFor()), null);
+  const nv = mvNewVehicle(ch, en, mvCityFor()); mvFromInvoice(nv, inv);
+  M.isNew = true; setVehicle(reg, nv, null); if (inv) M.fromDoc = 'invoice';
   M.expiry = iso(TODAY); M.claimed = false; M.curNcb = 0; M.prev = null;
   mvInit(M, false);
   pfMark(`New vehicle from the chassis number: ${M.v.make} ${M.v.model}`); pfLive();
@@ -21725,7 +21877,7 @@ PFV.vehicle = () => {
       <div class="mv-find"><label class="mv-plate"><span class="mv-ind" aria-hidden="true">IND</span><input name="reg" value="${esc(M.reg && !M.isNew ? M.reg.display : S.pf.reg || '')}" placeholder="KA 01 AB 1234" maxlength="14" autocomplete="off" spellcheck="false" aria-label="Vehicle number"></label>${pbtn('Get the quote', 'data-mv="find"', 'pri', 'search')}</div>
       <div class="mv-or"><span>or upload</span></div>
       <div class="mv-docs"><label class="mv-doc"><span class="pf-oi">${pi('doc')}</span><span><b>Last year's policy</b><small>Fastest: the same covers carry over</small></span><input type="file" accept="image/*,application/pdf" data-doc="policy" hidden></label><label class="mv-doc"><span class="pf-oi">${pi('car')}</span><span><b>Registration certificate</b><small>A photo of the RC</small></span><input type="file" accept="image/*,application/pdf" data-doc="rc" hidden></label></div>
-      <button type="button" class="pf-alt mv-newbtn" data-mv="newon" ${S.pf.mvNew ? 'hidden' : ''}>${pi('car')}<span>New vehicle, no number yet? Use the chassis and engine numbers</span></button>${mvNewHtml()}
+      <button type="button" class="pf-alt mv-newbtn" data-mv="newon" ${S.pf.mvNew ? 'hidden' : ''}>${pi('car')}<span>New vehicle, no number yet? Use the invoice, or the chassis and engine numbers</span></button>${mvNewHtml()}
       <div data-x="vst"></div></div>`, '', 'mv-startc'),
     next: 'See the quote', hide: !v,
     wire(api) {
@@ -21749,7 +21901,7 @@ PFV.vehicle = () => {
       box.addEventListener('change', async e => {
         const t = e.target; if (!t.dataset.doc || !t.files || !t.files[0]) return;
         const f = t.files[0], which = t.dataset.doc; t.value = ''; api.err('');
-        if (which === 'policy') await mvReadPolicy(api, f); else await mvReadRc(api, f);
+        if (which === 'policy') await mvReadPolicy(api, f); else if (which === 'invoice') await mvReadInvoice(api, f); else await mvReadRc(api, f);
       });
       if (!v && window.matchMedia('(hover:hover)').matches) { const i = box.querySelector('[name=reg]'); if (i) i.focus({ preventScroll: true }); }
     },
@@ -21758,6 +21910,46 @@ PFV.vehicle = () => {
 };
 
 /* ---------------- step 2: the quote ---------------- */
+// the model: type to get suggestions, or pick from the list as before
+function mvModelHits(q, classes) {
+  const t = String(q || '').toLowerCase().replace(/[^a-z0-9. ]/g, ' ').split(/\s+/).filter(Boolean); if (!t.length) return [];
+  const out = [];
+  Object.entries(CATALOG).filter(([c]) => classes.includes(c)).forEach(([c, l]) => l.forEach((x, i) => {
+    const hay = `${x.make} ${x.model} ${x.variant} ${x.fuel}`.toLowerCase(), comp = hay.replace(/[\s-]+/g, '');
+    if (t.every(w => hay.includes(w) || comp.includes(w))) out.push({ c, i, x, sc: x.model.toLowerCase().startsWith(t[0]) ? 0 : x.make.toLowerCase().startsWith(t[0]) ? 1 : 2 });
+  }));
+  return out.sort((a, b) => a.sc - b.sc).slice(0, 6);
+}
+function mvModelField(M, opts, classes) {
+  return `<div class="p-f mv-modelf" data-mvcls="${classes.join(',')}"><span>Model</span><div class="mv-mrow"><div class="mv-mq"><span class="mv-mqi" aria-hidden="true">${pi('search')}</span><input name="mvmq" placeholder="Type the model, like Creta or Activa" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="mv-mql" aria-label="Search for the model"><ul class="mv-mql" id="mv-mql" role="listbox" hidden></ul></div><select name="mvs-model" aria-label="Or pick the model from the list">${opts}</select></div></div>`;
+}
+function mvModelWire(b) {
+  let at = -1;
+  const list = () => b.querySelector('#mv-mql'), inp = () => b.querySelector('[name=mvmq]');
+  const close = () => { const l = list(), i = inp(); if (l) l.hidden = true; if (i) i.setAttribute('aria-expanded', 'false'); at = -1; };
+  const pick = v => { const sel = b.querySelector('[name=mvs-model]'); if (!sel) return; close(); sel.value = v; sel.dispatchEvent(new Event('change', { bubbles: true })); };
+  const paint = () => {
+    const i = inp(), l = list(); if (!i || !l) return;
+    const box = i.closest('[data-mvcls]'), hits = mvModelHits(i.value, (box ? box.dataset.mvcls : 'car,bike').split(','));
+    if (!i.value.trim()) { close(); return; }
+    at = hits.length ? 0 : -1;
+    l.innerHTML = hits.length ? hits.map((h, k) => `<li role="option" id="mv-mqo${k}" data-mqv="${h.c}:${h.i}" class="${k === 0 ? 'on' : ''}" aria-selected="${k === 0}"><b>${esc(h.x.make)} ${esc(h.x.model)}</b><span>${esc([h.x.variant, h.x.fuel, h.x.fuel === 'Electric' ? `${h.x.kw} kW` : `${h.x.cc} cc`].join(' · '))}</span><em>${esc(CLS[h.c].label)}</em></li>`).join('') : '<li class="none">No match. Pick it from the list instead.</li>';
+    l.hidden = false; i.setAttribute('aria-expanded', 'true'); i.setAttribute('aria-activedescendant', hits.length ? 'mv-mqo0' : '');
+  };
+  b.addEventListener('input', e => { if (e.target.name === 'mvmq') paint(); });
+  b.addEventListener('keydown', e => {
+    if (e.target.name !== 'mvmq') return;
+    const os = [...(list() ? list().querySelectorAll('[data-mqv]') : [])];
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { if (!os.length) return; e.preventDefault(); at = (at + (e.key === 'ArrowDown' ? 1 : -1) + os.length) % os.length; os.forEach((o, k) => { o.classList.toggle('on', k === at); o.setAttribute('aria-selected', String(k === at)); }); e.target.setAttribute('aria-activedescendant', os[at].id); }
+    if (e.key === 'Enter') { e.preventDefault(); if (os[at]) pick(os[at].dataset.mqv); }
+    if (e.key === 'Escape') close();
+  });
+  b.addEventListener('mousedown', e => { const o = e.target.closest('[data-mqv]'); if (o) { e.preventDefault(); pick(o.dataset.mqv); } });
+  b.addEventListener('focusout', e => { if (e.target.name === 'mvmq') setTimeout(close, 150); });
+}
+// the current cover's two end dates: own damage, and third party (which can run longer on a long-term cover)
+function mvTpEnd(M, r) { r = r || motorCalc(M); const od = fromIso(M.expiry); return M.tpExpiry ? fromIso(M.tpExpiry) : r.saod ? r.tpUntil : od; }
+
 // what VAHAN or the chassis number gave can be corrected by hand: the quote follows the corrected details
 function mvVehEditHtml(v) {
   const ev = v.fuel === 'Electric';
@@ -21768,22 +21960,24 @@ const M_REGDATE = v => S.motor && S.motor.isNew ? '' : fld('Registered on', `<in
 
 function mvStrip(M, r) {
   const v = M.v, ed = S.pf.vedit, exp = fromIso(M.expiry);
-  if (M.isNew) return pfCard('', `<div class="mv-vs"><span class="pf-plate">NEW</span><div class="mv-vsb"><b>${esc(v.make)} ${esc(v.model)} ${esc(v.variant || '')}</b><small>${esc(vSpec(v))} · ${esc(vClass(v))} · ${r.seats} seat${r.seats > 1 ? 's' : ''}</small></div>${ppill(M.vEdited ? 'Edited by you' : 'From the chassis number', 'info')}</div>
+  if (M.isNew) return pfCard('', `<div class="mv-vs"><span class="pf-plate">NEW</span><div class="mv-vsb"><b>${esc(v.make)} ${esc(v.model)} ${esc(v.variant || '')}</b><small>${esc(vSpec(v))} · ${esc(vClass(v))} · ${r.seats} seat${r.seats > 1 ? 's' : ''}</small></div>${ppill(M.vEdited ? 'Edited by you' : M.fromDoc === 'invoice' ? 'From the invoice' : 'From the chassis number', 'info')}</div>
     <div class="mv-facts"><span>Chassis <b class="mono">${esc(v.chassis)}</b></span><span>Engine <b class="mono">${esc(v.engine)}</b></span><span>Ex-showroom <b>${inr(v.price)}</b></span><span>Registering in <b>${esc(v.rto.city || 'another city')}</b></span><button type="button" class="pf-alt mv-edbtn" data-mvs="edit">${pi(ed ? 'check' : 'edit')}<span>${ed ? 'Done' : 'Details not right? Edit'}</span></button></div>
     <div class="mv-carry">${pi('info')}<span>New ${esc(mvNoun(v))}: own damage for 1 year, third party for ${r.tpYrs} years as the law requires. No inspection needed, and the no-claim bonus starts with this policy.</span></div>
-    ${ed ? `<div class="pf-row mv-ved">${fld('Model', `<select name="mvs-model">${Object.entries(CATALOG).filter(([c]) => c === 'car' || c === 'bike').map(([c, l]) => `<optgroup label="${CLS[c].group}">${l.map((x, i) => `<option value="${c}:${i}" ${v.cls === c && v.idx === i ? 'selected' : ''}>${esc(x.make)} ${esc(x.model)} ${esc(x.variant)}</option>`).join('')}</optgroup>`).join('')}</select>`)}${fld('Ex-showroom price', `<input name="mvs-price" inputmode="numeric" value="${v.price.toLocaleString('en-IN')}">`)}${fld('Registering in', `<select name="mvs-city">${MV_CITIES.map(([c]) => `<option ${(v.rto.city || 'Another city') === c ? 'selected' : ''}>${c}</option>`).join('')}</select>`)}</div>${mvVehEditHtml(v)}` : ''}`, '', 'mv-strip');
+    ${ed ? `<div class="pf-row mv-ved">${mvModelField(M, Object.entries(CATALOG).filter(([c]) => c === 'car' || c === 'bike').map(([c, l]) => `<optgroup label="${CLS[c].group}">${l.map((x, i) => `<option value="${c}:${i}" ${v.cls === c && v.idx === i ? 'selected' : ''}>${esc(x.make)} ${esc(x.model)} ${esc(x.variant)}</option>`).join('')}</optgroup>`).join(''), ['car', 'bike'])}${fld('Ex-showroom price', `<input name="mvs-price" inputmode="numeric" value="${v.price.toLocaleString('en-IN')}">`)}${fld('Registering in', `<select name="mvs-city">${MV_CITIES.map(([c]) => `<option ${(v.rto.city || 'Another city') === c ? 'selected' : ''}>${c}</option>`).join('')}</select>`)}</div>${mvVehEditHtml(v)}` : ''}`, '', 'mv-strip');
   const src = M.vEdited ? 'Edited by you' : M.fromDoc === 'policy' ? (M.docSample ? 'Sample policy' : 'From last year\'s policy') : M.fromDoc === 'rc' ? (M.docSample ? 'Sample RC' : 'From the RC') : 'VAHAN';
   return pfCard('', `<div class="mv-vs"><span class="pf-plate">${esc(M.reg.display)}</span><div class="mv-vsb"><b>${esc(vName(v))} ${esc(v.variant || '')}</b><small>${esc(vSpec(v))} · ${esc(vClass(v))} · ${r.seats} seat${r.seats > 1 ? 's' : ''}</small></div>${ppill(src, 'info')}</div>
-    <div class="mv-facts"><span>Current cover ${r.breakIn ? 'expired' : 'ends'} <b class="${r.breakIn ? 'txt-bad' : ''}">${fd(exp)}</b></span><span>No-claim bonus <b>${M.claimed || r.lapsed > 90 ? '0%' : `${M.curNcb}% → ${r.newNcb}%`}</b></span><span>Claim this year <b>${M.claimed ? 'Yes' : 'None'}</b></span><button type="button" class="pf-alt mv-edbtn" data-mvs="edit">${pi(ed ? 'check' : 'edit')}<span>${ed ? 'Done' : 'Details not right? Edit'}</span></button></div>
+    <div class="mv-facts">${(() => { const tpE = mvTpEnd(M, r), tpGone = tpE < TODAY; return `<span>Own damage ${r.breakIn ? 'expired' : 'ends'} <b class="${r.breakIn ? 'txt-bad' : ''}">${fd(exp)}</b></span><span>Third party ${tpGone ? 'expired' : 'ends'} <b class="${tpGone ? 'txt-bad' : ''}">${fd(tpE)}</b>${r.saod && !M.tpExpiry ? ' <em class="mv-lt">long-term cover</em>' : ''}</span>`; })()}<span>No-claim bonus <b>${M.claimed || r.lapsed > 90 ? '0%' : `${M.curNcb}% → ${r.newNcb}%`}</b></span><span>Claim this year <b>${M.claimed ? 'Yes' : 'None'}</b></span><button type="button" class="pf-alt mv-edbtn" data-mvs="edit">${pi(ed ? 'check' : 'edit')}<span>${ed ? 'Done' : 'Details not right? Edit'}</span></button></div>
     ${M.prev ? `<div class="mv-carry">${pi('check')}<span>Carried over from the ${esc(M.prev.insurer || 'previous')} policy: the same covers${M.nominee ? ` and the nominee, ${esc(M.nominee)}` : ''}${M.lost && M.lost.length ? `. ${esc(listText(M.lost))} can't be renewed at this age` : ''}.</span></div>` : ''}
-    ${ed ? `<div class="pf-row mv-ved">${fld('Current cover ends', `<input type="date" name="mvs-exp" value="${M.expiry}">`)}<div class="p-f"><span>A claim on it?</span>${pfSeg('mvs-claim', [['no', 'No'], ['yes', 'Yes']], M.claimed ? 'yes' : 'no')}</div><div class="p-f"><span>No-claim bonus on it</span>${pfSeg('mvs-ncb', CFG.motor.ncb.map(x => [x, x + '%']), M.curNcb)}</div>${fld('Model', `<select name="mvs-model">${modelOptions(M)}</select>`)}</div>${mvVehEditHtml(v)}` : ''}`, '', 'mv-strip');
+    ${ed ? `<div class="pf-row mv-ved">${fld('Own damage ends', `<input type="date" name="mvs-exp" value="${M.expiry}">`)}${fld('Third party ends', `<input type="date" name="mvs-tpexp" value="${iso(mvTpEnd(M, r))}">`)}<div class="p-f"><span>A claim on it?</span>${pfSeg('mvs-claim', [['no', 'No'], ['yes', 'Yes']], M.claimed ? 'yes' : 'no')}</div><div class="p-f"><span>No-claim bonus on it</span>${pfSeg('mvs-ncb', CFG.motor.ncb.map(x => [x, x + '%']), M.curNcb)}</div>${mvModelField(M, modelOptions(M), ['car', 'bike', 'gcv', 'taxi'])}</div>${mvVehEditHtml(v)}` : ''}`, '', 'mv-strip');
 }
 function mvStripWire(api) {
   const M = S.motor, b = api.main;
+  mvModelWire(b);
   b.addEventListener('click', e => { if (e.target.closest('[data-mvs=edit]')) { S.pf.vedit = !S.pf.vedit; api.repaint(); } });
   b.addEventListener('change', e => {
     const t = e.target, n = t.name; if (!n || !n.startsWith('mvs-')) return;
     if (n === 'mvs-exp') { if (!t.value) return; M.expiry = t.value; }
+    if (n === 'mvs-tpexp') { if (!t.value) return; M.tpExpiry = t.value; mvInit(M, true); }
     if (n === 'mvs-claim') M.claimed = t.value === 'yes';
     if (n === 'mvs-ncb') M.curNcb = Number(t.value);
     if (n === 'mvs-var') { M.v.variant = t.value.trim(); M.vEdited = true; }
@@ -21845,7 +22039,7 @@ function mvOppApply(M, X) { M.plan = X.plan; M.addons = new Set(X.addons); M.idv
 function mvEarnHtml(M) {
   const r = motorCalc(M), now = mvEarn(r.net), list = mvOpps(M), top = list.slice(0, 4), all = top.length ? motorCalc(mvOppAll(M, top)).net : r.net, pot = mvEarn(all);
   const rows = top.map(o => `<li><span><b>${esc(o.label)}</b><small>${esc(o.why)}</small></span><span class="mv-oppn"><em>+${inr(o.dp)} premium</em><b>+${inr(o.de)} for you</b></span><button type="button" class="pb ghost sm" data-mve="${esc(o.k)}">${pi('plus')}Add</button></li>`).join('');
-  return pfCard('', `<div class="mv-earn" data-mvearn><div class="mv-earnh"><span class="pf-oi">${pi('wallet')}</span><div><small>Your commission on this quote</small><b data-earnnow>${inr(now)}</b><span>${mvRate()}% of <span data-earnbase>${inr(r.net)}</span>, the premium before GST, at your agreement rate for motor</span></div>${top.length ? `<div class="mv-earnp"><small>Potential</small><b>${inr(pot)}</b><span>+${inr(pot - now)} with the covers below</span></div>` : ''}</div>
+  return pfCard('', `<div class="mv-earn" data-mvearn><div class="mv-earnh"><span class="pf-oi">${pi('wallet')}</span><div><small>Your commission on this quote</small><b data-earnnow>${inr(now)}</b><span>${mvRate()}% of <span data-earnbase>${inr(r.net)}</span>, the premium before GST, at your agreement rate for motor</span></div>${top.length ? `<div class="mv-earnp"><small>Potential</small><b>${inr(pot)}</b><span>+${inr(pot - now)} if they also take ${esc(listText(top.map(o => o.label.toLowerCase())))}</span></div>` : ''}</div>
     ${top.length ? `<div class="mv-opp"><div class="mv-opph"><b>${pi('spark')}Opportunity: fuller cover for ${esc(pfFirst ? pfFirst() : 'the customer')}, more for you</b>${top.length > 1 ? pbtn(`Add all · +${inr(pot - now)} for you`, 'data-mve="all"', 'pri sm', 'plus') : ''}</div><ul class="mv-oppl">${rows}</ul><p class="small p-muted">Suggest only what suits them. Each cover says what it pays for, so it's easy to explain.</p></div>` : `<p class="small p-muted mv-oppnone">${pi('check')}This quote already has the fullest cover for this ${esc(mvNoun(M.v))}.</p>`}</div>`, '', 'mv-earnc');
 }
 function mvEarnWire(api) {
@@ -21868,8 +22062,29 @@ pfSide = function () {
   const h = pfSideMv();
   if (!mvOn() || !S.motor || !S.motor.v || S.paid) return h;
   const r = motorCalc(S.motor), now = mvEarn(r.net), list = mvOpps(S.motor).slice(0, 4), pot = list.length ? mvEarn(motorCalc(mvOppAll(S.motor, list)).net) : now;
-  return `<div class="mv-earns"><span class="pf-oi">${pi('wallet')}</span><span><small>You earn</small><b>${inr(now)}</b></span>${pot > now ? `<span class="mv-earnsp"><small>Potential</small><b>${inr(pot)}</b></span>` : ''}</div>` + h;
+  const can = S.pf.step === 'cover';
+  const how = pot > now ? `<div class="mv-earnhow"><b>How to earn ${inr(pot - now)} more</b><ul>${list.map(o => `<li><span>${esc(o.label)}<small>+${inr(o.dp)} premium</small></span><em>+${inr(o.de)}</em>${can ? `<button type="button" class="mv-addl" data-mve="${esc(o.k)}" aria-label="Add ${esc(o.label)}">${pi('plus')}</button>` : ''}</li>`).join('')}</ul>${can && list.length > 1 ? `<button type="button" class="pb ghost sm" data-mve="all">${pi('plus')}Add all</button>` : ''}<small class="mv-earnsm">${can ? 'Offer what suits the customer.' : 'Go back to the quote to add these.'}</small></div>
+    <button type="button" class="mv-earnone" data-mvgo="opp">+${inr(pot - now)} more if they also take ${esc(listText(list.map(o => o.label.toLowerCase())))} ${pi('chevR')}</button>` : '';
+  return `<div class="mv-earnsw"><div class="mv-earns"><span class="pf-oi">${pi('wallet')}</span><span><small>You earn</small><b>${inr(now)}</b></span>${pot > now ? `<button type="button" class="mv-earnsp" data-mvgo="opp" aria-label="Potential ${inr(pot)}: see how"><small>Potential</small><b>${inr(pot)}</b><em>See how ${pi('chevR')}</em></button>` : ''}</div>${how}</div>` + h;
 };
+// the potential in the side panel opens the opportunity on the quote
+document.addEventListener('click', e => {
+  const g = e.target.closest && e.target.closest('[data-mvgo=opp]'); if (!g || !mvOn()) return;
+  const show = el => { const c = el.closest('.pf-card') || el; c.scrollIntoView({ block: 'center', behavior: REDUCED ? 'auto' : 'smooth' }); c.classList.remove('mv-flash'); void c.offsetWidth; c.classList.add('mv-flash'); const f = c.querySelector('[data-mve]'); if (f) setTimeout(() => f.focus({ preventScroll: true }), REDUCED ? 0 : 450); };
+  if (S.pf.step === 'cover') { const el = document.querySelector('.pf [data-mvearn]'); if (el) show(el); return; }
+  FL.go('cover');
+  const t0 = Date.now(), wait = () => { const el = document.querySelector('.pf[data-step="cover"] [data-mvearn]'); if (el) show(el); else if (Date.now() - t0 < 3000) setTimeout(wait, 60); }; wait();
+});
+// adding a cover from the side panel
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-pfside] [data-mve]'); if (!b || !mvOn() || S.pf.step !== 'cover') return;
+  const M = S.motor, list = mvOpps(M).slice(0, 4), k = b.dataset.mve, pick = k === 'all' ? list : list.filter(o => o.k === k); if (!pick.length) return;
+  const was = mvEarn(motorCalc(M).net);
+  mvOppApply(M, mvOppAll(M, pick)); S.pf.gs = null;
+  const now = mvEarn(motorCalc(M).net);
+  pfMark(`Cover added from the opportunities: ${pick.map(o => o.label).join(', ')}`);
+  pfPaint(); pfLive(); toast(`Added ${pick.length > 1 ? `${pick.length} covers` : pick[0].label.toLowerCase()}. You earn ${inr(now)} now, ${inr(now - was)} more.`);
+});
 
 /* ---------------- step 3: more discount, from a bank statement and a credit report ---------------- */
 PFV.mdisc = () => {
@@ -26212,9 +26427,9 @@ function stWhen(sel, fn, ms = 4000) { const t0 = Date.now(); const go = () => { 
 function stFlow(product) { closeLayers(); if (P.view === 'flow') FL.leave(); FL.open({ product }); }
 const stApi = () => { const main = document.querySelector('.pf [data-pfmain]'); return main ? { main, err: m => { const x = document.querySelector('.pf [data-pferr]'); if (x) { x.hidden = !m; x.textContent = m || ''; } } } : null; };
 function stQuoteReg(rr) { stFlow('motor'); stWhen('.pf[data-step="vehicle"] [name=reg]', inp => { inp.value = rr.display; const b = document.querySelector('.pf [data-mv=find]'); if (b) b.click(); }); }
-function stNewVehicle(ch, en) {
+function stNewVehicle(ch, en, inv) {
   stFlow('motor');
-  stWhen('.pf[data-step="vehicle"] [data-mv=newon]', b => { b.click(); if (ch) { const c = document.querySelector('.pf [name=mvn-ch]'), n = document.querySelector('.pf [name=mvn-en]'); if (c) c.value = mvChassis(ch); if (n) n.value = mvChassis(en || ''); if (c && n && n.value) { const a = stApi(); if (a) mvFindNew(a); } } });
+  stWhen('.pf[data-step="vehicle"] [data-mv=newon]', b => { b.click(); if (ch) { const c = document.querySelector('.pf [name=mvn-ch]'), n = document.querySelector('.pf [name=mvn-en]'); if (c) c.value = mvChassis(ch); if (n) n.value = mvChassis(en || ''); if (c && n && n.value) { const a = stApi(); if (a) mvFindNew(a, inv); } } });
 }
 
 /* the camera: a photo of a document, read and sorted */
@@ -26295,7 +26510,7 @@ function stShow(box, d, sample, file) {
     const ch = mvChassis(d.chassis_number), en = mvChassis(d.engine_number);
     tip.textContent = 'New vehicle invoice';
     out.innerHTML = card('car', `New ${esc(veh || 'vehicle')}, not registered yet`, ch ? `Chassis ${esc(ch)}${en ? `, engine ${esc(en)}` : ''}. Making the new-vehicle quote…` : 'The chassis number isn\'t readable. Type it on the next screen.', 'ok');
-    setTimeout(() => { if (!box.isConnected) return; closeLayers(); stNewVehicle(ch, en); }, REDUCED ? 60 : 1100);
+    setTimeout(() => { if (!box.isConnected) return; closeLayers(); stNewVehicle(ch, en, d); }, REDUCED ? 60 : 1100);
     return;
   }
   if (t === 'health_policy') {
@@ -26335,7 +26550,53 @@ function stIntent(text) {
   if (n) return { k: 'nav', to: n[1], say: `Opening ${n[2]}…` };
   return null;
 }
+/* what's said on the quote or in a journey: changes made right there */
+const ST_ADD = [['zeroDep', /zero ?dep|zero depreciation|bumper/], ['engine', /engine/], ['battery', /battery/], ['consumables', /consumable/], ['rti', /return to invoice|\brti\b|invoice cover/], ['rsa', /roadside|\brsa\b|towing/], ['ncbProtect', /(ncb|no.?claim bonus) protect|protect (the )?(ncb|bonus)/], ['key', /\bkeys?\b/], ['tyre', /tyre|tire/], ['belongings', /belonging/]];
+function stNum(t) {
+  const m = String(t).toLowerCase().replace(/(\d),(?=\d)/g, '$1').match(/(\d+(?:\.\d+)?)\s*(lakhs?|lacs?|l\b|k\b|thousand|crores?|cr\b)?/); if (!m) return null;
+  let n = parseFloat(m[1]); const u = m[2] || '';
+  if (/^la|^l$/.test(u)) n *= 1e5; else if (/^k$|thousand/.test(u)) n *= 1e3; else if (/^cr/.test(u)) n *= 1e7;
+  return Math.round(n);
+}
+const stNear = (opts, n) => opts.reduce((a, b) => Math.abs(b - n) < Math.abs(a - n) ? b : a, opts[0]);
+function stFlowDo(text) {
+  if (P.view !== 'flow' || !S || !S.pf) return null;
+  const low = String(text).toLowerCase().trim();
+  if (/^(next|continue|go ahead|proceed|aage)\b/.test(low)) return { run: () => { const n = document.querySelector('.pf [data-pf=next]'); if (n && !n.disabled && !n.hidden) n.click(); }, done: 'Next step' };
+  if (/^(back|go back|previous|peeche)\b/.test(low)) return { run: () => { const n = document.querySelector('.pf [data-pf=back]'); if (n) n.click(); }, done: 'Back a step' };
+  if (!(typeof mvOn === 'function' && mvOn() && S.pf.step === 'cover' && S.motor && S.motor.v)) return null;
+  const M = S.motor, r0 = motorCalc(mvClone(M, { plan: 'comp' })), neg = /\b(remove|drop|without|no|take off|delete|don'?t|hata|nahi)\b/.test(low), noun = mvNoun(M.v);
+  const after = done => ({ run: () => { M.bundle = M.plan === 'tp' ? 'none' : mvMatch(M); if (M.bundle === 'custom') M.customKeys = [...M.addons]; pfPaint(); pfLive(); }, done });
+  if (/edit|change (the )?details|wrong details|details (are )?(not right|wrong)/.test(low)) return { run: () => { S.pf.vedit = true; pfPaint(); }, done: 'Vehicle details open to edit' };
+  if (/\bmodel\b|it'?s an? |it is an? /.test(low)) { const q = low.replace(/.*\b(model( is| to)?|it'?s an?|it is an?)\b/, ''), h = mvModelHits(q, M.isNew ? ['car', 'bike'] : ['car', 'bike', 'gcv', 'taxi'])[0]; if (h) return { run: () => { changeModel(`${h.c}:${h.i}`); M.vEdited = true; if (M.isNew) { M.v.regDate = new Date(TODAY); M.idv = 0; } mvInit(M, true); pfPaint(); pfLive(); }, done: `Model changed to ${h.x.make} ${h.x.model} ${h.x.variant}` }; }
+  if (/third.?party only|only third.?party|\btp only|liability only/.test(low)) { if (!r0.plans.tp) return { say: `Third-party only isn't possible for this ${noun}: its long-term third-party cover is still running.` }; M.plan = 'tp'; return after('Third-party only'); }
+  if (/recommended/.test(low)) { M.plan = 'comp'; M.addons = new Set(mvBundles(M).rec.keys); return after('The recommended pack'); }
+  if (/most bought|popular/.test(low)) { M.plan = 'comp'; M.addons = new Set(mvBundles(M).pop.keys); return after('The most bought pack'); }
+  if ((/comprehensive|own.?damage/.test(low)) && M.plan === 'tp' && !neg) { M.plan = 'comp'; M.addons = new Set(mvBundles(M).pop.keys); return after('Own-damage cover added'); }
+  if (/\bidv\b|insured (declared )?value|vehicle value/.test(low)) { const n = stNum(low); if (!n) return { say: 'Say the insured value too, like "IDV 6 lakh".' }; const r = motorCalc(M), v = Math.min(r.idvMax, Math.max(r.idvMin, n)); M.idv = v; M.idvTouched = true; return after(`Insured value ${inr(v)}${v !== n ? `, the closest the rules allow (${inr(r.idvMin)} to ${inr(r.idvMax)})` : ''}`); }
+  if (/deductible/.test(low)) { const opts = CFG.motor.vd[M.v.cls].map(o => o[0]); M.vd = neg ? 0 : stNear(opts, stNum(low) || opts[Math.min(1, opts.length - 1)]); return after(M.vd ? `Voluntary deductible of ${inr(M.vd)}` : 'No voluntary deductible'); }
+  if (/pay as you drive|kilomet|\bkms?\b/.test(low)) { if (M.v.cls !== 'car' || M.isNew) return { say: 'Pay as you drive is for cars already on the road.' }; M.payd = neg ? 0 : stNear([2500, 5000, 7500, 10000], stNum(low) || 5000); return after(M.payd ? `Pay as you drive, up to ${M.payd.toLocaleString('en-IN')} km` : 'Pay as you drive off'); }
+  if (/under|below|within|budget|goal|bring (it )?(down|to)|target|wants to pay/.test(low) && stNum(low)) { const g = stNum(low); return { run: () => { S.pf.gs = { target: g, res: mvSeek(M, g) }; pfPaint(); pfLive(); }, done: `Goal seek to ${inr(g)}: the result is on the quote` }; }
+  if (/passenger|pillion/.test(low)) { const pax = motorCalc(M).pax; if (!pax) return { say: `There are no passenger seats to cover on this ${noun}.` }; M.paPax = Object.assign({}, M.paPax, { on: !neg, n: M.paPax && M.paPax.n ? M.paPax.n : pax }); return after(neg ? 'Passenger accident cover off' : 'Passenger accident cover added'); }
+  if (/legal liability/.test(low)) { M.llOcc = !neg; return after(neg ? 'Legal liability off' : 'Legal liability added'); }
+  if (/owner.?driver|personal accident|\bcpa\b|\bpa cover/.test(low)) { const has = /already|\bhas\b|\bhave\b/.test(low) || neg; M.cpaHave = has; M.cpa = !has; return after(has ? 'Owner-driver cover: they already have it' : 'Owner-driver cover added'); }
+  const hits = ST_ADD.filter(([, re]) => re.test(low)).map(([k]) => k);
+  if (hits.length) {
+    const ok = hits.filter(k => r0.avail[k]); if (!ok.length) return { say: `${mvAdd(hits[0]).label} isn't available for this ${noun}.` };
+    if (M.plan === 'tp' && !neg) M.plan = 'comp';
+    ok.forEach(k => { if (neg) M.addons.delete(k); else M.addons.add(k); });
+    return after(`${neg ? 'Removed' : 'Added'} ${listText(ok.map(k => mvAdd(k).label.toLowerCase()))}`);
+  }
+  return null;
+}
 function stDo(text, box) {
+  const fx = stFlowDo(text), msg0 = box && box.querySelector('[data-mict]');
+  if (fx && fx.say) { if (msg0) msg0.innerHTML = `<b>"${esc(text)}"</b><span>${esc(fx.say)}</span>`; if (box) box.classList.add('miss'); return false; }
+  if (fx) {
+    if (msg0) msg0.innerHTML = `<b>"${esc(text)}"</b><span>${esc(fx.done)}</span>`;
+    setTimeout(() => { closeLayers(); fx.run(); toast(S.pf && S.pf.step === 'cover' && fx.done !== 'Next step' ? `${fx.done}. Premium ${inr(mvTot())}.` : fx.done); }, REDUCED ? 40 : 500);
+    return true;
+  }
   const msg = box && box.querySelector('[data-mict]'), it = stIntent(text);
   if (!it) { if (msg) msg.innerHTML = `<b>"${esc(text)}"</b><span>I didn't catch something to do there. Try one of these, or say a vehicle number.</span>`; if (box) box.classList.add('miss'); return false; }
   if (msg) msg.innerHTML = `<b>"${esc(text)}"</b><span>${esc(it.say)}</span>`;
@@ -26351,11 +26612,12 @@ function stDo(text, box) {
 }
 const ST_SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
 function stSpeak() {
-  const ex = ['Quote for KA 03 GX 1822', 'New car, no number yet', 'Renewals due this week', 'Start a health quote', 'Scan a policy', 'My earnings'];
+  const onQuote = P.view === 'flow' && S && S.pf && S.pf.step === 'cover' && typeof mvOn === 'function' && mvOn(), inFlow = P.view === 'flow';
+  const ex = onQuote ? ['Add zero depreciation', 'IDV 6 lakh', 'Bring it under 15,000', 'Add passenger cover', 'Third party only', 'Next'] : inFlow ? ['Next', 'Back', 'Quote for MH 12 AB 1234', 'My renewals'] : ['Quote for KA 03 GX 1822', 'New car, no number yet', 'Renewals due this week', 'Start a health quote', 'Scan a policy', 'My earnings'];
   const d = pmodal('Say it', `<div class="st-mic"><button type="button" class="st-micb" data-mic="toggle" aria-label="Start or stop listening"><span class="st-micr" aria-hidden="true"></span>${pi('mic')}</button>
-    <div class="st-mict" data-mict role="status" aria-live="polite"><b>Tap the mic and speak</b><span>Say a vehicle number, or what you want to do.</span></div>
+    <div class="st-mict" data-mict role="status" aria-live="polite"><b>Tap the mic and speak</b><span>${onQuote ? 'Change the quote: add or remove a cover, set the IDV, or a budget.' : 'Say a vehicle number, or what you want to do.'}</span></div>
     <div class="st-micx">${ex.map(t => `<button type="button" class="st-chip" data-micx="${esc(t)}">${esc(t)}</button>`).join('')}</div>
-    <form class="st-micf" data-micf><input name="say" autocomplete="off" placeholder="Or type it, like: quote for MH 12 AB 1234" aria-label="Type what you want to do"><button type="submit" class="pb ghost sm">Go</button></form></div>`);
+    <form class="st-micf" data-micf><input name="say" autocomplete="off" placeholder="${onQuote ? 'Or type it, like: add engine protect' : 'Or type it, like: quote for MH 12 AB 1234'}" aria-label="Type what you want to do"><button type="submit" class="pb ghost sm">Go</button></form></div>`);
   const box = d.querySelector('.st-mic'), msg = box.querySelector('[data-mict]');
   let r = null, done = false;
   const stopRec = () => { if (r) { try { r.abort(); } catch (e) { /* stopped */ } } r = null; box.classList.remove('on'); };
@@ -26452,7 +26714,7 @@ function render() {
       <header class="p-top"><button type="button" class="p-ib burger" data-side="open" aria-label="Open menu">${pi('menu')}</button>${mark('top')}
         <div class="p-gs"><label>${pi('search')}<input id="gsIn" placeholder="${P.role === 'arm' ? 'Search agents, customers, policies…' : P.role === 'drm' ? 'Search dealers, vehicles, claims…' : tr('Search customers, policies, leads…')}" autocomplete="off"><kbd>/</kbd></label><div class="gs-res" id="gsRes" hidden></div></div>
         <span class="p-demo">Sample data</span>
-        <button type="button" class="p-ib" data-act="theme" aria-label="Switch theme">${pi(THEME.dark() ? 'sun' : 'moon')}</button>
+        <button type="button" class="p-ib st-topmic" data-stq="mic" aria-label="Speak an instruction">${pi('mic')}</button><button type="button" class="p-ib" data-act="theme" aria-label="Switch theme">${pi(THEME.dark() ? 'sun' : 'moon')}</button>
         <button type="button" class="p-ib bell" data-nav="actions" aria-label="Action Center">${pi('bell')}${c.act ? '<i></i>' : ''}</button>
         <button type="button" class="p-me" data-act="memenu" aria-label="Your account">${av(u.who, 'sm')}</button></header>
       <main class="p-view" id="pview" data-view="${v}">${body.html}</main>

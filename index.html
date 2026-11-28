@@ -6780,6 +6780,8 @@ function docData(kind) {
 // third party running longer than a year: the long-term cover bought with a vehicle, ours on a new vehicle or another insurer's
 const docLongTp = r => r.saod || !!(r.fresh && r.tp && r.tpYrs > 1);
 const docTpYrs = r => r.saod ? Math.max(1, Math.min(5, Math.ceil((r.tpUntil - r.start) / (365.25 * 864e5)))) : r.fresh && r.tp ? r.tpYrs : 1;
+// the current cover's end: one date, or own damage and third party apart when they differ
+function docEnds(M, r) { const od = fromIso(M.expiry), tp = M.tpExpiry ? fromIso(M.tpExpiry) : r.saod ? r.tpUntil : od; return +tp === +od ? [[r.breakIn ? 'Current cover expired' : 'Current cover ends', fd(od)]] : [[r.breakIn ? 'Own damage expired' : 'Own damage ends', fd(od)], ['Third party ends', fd(tp)]]; }
 function docPlanTitle(x) {
   const { r, cls, com } = x;
   if (r.plan === 'tp') return com ? 'Commercial vehicle liability policy' : r.fresh ? { car: 'Private car long-term liability policy', bike: 'Two-wheeler long-term liability policy' }[cls] : { car: 'Private car liability policy', bike: 'Two-wheeler liability policy' }[cls];
@@ -6984,7 +6986,7 @@ function docWho(x, quote) {
   const cells = [['Model', `${v.make} ${v.model}`], ['Variant', [v.variant, v.fuel, v.regDate.getFullYear()].filter(Boolean).join(' · ')], ['Engine', `${eng} · ${x.seats} seat${x.seats > 1 ? 's' : ''}`], [M.isNew ? 'Registering in' : 'Registered at', v.rto ? v.rto.label : '']];
   if (!quote) cells.push(['Engine no.', v.engine || ''], ['Chassis no.', v.chassis || '']);
   else if (M.isNew) cells.push(['Chassis no.', v.chassis || ''], ['No-claim bonus', 'Starts with this policy']);
-  else { const r = x.r; cells.push([r.breakIn ? 'Current cover expired' : 'Current cover ends', fd(fromIso(M.expiry))], ['No-claim bonus', M.claimed || r.lapsed > 90 ? 'Back to 0%' : `${M.curNcb}% now, ${r.newNcb}% with this`]); }
+  else { const r = x.r; cells.push(...docEnds(M, r), ['No-claim bonus', M.claimed || r.lapsed > 90 ? 'Back to 0%' : `${M.curNcb}% now, ${r.newNcb}% with this`]); }
   const who = [['Owner', name || '—'], ['Nominee', x.r.cpa ? (M.nominee ? `${M.nominee} (${String(M.nomRel || 'Spouse').toLowerCase()})` : '—') : 'Not needed']];
   return `<div class="box"><div class="sh">${docIc('i-car')}<h2>Your ${noun} and you</h2></div><div class="g2">${cells.map(([a, b]) => `<div><span>${a}</span><b>${docEsc(b)}</b></div>`).join('')}${(quote ? (name ? [who[0]] : []) : who).map(([a, b]) => `<div class="sep"><span>${a}</span><b>${docEsc(b)}</b></div>`).join('')}${!quote && (addr || mob) ? `<div class="span2"><span>Address and mobile</span><b>${docEsc([addr, mob ? maskMobile(mob) : ''].filter(Boolean).join(' · '))}</b></div>` : ''}</div></div>`;
 }
@@ -7401,7 +7403,7 @@ function motorDocPdf(kind) {
     const cells = [['Model', `${v.make} ${v.model}`], ['Variant', [v.variant, v.fuel, v.regDate.getFullYear()].filter(Boolean).join(' · ')], ['Engine', `${eng} · ${x.seats} seat${x.seats > 1 ? 's' : ''}`], [M.isNew ? 'Registering in' : 'Registered at', v.rto ? v.rto.label : '']];
     if (!quote) cells.push(['Engine no.', v.engine || ''], ['Chassis no.', v.chassis || ''], ['Owner', x.name || '—'], ['Nominee', r.cpa ? (M.nominee ? `${M.nominee} (${String(M.nomRel || 'Spouse').toLowerCase()})` : '—') : 'Not needed']);
     else if (M.isNew) { cells.push(['Chassis no.', v.chassis || ''], ['No-claim bonus', 'Starts with this policy']); if (x.name) cells.push(['Owner', x.name]); }
-    else { cells.push([r.breakIn ? 'Current cover expired' : 'Current cover ends', fd(fromIso(M.expiry))], ['No-claim bonus', M.claimed || r.lapsed > 90 ? 'Back to 0%' : `${M.curNcb}% now, ${r.newNcb}% with this`]); if (x.name) cells.push(['Owner', x.name]); }
+    else { cells.push(...docEnds(M, r), ['No-claim bonus', M.claimed || r.lapsed > 90 ? 'Back to 0%' : `${M.curNcb}% now, ${r.newNcb}% with this`]); if (x.name) cells.push(['Owner', x.name]); }
     const rowsN = Math.ceil(cells.length / 2), extra = !quote && (addr || x.mob), hh = bh || (34 + rowsN * 25 + (extra ? 30 : 0) + 6);
     box(bx2, by, bw2, hh); boxHead(bx2, by, bw2, `Your ${noun} and you`);
     const gw = (bw2 - 24 - 10) / 2;
