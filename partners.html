@@ -4694,6 +4694,110 @@ body.nx-web{min-height:100vh}
 @media (max-width:1080px){.wq-grid{grid-template-columns:minmax(0,1fr)}.wq-side{position:static;order:-1;max-height:none}}
 @media (max-width:760px){.wq-top{gap:10px;padding:10px 16px;flex-wrap:wrap}.wq-steps{order:3;width:100%;margin:0}.wq-save span{display:none}.wq-save{margin-left:auto}.wq-main{padding-top:16px}
   .nx-web .mcl-ph{border-radius:20px}.nx-web .mcl-body{padding:16px}.nx-web .mcl-foot{position:fixed;left:0;right:0;bottom:0;border-radius:0;z-index:40;box-shadow:0 -10px 24px -18px rgba(23,21,31,.4)}.nx-web .wq-mcl{padding-bottom:80px}}
+/* ================= NxSure on WhatsApp: the partner's working model ================= */
+body.nx-wa{height:100dvh;overflow:hidden}
+.nx-wa .pwa-tip{display:none!important}
+.wa-app{height:100dvh;display:grid;place-items:center;padding:16px}
+.wa{width:min(1180px,100%);height:min(860px,calc(100dvh - 32px));display:grid;grid-template-columns:340px minmax(0,1fr);grid-template-rows:minmax(0,1fr);background:var(--p-card);border:1px solid var(--p-line);border-radius:22px;overflow:hidden;box-shadow:var(--p-shadow)}
+.wa-list{display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0;overflow:hidden;border-right:1px solid var(--p-line);min-width:0}
+.wa-lh{display:flex;align-items:center;gap:10px;padding:14px 16px;background:var(--p-side);color:#fff}
+.wa-lh b{font-size:17px}
+.wa-demo{margin-left:auto;font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.14)}
+.wa-chats{overflow-y:auto}
+.wa-ci{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:12px 16px;border:0;border-bottom:1px solid var(--p-line);background:none;color:var(--p-ink);font:inherit;text-align:left;cursor:pointer}
+.wa-ci:hover{background:var(--p-hover)}
+.wa-ci.on{background:var(--p-brand-soft)}
+.wa-cm b{display:block;font-size:14.5px}
+.wa-cm small{display:block;font-size:12.5px;color:var(--p-ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wa-ct{display:grid;justify-items:end;gap:4px;font-size:11.5px;color:var(--p-ink3)}
+.wa-ct em{font-style:normal;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--p-ok);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center}
+.wa-av.nx{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--p-brand-soft)}
+.wa-av.nx .p-logo{width:26px;height:26px}
+.wa-ver{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;background:var(--p-ok);color:#fff;vertical-align:-2px}
+.wa-ver .pi{width:10px;height:10px;stroke-width:3}
+.wa-chat{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;background:radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--p-brand) 9%,transparent) 1px,transparent 0) 0 0/18px 18px,var(--p-sub)}
+.wa-ch{display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--p-card);border-bottom:1px solid var(--p-line)}
+.wa-ch.sel{background:var(--p-brand-soft)}
+.wa-ch .pb{margin:0 0 0 auto}
+.wa-chn b{display:block;font-size:15px}
+.wa-chn small{display:block;font-size:12px;color:var(--p-ink3)}
+.wa-ib{display:grid;place-items:center;width:38px;height:38px;border:0;border-radius:50%;background:none;color:var(--p-ink2);cursor:pointer;flex:none}
+.wa-ib:hover{background:var(--p-hover)}
+.wa-ib .pi{width:20px;height:20px}
+.wa-back{display:none}
+.wa-tipbar{display:flex;align-items:center;gap:10px;padding:10px 16px;background:var(--p-brand-soft);color:var(--p-brand-ink);font-size:13px;font-weight:600;flex-wrap:wrap}
+.wa-tipbar .pi{width:16px;height:16px}
+.wa-tipbar .pb{margin:0 0 0 auto}
+.wa-msgs{flex:1 1 auto;min-height:0;overflow-y:auto;padding:14px 6% 18px;display:flex;flex-direction:column;gap:6px}
+.wa-day{text-align:center;margin:4px 0 8px}
+.wa-day span{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--p-card);font-size:11.5px;color:var(--p-ink3);box-shadow:0 1px 1px rgba(0,0,0,.06)}
+.wa-row{display:flex;flex-direction:column;align-items:flex-start;position:relative}
+.wa-row.me{align-items:flex-end}
+.wa-b{position:relative;max-width:min(78%,460px);padding:7px 10px 18px;border-radius:12px;background:var(--p-card);color:var(--p-ink);box-shadow:0 1px 1px rgba(20,16,50,.08);font-size:14px;line-height:1.45}
+.wa-row.them .wa-b{border-top-left-radius:4px}
+.wa-row.me .wa-b{background:color-mix(in srgb,var(--p-ok) 16%,var(--p-card));border-top-right-radius:4px}
+.wa-b p{margin:0;overflow-wrap:anywhere}
+.wa-b a{color:var(--p-brand-ink)}
+.wa-b.card{padding:10px 10px 20px;width:min(100%,420px)}
+.wa-t{position:absolute;right:9px;bottom:4px;display:inline-flex;align-items:center;gap:3px;font-size:10.5px;color:var(--p-ink3)}
+.wa-read{display:inline-flex;color:#2F7BEA}
+.wa-read .pi{width:12px;height:12px;stroke-width:2.6}
+.wa-read .pi+.pi{margin-left:-7px}
+.wa-fwd{display:flex;align-items:center;gap:4px;font-size:11.5px;font-style:italic;color:var(--p-ink3);margin-bottom:2px}
+.wa-fwd .pi{width:12px;height:12px}
+.wa-img{border-radius:8px;overflow:hidden;width:min(260px,100%);background:#fff}
+.wa-img svg,.wa-img img{display:block;width:100%;height:auto;max-height:300px;object-fit:cover}
+.wa-qf{position:absolute;top:50%;right:-40px;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;border:0;background:var(--p-card);color:var(--p-ink3);display:grid;place-items:center;box-shadow:0 1px 3px rgba(0,0,0,.12);cursor:pointer;opacity:0;transition:opacity .15s}
+.wa-row:hover .wa-qf,.wa-qf:focus-visible{opacity:1}
+.wa-qf .pi{width:15px;height:15px}
+.wa-tick{position:absolute;left:-30px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;border:2px solid var(--p-line2);background:var(--p-card);display:grid;place-items:center;color:#fff}
+.wa-row.sel .wa-tick{background:var(--p-ok);border-color:var(--p-ok)}
+.wa-tick .pi{width:13px;height:13px;stroke-width:3}
+.wa-row.sel .wa-b{outline:2px solid color-mix(in srgb,var(--p-ok) 55%,transparent)}
+.wa-btns{display:grid;gap:4px;margin-top:4px;width:min(78%,460px)}
+.wa-row.them .wa-btns{align-self:flex-start}
+.wa-btn{display:block;text-align:center;padding:9px 12px;border:0;border-radius:10px;background:var(--p-card);color:var(--p-brand-ink);font:600 13.5px var(--p-font);text-decoration:none;box-shadow:0 1px 1px rgba(20,16,50,.08);cursor:pointer}
+.wa-btn:hover{background:var(--p-brand-soft)}
+.wa-typing{display:flex;gap:4px;padding:12px 14px!important}
+.wa-typing i{width:7px;height:7px;border-radius:50%;background:var(--p-ink3);animation:watype 1s infinite ease-in-out}
+.wa-typing i:nth-child(2){animation-delay:.15s}.wa-typing i:nth-child(3){animation-delay:.3s}
+@keyframes watype{0%,80%,100%{opacity:.3;transform:none}40%{opacity:1;transform:translateY(-3px)}}
+/* the quote card */
+.wa-q{display:grid;gap:10px}
+.wa-qw{display:flex;align-items:center;gap:6px;margin:0;font-size:12.5px;font-weight:700;color:var(--p-ok)}
+.wa-qw .pi{width:14px;height:14px}
+.wa-qh{display:flex;gap:10px;align-items:center}
+.wa-qh .pf-plate{flex:none;font-size:12px}
+.wa-qh b{display:block;font-size:14px;line-height:1.3}
+.wa-qh small{display:block;font-size:12px;color:var(--p-ink3)}
+.wa-qp{display:grid;padding:10px 12px;border-radius:10px;background:var(--p-side);color:#fff}
+.wa-qp small{font-size:11.5px;opacity:.8}
+.wa-qp b{font:700 24px/1.2 var(--p-font);letter-spacing:-.01em}
+.wa-qp span{font-size:12px;opacity:.85}
+.wa-qc{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:13px}
+.wa-qc li{display:flex;gap:6px;align-items:flex-start}
+.wa-qc .pi{width:14px;height:14px;color:var(--p-ok);flex:none;margin-top:3px}
+.wa-qn{display:flex;gap:6px;margin:0;padding:8px 10px;border-radius:8px;background:var(--p-warn-soft);color:var(--p-warn);font-size:12.5px}
+.wa-qn .pi{width:14px;height:14px;flex:none;margin-top:2px}
+.wa-qe{display:flex;gap:6px;margin:0;padding:8px 10px;border-radius:8px;background:var(--p-ok-soft);color:var(--p-ok);font-size:12.5px}
+.wa-qe .pi{width:14px;height:14px;flex:none;margin-top:2px}
+/* typing a message */
+.wa-comp{display:flex;align-items:center;gap:6px;padding:8px 12px;background:var(--p-card);border-top:1px solid var(--p-line)}
+.wa-comp input[name=wat]{flex:1;min-width:0;height:42px;padding:0 14px;border-radius:999px;border:1px solid var(--p-line2);background:var(--p-sub);color:var(--p-ink);font:15px var(--p-font)}
+.wa-send{display:grid;place-items:center;width:42px;height:42px;border:0;border-radius:50%;background:var(--p-ok);color:#fff;cursor:pointer;flex:none}
+.wa-send .pi{width:18px;height:18px}
+@media (max-width:760px){
+  .wa-app{padding:0}
+  .wa{height:100dvh;border-radius:0;border:0;grid-template-columns:minmax(0,1fr)}
+  .wa[data-view="list"] .wa-chat{display:none}
+  .wa[data-view="chat"] .wa-list{display:none}
+  .wa-back{display:grid}
+  .wa-msgs{padding:12px 12px 16px}
+  .wa-b{max-width:86%}.wa-btns{width:86%}
+  .wa-qf{display:none}
+  .wa-tick{left:auto;right:4px;top:6px;transform:none}
+  .wa-tipbar .pb{margin:0}
+}
 
 /* the document viewer, and phone fixes: no zoom on typing, the footer buttons always in view */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -26605,7 +26709,7 @@ function stNum(t) {
 }
 const stNear = (opts, n) => opts.reduce((a, b) => Math.abs(b - n) < Math.abs(a - n) ? b : a, opts[0]);
 function stFlowDo(text) {
-  if (P.view !== 'flow' || !S || !S.pf) return null;
+  if ((P.view !== 'flow' && !window.NX_WA) || !S || !S.pf) return null;
   const low = String(text).toLowerCase().trim();
   if (/^(next|continue|go ahead|proceed|aage)\b/.test(low)) return { run: () => { const n = document.querySelector('.pf [data-pf=next]'); if (n && !n.disabled && !n.hidden) n.click(); }, done: 'Next step' };
   if (/^(back|go back|previous|peeche)\b/.test(low)) return { run: () => { const n = document.querySelector('.pf [data-pf=back]'); if (n) n.click(); }, done: 'Back a step' };
@@ -26724,6 +26828,7 @@ function webSteps() {
 function webGo(step) {
   if (S.paid && (step === 'vehicle' || step === 'quote')) return;
   W.step = step; S.pf.step = step === 'quote' ? 'cover' : step;
+  if (step === 'quote' && W.pre) webApplyPre();
   if (step === 'quote' && S.motor && S.motor.v && !S.motor.mv2) mvInit(S.motor, true);
   const m = $('#mcl'); if (m && step !== 'mcl') m.remove();
   webPaint(); window.scrollTo({ top: 0, behavior: 'auto' });
@@ -26798,12 +26903,267 @@ document.addEventListener('click', e => {
   if (k === 'quotepdf') docOpen('quote');
 });
 // opened with a number, a document to upload, or a new vehicle
+// a quote shared from WhatsApp: the vehicle, the covers and the customer's details come with the link
+function webApplyPre() {
+  const o = W.pre, M = S.motor; if (!o || !M || !M.v) return; W.pre = null;
+  if (o.vc && CATALOG[o.vc[0]] && CATALOG[o.vc[0]][o.vc[1]] && !(M.v.cls === o.vc[0] && M.v.idx === o.vc[1])) { changeModel(`${o.vc[0]}:${o.vc[1]}`); if (M.isNew) M.v.regDate = new Date(TODAY); }
+  if (o.ry && !M.isNew) M.v.regDate = new Date(o.ry, M.v.regDate.getMonth(), M.v.regDate.getDate());
+  if (o.ex && !M.isNew) M.expiry = o.ex; if (o.nb != null && !M.isNew) M.curNcb = o.nb; if (o.cl != null) M.claimed = !!o.cl;
+  mvInit(M, true);
+  const r0 = motorCalc(mvClone(M, { plan: 'comp' }));
+  M.plan = o.p === 'tp' && r0.plans.tp ? 'tp' : 'comp';
+  if (o.a) M.addons = new Set(o.a.filter(k => r0.avail[k]));
+  if (o.i) { M.idv = o.i; M.idvTouched = true; }
+  if (o.v != null) M.vd = o.v;
+  if (o.pa) M.paPax = Object.assign({}, M.paPax, { on: true });
+  if (o.ll != null) M.llOcc = !!o.ll;
+  if (o.c != null) { M.cpaHave = !!o.c; M.cpa = !o.c; }
+  M.bundle = M.plan === 'tp' ? 'none' : mvMatch(M); if (M.bundle === 'custom') M.customKeys = [...M.addons];
+  if (o.m || o.n) S.sent = { to: o.m || '', name: o.n || '' };
+}
 function webBoot() {
-  const q = new URLSearchParams(location.search), reg = q.get('reg'), doc = q.get('doc');
+  const q = new URLSearchParams(location.search), doc = q.get('doc');
+  let reg = q.get('reg');
+  if (q.get('q')) { try { const o = JSON.parse(decodeURIComponent(escape(atob(q.get('q').replace(/-/g, '+').replace(/_/g, '/'))))); W.pre = o; if (o.r) reg = o.r; else if (o.ch) { setTimeout(() => { const b = $('.pf [data-mv=newon]'); if (b) b.click(); const c = $('.pf [name=mvn-ch]'), n = $('.pf [name=mvn-en]'); if (c && n) { c.value = o.ch; n.value = o.en || ''; mvFindNew(webApi($('.pf [data-pfmain]'))); } }, 60); return; } } catch (e) { /* not a quote link */ } }
   if (reg) setTimeout(() => { const i = $('.pf [name=reg]'), b = $('.pf [data-mv=find]'); if (i && b) { i.value = reg; b.click(); } }, 60);
   else if (q.get('new')) setTimeout(() => { const b = $('.pf [data-mv=newon]'); if (b) b.click(); }, 60);
   else if (doc) setTimeout(() => { const t = $(`.pf [data-doc=${doc === 'rc' ? 'rc' : 'policy'}]`); const lab = t && t.closest('label'); if (lab) { lab.classList.add('wq-hint'); lab.scrollIntoView({ block: 'center' }); } }, 60);
 }
+
+/* ================= NxSure on WhatsApp: the partner's working model =================
+   Customers send the partner whatever they have: an RC, an invoice, last year's policy, a vehicle number, or the
+   chassis and engine numbers. The partner forwards one or many messages to NxSure's WhatsApp number. NxSure works
+   out what each one is and replies with a quote; anything it can't place, it asks about. The quote can be changed
+   in plain words, downloaded, and shared with the customer, whose link opens the full buying journey. */
+const WA = { cur: 'nx', view: 'list', sel: new Set(), selOn: false, quotes: [], last: -1, ask: [], seq: 0 };
+const waNow = () => { const d = new Date(); return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
+const waAt = mins => { const d = new Date(Date.now() - mins * 60000); return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
+const waId = () => 'm' + (++WA.seq);
+// the pictures customers send: drawn here, read as the real document would be
+const WA_DOC = {
+  policy: { label: 'Last year\'s policy', svg: () => policySvg(samplePolicyDoc()) },
+  rc: { label: 'RC', svg: () => `<svg viewBox="0 0 320 200" role="img" aria-label="Photo of a registration certificate"><rect width="320" height="200" rx="14" fill="#E9F0FB"/><rect x="10" y="10" width="300" height="180" rx="10" fill="#fff" stroke="#9DB7E5"/><rect x="10" y="10" width="300" height="34" rx="10" fill="#1D4FB8"/><text x="24" y="32" fill="#fff" font-size="13" font-family="sans-serif" font-weight="700">CERTIFICATE OF REGISTRATION</text><text x="24" y="66" font-size="10" fill="#555" font-family="sans-serif">Regn. No.</text><text x="24" y="84" font-size="16" font-weight="700" fill="#111" font-family="sans-serif">MH 12 QE 7741</text><text x="170" y="66" font-size="10" fill="#555" font-family="sans-serif">Maker / Model</text><text x="170" y="84" font-size="12" font-weight="700" fill="#111" font-family="sans-serif">TATA NEXON EV</text>${[104, 124, 144, 164].map((y, i) => `<rect x="24" y="${y}" width="${[230, 190, 250, 160][i]}" height="8" rx="4" fill="#E3E8F2"/>`).join('')}</svg>` },
+  invoice: { label: 'Vehicle invoice', svg: () => `<svg viewBox="0 0 240 300" role="img" aria-label="Photo of a vehicle invoice"><rect width="240" height="300" rx="8" fill="#fff" stroke="#DDD"/><text x="16" y="30" font-size="14" font-weight="700" fill="#222" font-family="sans-serif">TAX INVOICE</text><text x="16" y="48" font-size="9" fill="#666" font-family="sans-serif">Sai Motors, Thane · GSTIN 27ABCFS1234K1Z5</text><rect x="16" y="60" width="208" height="1" fill="#DDD"/><text x="16" y="80" font-size="9" fill="#444" font-family="sans-serif">Maruti Suzuki Swift VXi · Petrol</text><text x="16" y="98" font-size="9" fill="#444" font-family="sans-serif">Chassis No: MA3EWDE1S00482611</text><text x="16" y="114" font-size="9" fill="#444" font-family="sans-serif">Engine No: K12NP4826117</text>${[136, 152, 168, 184, 200].map((y, i) => `<rect x="16" y="${y}" width="${[170, 140, 190, 120, 160][i]}" height="7" rx="3.5" fill="#EEE"/>`).join('')}<text x="16" y="236" font-size="10" font-weight="700" fill="#222" font-family="sans-serif">Ex-showroom  ₹6,79,000</text></svg>` },
+  blur: { label: 'Photo', svg: () => `<svg viewBox="0 0 300 220" role="img" aria-label="An unclear photo"><defs><filter id="wab"><feGaussianBlur stdDeviation="6"/></filter></defs><rect width="300" height="220" fill="#C9C4B8"/><g filter="url(#wab)"><rect x="40" y="30" width="220" height="150" rx="10" fill="#F4F1EA"/><rect x="60" y="60" width="150" height="10" fill="#9A958B"/><rect x="60" y="85" width="180" height="10" fill="#9A958B"/><rect x="60" y="110" width="120" height="10" fill="#9A958B"/></g></svg>` },
+};
+// sample chats: what customers have sent the partner today
+const WA_CHATS = [
+  { id: 'nx', name: 'NxSure', bot: true, msgs: [] },
+  { id: 'c1', name: 'Ramesh Gupta', mob: '9820145521', msgs: [['them', 'Hi Sunil ji, my car policy is expiring next week. Please renew it.', 42], ['them', { doc: 'policy' }, 41]] },
+  { id: 'c2', name: 'Priya Nair', mob: '9867023314', msgs: [['them', 'Bought a new Swift! Delivery on Saturday. Need the insurance before that.', 35], ['them', { doc: 'invoice' }, 34]] },
+  { id: 'c3', name: 'Arjun Mehta', mob: '9930011223', msgs: [['them', 'Quote for my car please', 22], ['them', 'KA 03 GX 1822', 22]] },
+  { id: 'c4', name: 'Sameer Khan', mob: '9819902277', msgs: [['them', { doc: 'rc' }, 15], ['them', 'Renewal for this one', 15]] },
+  { id: 'c5', name: 'Vikram Rao', mob: '9769034410', msgs: [['them', 'New bike, no number yet. Chassis ME4JF5010P0123456, engine JF50E1234567', 9]] },
+  { id: 'c6', name: 'Neha Joshi', mob: '9833127790', msgs: [['them', { doc: 'blur' }, 4], ['them', 'Can you check this?', 4]] },
+].map(c => Object.assign(c, { msgs: c.msgs.map(([from, x, m]) => Object.assign({ id: waId(), from, t: waAt(m) }, typeof x === 'string' ? { text: x } : { img: x })) }));
+const waChat = id => WA_CHATS.find(c => c.id === id);
+WA_CHATS[0].msgs.push({ id: waId(), from: 'bot', t: waAt(60), text: 'Hi Sunil, this is NxSure. Forward me what your customer sent: an RC, an invoice, last year\'s policy, a vehicle number, or the chassis and engine numbers. One message or many. I\'ll work out what it is and send you the quote.' });
+
+/* ---------------- the screen ---------------- */
+function waRender() {
+  if (!P.role) { loadRole('agent'); CFG.agent = { name: P.user.who, code: P.user.code, mobile: P.user.mobile }; }
+  document.body.classList.add('nx-wa');
+  const root = $('#papp'); root.className = 'wa-app';
+  root.innerHTML = `<div class="wa" data-view="${WA.view}"><aside class="wa-list"><header class="wa-lh"><span class="wa-me">${av(P.user.who, 'sm')}</span><b>Chats</b><span class="wa-demo">Working model</span></header><div class="wa-chats" data-wachats></div></aside>
+    <section class="wa-chat" data-wachat></section></div>`;
+  waPaint();
+}
+function waBubble(c, m) {
+  const me = m.from === 'me', bot = m.from === 'bot', sel = WA.selOn && c.id === WA.cur;
+  const body = m.img ? `<div class="wa-img">${m.img.file ? `<img src="${m.img.url}" alt="${esc(m.img.label || 'Photo')}">` : WA_DOC[m.img.doc].svg()}</div>${m.img.cap ? `<p>${esc(m.img.cap)}</p>` : ''}` : m.card ? m.card : `<p>${waFmt(m.text || '')}</p>`;
+  return `<div class="wa-row ${me ? 'me' : 'them'} ${WA.sel.has(m.id) ? 'sel' : ''}" data-wamsg="${m.id}">${sel && !bot ? `<span class="wa-tick" aria-hidden="true">${WA.sel.has(m.id) ? pi('check') : ''}</span>` : ''}<div class="wa-b ${m.card ? 'card' : ''} ${bot ? 'bot' : ''}">${m.fwd ? `<span class="wa-fwd">${pi('send')}Forwarded</span>` : ''}${body}<span class="wa-t">${m.t}${me ? `<i class="wa-read">${pi('check')}${pi('check')}</i>` : ''}</span>${!me && !bot && c.id !== 'nx' && !WA.selOn ? `<button type="button" class="wa-qf" data-wa="fwd1" data-id="${m.id}" aria-label="Forward this to NxSure">${pi('send')}</button>` : ''}</div>${m.btns ? `<div class="wa-btns">${m.btns.map(([l, a]) => /^https?:/.test(a) ? `<a class="wa-btn" href="${esc(a)}" target="_blank" rel="noopener">${esc(l)}</a>` : `<button type="button" class="wa-btn" data-wa="${esc(a)}">${esc(l)}</button>`).join('')}</div>` : ''}</div>`;
+}
+const waFmt = t => esc(t).replace(/\*([^*\n]+)\*/g, '<b>$1</b>').replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>').replace(/\n/g, '<br>');
+function waPaint(keepScroll) {
+  const list = $('[data-wachats]'), pane = $('[data-wachat]'); if (!list || !pane) return;
+  $('.wa').dataset.view = WA.view;
+  list.innerHTML = WA_CHATS.map(c => { const m = c.msgs[c.msgs.length - 1]; const prev = m ? (m.img ? `📎 ${m.img.label || WA_DOC[m.img.doc] && WA_DOC[m.img.doc].label || 'Photo'}` : m.card ? 'Quote' : m.text) : ''; return `<button type="button" class="wa-ci ${c.id === WA.cur ? 'on' : ''}" data-wago="${c.id}">${c.bot ? `<span class="wa-av nx">${mark()}</span>` : av(c.name)}<span class="wa-cm"><b>${esc(c.name)}${c.bot ? ` <i class="wa-ver">${pi('check')}</i>` : ''}</b><small>${esc(String(prev).replace(/\*/g, '').slice(0, 60))}</small></span><span class="wa-ct">${m ? m.t : ''}${c.unread ? `<em>${c.unread}</em>` : ''}</span></button>`; }).join('');
+  const c = waChat(WA.cur); c.unread = 0;
+  const old = pane.querySelector('.wa-msgs'), y = old ? old.scrollTop : 0;
+  const head = WA.selOn ? `<header class="wa-ch sel"><button type="button" class="wa-ib" data-wa="selx" aria-label="Cancel">${pi('x')}</button><b>${WA.sel.size} selected</b><button type="button" class="pb pri sm" data-wa="fwdsel" ${WA.sel.size ? '' : 'disabled'}>${pi('send')}Forward</button></header>`
+    : `<header class="wa-ch"><button type="button" class="wa-ib wa-back" data-wa="back" aria-label="Back to chats">${pi('chevL')}</button>${c.bot ? `<span class="wa-av nx">${mark()}</span>` : av(c.name)}<span class="wa-chn"><b>${esc(c.name)}${c.bot ? ` <i class="wa-ver">${pi('check')}</i>` : ''}</b><small>${c.bot ? 'Business account · replies straight away' : `+91 ${c.mob.slice(0, 5)} ${c.mob.slice(5)}`}</small></span>${c.bot ? '' : `<button type="button" class="pb ghost sm" data-wa="selon">${pi('check')}Select</button>`}</header>`;
+  const tip = !c.bot && !WA.selOn ? `<div class="wa-tipbar">${pi('spark')}<span>Forward what ${esc(first(c.name))} sent to NxSure, and the quote comes back.</span><button type="button" class="pb pri sm" data-wa="fwdall">${pi('send')}Forward all to NxSure</button></div>` : '';
+  pane.innerHTML = `${head}${tip}<div class="wa-msgs" data-wamsgs><div class="wa-day"><span>Today</span></div>${c.msgs.map(m => waBubble(c, m)).join('')}${WA.typing && c.bot ? '<div class="wa-row them"><div class="wa-b bot wa-typing"><i></i><i></i><i></i></div></div>' : ''}</div>
+    <form class="wa-comp" data-wacomp><label class="wa-ib" aria-label="Send a photo or document">${pi('upload')}<input type="file" accept="image/*,application/pdf" data-wafile hidden></label><label class="wa-ib" aria-label="Take a photo">${pi('camera')}<input type="file" accept="image/*" capture="environment" data-wafile hidden></label><input name="wat" autocomplete="off" placeholder="${c.bot ? 'Type a vehicle number, or "add zero dep"' : 'Message'}" aria-label="Message"><button type="submit" class="wa-send" aria-label="Send">${pi('send')}</button></form>`;
+  const box = pane.querySelector('[data-wamsgs]');
+  box.scrollTop = keepScroll ? y : box.scrollHeight;
+}
+function waPush(chatId, m) { const c = waChat(chatId); const msg = Object.assign({ id: waId(), t: waNow() }, m); c.msgs.push(msg); if (chatId !== WA.cur) c.unread = (c.unread || 0) + 1; return msg; }
+async function waBot(m, ms = 650) { WA.typing = true; if (WA.cur === 'nx') waPaint(); await sleep(REDUCED ? 30 : ms); WA.typing = false; const x = waPush('nx', Object.assign({ from: 'bot' }, m)); waPaint(); return x; }
+
+/* ---------------- working out what was sent ---------------- */
+const WA_VIN = /\b([A-HJ-NPR-Z0-9]{17})\b/;
+function waEngine(t) { const m = String(t).toUpperCase().match(/ENGINE(?:\s*(?:NO|NUMBER|#))?\s*[:.\-]?\s*([A-Z0-9]{5,20})/); return m ? m[1] : ''; }
+async function waProcess(items, who, mob) {
+  const texts = items.filter(m => m.text).map(m => m.text).join('\n');
+  const imgs = items.filter(m => m.img);
+  const got = [];
+  WA.typing = true; waPaint();
+  // pictures: the sample documents are known; a photo of the partner's own is read where document reading is on
+  for (const m of imgs) {
+    let kind = m.img.doc && m.img.doc !== 'blur' ? m.img.doc : null, d = null;
+    if (m.img.file) {
+      const lim = await canRead();
+      if (lim && lim.mediaTypes.includes(m.img.file.type) && m.img.file.size <= (lim.maxInputBytes || Infinity)) {
+        try { d = await readImage(stDocPrompt(), m.img.file); } catch (e) { d = null; }
+        const t = d && d.readable !== false ? String(d.doc_type || '') : '';
+        kind = t === 'motor_policy' ? 'policy' : t === 'rc' ? 'rc' : t === 'vehicle_invoice' ? 'invoice' : null;
+      }
+    }
+    got.push({ m, kind, d });
+  }
+  WA.typing = false;
+  const reg = stFindReg(texts), vin = (String(texts).toUpperCase().match(WA_VIN) || [])[1] || '', eng = waEngine(texts);
+  const unknown = got.filter(g => !g.kind);
+  const known = got.filter(g => g.kind);
+  const found = [];
+  known.forEach(g => found.push(g.kind === 'policy' ? `last year's policy` : g.kind === 'rc' ? 'an RC' : 'a vehicle invoice'));
+  if (reg) found.push(`the vehicle number ${reg.display}`);
+  if (vin && !known.some(g => g.kind === 'invoice')) found.push(`a chassis number${eng ? ' and an engine number' : ''}`);
+  if (found.length) await waBot({ text: `Got ${items.length} message${items.length > 1 ? 's' : ''}${who ? ` from *${who}*` : ''}. I found ${listText(found)}. Making the quote…` }, 500);
+  // one quote, from the best thing sent
+  const inv = known.find(g => g.kind === 'invoice'), pol = known.find(g => g.kind === 'policy'), rc = known.find(g => g.kind === 'rc');
+  if (inv) await waQuote('new', { inv: inv.d || null, sampleInv: !inv.d }, who, mob);
+  else if (vin) { if (!eng) await waBot({ text: `I have the chassis number *${vin}*. What's the engine number? It's on the invoice or Form 21. Just type it here.` }), WA.need = { k: 'engine', vin, who, mob }; else await waQuote('new', { ch: vin, en: eng }, who, mob); }
+  else if (pol) await waQuote('policy', { d: pol.d }, who, mob);
+  else if (rc) await waQuote('rc', { d: rc.d }, who, mob);
+  else if (reg) await waQuote('reg', { reg }, who, mob);
+  // anything not placed: ask
+  for (const g of unknown) {
+    WA.ask.push({ m: g.m, who, mob });
+    await waBot({ text: `I couldn't tell what this photo is${who ? ` from *${who}*` : ''}. What should I do with it?`, btns: [['It\'s last year\'s policy', `ask:policy:${g.m.id}`], ['It\'s the RC', `ask:rc:${g.m.id}`], ['It\'s a new vehicle\'s invoice', `ask:invoice:${g.m.id}`], ['Ignore it', `ask:none:${g.m.id}`]] });
+  }
+  if (!found.length && !unknown.length && !WA.need) await waBot({ text: 'I couldn\'t find a vehicle in that. Send the RC, last year\'s policy, the invoice of a new vehicle, the vehicle number, or the chassis and engine numbers.' });
+}
+// a quote of its own for each vehicle, kept so it can be changed and shared later
+async function waQuote(kind, o, who, mob) {
+  S = fresh(); S.product = 'motor'; S.seen.add('product'); S.motor = newMotor(); S.motor.mv2 = true;
+  S.pf = { step: 'cover', done: new Set(['start']), mv2: true, reg: '' }; S.mode = 'remote'; S.cur = 'cover';
+  S.sent = { name: who || '', to: mob || '' };
+  const M = S.motor;
+  let note = '';
+  if (kind === 'reg') { setVehicle(o.reg, vahan(o.reg), null); mvVahanIns(M); mvInit(M, false); }
+  if (kind === 'policy') { const d = o.d && parseReg(o.d.registration_number || '') ? Object.assign({}, o.d, { doc_type: 'policy', _from: 'policy' }) : Object.assign(samplePolicyDoc(), { _from: 'policy' }); if (!o.d) note = o.sample ? 'Document reading isn\'t switched on here, so a sample policy was read.' : ''; const reg = parseReg(d.registration_number); setVehicle(reg, vehicleFromDoc(d, reg), d); if (num(d.seating_capacity)) M.v.seats = Number(d.seating_capacity); if (!M.prev) mvVahanIns(M); mvInit(M, !!M.prev); }
+  if (kind === 'rc') { if (o.d && parseReg(o.d.registration_number || '')) { const reg = parseReg(o.d.registration_number); setVehicle(reg, vehicleFromDoc(Object.assign({}, o.d, { _from: 'rc' }), reg), Object.assign({}, o.d, { _from: 'rc' })); } else { const reg = parseReg('MH12QE7741'); setVehicle(reg, vahan(reg, { cls: 'car', idx: CATALOG.car.findIndex(x => x.model === 'Nexon EV') }), null); if (o.sample) note = 'Document reading isn\'t switched on here, so a sample RC was read.'; } M.fromDoc = 'rc'; mvVahanIns(M); mvInit(M, false); }
+  if (kind === 'new') {
+    let ch = o.ch, en = o.en, inv = o.inv;
+    if (!ch && (o.sampleInv || !inv)) { inv = { chassis_number: 'MA3EWDE1S00482611', engine_number: 'K12NP4826117', make: 'Maruti Suzuki', model: 'Swift', variant: 'VXi', fuel: 'Petrol', cc: 1197, ex_showroom_price: 679000, city: 'Thane' }; if (o.sample) note = 'Document reading isn\'t switched on here, so a sample invoice was read.'; }
+    if (inv) { ch = ch || mvChassis(inv.chassis_number); en = en || mvChassis(inv.engine_number || ''); }
+    const nv = mvNewVehicle(ch, en, mvCityFor()); mvFromInvoice(nv, inv);
+    M.isNew = true; setVehicle({ raw: 'NEW' + ch.slice(-8), bh: false, isNew: true, display: 'NEW' }, nv, null); if (inv) M.fromDoc = 'invoice';
+    M.expiry = iso(TODAY); M.claimed = false; M.curNcb = 0; M.prev = null; mvInit(M, false);
+  }
+  WA.quotes.push({ S, who: who || '', mob: mob || '' }); WA.last = WA.quotes.length - 1;
+  await waBot({ card: waCard(WA.last), btns: waCardBtns(WA.last) }, 700);
+  if (note) await waBot({ text: note }, 200);
+}
+function waCard(qi, what) {
+  const Q = WA.quotes[qi], s0 = S; S = Q.S;
+  const M = S.motor, r = motorCalc(M), v = M.v, tot = mvTot(), now = mvEarn(r.net), list = mvOpps(M).slice(0, 4), pot = list.length ? mvEarn(motorCalc(mvOppAll(M, list)).net) : now;
+  const cov = mvSumm(M, r, false).slice(0, 6).map(([t]) => `<li>${pi('check')}${esc(t)}</li>`).join('');
+  const ends = M.isNew ? `New ${mvNoun(v)}: 1 year own damage, ${r.tpYrs} years third party` : `Current cover ${r.breakIn ? 'expired' : 'ends'} ${fd(fromIso(M.expiry))}`;
+  const html = `<div class="wa-q">${what ? `<p class="wa-qw">${pi('check')}${esc(what)}</p>` : ''}<div class="wa-qh"><span class="pf-plate">${esc(M.reg.display)}</span><span><b>${esc(v.make)} ${esc(v.model)} ${esc(v.variant || '')}</b><small>${esc(Q.who ? `For ${Q.who} · ` : '')}${esc(ends)}</small></span></div>
+    <div class="wa-qp"><small>Premium${M.isNew ? '' : ', 1 year'}, GST included</small><b>${inr(tot)}</b><span>${esc(planName(r))}${r.plan !== 'tp' ? ` · IDV ${inr(r.idv)}` : ''}</span></div>
+    <ul class="wa-qc">${cov}</ul>${mvInspNeeded(M) ? `<p class="wa-qn">${pi('camera')}A short video of the vehicle after payment, before the policy is issued.</p>` : ''}
+    <p class="wa-qe">${pi('wallet')}<span>You earn <b>${inr(now)}</b>${pot > now ? `, up to <b>${inr(pot)}</b> with ${esc(listText(list.slice(0, 2).map(o => o.label.toLowerCase())))}${list.length > 2 ? ' and more' : ''}` : ''}</span></p></div>`;
+  S = s0; return html;
+}
+const waCardBtns = qi => [['Share with the customer', `share:${qi}`], ['Change the covers', `covers:${qi}`], ['Quote PDF', `pdf:${qi}`]];
+// a link the customer opens: the website journey with this quote already in it
+function waLink(qi) {
+  const Q = WA.quotes[qi], M = Q.S.motor, r = motorCalc(M);
+  const o = { n: Q.who, m: Q.mob, p: M.plan, a: [...M.addons], i: M.idvTouched ? r.idv : 0, v: Number(M.vd) || 0, pa: !!(M.paPax && M.paPax.on), ll: M.llOcc ? 1 : 0, c: M.cpaHave ? 1 : 0, vc: [M.v.cls, M.v.idx], ex: M.expiry, nb: M.curNcb, cl: M.claimed ? 1 : 0, ry: M.v.regDate.getFullYear() };
+  if (M.isNew) { o.ch = M.v.chassis; o.en = M.v.engine; } else o.r = M.reg.display;
+  const b = btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  return new URL('motor.html?q=' + b, location.href).href;
+}
+function waShareText(qi) {
+  const Q = WA.quotes[qi], s0 = S; S = Q.S;
+  const M = S.motor, r = motorCalc(M), v = M.v, tot = mvTot(), adds = r.addons.map(a => a.label.toLowerCase());
+  const t = `Hi ${first(Q.who) || 'there'}, here's your ${mvNoun(v)} insurance quote from NxSure.\n\n*${M.reg.display === 'NEW' ? 'New' : M.reg.display} · ${v.make} ${v.model}*\nPremium: *${inr(tot)}*${M.isNew ? ' (1 year own damage, ' + r.tpYrs + ' years third party)' : ' for a year'}, GST included\nCover: ${planName(r).toLowerCase()}${r.plan !== 'tp' ? `, insured value ${inr(r.idv)}` : ''}${adds.length ? `, with ${listText(adds)}` : ''}\n\nCheck it, change anything you like, and buy in a few minutes:\n${waLink(qi)}\n\n${P.user.who}, your NxSure advisor`;
+  S = s0; return t;
+}
+
+/* ---------------- what the partner does ---------------- */
+async function waForward(ids, from) {
+  const c = waChat(from), items = c.msgs.filter(m => ids.includes(m.id) && m.from !== 'me');
+  if (!items.length) return;
+  WA.selOn = false; WA.sel.clear(); WA.cur = 'nx'; WA.view = 'chat';
+  items.forEach(m => waPush('nx', { from: 'me', fwd: true, text: m.text, img: m.img }));
+  waPaint();
+  await waProcess(items, c.name, c.mob);
+}
+async function waText(text) {
+  const t = text.trim(); if (!t) return;
+  const c = waChat(WA.cur);
+  if (!c.bot) { waPush(c.id, { from: 'me', text: t }); waPaint(); return; }
+  waPush('nx', { from: 'me', text: t }); waPaint();
+  const low = t.toLowerCase();
+  if (WA.need && WA.need.k === 'engine') { const en = mvChassis(t.replace(/^engine\s*(no|number)?[:.\s]*/i, '')); if (en.length >= 5) { const n = WA.need; WA.need = null; await waQuote('new', { ch: n.vin, en }, n.who, n.mob); return; } }
+  if (/^(hi|hello|hey|help|menu|start)\b/.test(low)) { await waBot({ text: 'Send me any of these and I\'ll make the quote:\n• a photo of the RC, last year\'s policy, or a new vehicle\'s invoice\n• the vehicle number, like *MH 12 AB 1234*\n• for a new vehicle, the chassis and engine numbers\n\nOnce the quote is here, just type what to change: *add zero dep*, *IDV 6 lakh*, *under 12,000*, *third party only*.' }); return; }
+  const reg = stFindReg(t), vin = (t.toUpperCase().match(WA_VIN) || [])[1];
+  if (reg || vin) { await waProcess([{ text: t }], '', ''); return; }
+  if (WA.last < 0) { await waBot({ text: 'Send me a vehicle number, an RC, last year\'s policy or a new vehicle\'s invoice first, and I\'ll make the quote.' }); return; }
+  // a change to the latest quote, in plain words
+  const qi = WA.last; S = WA.quotes[qi].S; S.pf.step = 'cover';
+  if (/\bshare|send (it )?to (the )?customer|forward (it )?to/.test(low)) { waShare(qi); return; }
+  if (/\bpdf\b|download/.test(low)) { docOpen('quote'); return; }
+  // a budget: the covers fitted to it straight away
+  if (/under|below|within|budget|bring (it )?(down|to)|target|wants to pay|can pay/.test(low) && stNum(low)) {
+    const g = stNum(low), R = mvSeek(S.motor, g); if (!R.same) mvApply(S.motor, R.X);
+    await waBot({ card: waCard(qi, R.same ? `Already within ${inr(g)}` : R.ok ? `Fitted to ${inr(R.total)}${R.ch.length ? `: ${R.ch.join('; ')}` : ''}` : `The lowest it goes is ${inr(R.total)}${R.ch.length ? `: ${R.ch.join('; ')}` : ''}`), btns: waCardBtns(qi) });
+    if (R.tip) await waBot({ text: R.tip }, 200);
+    return;
+  }
+  const fx = stFlowDo(t);
+  if (fx && fx.say) { await waBot({ text: fx.say }); return; }
+  if (fx && fx.run) { fx.run(); await waBot({ card: waCard(qi, fx.done), btns: waCardBtns(qi) }); return; }
+  await waBot({ text: 'I didn\'t catch a change there. Try *add zero dep*, *remove roadside assistance*, *IDV 6 lakh*, *under 12,000*, *third party only*, or *recommended pack*.' });
+}
+async function waShare(qi) {
+  const Q = WA.quotes[qi], text = waShareText(qi), to = Q.mob ? `91${Q.mob}` : '';
+  await waBot({ text: `Here's the message for ${Q.who ? `*${Q.who}*` : 'the customer'}. Their link opens the full journey: change covers, KYC, discounts, nominee, OTP, payment and the vehicle video.` }, 300);
+  await waBot({ text, btns: [[Q.who ? `Send to ${first(Q.who)}` : 'Send it', `send:${qi}`], ['Open in WhatsApp', `https://wa.me/${to}?text=${encodeURIComponent(text)}`]] }, 300);
+}
+document.addEventListener('click', async e => {
+  if (!window.NX_WA) return;
+  const go = e.target.closest('[data-wago]'); if (go) { WA.cur = go.dataset.wago; WA.view = 'chat'; WA.selOn = false; WA.sel.clear(); waPaint(); return; }
+  const mrow = e.target.closest('[data-wamsg]');
+  if (WA.selOn && mrow && !e.target.closest('a,button')) { const id = mrow.dataset.wamsg, c = waChat(WA.cur), m = c.msgs.find(x => x.id === id); if (m && m.from !== 'me') { if (WA.sel.has(id)) WA.sel.delete(id); else WA.sel.add(id); waPaint(true); } return; }
+  const b = e.target.closest('[data-wa]'); if (!b) return;
+  const [k, x, y] = b.dataset.wa.split(':');
+  if (k === 'back') { WA.view = 'list'; waPaint(); }
+  if (k === 'selon') { WA.selOn = true; WA.sel.clear(); waPaint(true); }
+  if (k === 'selx') { WA.selOn = false; WA.sel.clear(); waPaint(true); }
+  if (k === 'fwdsel') waForward([...WA.sel], WA.cur);
+  if (k === 'fwdall') { const c = waChat(WA.cur); waForward(c.msgs.filter(m => m.from === 'them').map(m => m.id), c.id); }
+  if (k === 'fwd1') waForward([b.dataset.id], WA.cur);
+  if (k === 'share') waShare(Number(x));
+  if (k === 'pdf') { S = WA.quotes[Number(x)].S; docOpen('quote'); }
+  if (k === 'covers') { WA.last = Number(x); await waBot({ text: 'What should change? Tap one, or just type it, like *add engine protect*, *IDV 6 lakh* or *under 12,000*.', btns: [['Recommended pack', 'say:recommended pack'], ['Add zero depreciation', 'say:add zero depreciation'], ['Add passenger cover', 'say:add passenger cover'], ['Third party only', 'say:third party only']] }, 250); }
+  if (k === 'say') waText(b.dataset.wa.slice(4));
+  if (k === 'send') { const Q = WA.quotes[Number(x)], c = WA_CHATS.find(z => z.name === Q.who); const text = waShareText(Number(x)); if (c) { waPush(c.id, { from: 'me', text }); toast(`Sent to ${Q.who}. Their link opens the full journey.`); waPaint(true); setTimeout(() => { waPush(c.id, { from: 'them', text: 'Thanks! Opening it now.' }); waPaint(true); }, REDUCED ? 50 : 2200); } else { toast('Copied. Paste it in the customer\'s chat.'); try { navigator.clipboard.writeText(text); } catch (er) { /* not allowed here */ } } }
+  if (k === 'ask') {
+    const a = WA.ask.find(q => q.m.id === y); if (!a) return; WA.ask = WA.ask.filter(q => q !== a);
+    const lbl = { policy: 'It\'s last year\'s policy', rc: 'It\'s the RC', invoice: 'It\'s a new vehicle\'s invoice', none: 'Ignore it' }[x];
+    waPush('nx', { from: 'me', text: lbl }); waPaint();
+    if (x === 'none') { await waBot({ text: 'Done, I\'ve left it out.' }, 250); return; }
+    const d = null, sample = !(a.m.img && a.m.img.file && await canRead());
+    if (x === 'policy') await waQuote('policy', { d, sample }, a.who, a.mob);
+    if (x === 'rc') await waQuote('rc', { d, sample }, a.who, a.mob);
+    if (x === 'invoice') await waQuote('new', { sampleInv: true, sample }, a.who, a.mob);
+  }
+});
+document.addEventListener('submit', e => { if (!window.NX_WA || !e.target.closest('[data-wacomp]')) return; e.preventDefault(); const i = e.target.elements.wat, v = i.value; i.value = ''; waText(v); });
+document.addEventListener('change', async e => {
+  if (!window.NX_WA || !e.target.matches('[data-wafile]')) return;
+  const f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return;
+  const c = waChat(WA.cur), img = { file: f, url: /^image\//.test(f.type) ? URL.createObjectURL(f) : '', label: f.name };
+  const m = waPush(c.id, { from: 'me', img }); waPaint();
+  if (c.bot) await waProcess([m], '', '');
+});
+// in this model nothing paints the portal's journey screen
+if (window.NX_WA) { pfPaint = function () {}; pfLive = function () {}; }
 
 function loginHtml() {
   const L = LOGIN;
@@ -26854,6 +27214,7 @@ function signOut() { try { sessionStorage.removeItem('nxp-role'); } catch (e) { 
 
 /* ---------------- the shell ---------------- */
 function render() {
+  if (window.NX_WA) { if ($('#papp .wa')) waPaint(true); else waRender(); return; }
   if (window.NX_WEB) { if ($('#papp .wq-top')) webPaint(); else webRender(); return; }
   if (!P.role) { paintLogin(); return; }
   const v = (V[P.view] ? P.view : 'home'), c = counts(), u = P.user, root = $('#papp');
@@ -26883,6 +27244,7 @@ function render() {
 }
 function route() {
   const h = (location.hash || '').slice(1);
+  if (window.NX_WA) { if (!$('#papp .wa')) waRender(); return; }
   if (window.NX_WEB) { if (!$('#papp .wq-top')) { webRender(); webBoot(); } return; }
   if (!P.role) { paintLogin(); return; }
   const was = P.view;
@@ -27304,7 +27666,7 @@ function jxDoneExtra() {
   document.addEventListener('input', e => { if (e.target.matches('[data-q]')) { P.f.q = e.target.value; const pos = e.target.selectionStart; render(); const i = $('[data-q]'); if (i) { i.focus(); i.setSelectionRange(pos, pos); } } });
   document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('[data-row]')) openRow(e.target.dataset.row); });
   addEventListener('hashchange', route);
-  try { const r = sessionStorage.getItem('nxp-role'); if (r && ROLES[r] && !window.NX_WEB) { loadRole(r); CFG.agent = { name: P.user.who, code: P.user.code, mobile: P.user.mobile }; } } catch (e) { /* storage unavailable */ }
+  try { const r = sessionStorage.getItem('nxp-role'); if (r && ROLES[r] && !window.NX_WEB && !window.NX_WA) { loadRole(r); CFG.agent = { name: P.user.who, code: P.user.code, mobile: P.user.mobile }; } } catch (e) { /* storage unavailable */ }
   route();
 })();
 
