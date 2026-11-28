@@ -4552,6 +4552,29 @@ p.mv-regblk{display:block}
 .mv-gsl{margin:0;padding-left:18px;font-size:13px;color:var(--p-ink2);display:grid;gap:2px}
 .mv-gs2 .pf-acts{margin:0}
 @media (max-width:520px){.mv-gsk{grid-template-columns:minmax(0,1fr)}}
+.mv-gspct{font-size:12px;font-weight:600;color:var(--p-ok);margin-left:4px}
+.mv-earnpct{display:block;font-style:normal;font-size:11px;font-weight:600;color:var(--p-ok)}
+.mv-earnpctb{font-weight:700;color:var(--p-ok)}
+
+/* goal seek: a typed premium and the insurer offering it */
+.mv-gst{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) auto;gap:10px;align-items:end;padding-top:12px;border-top:1px dashed var(--p-line2)}
+.mv-gst:has([data-mvgoth]:not([hidden])){grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) auto}
+.mv-gstf{display:grid;gap:5px;min-width:0;margin:0}
+.mv-gstf>span{font-size:12.5px;font-weight:600;color:var(--p-ink2)}
+.mv-gstf>span em{font-style:normal;font-weight:500;color:var(--p-ink3)}
+.mv-gstf[hidden]{display:none}
+.mv-gst .mv-gsi{height:42px;box-sizing:border-box}
+#papp .mv-gst .mv-gsi input{width:100%;min-width:0}
+#papp .mv-gst select,#papp .mv-gst input[name=mvg-oth]{height:42px;width:100%;min-width:0;box-sizing:border-box}
+.mv-gst .pb{margin:0;height:42px}
+.mv-gsvs{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:var(--p-ok-soft);color:var(--p-ok);margin-bottom:10px}
+.mv-gsvs.no{background:var(--p-warn-soft);color:var(--p-warn)}
+.mv-gsvs .pi{width:18px;height:18px;flex:none;margin-top:1px}
+.mv-gsvs b{display:block;font-size:14px;color:var(--p-ink)}
+.mv-gsvs span{display:block;font-size:13px;font-weight:600}
+.mv-gsvs small{display:block;font-size:12.5px;color:var(--p-ink2);margin-top:2px}
+@media (max-width:640px){.mv-gst,.mv-gst:has([data-mvgoth]:not([hidden])){grid-template-columns:minmax(0,1fr)}.mv-gst .pb{justify-self:start}}
+#papp .mv-gst .mv-gsi input{border:0!important;box-shadow:none!important;outline:0;background:none!important;height:100%;padding:0 4px;font-weight:600}
 /* the agent's home: camera and mic */
 .st-quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 16px}
 .st-qb{display:flex;align-items:center;gap:14px;text-align:left;padding:16px 18px;border-radius:16px;border:1px solid var(--p-line);background:var(--p-card);color:var(--p-ink);font:inherit;cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .15s}
@@ -21891,50 +21914,107 @@ function mvSeek(M, target) {
   return { ok, same: false, total, ch, X, tip: tips.join(' ') };
 }
 function mvApply(M, X) { M.plan = X.plan; M.idv = X.idv; M.idvTouched = true; M.vd = X.vd; M.addons = new Set(X.addons); M.paPax = Object.assign({}, X.paPax); M.matchPct = X.matchPct || 0; M.llOcc = X.llOcc; M.bundle = mvMatch(M); if (M.bundle === 'custom') M.customKeys = [...M.addons]; }
-// the slider's two ends: the lowest the rules allow, and the fullest cover on offer for this vehicle
-function mvGoalRange(M) {
-  const r = motorCalc(M), all = mvOpps(M), lo = Math.min(r.total, mvSeek(M, 1).total), hi = Math.max(r.total, all.length ? motorCalc(mvOppAll(M, all)).total : r.total);
-  return { lo, hi, cur: r.total, all };
+// the insurers a customer may bring a quote from, for the goal seek (optional)
+const MV_INSURERS = ['Acko', 'Bajaj General', 'Cholamandalam MS', 'Digit', 'Generali Central', 'HDFC ERGO', 'ICICI Lombard', 'IFFCO Tokio', 'Liberty General', 'Magma General', 'National Insurance', 'Navi General', 'New India Assurance', 'Oriental Insurance', 'Raheja QBE', 'Reliance General', 'Royal Sundaram', 'SBI General', 'Shriram General', 'Tata AIG', 'United India', 'Universal Sompo', 'Zuno General', 'Zurich Kotak'];
+const MV_INS_SAY = { 'Bajaj General': /bajaj/, 'Cholamandalam MS': /chola/, 'Digit': /\bdigit\b|go digit/, 'Generali Central': /generali|future generali/, 'HDFC ERGO': /hdfc/, 'ICICI Lombard': /icici|lombard/, 'IFFCO Tokio': /iffco/, 'National Insurance': /\bnational\b/, 'New India Assurance': /new india/, 'Oriental Insurance': /oriental/, 'Reliance General': /reliance/, 'Royal Sundaram': /royal sundaram|sundaram/, 'SBI General': /\bsbi\b/, 'Shriram General': /shriram/, 'Tata AIG': /tata/, 'United India': /united india/, 'Universal Sompo': /sompo|universal/, 'Zuno General': /zuno|edelweiss/, 'Zurich Kotak': /kotak|zurich/, 'Magma General': /magma/, 'Liberty General': /liberty/, 'Navi General': /\bnavi\b/, 'Raheja QBE': /raheja|qbe/, 'Acko': /\backo\b/ };
+function mvFindIns(text) { const low = String(text).toLowerCase(); return MV_INSURERS.find(n => (MV_INS_SAY[n] || new RegExp('\\b' + n.toLowerCase() + '\\b')).test(low)) || ''; }
+// the slider's two ends, for this vehicle: the floor is the lowest its underwriting rules allow; the ceiling is its
+// fullest cover, with every add-on its age allows, the highest insured value, passengers at ₹2 lakh each and no deductible
+function mvCeil(M) {
+  const X = mvClone(M), r0 = motorCalc(mvClone(M, { plan: 'comp' })), pax = r0.pax;
+  X.plan = 'comp'; X.addons = new Set(ADDONS.filter(a => r0.avail[a.k]).map(a => a.k)); X.vd = 0; X.matchPct = 0;
+  X.idv = motorCalc(X).idvMax; X.idvTouched = true;
+  if (pax) { X.paPax = { on: true, n: pax, si: 200000 }; if (!M.isNew && !motorCalc(X).saod) X.llOcc = true; }
+  return X;
 }
-// the covers for a premium on the slider: below the quote, fitted down; above it, the most useful covers added
-function mvGoalAt(M, target, G) {
-  const r = motorCalc(M);
-  if (Math.abs(target - r.total) <= 60) return { X: mvClone(M), total: r.total, ch: [] };
+function mvGoalRange(M) {
+  const r = motorCalc(M), lo = Math.min(r.total, mvSeek(M, 1).total), hi = Math.max(r.total, motorCalc(mvCeil(M)).total);
+  return { lo, hi, cur: r.total };
+}
+// the covers for a premium on the slider: below the quote, fitted down; above it, built up toward the ceiling
+function mvGoalAt(M, target, G, exact) {
+  const r = motorCalc(M), tol = exact ? 0 : 60;
+  if (exact ? target === r.total : Math.abs(target - r.total) <= 60) return { X: mvClone(M), total: r.total, ch: [] };
   if (target < r.total) { const R = mvSeek(M, target); return { X: R.X, total: R.total, ch: R.ch, low: !R.ok }; }
+  const C = mvCeil(M), r0 = motorCalc(mvClone(M, { plan: 'comp' }));
+  // at the ceiling: the fullest cover for this vehicle
+  if (target >= G.hi - tol) { const ad = ADDONS.filter(a => C.addons.has(a.k) && !M.addons.has(a.k)).map(a => a.label.toLowerCase()), rc = motorCalc(C), parts = [...ad]; if (C.paPax && C.paPax.on) parts.push(`passenger cover at ₹2 lakh each`); if (rc.idv > r.idv) parts.push(`insured value ${inr(r.idv)} → ${inr(rc.idv)}`); if (Number(M.vd)) parts.push('no voluntary deductible'); return { X: C, total: rc.total, ch: parts.length ? [`Added: ${listText(parts)}`] : [], top: true }; }
   let X = mvClone(M); const got = [];
-  for (const o of [...G.all].sort((x, y) => x.dp - y.dp)) { const T = mvOppAll(X, [o]); if (motorCalc(T).total <= target + 60) { X = T; got.push(o.label.toLowerCase()); } }
-  return { X, total: motorCalc(X).total, ch: got.length ? [`Added: ${listText(got)}`] : [] };
+  const fits = T => motorCalc(T).total <= target + tol;
+  // one change at a time toward the ceiling, the cheapest first
+  const steps = [];
+  if (X.plan === 'tp') steps.push(['own-damage cover', T => { T.plan = 'comp'; }]);
+  ADDONS.filter(a => r0.avail[a.k] && !X.addons.has(a.k)).forEach(a => steps.push([a.label.toLowerCase(), T => { T.plan = 'comp'; T.addons = new Set([...T.addons, a.k]); }]));
+  if (C.paPax && C.paPax.on && !(X.paPax && X.paPax.on)) steps.push([M.v.cls === 'bike' ? 'accident cover for the pillion rider' : 'accident cover for passengers', T => { T.paPax = { on: true, n: C.paPax.n, si: 100000 }; }]);
+  if (C.paPax && C.paPax.on) steps.push(['passenger cover raised to ₹2 lakh each', T => { if (T.paPax && T.paPax.on) T.paPax = Object.assign({}, T.paPax, { si: 200000 }); }]);
+  if (C.llOcc && !X.llOcc) steps.push([M.v.cls === 'bike' ? 'legal liability to the pillion rider' : 'legal liability to occupants', T => { T.llOcc = true; }]);
+  if (Number(X.vd)) steps.push(['no voluntary deductible', T => { T.vd = 0; }]);
+  if (Number(X.matchPct)) steps.push(['no underwriter discount', T => { T.matchPct = 0; }]);
+  const cost = f => { const T = mvClone(X); f(T); return motorCalc(T).total; };
+  for (let pass = 0; pass < 2; pass++) for (const [label, f] of steps.map(st => [st[0], st[1], cost(st[1])]).sort((x, y) => x[2] - y[2])) { if (got.includes(label)) continue; const T = mvClone(X); f(T); if (motorCalc(T).total > motorCalc(X).total + 5 && fits(T)) { X = T; got.push(label); } }
+  // then the insured value, up to the highest allowed, as far as the premium allows
+  const rX = motorCalc(X);
+  if (X.plan !== 'tp' && rX.idv < rX.idvMax) { let lo = rX.idv, hi = rX.idvMax; const T = mvClone(X); T.idvTouched = true; T.idv = hi; if (fits(T)) lo = hi; else { while (hi - lo > 1000) { const mid = Math.round((lo + hi) / 2000) * 1000; T.idv = mid; if (fits(T)) lo = mid; else hi = mid; } } if (lo > rX.idv) { X = mvClone(X); X.idv = lo; X.idvTouched = true; got.push(`insured value ${inr(rX.idv)} → ${inr(motorCalc(X).idv)}`); } }
+  return { X, total: motorCalc(X).total, ch: got.length ? [`Added: ${listText(got)}`] : [], top: motorCalc(X).total >= G.hi - 60 };
 }
 const mvPct = (a, b) => b ? Math.round((a - b) / b * 1000) / 10 : 0;
-function mvGoalOut(M, R) {
-  const web = !!window.NX_WEB, r0 = motorCalc(M), e0 = mvEarn(r0.net), e1 = mvEarn(motorCalc(R.X).net), dT = R.total - r0.total, dE = e1 - e0;
+function mvGoalVs(M, R, T, r0) {
+  if (!T || !T.target) return '';
+  const who = T.ins ? `${esc(T.ins)}'s quote` : 'The customer\'s budget', d = R.total - T.target, noun = esc(mvNoun(M.v));
+  const line = d < 0 ? `${inr(-d)} less${T.ins ? ` than ${esc(T.ins)}` : ', within the budget'}` : d === 0 ? (T.ins ? `Same as ${esc(T.ins)}` : 'Right on the budget') : `${inr(d)} more${T.ins ? ` than ${esc(T.ins)}` : ' than the budget'}${R.low ? `: this ${noun} can't go lower within its underwriting rules` : ''}`;
+  const now = T.target > r0.total ? `<small>The quote now is already ${inr(T.target - r0.total)} ${T.ins ? `less than ${esc(T.ins)}` : 'under the budget'}. Below is the fuller cover that fits ${T.ins ? 'their price' : 'it'}.</small>` : '';
+  return `<div class="mv-gsvs ${d <= 0 ? 'ok' : 'no'}">${pi(d <= 0 ? 'check' : 'info')}<div><b>${who}: ${inr(T.target)}</b><span>${line}</span>${now}</div></div>`;
+}
+function mvGoalOut(M, R, T) {
+  const web = !!window.NX_WEB, r0 = motorCalc(M), r1 = motorCalc(R.X), e0 = mvEarn(r0), e1 = mvEarn(r1), dT = R.total - r0.total, dE = e1 - e0;
   const delta = (d, pct) => d === 0 ? '<em class="eq">Same as the quote</em>' : `<em class="${d > 0 ? 'up' : 'down'}">${d > 0 ? '+' : '−'}${inr(Math.abs(d))} · ${d > 0 ? '+' : '−'}${Math.abs(pct)}%</em>`;
-  return `<div class="mv-gsk"><div><small>Premium</small><b>${inr(R.total)}</b>${delta(dT, mvPct(R.total, r0.total))}</div>${web ? '' : `<div class="mv-gske"><small>Your commission</small><b>${inr(e1)}</b>${delta(dE, mvPct(e1, e0))}</div>`}</div>
-    ${R.ch.length ? `<ul class="mv-gsl">${R.ch.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : `<p class="small p-muted">No change from the quote. Slide left for a lower premium, right for fuller cover.</p>`}${R.low ? `<p class="small p-muted">That's the lowest it goes within the underwriting rules.</p>` : ''}
+  return `${mvGoalVs(M, R, T, r0)}<div class="mv-gsk"><div><small>Premium</small><b>${inr(R.total)}</b>${delta(dT, mvPct(R.total, r0.total))}</div>${web ? '' : `<div class="mv-gske"><small>Your commission</small><b>${inr(e1)} <span class="mv-gspct">${mvCommPct(r1)}% of the premium</span></b><em class="eq">${dE === 0 ? 'Same as the quote' : `${dE > 0 ? '+' : '−'}${inr(Math.abs(dE))} on the quote`}</em></div>`}</div>
+    ${R.ch.length ? `<ul class="mv-gsl">${R.ch.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : `<p class="small p-muted">${T && T.target ? 'No change from the quote.' : 'No change from the quote. Slide left for a lower premium, right for fuller cover, or type a premium below.'}</p>`}${R.low ? `<p class="small p-muted">That's the floor for this ${esc(mvNoun(M.v))}: the lowest its underwriting rules allow.</p>` : R.top ? `<p class="small p-muted">That's the ceiling for this ${esc(mvNoun(M.v))}: its fullest cover.</p>` : ''}
     ${dT !== 0 ? `<div class="pf-acts">${pbtn(`Apply · ${inr(R.total)}`, 'data-mvg="apply"', 'pri sm', 'check')}${pbtn('Back to the quote', 'data-mvg="reset"', 'ghost sm', 'undo')}</div>` : ''}`;
 }
 function mvGoalHtml(M, tot) {
-  const web = !!window.NX_WEB, G = mvGoalRange(M), span = Math.max(1, G.hi - G.lo);
+  if (window.NX_WEB) return '';
+  const web = false, G = mvGoalRange(M), span = Math.max(1, G.hi - G.lo), T = S.pf.gs || {};
+  const insOpt = MV_INSURERS.includes(T.ins) ? T.ins : T.ins ? 'other' : '';
+  const typed = `<div class="mv-gst"><div class="mv-gstf"><span>Or type a premium</span><div class="mv-gsi"><span>₹</span><input name="mvg-n" inputmode="numeric" autocomplete="off" placeholder="e.g. 8,500" value="${T.target ? Number(T.target).toLocaleString('en-IN') : ''}" aria-label="Premium to match"></div></div>
+    <label class="mv-gstf"><span>Insurer offering it <em>optional</em></span><select name="mvg-ins"><option value="">Not from another insurer</option>${MV_INSURERS.map(n => `<option ${n === insOpt ? 'selected' : ''}>${esc(n)}</option>`).join('')}<option value="other" ${insOpt === 'other' ? 'selected' : ''}>Other insurer</option></select></label>
+    <label class="mv-gstf" data-mvgoth ${insOpt === 'other' ? '' : 'hidden'}><span>Insurer's name</span><input name="mvg-oth" autocomplete="off" maxlength="40" value="${insOpt === 'other' ? esc(T.ins) : ''}" placeholder="Type the insurer"></label>
+    ${pbtn('Find covers', 'data-mvg="go"', 'pri sm', 'target')}</div><p class="p-err small" data-mvgerr hidden></p>`;
   const t0 = S.pf.gs && S.pf.gs.target ? Math.min(G.hi, Math.max(G.lo, S.pf.gs.target)) : G.cur, at = (G.cur - G.lo) / span * 100;
   const fixed = G.hi - G.lo < 100;
-  return pfCard('', `<div class="mv-gs2" data-mvgs><div class="mv-gsh2"><span class="pf-oi">${pi('target')}</span><div><b>${web ? 'Set your budget' : 'Goal seek'}</b><small>${fixed ? 'This quote is already as low and as full as the rules allow.' : web ? 'Slide to what you\'d like to pay. Left lowers the premium, right adds fuller cover. The covers adjust within the underwriting rules.' : 'Slide to the premium the customer wants. Left lowers it, right adds fuller cover. The covers adjust within the underwriting rules.'}</small></div></div>
-    ${fixed ? '' : `<div class="mv-gsr"><input type="range" name="mvg-r" min="${G.lo}" max="${G.hi}" step="50" value="${t0}" aria-label="${web ? 'What you want to pay' : 'Premium the customer wants'}" aria-valuetext="${inr(t0)}"><span class="mv-gsnow" style="left:${at}%" aria-hidden="true"></span><div class="mv-gsends"><span><b>${inr(G.lo)}</b><small>Lowest</small></span><span class="mid">Quote now ${inr(G.cur)}</span><span><b>${inr(G.hi)}</b><small>Fullest cover</small></span></div></div><div class="mv-gsout" data-mvgso></div>`}</div>`, '', 'mv-gsc');
+  return pfCard('', `<div class="mv-gs2" data-mvgs><div class="mv-gsh2"><span class="pf-oi">${pi('target')}</span><div><b>Goal seek</b><small>${fixed ? 'This quote is already as low and as full as the rules allow.' : 'Slide to the premium the customer wants, or type it, for example another insurer\'s price. Left lowers it, right adds fuller cover. The covers adjust within the underwriting rules.'}</small></div></div>
+    ${fixed ? '' : `<div class="mv-gsr"><input type="range" name="mvg-r" min="${G.lo}" max="${G.hi}" step="50" value="${t0}" aria-label="${web ? 'What you want to pay' : 'Premium the customer wants'}" aria-valuetext="${inr(t0)}"><span class="mv-gsnow" style="left:${at}%" aria-hidden="true"></span><div class="mv-gsends"><span><b>${inr(G.lo)}</b><small>Floor for this ${esc(mvNoun(M.v))}</small></span><span class="mid">Quote now ${inr(G.cur)}</span><span><b>${inr(G.hi)}</b><small>Ceiling: fullest cover</small></span></div></div>${typed}<div class="mv-gsout" data-mvgso></div>`}</div>`, '', 'mv-gsc');
 }
 function mvGoalWire(api) {
   const M = S.motor, box = api.main.querySelector('[data-mvgs]'); if (!box || !box.querySelector('[name=mvg-r]')) return;
   const G = mvGoalRange(M), sl = box.querySelector('[name=mvg-r]'), out = box.querySelector('[data-mvgso]');
-  let R = null, raf = 0;
-  const paint = () => { const v = Number(sl.value); sl.setAttribute('aria-valuetext', inr(v)); R = mvGoalAt(M, v, G); out.innerHTML = mvGoalOut(M, R); };
-  sl.addEventListener('input', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(paint); });
+  const num = box.querySelector('[name=mvg-n]'), sel = box.querySelector('[name=mvg-ins]'), oth = box.querySelector('[name=mvg-oth]'), othF = box.querySelector('[data-mvgoth]'), err = box.querySelector('[data-mvgerr]');
+  let R = null, raf = 0, T = S.pf.gs && S.pf.gs.target ? { target: Math.round(S.pf.gs.target), ins: S.pf.gs.ins || '' } : null;
+  const insName = () => sel.value === 'other' ? oth.value.trim() : sel.value;
+  const readNum = v => { const t = String(v || '').trim(); if (!t) return 0; const n = typeof stNum === 'function' ? stNum(t.toLowerCase()) : 0; return Math.round(n || Number(t.replace(/[^\d.]/g, '')) || 0); };
+  // a typed premium is matched exactly; the slider within ₹60
+  const paint = () => { const v = T ? T.target : Number(sl.value); sl.setAttribute('aria-valuetext', inr(Number(sl.value))); R = mvGoalAt(M, v, G, !!T); out.innerHTML = mvGoalOut(M, R, T); };
+  const go = () => {
+    const n = readNum(num.value); err.hidden = true;
+    if (!n || n < 100) { err.textContent = 'Type the premium to match, like 8,500.'; err.hidden = false; num.focus(); return; }
+    T = { target: n, ins: insName() }; S.pf.gs = Object.assign({}, T);
+    num.value = n.toLocaleString('en-IN'); sl.value = Math.min(G.hi, Math.max(G.lo, n)); paint();
+  };
+  sl.addEventListener('input', () => { T = null; S.pf.gs = null; cancelAnimationFrame(raf); raf = requestAnimationFrame(paint); });
+  num.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); go(); } });
+  oth.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); go(); } });
+  sel.addEventListener('change', () => { othF.hidden = sel.value !== 'other'; if (sel.value === 'other') oth.focus(); if (T) { T.ins = insName(); S.pf.gs = Object.assign({}, T); paint(); } });
+  oth.addEventListener('input', () => { if (T) { T.ins = insName(); S.pf.gs = Object.assign({}, T); out.querySelector('.mv-gsvs') && paint(); } });
   box.addEventListener('click', e => {
     const a = e.target.closest('[data-mvg]'); if (!a) return;
-    if (a.dataset.mvg === 'reset') { S.pf.gs = null; sl.value = G.cur; paint(); return; }
+    if (a.dataset.mvg === 'go') { go(); return; }
+    if (a.dataset.mvg === 'reset') { S.pf.gs = null; T = null; num.value = ''; sel.value = ''; oth.value = ''; othF.hidden = true; sl.value = G.cur; paint(); return; }
     if (a.dataset.mvg === 'apply' && R) {
-      const e0 = mvEarn(motorCalc(M).net), t0 = motorCalc(M).total;
-      mvApply(M, R.X); S.pf.gs = null;
-      const e1 = mvEarn(motorCalc(M).net), t1 = motorCalc(M).total;
-      pfMark(`Goal seek applied: ${inr(t1)}`); api.repaint(); pfLive();
-      toast(window.NX_WEB ? `Covers adjusted: ${inr(t1)}` : `Premium ${inr(t1)} (${t1 >= t0 ? '+' : '−'}${Math.abs(mvPct(t1, t0))}%). Your commission ${inr(e1)} (${e1 >= e0 ? '+' : '−'}${Math.abs(mvPct(e1, e0))}%).`);
+      const vs = T ? Object.assign({}, T) : null;
+      mvApply(M, R.X); S.pf.gs = null; M.rival = vs && vs.ins ? { ins: vs.ins, premium: vs.target } : null;
+      const e1 = mvEarn(motorCalc(M)), t1 = motorCalc(M).total;
+      pfMark(`Goal seek applied: ${inr(t1)}${vs ? vs.ins ? `, against ${vs.ins}'s ${inr(vs.target)}` : `, for a budget of ${inr(vs.target)}` : ''}`); api.repaint(); pfLive();
+      toast(`Premium ${inr(t1)}${vs && vs.ins ? ` (${vs.ins} ${inr(vs.target)})` : ''}. Your commission ${inr(e1)}, ${mvCommPct(motorCalc(M))}% of the premium.`);
     }
   });
   paint();
@@ -22223,10 +22303,19 @@ PFV.cover = () => {
 /* ---------------- what the agent earns on the quote, and what more cover would add ---------------- */
 // commission at the motor rate in the agent's agreement, on the premium before GST, the same as the earnings statement
 const mvRate = () => ERATE.motor;
-const mvEarn = net => Math.round(Math.max(0, net) * mvRate() / 100);
+// the agreement's rate for each part of a motor premium; today one rate covers them all, so the share stays the same
+CFG.motorComm = CFG.motorComm || { od: ERATE.motor, addons: ERATE.motor, tp: ERATE.motor, pa: ERATE.motor };
+function mvCommRaw(r) {
+  const C = CFG.motorComm, od = Math.max(0, r.odNet - (r.aaAmt || 0) - (r.cbAmt || 0) - (r.mtAmt || 0));
+  return (od * C.od + r.addTotal * C.addons + (r.tp + (r.ll || 0) + (r.llOcc || 0)) * C.tp + ((r.cpa || 0) + (r.paPax || 0)) * C.pa) / 100;
+}
+const mvComm = r => Math.round(mvCommRaw(r));
+const mvEarn = x => typeof x === 'number' ? Math.round(Math.max(0, x) * mvRate() / 100) : mvComm(x);
+// commission as a share of the policy's premium before GST
+const mvCommPct = r => r.net > 0 ? Math.round(mvCommRaw(r) / r.net * 1000) / 10 : 0;
 function mvOpps(M) {
   const r = motorCalc(M), net0 = r.net, out = [], noun = mvNoun(M.v);
-  const add = (k, label, why, patch) => { const n = motorCalc(mvClone(M, patch)).net; if (n > net0 + 20) out.push({ k, label, why, patch, dp: Math.round((n - net0) * (1 + CFG.motor.gst)), de: mvEarn(n) - mvEarn(net0) }); };
+  const add = (k, label, why, patch) => { const rr = motorCalc(mvClone(M, patch)), n = rr.net; if (n > net0 + 20) out.push({ k, label, why, patch, dp: Math.round((n - net0) * (1 + CFG.motor.gst)), de: mvEarn(rr) - mvEarn(r) }); };
   const B = mvBundles(M);
   if (M.plan === 'tp') add('od', 'Own-damage cover', `Repairs to the ${noun} after an accident, fire, theft or flood`, { plan: 'comp', addons: new Set(B.pop.keys) });
   else {
@@ -22246,9 +22335,9 @@ function mvOppAll(M, list) {
 }
 function mvOppApply(M, X) { M.plan = X.plan; M.addons = new Set(X.addons); M.idv = X.idv; M.idvTouched = !!X.idvTouched; M.paPax = Object.assign({}, X.paPax); M.bundle = mvMatch(M); if (M.bundle === 'custom') M.customKeys = [...M.addons]; }
 function mvEarnHtml(M) {
-  const r = motorCalc(M), now = mvEarn(r.net), list = mvOpps(M), top = list.slice(0, 4), all = top.length ? motorCalc(mvOppAll(M, top)).net : r.net, pot = mvEarn(all);
+  const r = motorCalc(M), now = mvEarn(r), list = mvOpps(M), top = list.slice(0, 4), all = top.length ? motorCalc(mvOppAll(M, top)) : r, pot = mvEarn(all);
   const rows = top.map(o => `<li><span><b>${esc(o.label)}</b><small>${esc(o.why)}</small></span><span class="mv-oppn"><em>+${inr(o.dp)} premium</em><b>+${inr(o.de)} for you</b></span><button type="button" class="pb ghost sm" data-mve="${esc(o.k)}">${pi('plus')}Add</button></li>`).join('');
-  return pfCard('', `<div class="mv-earn" data-mvearn><div class="mv-earnh"><span class="pf-oi">${pi('wallet')}</span><div><small>Your commission on this quote</small><b data-earnnow>${inr(now)}</b><span>${mvRate()}% of <span data-earnbase>${inr(r.net)}</span>, the premium before GST, at your agreement rate for motor</span></div>${top.length ? `<div class="mv-earnp"><small>Potential</small><b>${inr(pot)}</b><span>+${inr(pot - now)} if they also take ${esc(listText(top.map(o => o.label.toLowerCase())))}</span></div>` : ''}</div>
+  return pfCard('', `<div class="mv-earn" data-mvearn><div class="mv-earnh"><span class="pf-oi">${pi('wallet')}</span><div><small>Your commission on this quote</small><b data-earnnow>${inr(now)}</b><span><b class="mv-earnpctb" data-earnpct>${mvCommPct(r)}%</b> of <span data-earnbase>${inr(r.net)}</span>, the premium before GST, at your agreement rates for motor</span></div>${top.length ? `<div class="mv-earnp"><small>Potential</small><b>${inr(pot)}</b><span>+${inr(pot - now)} if they also take ${esc(listText(top.map(o => o.label.toLowerCase())))}</span></div>` : ''}</div>
     ${top.length ? `<div class="mv-opp"><div class="mv-opph"><b>${pi('spark')}Opportunity: fuller cover for ${esc(pfFirst ? pfFirst() : 'the customer')}, more for you</b>${top.length > 1 ? pbtn(`Add all · +${inr(pot - now)} for you`, 'data-mve="all"', 'pri sm', 'plus') : ''}</div><ul class="mv-oppl">${rows}</ul><p class="small p-muted">Suggest only what suits them. Each cover says what it pays for, so it's easy to explain.</p></div>` : `<p class="small p-muted mv-oppnone">${pi('check')}This quote already has the fullest cover for this ${esc(mvNoun(M.v))}.</p>`}</div>`, '', 'mv-earnc');
 }
 function mvEarnWire(api) {
@@ -22256,25 +22345,25 @@ function mvEarnWire(api) {
     const b = e.target.closest('[data-mve]'); if (!b) return;
     const M = S.motor, list = mvOpps(M).slice(0, 4), k = b.dataset.mve;
     const pick = k === 'all' ? list : list.filter(o => o.k === k); if (!pick.length) return;
-    const was = mvEarn(motorCalc(M).net);
+    const was = mvEarn(motorCalc(M));
     mvOppApply(M, mvOppAll(M, pick)); S.pf.gs = null;
-    const now = mvEarn(motorCalc(M).net);
+    const now = mvEarn(motorCalc(M));
     pfMark(`Cover added from the opportunities: ${pick.map(o => o.label).join(', ')}`);
     api.repaint(); pfLive(); toast(`Added ${pick.length > 1 ? `${pick.length} covers` : pick[0].label.toLowerCase()}. You earn ${inr(now)} now, ${inr(now - was)} more.`);
   });
 }
 // the live numbers, while the insured value slider moves
-function mvEarnLive() { const b = $('[data-mvearn]'); if (!b || !S.motor) return; const r = motorCalc(S.motor), n = b.querySelector('[data-earnnow]'), x = b.querySelector('[data-earnbase]'); if (n) n.textContent = inr(mvEarn(r.net)); if (x) x.textContent = inr(r.net); }
+function mvEarnLive() { const b = $('[data-mvearn]'); if (!b || !S.motor) return; const r = motorCalc(S.motor), n = b.querySelector('[data-earnnow]'), x = b.querySelector('[data-earnbase]'), pc = b.querySelector('[data-earnpct]'); if (n) n.textContent = inr(mvEarn(r)); if (x) x.textContent = inr(r.net); if (pc) pc.textContent = `${mvCommPct(r)}%`; }
 // the same, small, above the premium in the side panel
 const pfSideMv = pfSide;
 pfSide = function () {
   const h = pfSideMv();
   if (window.NX_WEB || !mvOn() || !S.motor || !S.motor.v || S.paid) return h;
-  const r = motorCalc(S.motor), now = mvEarn(r.net), list = mvOpps(S.motor).slice(0, 4), pot = list.length ? mvEarn(motorCalc(mvOppAll(S.motor, list)).net) : now;
+  const r = motorCalc(S.motor), now = mvEarn(r), list = mvOpps(S.motor).slice(0, 4), pot = list.length ? mvEarn(motorCalc(mvOppAll(S.motor, list))) : now;
   const can = S.pf.step === 'cover';
   const how = pot > now ? `<div class="mv-earnhow"><b>How to earn ${inr(pot - now)} more</b><ul>${list.map(o => `<li><span>${esc(o.label)}<small>+${inr(o.dp)} premium</small></span><em>+${inr(o.de)}</em>${can ? `<button type="button" class="mv-addl" data-mve="${esc(o.k)}" aria-label="Add ${esc(o.label)}">${pi('plus')}</button>` : ''}</li>`).join('')}</ul>${can && list.length > 1 ? `<button type="button" class="pb ghost sm" data-mve="all">${pi('plus')}Add all</button>` : ''}<small class="mv-earnsm">${can ? 'Offer what suits the customer.' : 'Go back to the quote to add these.'}</small></div>
     <button type="button" class="mv-earnone" data-mvgo="opp">+${inr(pot - now)} more if they also take ${esc(listText(list.map(o => o.label.toLowerCase())))} ${pi('chevR')}</button>` : '';
-  return `<div class="mv-earnsw"><div class="mv-earns"><span class="pf-oi">${pi('wallet')}</span><span><small>You earn</small><b>${inr(now)}</b></span>${pot > now ? `<button type="button" class="mv-earnsp" data-mvgo="opp" aria-label="Potential ${inr(pot)}: see how"><small>Potential</small><b>${inr(pot)}</b><em>See how ${pi('chevR')}</em></button>` : ''}</div>${how}</div>` + h;
+  return `<div class="mv-earnsw"><div class="mv-earns"><span class="pf-oi">${pi('wallet')}</span><span><small>You earn</small><b>${inr(now)}</b><em class="mv-earnpct">${mvCommPct(r)}% of the premium</em></span>${pot > now ? `<button type="button" class="mv-earnsp" data-mvgo="opp" aria-label="Potential ${inr(pot)}: see how"><small>Potential</small><b>${inr(pot)}</b><em>See how ${pi('chevR')}</em></button>` : ''}</div>${how}</div>` + h;
 };
 // the potential in the side panel opens the opportunity on the quote
 document.addEventListener('click', e => {
@@ -22288,9 +22377,9 @@ document.addEventListener('click', e => {
 document.addEventListener('click', e => {
   const b = e.target.closest && e.target.closest('[data-pfside] [data-mve]'); if (!b || !mvOn() || S.pf.step !== 'cover') return;
   const M = S.motor, list = mvOpps(M).slice(0, 4), k = b.dataset.mve, pick = k === 'all' ? list : list.filter(o => o.k === k); if (!pick.length) return;
-  const was = mvEarn(motorCalc(M).net);
+  const was = mvEarn(motorCalc(M));
   mvOppApply(M, mvOppAll(M, pick)); S.pf.gs = null;
-  const now = mvEarn(motorCalc(M).net);
+  const now = mvEarn(motorCalc(M));
   pfMark(`Cover added from the opportunities: ${pick.map(o => o.label).join(', ')}`);
   pfPaint(); pfLive(); toast(`Added ${pick.length > 1 ? `${pick.length} covers` : pick[0].label.toLowerCase()}. You earn ${inr(now)} now, ${inr(now - was)} more.`);
 });
@@ -26804,7 +26893,8 @@ function stFlowDo(text) {
   if (/\bidv\b|insured (declared )?value|vehicle value/.test(low)) { const n = stNum(low); if (!n) return { say: 'Say the insured value too, like "IDV 6 lakh".' }; const r = motorCalc(M), v = Math.min(r.idvMax, Math.max(r.idvMin, n)); M.idv = v; M.idvTouched = true; return after(`Insured value ${inr(v)}${v !== n ? `, the closest the rules allow (${inr(r.idvMin)} to ${inr(r.idvMax)})` : ''}`); }
   if (/deductible/.test(low)) { const opts = CFG.motor.vd[M.v.cls].map(o => o[0]); M.vd = neg ? 0 : stNear(opts, stNum(low) || opts[Math.min(1, opts.length - 1)]); return after(M.vd ? `Voluntary deductible of ${inr(M.vd)}` : 'No voluntary deductible'); }
   if (/pay as you drive|kilomet|\bkms?\b/.test(low)) { if (M.v.cls !== 'car' || M.isNew) return { say: 'Pay as you drive is for cars already on the road.' }; M.payd = neg ? 0 : stNear([2500, 5000, 7500, 10000], stNum(low) || 5000); return after(M.payd ? `Pay as you drive, up to ${M.payd.toLocaleString('en-IN')} km` : 'Pay as you drive off'); }
-  if (/under|below|within|budget|goal|bring (it )?(down|to)|target|wants to pay/.test(low) && stNum(low)) { const g = stNum(low); return { run: () => { S.pf.gs = { target: g, res: mvSeek(M, g) }; pfPaint(); pfLive(); }, done: `Goal seek to ${inr(g)}: the result is on the quote` }; }
+  const insQ = typeof mvFindIns === 'function' ? mvFindIns(low) : '';
+  if ((/under|below|within|budget|goal|bring (it )?(down|to)|target|wants to pay|match|beat/.test(low) || (insQ && /offer|quot|giving|price|premium|for\b|at\b|is\b/.test(low))) && stNum(low) >= 100) { const g = stNum(low); return { run: () => { S.pf.gs = { target: g, ins: insQ }; pfPaint(); pfLive(); }, done: `Goal seek to ${inr(g)}${insQ ? ` against ${insQ}` : ''}: the result is on the quote` }; }
   if (/passenger|pillion/.test(low)) { const pax = motorCalc(M).pax; if (!pax) return { say: `There are no passenger seats to cover on this ${noun}.` }; M.paPax = Object.assign({}, M.paPax, { on: !neg, n: M.paPax && M.paPax.n ? M.paPax.n : pax }); return after(neg ? 'Passenger accident cover off' : 'Passenger accident cover added'); }
   if (/legal liability/.test(low)) { M.llOcc = !neg; return after(neg ? 'Legal liability off' : 'Legal liability added'); }
   if (/owner.?driver|personal accident|\bcpa\b|\bpa cover/.test(low)) { const has = /already|\bhas\b|\bhave\b/.test(low) || neg; M.cpaHave = has; M.cpa = !has; return after(has ? 'Owner-driver cover: they already have it' : 'Owner-driver cover added'); }
@@ -26841,7 +26931,7 @@ function stDo(text, box) {
 const ST_SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
 function stSpeak() {
   const onQuote = P.view === 'flow' && S && S.pf && S.pf.step === 'cover' && typeof mvOn === 'function' && mvOn(), inFlow = P.view === 'flow';
-  const ex = onQuote ? ['Add zero depreciation', 'IDV 6 lakh', 'Bring it under 15,000', 'Add passenger cover', 'Third party only', 'Next'] : inFlow ? ['Next', 'Back', 'Quote for MH 12 AB 1234', 'My renewals'] : ['Quote for KA 03 GX 1822', 'New car, no number yet', 'Renewals due this week', 'Start a health quote', 'Scan a policy', 'My earnings'];
+  const ex = onQuote ? ['Add zero depreciation', 'IDV 6 lakh', 'Bring it under 15,000', 'ICICI Lombard is offering 8,500', 'Add passenger cover', 'Third party only', 'Next'] : inFlow ? ['Next', 'Back', 'Quote for MH 12 AB 1234', 'My renewals'] : ['Quote for KA 03 GX 1822', 'New car, no number yet', 'Renewals due this week', 'Start a health quote', 'Scan a policy', 'My earnings'];
   const d = pmodal('Say it', `<div class="st-mic"><button type="button" class="st-micb" data-mic="toggle" aria-label="Start or stop listening"><span class="st-micr" aria-hidden="true"></span>${pi('mic')}</button>
     <div class="st-mict" data-mict role="status" aria-live="polite"><b>Tap the mic and speak</b><span>${onQuote ? 'Change the quote: add or remove a cover, set the IDV, or a budget.' : 'Say a vehicle number, or what you want to do.'}</span></div>
     <div class="st-micx">${ex.map(t => `<button type="button" class="st-chip" data-micx="${esc(t)}">${esc(t)}</button>`).join('')}</div>
@@ -26941,12 +27031,12 @@ function webPaint() {
   // the quote: the same as the agent's, in the customer's words, without commission
   if (!M.mv2) mvInit(M, true);
   const r = motorCalc(M), x = dataSave(S), tot = mvTot();
-  host.innerHTML = `<div class="pf" data-step="cover"><div data-pfmain>${mvStrip(M, r)}${mvGoalHtml(M, tot)}${mvCoverHtml(M, { cust: true })}${x > 0 && mvLeft() ? `<p class="mv-tease">${pi('spark')}<span>Save <b>${mvLeftText(x)}</b> on the next screen, with ${mvLeftWhat(true)}.</span></p>` : ''}<div class="wq-dl"><button type="button" class="pf-alt" data-web="quotepdf">${pi('download')}<span>Download this quote</span></button></div></div>
+  host.innerHTML = `<div class="pf" data-step="cover"><div data-pfmain>${mvStrip(M, r)}${mvCoverHtml(M, { cust: true })}${x > 0 && mvLeft() ? `<p class="mv-tease">${pi('spark')}<span>Save <b>${mvLeftText(x)}</b> on the next screen, with ${mvLeftWhat(true)}.</span></p>` : ''}<div class="wq-dl"><button type="button" class="pf-alt" data-web="quotepdf">${pi('download')}<span>Download this quote</span></button></div></div>
     <p class="p-err" data-pferr hidden></p><div class="pf-foot wq-foot"><button type="button" class="pb ghost" data-web="back">${pi('chevL')}<span>Back</span></button><button type="button" class="pb pri" data-wnext data-web="continue"><span>Continue · ${inr(tot)}</span>${pi('chevR')}</button></div></div>`;
   side.hidden = false; side.innerHTML = pfSide();
   const main = host.querySelector('[data-pfmain]'), api = webApi(main);
   mvCoverWire(main, M, () => webPaint(), () => { side.innerHTML = pfSide(); api.setNext(`Continue · ${inr(mvTot())}`); });
-  mvStripWire(api); mvGoalWire(api);
+  mvStripWire(api);
 }
 // a mobile number, asked once: for the codes, the policy, and to save the quote
 function webMobile(why, then) {
@@ -27154,13 +27244,13 @@ async function waQuote(kind, o, who, mob) {
 }
 function waCard(qi, what) {
   const Q = WA.quotes[qi], s0 = S; S = Q.S;
-  const M = S.motor, r = motorCalc(M), v = M.v, tot = mvTot(), now = mvEarn(r.net), list = mvOpps(M).slice(0, 4), pot = list.length ? mvEarn(motorCalc(mvOppAll(M, list)).net) : now;
+  const M = S.motor, r = motorCalc(M), v = M.v, tot = mvTot(), now = mvEarn(r), list = mvOpps(M).slice(0, 4), pot = list.length ? mvEarn(motorCalc(mvOppAll(M, list))) : now;
   const cov = mvSumm(M, r, false).slice(0, 6).map(([t]) => `<li>${pi('check')}${esc(t)}</li>`).join('');
   const ends = M.isNew ? `New ${mvNoun(v)}: 1 year own damage, ${r.tpYrs} years third party` : `Current cover ${r.breakIn ? 'expired' : 'ends'} ${fd(fromIso(M.expiry))}`;
   const html = `<div class="wa-q">${what ? `<p class="wa-qw">${pi('check')}${esc(what)}</p>` : ''}<div class="wa-qh"><span class="pf-plate">${esc(M.reg.display)}</span><span><b>${esc(v.make)} ${esc(v.model)} ${esc(v.variant || '')}</b><small>${esc(Q.who ? `For ${Q.who} · ` : '')}${esc(ends)}</small></span></div>
     <div class="wa-qp"><small>Premium${M.isNew ? '' : ', 1 year'}, GST included</small><b>${inr(tot)}</b><span>${esc(planName(r))}${r.plan !== 'tp' ? ` · IDV ${inr(r.idv)}` : ''}</span></div>
     <ul class="wa-qc">${cov}</ul>${mvInspNeeded(M) ? `<p class="wa-qn">${pi('camera')}A short video of the vehicle after payment, before the policy is issued.</p>` : ''}
-    <p class="wa-qe">${pi('wallet')}<span>You earn <b>${inr(now)}</b>${pot > now ? `, up to <b>${inr(pot)}</b> with ${esc(listText(list.slice(0, 2).map(o => o.label.toLowerCase())))}${list.length > 2 ? ' and more' : ''}` : ''}</span></p></div>`;
+    <p class="wa-qe">${pi('wallet')}<span>You earn <b>${inr(now)}</b> (${mvCommPct(r)}% of the premium)${pot > now ? `, up to <b>${inr(pot)}</b> with ${esc(listText(list.slice(0, 2).map(o => o.label.toLowerCase())))}${list.length > 2 ? ' and more' : ''}` : ''}</span></p></div>`;
   S = s0; return html;
 }
 const waCardBtns = qi => [['Share with the customer', `share:${qi}`], ['Change the covers', `covers:${qi}`], ['Quote PDF', `pdf:${qi}`]];
@@ -27197,7 +27287,7 @@ async function waText(text) {
   waPush('nx', { from: 'me', text: t }); waPaint();
   const low = t.toLowerCase();
   if (WA.need && WA.need.k === 'engine') { const en = mvChassis(t.replace(/^engine\s*(no|number)?[:.\s]*/i, '')); if (en.length >= 5) { const n = WA.need; WA.need = null; await waQuote('new', { ch: n.vin, en }, n.who, n.mob); return; } }
-  if (/^(hi|hello|hey|help|menu|start)\b/.test(low)) { await waBot({ text: 'Send me any of these and I\'ll make the quote:\n• a photo of the RC, last year\'s policy, or a new vehicle\'s invoice\n• the vehicle number, like *MH 12 AB 1234*\n• for a new vehicle, the chassis and engine numbers\n\nOnce the quote is here, just type what to change: *add zero dep*, *IDV 6 lakh*, *under 12,000*, *third party only*.' }); return; }
+  if (/^(hi|hello|hey|help|menu|start)\b/.test(low)) { await waBot({ text: 'Send me any of these and I\'ll make the quote:\n• a photo of the RC, last year\'s policy, or a new vehicle\'s invoice\n• the vehicle number, like *MH 12 AB 1234*\n• for a new vehicle, the chassis and engine numbers\n\nOnce the quote is here, just type what to change: *add zero dep*, *IDV 6 lakh*, *under 12,000*, *ICICI Lombard is offering 9,000*, *third party only*.' }); return; }
   const reg = stFindReg(t), vin = (t.toUpperCase().match(WA_VIN) || [])[1];
   if (reg || vin) { await waProcess([{ text: t }], '', ''); return; }
   if (WA.last < 0) { await waBot({ text: 'Send me a vehicle number, an RC, last year\'s policy or a new vehicle\'s invoice first, and I\'ll make the quote.' }); return; }
@@ -27206,9 +27296,11 @@ async function waText(text) {
   if (/\bshare|send (it )?to (the )?customer|forward (it )?to/.test(low)) { waShare(qi); return; }
   if (/\bpdf\b|download/.test(low)) { docOpen('quote'); return; }
   // a budget: the covers fitted to it straight away
-  if (/under|below|within|budget|bring (it )?(down|to)|target|wants to pay|can pay/.test(low) && stNum(low)) {
+  const insQ = mvFindIns(low);
+  if ((/under|below|within|budget|bring (it )?(down|to)|target|wants to pay|can pay|match|beat/.test(low) || (insQ && /offer|quot|giving|price|premium|for\b|at\b|is\b/.test(low))) && stNum(low) >= 100) {
     const g = stNum(low), R = mvSeek(S.motor, g); if (!R.same) mvApply(S.motor, R.X);
-    await waBot({ card: waCard(qi, R.same ? `Already within ${inr(g)}` : R.ok ? `Fitted to ${inr(R.total)}${R.ch.length ? `: ${R.ch.join('; ')}` : ''}` : `The lowest it goes is ${inr(R.total)}${R.ch.length ? `: ${R.ch.join('; ')}` : ''}`), btns: waCardBtns(qi) });
+    const vs = insQ ? (R.total < g ? `. That's ${inr(g - R.total)} less than ${insQ}'s ${inr(g)}.` : R.total === g ? `. Same as ${insQ}'s ${inr(g)}.` : `. ${insQ}'s ${inr(g)} is ${inr(R.total - g)} lower.`) : '';
+    await waBot({ card: waCard(qi, (R.same ? `Already within ${inr(g)}` : R.ok ? `Fitted to ${inr(R.total)}${R.ch.length ? `: ${R.ch.join('; ')}` : ''}` : `The lowest it goes is ${inr(R.total)}${R.ch.length ? `: ${R.ch.join('; ')}` : ''}`) + vs), btns: waCardBtns(qi) });
     if (R.tip) await waBot({ text: R.tip }, 200);
     return;
   }
