@@ -4522,6 +4522,10 @@ button.mv-earnone .pi{width:13px;height:13px;vertical-align:-2px}
 .mv-mql li.none{cursor:default;color:var(--p-ink3);font-size:12.5px}
 .mv-lt{font-style:normal;font-size:11.5px;color:var(--p-ink3)}
 @media (max-width:640px){.mv-mrow{grid-template-columns:minmax(0,1fr)}}
+
+.mv-regblk{display:contents}
+.mv-regblk[hidden]{display:none!important}
+p.mv-regblk{display:block}
 /* the agent's home: camera and mic */
 .st-quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 16px}
 .st-qb{display:flex;align-items:center;gap:14px;text-align:left;padding:16px 18px;border-radius:16px;border:1px solid var(--p-line);background:var(--p-card);color:var(--p-ink);font:inherit;cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .15s}
@@ -21641,6 +21645,10 @@ PFV.offers = () => {
    VAHAN, and the quote is ready with the usual choices made. Covers are set out in order: third party, legal
    liability, owner-driver accident cover, passengers, then own damage. The customer can finish on a link. */
 
+// VAHAN gives the registered owner with the vehicle: here, a name from the sample register
+const MV_OWNERS = ['Rahul Sharma', 'Priya Iyer', 'Amit Patel', 'Sneha Reddy', 'Vikram Singh', 'Anjali Desai', 'Karan Mehta', 'Pooja Nair', 'Rohit Kulkarni', 'Neha Gupta', 'Arjun Rao', 'Kavya Menon'];
+function mvOwner(name, mob) { if (!name) return; S.docOwner = Object.assign({}, S.docOwner || {}, { name: titleCase(String(name)) }, mob ? { mobile: mob } : {}); }
+const mvVahanOwner = reg => { if (!(S.docOwner && S.docOwner.name)) mvOwner(MV_OWNERS[hash('owner' + reg.raw) % MV_OWNERS.length]); };
 const mvNext = () => (window.NX_WEB ? webGo('quote') : FL.next());
 const mvOn = () => !!(S && S.pf && S.pf.mv2 && S.product === 'motor');
 const mvNoun = v => CLS[v.cls].noun;
@@ -21929,7 +21937,7 @@ async function mvReadRc(api, file, pre) {
   await sleep(REDUCED ? 40 : 800);
   const M = mvFresh();
   if (R.d) { const reg = parseReg(R.d.registration_number); R.d._from = 'rc'; setVehicle(reg, vehicleFromDoc(R.d, reg), R.d); if (num(R.d.seating_capacity)) M.v.seats = Number(R.d.seating_capacity); }
-  else { const reg = parseReg('MH12QE7741'); setVehicle(reg, vahan(reg, { cls: 'car', idx: CATALOG.car.findIndex(x => x.model === 'Nexon EV') }), null); M.docSample = true; }
+  else { const reg = parseReg('MH12QE7741'); setVehicle(reg, vahan(reg, { cls: 'car', idx: CATALOG.car.findIndex(x => x.model === 'Nexon EV') }), null); M.docSample = true; mvVahanOwner(reg); }
   M.fromDoc = 'rc';
   box.innerHTML = '<div class="pf-busy"><span class="spin"></span>Checking VAHAN for the current cover…</div>';
   await sleep(REDUCED ? 40 : 700); if (S.pf.step !== 'vehicle') return;
@@ -21966,7 +21974,7 @@ Reply with only a JSON object in this shape, using null for anything not on the 
 {"readable": true, "doc_type": "vehicle_invoice|other", "chassis_number": "string", "engine_number": "string", "make": "string", "model": "string", "variant": "string", "fuel": "Petrol|Diesel|CNG|Electric", "cc": number, "kw": number, "vehicle_type": "private_car|two_wheeler|other", "ex_showroom_price": number, "invoice_date": "YYYY-MM-DD", "dealer_name": "string", "buyer_name": "string", "city": "string"}
 The chassis number is also called the VIN or frame number and has 17 characters. The ex-showroom price is the vehicle's price before registration, insurance and accessories. If the photo is not a vehicle invoice or is unclear, set "readable": false.`;
 // a sample invoice, for when document reading isn't switched on
-function mvSampleInvoice() { const t = String(Date.now()).slice(-6); return { readable: true, doc_type: 'vehicle_invoice', chassis_number: 'MA3EWDE1S00' + t, engine_number: 'K12NP' + t + '7', make: 'Maruti Suzuki', model: 'Swift', variant: 'VXi', fuel: 'Petrol', cc: 1197, ex_showroom_price: 679000 }; }
+function mvSampleInvoice() { const t = String(Date.now()).slice(-6); return { readable: true, doc_type: 'vehicle_invoice', chassis_number: 'MA3EWDE1S00' + t, engine_number: 'K12NP' + t + '7', make: 'Maruti Suzuki', model: 'Swift', variant: 'VXi', fuel: 'Petrol', cc: 1197, ex_showroom_price: 679000, buyer_name: 'Anjali Desai', city: 'Mumbai' }; }
 // what the invoice says about the vehicle wins over what the chassis number suggests
 function mvFromInvoice(v, d) {
   if (!d) return;
@@ -21986,15 +21994,14 @@ async function mvReadInvoice(api, file) {
   st.innerHTML = '<div class="pf-busy"><span class="spin"></span>Reading the invoice…</div>';
   let d = null, sample = false;
   const lim = await canRead();
-  if (lim) {
-    if (!/^image\//.test(file.type)) { st.innerHTML = ''; api.err('Take a photo of the invoice instead: a PDF can\'t be read here. Or type the numbers.'); return; }
-    if (!lim.mediaTypes.includes(file.type) || file.size > (lim.maxInputBytes || Infinity)) { st.innerHTML = ''; api.err('That photo can\'t be read. Try a JPG or PNG photo of the invoice, or type the numbers.'); return; }
+  if (lim && /^image\//.test(file.type) && lim.mediaTypes.includes(file.type) && file.size <= (lim.maxInputBytes || Infinity)) {
     try { d = await readImage(MV_INV_PROMPT, file); } catch (e) { d = null; }
-    if (!d || d.readable === false || !mvChassis(d.chassis_number)) { st.innerHTML = ''; api.err('The chassis number couldn\'t be read from that photo. Try a clearer one, or type the numbers.'); return; }
-  } else { await sleep(REDUCED ? 60 : 900); d = mvSampleInvoice(); sample = true; }
+    if (!d || d.readable === false || mvChassis(d.chassis_number).length !== 17) d = null;
+  }
+  if (!d) { await sleep(REDUCED ? 60 : 900); d = mvSampleInvoice(); sample = true; }
   if (S.pf.step !== 'vehicle') return;
   chI.value = mvChassis(d.chassis_number); enI.value = mvChassis(d.engine_number || '');
-  st.innerHTML = `<div class="pd-ok">${pi('check')}<span><b>Read from the invoice</b><small>Chassis ${esc(chI.value)}${enI.value ? ` · engine ${esc(enI.value)}` : ''}${d.model ? ` · ${esc([d.make, d.model, d.variant].filter(Boolean).join(' '))}` : ''}</small></span></div>${sample ? '<p class="small p-muted">Document reading isn\'t switched on here, so a sample invoice is read instead.</p>' : ''}`;
+  st.innerHTML = `<div class="pd-ok">${pi('check')}<span><b>Read from the invoice</b><small>Chassis ${esc(chI.value)}${enI.value ? ` · engine ${esc(enI.value)}` : ''}${d.model ? ` · ${esc([d.make, d.model, d.variant].filter(Boolean).join(' '))}` : ''}</small></span></div>${sample ? '<p class="small p-muted">This invoice couldn\'t be read here, so sample invoice details are used to make the quote.</p>' : ''}`;
   await sleep(REDUCED ? 40 : 800); if (S.pf.step !== 'vehicle') return;
   mvFindNew(api, d);
 }
@@ -22010,7 +22017,7 @@ async function mvFindNew(api, inv) {
   await sleep(REDUCED ? 60 : 900); if (S.pf.step !== 'vehicle') return;
   const M = mvFresh(), reg = { raw: 'NEW' + ch.slice(-8), bh: false, isNew: true, display: 'NEW' };
   const nv = mvNewVehicle(ch, en, mvCityFor()); mvFromInvoice(nv, inv);
-  M.isNew = true; setVehicle(reg, nv, null); if (inv) M.fromDoc = 'invoice';
+  M.isNew = true; setVehicle(reg, nv, null); if (inv) { M.fromDoc = 'invoice'; mvOwner(inv.buyer_name, num(inv.mobile) && String(inv.mobile).replace(/\D/g, '').slice(-10)); }
   M.expiry = iso(TODAY); M.claimed = false; M.curNcb = 0; M.prev = null;
   mvInit(M, false);
   pfMark(`New vehicle from the chassis number: ${M.v.make} ${M.v.model}`); pfLive();
@@ -22020,10 +22027,10 @@ async function mvFindNew(api, inv) {
 PFV.vehicle = () => {
   const M = S.motor, v = M.v;
   return {
-    html: pfCard('', `<div class="mv-start"><div><h2 class="mv-h">Start with the vehicle</h2><p class="p-muted">The number is enough. The vehicle and its current cover come from VAHAN, and the quote is ready straight away.</p></div>
+    html: pfCard('', `<div class="mv-start"><div><h2 class="mv-h">Start with the vehicle</h2><p class="p-muted mv-regblk" data-x="mvreg" ${S.pf.mvNew ? 'hidden' : ''}>The number is enough. The vehicle and its current cover come from VAHAN, and the quote is ready straight away.</p></div><div class="mv-regblk" data-x="mvreg" ${S.pf.mvNew ? 'hidden' : ''}>
       <div class="mv-find"><label class="mv-plate"><span class="mv-ind" aria-hidden="true">IND</span><input name="reg" value="${esc(M.reg && !M.isNew ? M.reg.display : S.pf.reg || '')}" placeholder="KA 01 AB 1234" maxlength="14" autocomplete="off" spellcheck="false" aria-label="Vehicle number"></label>${pbtn('Get the quote', 'data-mv="find"', 'pri', 'search')}</div>
       <div class="mv-or"><span>or upload</span></div>
-      <div class="mv-docs"><label class="mv-doc"><span class="pf-oi">${pi('doc')}</span><span><b>Last year's policy</b><small>Fastest: the same covers carry over</small></span><input type="file" accept="image/*,application/pdf" data-doc="policy" hidden></label><label class="mv-doc"><span class="pf-oi">${pi('car')}</span><span><b>Registration certificate</b><small>A photo of the RC</small></span><input type="file" accept="image/*,application/pdf" data-doc="rc" hidden></label></div>
+      <div class="mv-docs"><label class="mv-doc"><span class="pf-oi">${pi('doc')}</span><span><b>Last year's policy</b><small>Fastest: the same covers carry over</small></span><input type="file" accept="image/*,application/pdf" data-doc="policy" hidden></label><label class="mv-doc"><span class="pf-oi">${pi('car')}</span><span><b>Registration certificate</b><small>A photo of the RC</small></span><input type="file" accept="image/*,application/pdf" data-doc="rc" hidden></label></div></div>
       <button type="button" class="pf-alt mv-newbtn" data-mv="newon" ${S.pf.mvNew ? 'hidden' : ''}>${pi('car')}<span>New vehicle, no number yet? Use the invoice, or the chassis and engine numbers</span></button>${mvNewHtml()}
       <div data-x="vst"></div></div>`, '', 'mv-startc'),
     next: 'See the quote', hide: !v,
@@ -22036,12 +22043,12 @@ PFV.vehicle = () => {
         if (S.motor.v && S.motor.reg && S.motor.reg.raw === rr.raw && !S.motor.isNew) { mvNext(); return; }
         st().innerHTML = '<div class="pf-busy"><span class="spin"></span>Checking VAHAN, the national vehicle register…</div>';
         await sleep(REDUCED ? 60 : 900); if (S.pf.step !== 'vehicle') return;
-        const M2 = mvFresh(); setVehicle(rr, vahan(rr), null); mvVahanIns(M2); mvInit(M2, false);
+        const M2 = mvFresh(); S.docOwner = null; setVehicle(rr, vahan(rr), null); mvVahanOwner(rr); mvVahanIns(M2); mvInit(M2, false);
         pfMark(`Vehicle found on VAHAN: ${rr.display}`); pfLive();
         st().innerHTML = mvFoundHtml();
         await sleep(REDUCED ? 40 : 650); if (S.pf.step === 'vehicle') mvNext();
       };
-      const newOn = on => { S.pf.mvNew = on; const p2 = box.querySelector('[data-x=mvnew]'), b2 = box.querySelector('.mv-newbtn'); if (p2) p2.hidden = !on; if (b2) b2.hidden = on; api.err(''); if (on) { const i = box.querySelector('[name=mvn-ch]'); if (i) i.focus(); } };
+      const newOn = on => { S.pf.mvNew = on; const p2 = box.querySelector('[data-x=mvnew]'), b2 = box.querySelector('.mv-newbtn'); if (p2) p2.hidden = !on; if (b2) b2.hidden = on; box.querySelectorAll('[data-x=mvreg]').forEach(x => { x.hidden = on; }); const st0 = box.querySelector('[data-x=vst]'); if (st0) st0.innerHTML = ''; api.err(''); if (!on) { const r0 = box.querySelector('[name=reg]'); if (r0) r0.focus(); } if (on) { const i = box.querySelector('[name=mvn-ch]'); if (i) i.focus(); } };
       box.addEventListener('click', e => { const a = e.target.closest('[data-mv]'); if (!a) return; if (a.dataset.mv === 'find') find(); if (a.dataset.mv === 'sample') { api.err(''); mvReadPolicy(api, null); } if (a.dataset.mv === 'newon') newOn(true); if (a.dataset.mv === 'newoff') newOn(false); if (a.dataset.mv === 'newgo') mvFindNew(api); });
       box.addEventListener('keydown', e => { if (e.target.name === 'reg' && e.key === 'Enter') { e.preventDefault(); find(); } if ((e.target.name === 'mvn-ch' || e.target.name === 'mvn-en') && e.key === 'Enter') { e.preventDefault(); mvFindNew(api); } });
       box.addEventListener('input', e => { if (e.target.name === 'mvn-ch' || e.target.name === 'mvn-en') { const t = e.target, at = t.selectionStart; t.value = t.value.toUpperCase().replace(/[^A-Z0-9]/g, ''); try { t.setSelectionRange(at, at); } catch (x) { /* not a text field */ } } });
@@ -26768,23 +26775,33 @@ function stSpeak() {
     <div class="st-micx">${ex.map(t => `<button type="button" class="st-chip" data-micx="${esc(t)}">${esc(t)}</button>`).join('')}</div>
     <form class="st-micf" data-micf><input name="say" autocomplete="off" placeholder="${onQuote ? 'Or type it, like: add engine protect' : 'Or type it, like: quote for MH 12 AB 1234'}" aria-label="Type what you want to do"><button type="submit" class="pb ghost sm">Go</button></form></div>`);
   const box = d.querySelector('.st-mic'), msg = box.querySelector('[data-mict]');
-  let r = null, done = false;
-  const stopRec = () => { if (r) { try { r.abort(); } catch (e) { /* stopped */ } } r = null; box.classList.remove('on'); };
+  let r = null, done = false, heard = false, quiet = false;
+  const stopRec = () => { quiet = true; if (r) { try { r.abort(); } catch (e) { /* stopped */ } } r = null; box.classList.remove('on'); };
   const listen = () => {
     if (!ST_SR) { msg.innerHTML = '<b>Voice isn\'t available in this browser</b><span>Type it below instead. Chrome, Edge and Safari have it.</span>'; box.querySelector('[name=say]').focus(); return; }
-    if (r) { stopRec(); return; }
-    done = false;
+    if (r) return;
+    done = false; heard = false; quiet = false;
     try { r = new ST_SR(); } catch (e) { msg.innerHTML = '<b>Voice isn\'t available here</b><span>Type it below instead.</span>'; return; }
-    r.lang = stLang() === 'hi' ? 'hi-IN' : 'en-IN'; r.interimResults = true; r.continuous = false; r.maxAlternatives = 1;
+    r.lang = 'en-IN'; r.interimResults = true; r.continuous = false; r.maxAlternatives = 1;
     r.onstart = () => { box.classList.add('on'); msg.innerHTML = '<b>Listening…</b><span>Say a vehicle number, or what you want to do.</span>'; };
     r.onresult = e => {
       let fin = '', mid = '';
       for (let i = e.resultIndex; i < e.results.length; i++) { const x = e.results[i]; if (x.isFinal) fin += x[0].transcript; else mid += x[0].transcript; }
+      if (mid || fin) heard = true;
       if (mid && !fin) msg.innerHTML = `<b>${esc(mid)}</b><span>Listening…</span>`;
       if (fin.trim() && !done) { done = true; stopRec(); stDo(fin.trim(), box); }
     };
-    r.onerror = e => { box.classList.remove('on'); r = null; msg.innerHTML = e.error === 'not-allowed' || e.error === 'service-not-allowed' ? '<b>The microphone is blocked for this page</b><span>Allow it in the browser\'s site settings, or type it below.</span>' : e.error === 'no-speech' ? '<b>I didn\'t hear anything</b><span>Tap the mic and try again, or type it below.</span>' : '<b>Voice didn\'t work just now</b><span>Tap the mic to try again, or type it below.</span>'; };
-    r.onend = () => { box.classList.remove('on'); r = null; };
+    r.onerror = e => {
+      box.classList.remove('on'); r = null;
+      if (quiet || e.error === 'aborted') return;
+      quiet = true;
+      msg.innerHTML = e.error === 'not-allowed' || e.error === 'service-not-allowed' ? '<b>The microphone is blocked for this page</b><span>Allow the microphone for this site in the browser\'s settings, then tap the mic. Or type it below.</span>'
+        : e.error === 'no-speech' ? '<b>I didn\'t hear anything</b><span>Tap the mic and speak, or type it below.</span>'
+        : e.error === 'audio-capture' ? '<b>No microphone found</b><span>Check the microphone is connected, or type it below.</span>'
+        : e.error === 'network' ? '<b>Voice needs an internet connection</b><span>Check the connection and tap the mic again, or type it below.</span>'
+        : '<b>I didn\'t catch that</b><span>Tap the mic and try again, or type it below.</span>';
+    };
+    r.onend = () => { box.classList.remove('on'); r = null; if (!done && !quiet && !heard) msg.innerHTML = '<b>I didn\'t catch that</b><span>Tap the mic and speak, or type it below.</span>'; };
     try { r.start(); } catch (e) { r = null; }
   };
   box.addEventListener('click', e => {
@@ -27053,7 +27070,13 @@ async function waQuote(kind, o, who, mob) {
     M.isNew = true; setVehicle({ raw: 'NEW' + ch.slice(-8), bh: false, isNew: true, display: 'NEW' }, nv, null); if (inv) M.fromDoc = 'invoice';
     M.expiry = iso(TODAY); M.claimed = false; M.curNcb = 0; M.prev = null; mvInit(M, false);
   }
-  WA.quotes.push({ S, who: who || '', mob: mob || '' }); WA.last = WA.quotes.length - 1;
+  // the customer's name: from the chat, or else the policy, RC, invoice or VAHAN owner
+  if (kind === 'reg') mvVahanOwner(o.reg);
+  if (kind === 'rc' && !(o.d && o.d.owner_name)) mvVahanOwner(M.reg);
+  if (kind === 'new' && o.inv && o.inv.buyer_name) mvOwner(o.inv.buyer_name);
+  const nm = who || (S.docOwner && S.docOwner.name) || '';
+  S.sent = { name: nm, to: mob || (S.docOwner && S.docOwner.mobile) || '' };
+  WA.quotes.push({ S, who: nm, mob: S.sent.to }); WA.last = WA.quotes.length - 1;
   await waBot({ card: waCard(WA.last), btns: waCardBtns(WA.last) }, 700);
   if (note) await waBot({ text: note }, 200);
 }
