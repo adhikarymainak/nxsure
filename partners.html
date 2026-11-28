@@ -23144,8 +23144,14 @@ function mvMoreWire(api) {
     const k = a.dataset.mvm, X = mvMore(), q = X.list.filter(x => x.st === 'q');
     if (k === 'add') { add(); return; }
     if (k.startsWith('rm:')) { const [x] = X.list.splice(Number(k.slice(3)), 1); if (x) pfMark(`Removed ${x.M.reg.display} from the bundle`); again(); return; }
-    if (k.startsWith('undo:')) { const x = X.list[Number(k.slice(5))]; if (x && (x.st === 'later' || (x.st === 'in' && !S.paid))) x.st = 'q'; again(); return; }
-    if (k === 'later') { q.forEach(x => { x.st = 'later'; }); pfMark(`We reach out at the right time: ${q.map(x => `${x.M.reg.display} ${mvMoreWhen(x.M)}`).join('; ')}`); again(); toast(`Done. We reach out 30 days before each cover ends, and you'll see it in your Action Center.`); return; }
+    if (k.startsWith('undo:')) { const x = X.list[Number(k.slice(5))]; if (x && (x.st === 'later' || (x.st === 'in' && !S.paid))) { if (x.lead) { const B = book(); B.leads = B.leads.filter(l => l.id !== x.lead); x.lead = null; } x.st = 'q'; } again(); return; }
+    if (k === 'later') {
+      // each one becomes a lead, with the call due 30 days before its cover ends
+      const B = book(), who = (S.kyc && S.kyc.name) || (S.sent && S.sent.name) || (S.docOwner && S.docOwner.name) || 'Customer', mob = (S.kyc && S.kyc.mobile) || (S.sent && S.sent.to) || '';
+      q.forEach(x => { x.st = 'later'; let id; do { id = 'LD-' + (5000 + Math.floor(Math.random() * 4999)); } while (B.leads.some(l => l.id === id)); x.lead = id; B.leads.unshift({ id, name: who, mobile: mob, source: 'Another vehicle', product: mvBulkProd(x.M.v), stage: 'New', expected: motorCalc(x.M).total, at: new Date(), next: `Call ${mvMoreWhen(x.M)}`, score: 78, reg: x.M.reg.display, what: `${vName(x.M.v)}, same pack as ${S.motor.reg.display}` }); });
+      pfMark(`We reach out at the right time: ${q.map(x => `${x.M.reg.display} ${mvMoreWhen(x.M)} (lead ${x.lead})`).join('; ')}`); again();
+      toast(`Added to your Leads, each with a call due 30 days before its cover ends.`); return;
+    }
     if (k === 'now') {
       if (S.paid) { mvMorePay(api); return; }
       q.forEach(x => { x.st = 'in'; }); pfMark(`Added to this proposal: ${q.map(x => x.M.reg.display).join(', ')}. Total ${inr(mvTot())}`);
