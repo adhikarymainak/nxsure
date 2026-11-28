@@ -3595,11 +3595,13 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .docv-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;padding-top:max(10px,env(safe-area-inset-top));background:#15132A;color:#fff;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
 .docv-bar b{display:block;font-size:15px}.docv-bar small{display:block;font-size:12px;opacity:.7}
 .docv-x{border:0;background:rgba(255,255,255,.14);color:#fff;width:38px;height:38px;border-radius:50%;font-size:22px;line-height:1;cursor:pointer}
-.docv iframe{width:100%;height:100%;border:0;background:#E4E2EC;display:block}
+.docv-scroll{overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;min-height:0}
+.docv iframe{width:100%;height:80vh;border:0;background:#E4E2EC;display:block}
 .docv-acts{display:flex;justify-content:flex-end;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #E6E4F0}
 .docv-acts button{min-height:46px;padding:0 18px;border-radius:12px;border:1px solid #D9D6E6;background:#fff;color:#17142E;font:600 15px system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;cursor:pointer}
 .docv-acts .pri{background:#5B3DF5;border-color:#5B3DF5;color:#fff}
 body.docv-open{overflow:hidden}
+body.docv-open .pwa-tip,body.mcl-open .pwa-tip{display:none!important}
 .jp-ban li.act{cursor:pointer;border-radius:10px;margin:0 -6px;padding:4px 6px;transition:background .15s}
 .jp-ban li.act:hover{background:rgba(23,20,46,.05)}
 .jp-ban li.act .jp-t{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
@@ -6782,11 +6784,12 @@ function docPlanTitle(x) {
   return com ? (cls === 'gcv' ? 'Goods carrying vehicle package policy' : 'Passenger carrying vehicle package policy') : { car: 'Private car package policy', bike: 'Two-wheeler package policy' }[cls];
 }
 // the vehicle in a picture, with the share of each repair we pay
-function docParts(x) {
-  const { r, zd, has, bike, noun } = x, metal = zd ? 100 : 100 - docMetalDep(r.age), soft = zd ? 100 : 50;
+// the share of each repair we pay, part by part
+function docPartsList(x) {
+  const { r, zd, has, bike } = x, metal = zd ? 100 : 100 - docMetalDep(r.age), soft = zd ? 100 : 50;
   const engIn = has('engine') || has('battery'), engLab = x.v.fuel === 'Electric' ? 'Battery and motor, if water gets in' : 'Engine, if water gets in';
   const tyre = has('tyre') ? 100 : 50;
-  const P = [
+  return [
     ['Paint', soft, zd ? 'paint and labour' : 'of paint material', 'L', 6],
     ['Body (metal)', metal, zd ? 'no deduction for age' : metal === 100 ? `${100 - docMetalDep(0.75)}% after 6 months` : `vehicle ${docAgeText(r.age)}`, 'L', 66],
     ['Tyres', tyre, has('tyre') ? 'tyre protect' : 'only with body damage', 'L', 126],
@@ -6794,6 +6797,9 @@ function docParts(x) {
     [engLab, engIn ? 'ok' : 'no', '', 'R', 66],
     ['Plastic, rubber, battery', soft, zd ? 'no deduction for wear' : 'bumpers, lamps · fibre 70%', 'R', 126],
   ];
+}
+function docParts(x) {
+  const { bike } = x, P = docPartsList(x);
   const cell = ([t, p, s, side, top]) => {
     const pv = p === 'ok' ? `<span class="pv sm"><span class="was">Not covered</span> Covered</span>` : p === 'no' ? '<span class="pv sm" style="color:var(--no)">Not covered</span>' : `<span class="pv">${p}%</span>`;
     const sub = p === 'ok' ? `<span class="addon-tag">${docIc('i-plus')}${x.v.fuel === 'Electric' ? 'Battery protect' : 'Engine protect'}</span>` : p === 'no' ? (x.v.fuel === 'Electric' ? 'add battery protect' : 'add engine protect') : docEsc(s);
@@ -6874,17 +6880,21 @@ function docFacts(x, quote) {
 }
 const docQuoteTotal = () => { try { return mainTotal(S) + (typeof bundleSum === 'function' ? bundleSum(S).extras : 0); } catch (e) { return motorCalc(S.motor).total; } };
 // who pays, on an example repair: depreciation, consumables and the first part of each claim
-function docWhoPays(x, quote) {
-  if (!x.od) return '';
-  const { r, zd, cons, ded, cd, vd, bike, noun, M } = x, f = bike ? 0.25 : 1, bill = 40000 * f;
+// an example repair: what depreciation, consumables and the first part of each claim leave the customer to pay
+function docWhoCalc(x) {
+  const { r, zd, cons, ded, bike, M } = x, f = bike ? 0.25 : 1, bill = 40000 * f;
   const metal = 12000 * f, plastic = 10000 * f, paintM = 3500 * f, consum = 3000 * f;
   const wear = zd ? 0 : Math.round(metal * docMetalDep(r.age) / 100 + plastic * 0.5 + paintM * 0.5), cu = cons ? 0 : consum, d = Math.min(ded, bill - wear - cu);
-  const we = bill - wear - cu - d, pct = n => (n / bill * 100).toFixed(2) + '%';
+  const we = bill - wear - cu - d;
   const r0 = motorCalc(Object.assign({}, M, { plan: 'comp' })), A = k => ADDONS.find(a => a.k === k);
   const can = [!zd && r0.avail.zeroDep ? 'zeroDep' : null, !cons ? 'consumables' : null].filter(Boolean);
   const addCost = docRound(can.reduce((s, k) => s + addonAmt(A(k), x.cls, r.idv, r0.od, r0.age), 0) * (1 + CFG.motor.gst));
   const after = bill - (can.includes('zeroDep') || zd ? 0 : wear) - d;
-  const youAfter = bill - after;
+  return { bill, wear, cu, d, we, can, addCost, after, youAfter: bill - after, A };
+}
+function docWhoPays(x, quote) {
+  if (!x.od) return '';
+  const { r, zd, cd, vd, noun } = x, { bill, wear, cu, d, we, can, addCost, after, youAfter, A } = docWhoCalc(x), pct = n => (n / bill * 100).toFixed(2) + '%';
   const up = can.length ? `<div class="upsell"><div class="up-l"><div class="up-h">${docIc('i-spark')}<p>Add ${listText(can.map(k => A(k).label))} for <b class="num">${inr(addCost)}</b> a year, and you pay just <b class="num">${inr(youAfter)}</b>.</p><span class="btn">${quote ? 'Add before you buy' : 'Add in the app'}${docIc('i-arrow')}</span></div>
       <div class="stack thin num"><span class="s-we" style="width:${pct(after)}"><em>We pay ${inr(after)}</em></span>${youAfter - d > 0 ? `<span class="s-you" style="width:${pct(youAfter - d)}"></span>` : ''}<span class="s-fix" style="width:${pct(d)}"></span></div></div></div>`
     : `<div class="upsell"><div class="up-h" style="margin:0">${docIc(zd ? 'i-spark' : 'i-info')}<p>${zd ? `Zero depreciation and consumables are on, so on most repairs you pay only the first <b class="num">${inr(d)}</b>.` : `Zero depreciation is only for vehicles up to 5 years old, so wear and tear on replaced parts is shared. Consumables are on, so oil, nuts and clips are paid.`}</p></div></div>`;
@@ -6894,16 +6904,18 @@ function docWhoPays(x, quote) {
       <div class="legend">${wear ? `<span><i class="s-you"></i>Wear and tear on parts ${inr(wear)}</span>` : ''}${cu ? `<span><i class="s-you"></i>Oil, nuts, clips ${inr(cu)}</span>` : ''}${d ? `<span><i class="s-fix"></i>First ${inr(d)} of every claim${vd && cd != null ? ` (${inr(vd)} you chose)` : ''}</span>` : ''}</div>${up}</div></div>`;
 }
 // the no-claim bonus: what a small claim really costs
-function docNcb(x) {
-  if (!x.od) return '';
-  const { r, ded, zd, has, M } = x, S5 = x.ncbSteps, idx = Math.max(0, S5.indexOf(r.newNcb));
-  const base = Math.max(0, r.od - (r.vdDisc || 0) - (r.paydAmt || 0));
-  const prot = has('ncbProtect');
+function docNcbCalc(x) {
+  const { r, ded, zd, has } = x, S5 = x.ncbSteps, idx = Math.max(0, S5.indexOf(r.newNcb));
+  const base = Math.max(0, r.od - (r.vdDisc || 0) - (r.paydAmt || 0)), prot = has('ncbProtect');
   const no = [1, 2, 3, 4, 5].map(i => S5[Math.min(5, idx + i)]), cl = prot ? no : [0, 1, 2, 3, 4].map(i => S5[Math.min(5, i)]);
   const lost = docRound(no.reduce((s, n, i) => s + base * (n - cl[i]) / 100, 0) * (1 + CFG.motor.gst));
   const scratch = x.bike ? 2000 : 6000, now = ded + (zd ? 0 : Math.round(scratch * 0.15 * 0.5));
   const thr = Math.max(500, Math.round((ded + lost) / (zd ? 1 : 0.925) / 500) * 500);
-  const y0 = r.end.getFullYear(), bar = n => `<div><em>${n}%</em><i style="height:${Math.max(2, n * 0.4)}px"></i></div>`;
+  return { prot, no, cl, lost, scratch, now, thr, y0: r.end.getFullYear() };
+}
+function docNcb(x) {
+  if (!x.od) return '';
+  const { ded } = x, { prot, no, cl, lost, scratch, now, thr, y0 } = docNcbCalc(x), bar = n => `<div><em>${n}%</em><i style="height:${Math.max(2, n * 0.4)}px"></i></div>`;
   return `<div class="box soft"><div class="sh">${docIc('i-trend')}<h2>Small repair? Check before you claim</h2></div>
     <p class="muted" style="font-size:11px">${prot ? 'You have no-claim bonus protect: one claim this year keeps your discount.' : 'Each claim-free year cuts your price. A claim resets it to 0%.'}</p>
     <div class="ladder"><div class="lrow"><span class="ll">No claim</span><div class="steps">${no.map(bar).join('')}</div></div>
@@ -6930,9 +6942,8 @@ function docPayd(x) {
   return save > 0 ? `<div class="box"><div class="sh">${docIc('i-gauge')}<h2>Pay as you drive</h2></div><div class="payd"><p>Drive under <b>5,000 km</b> a year? Pick a kilometre plan ${x.pol ? 'when you renew' : 'before you buy'} and pay about <b class="num">${inr(save)}</b> less for own damage.</p></div></div>` : '';
 }
 // what was paid, cover by cover
-function docReceipt(x, quote) {
-  const { r, M, noun, bike } = x, rows = [];
-  const odTot = r.od - (r.vdDisc || 0) - (r.paydAmt || 0) - r.ncbAmt - (r.aaAmt || 0) - (r.cbAmt || 0) - (r.mtAmt || 0) + r.addTotal;
+function docReceiptData(x, quote) {
+  const { r, M, noun, bike } = x, groups = [];
   if (x.od) {
     const sub = [['Basic price', r.od]];
     if (r.paydAmt) sub.push([`Pay as you drive, ${M.payd.toLocaleString('en-IN')} km`, -r.paydAmt]);
@@ -6942,18 +6953,24 @@ function docReceipt(x, quote) {
     if (r.cbAmt) sub.push(['Credit report discount', -r.cbAmt]);
     if (r.mtAmt) sub.push([M.mv2 ? 'Underwriter discount' : 'Renewal price match', -r.mtAmt]);
     r.addons.forEach(a => sub.push([a.label, a.amt]));
-    rows.push(`<div class="grp"><div class="row h"><span>Your ${noun} <small>· own damage, 1 year</small></span><span>${inr(odTot)}</span></div>${sub.map(([t, n]) => `<div class="row sub"><span>${docEsc(t)}</span><span>${n < 0 ? '- ' : ''}${inr(Math.abs(n))}</span></div>`).join('')}</div>`);
+    groups.push({ h: `Your ${noun}`, hs: 'own damage, 1 year', amt: r.od - (r.vdDisc || 0) - (r.paydAmt || 0) - r.ncbAmt - (r.aaAmt || 0) - (r.cbAmt || 0) - (r.mtAmt || 0) + r.addTotal, subs: sub });
   }
-  if (r.tp) rows.push(`<div class="grp"><div class="row h"><span>Other people <small>· 1 year, regulator's price</small></span><span>${inr(r.tp)}</span></div>${r.llOcc ? `<div class="row sub"><span>${bike ? 'Legal liability to the pillion rider' : `Legal liability to ${r.pax} occupants`}</span><span>${inr(r.llOcc)}</span></div>` : ''}${r.ll ? `<div class="row sub"><span>Legal liability to a paid driver</span><span>${inr(r.ll)}</span></div>` : ''}</div>`);
-  if (r.cpa) rows.push(`<div class="grp"><div class="row h"><span>You, the driver <small>· accident, 1 year</small></span><span>${inr(r.cpa)}</span></div></div>`);
-  if (r.paPax) rows.push(`<div class="grp"><div class="row h"><span>${bike ? 'Pillion rider' : 'Passengers'} <small>· accident, ${Math.min(M.paPax.n, r.pax)} × ${siLabel(M.paPax.si)}</small></span><span>${inr(r.paPax)}</span></div></div>`);
-  rows.push(`<div class="grp"><div class="row h"><span>GST 18% <small>· CGST + SGST ${inr(r.gst / 2)} each</small></span><span>${inr(r.gst)}</span></div></div>`);
+  if (r.tp) groups.push({ h: 'Other people', hs: '1 year, regulator\'s price', amt: r.tp, subs: [r.llOcc ? [bike ? 'Legal liability to the pillion rider' : `Legal liability to ${r.pax} occupants`, r.llOcc] : null, r.ll ? ['Legal liability to a paid driver', r.ll] : null].filter(Boolean) });
+  if (r.cpa) groups.push({ h: 'You, the driver', hs: 'accident, 1 year', amt: r.cpa, subs: [] });
+  if (r.paPax) groups.push({ h: bike ? 'Pillion rider' : 'Passengers', hs: `accident, ${Math.min(M.paPax.n, r.pax)} × ${siLabel(M.paPax.si)}`, amt: r.paPax, subs: [] });
+  groups.push({ h: 'GST 18%', hs: `CGST + SGST ${inr(r.gst / 2)} each`, amt: r.gst, subs: [] });
   const tot = quote ? docQuoteTotal() : (S.paid && S.paid.amount) || r.total, ex = tot - r.total;
-  if (ex > 0) rows.push(`<div class="grp"><div class="row h"><span>Other covers in this proposal</span><span>${inr(ex)}</span></div></div>`);
-  if (!quote && ex < 0) rows.push(`<div class="grp"><div class="row h"><span>Points used</span><span>- ${inr(-ex)}</span></div></div>`);
-  const meta = quote ? fd(TODAY) : S.paid ? `${fd(S.paid.at || TODAY)} · ${docEsc(String(S.paid.method || '').split(',')[0])}` : '';
-  const line = quote ? `Quote ${docEsc(M.quoteNo || '')}, for one year from ${fd(r.start)}` : S.paid && S.paid.txn ? `Transaction ${docEsc(S.paid.txn)}${S.paid.ref ? ` · receipt ${docEsc(S.paid.ref)}` : ''}` : '';
-  return `<div class="box"><div class="sh">${docIc('i-receipt')}<h2>${quote ? 'Your price' : 'What you paid'}</h2><div class="aside num">${meta}</div></div><div class="rc num">${line ? `<div class="meta">${line}</div>` : ''}${rows.join('')}<div class="tot"><span>Total</span><span>${inr(tot)}</span></div></div></div>`;
+  if (ex > 0) groups.push({ h: 'Other covers in this proposal', hs: '', amt: ex, subs: [] });
+  if (!quote && ex < 0) groups.push({ h: 'Points used', hs: '', amt: ex, subs: [] });
+  const meta = quote ? fd(TODAY) : S.paid ? `${fd(S.paid.at || TODAY)} · ${String(S.paid.method || '').split(',')[0]}` : '';
+  const line = quote ? `Quote ${M.quoteNo || ''}, for one year from ${fd(r.start)}` : S.paid && S.paid.txn ? `Transaction ${S.paid.txn}${S.paid.ref ? ` · receipt ${S.paid.ref}` : ''}` : '';
+  return { groups, tot, meta, line };
+}
+// what was paid, cover by cover
+function docReceipt(x, quote) {
+  const R = docReceiptData(x, quote), m = n => `${n < 0 ? '- ' : ''}${inr(Math.abs(n))}`;
+  const rows = R.groups.map(g => `<div class="grp"><div class="row h"><span>${docEsc(g.h)}${g.hs ? ` <small>· ${docEsc(g.hs)}</small>` : ''}</span><span>${m(g.amt)}</span></div>${g.subs.map(([t, n]) => `<div class="row sub"><span>${docEsc(t)}</span><span>${m(n)}</span></div>`).join('')}</div>`).join('');
+  return `<div class="box"><div class="sh">${docIc('i-receipt')}<h2>${quote ? 'Your price' : 'What you paid'}</h2><div class="aside num">${docEsc(R.meta)}</div></div><div class="rc num">${R.line ? `<div class="meta">${docEsc(R.line)}</div>` : ''}${rows}<div class="tot"><span>Total</span><span>${inr(R.tot)}</span></div></div></div>`;
 }
 function docWho(x, quote) {
   const { v, M, k, D, name, mob, noun } = x;
@@ -6999,14 +7016,9 @@ function motorScheduleHtml() {
 }
 
 /* ---------- the quote ---------- */
-function motorQuoteHtml() {
-  const x = docData('quote'), { M, r, noun } = x, first = (x.name || '').split(' ')[0], tot = docQuoteTotal();
-  const ref = M.quoteNo || 'Quote';
-  const p1 = `<section class="page">${docHead(x, 'Your motor insurance quote', ref, 1)}
-    <div class="hero"><div class="hero-head"><h1>${docEsc(first ? `${first}, here's your ${noun} cover for ${inr(tot)} a year.` : `Your ${noun} cover: ${inr(tot)} a year.`)}</h1><span class="pill" style="background:var(--brand);color:#fff">${docIc('i-clock')}Valid 7 days</span></div>${docFacts(x, true)}${docTimeline(x)}</div>
-    ${docOwnDamage(x)}${docAddons(x, true)}${docPeople(x)}${docNever(x)}${docStrip(x, true)}</section>`;
-  // ways to pay less: the data discounts not yet taken, pay as you drive, a deductible
-  const ways = [];
+// ways to pay less: the data discounts not yet taken, pay as you drive, a deductible
+function docWaysList(x) {
+  const { M, r } = x, ways = [];
   try {
     const ds = typeof dataSave === 'function' ? dataSave(S) : 0, aaOk = typeof aaDone === 'function' && aaDone(S), cbOk = typeof bureauDone === 'function' && bureauDone(S);
     if (ds > 0 && !aaOk) ways.push(['i-card', 'Share a bank statement', `About ${inr(ds)} off, through an account aggregator`]);
@@ -7014,10 +7026,19 @@ function motorQuoteHtml() {
   } catch (e) { /* not available here */ }
   if (x.od && x.cls === 'car' && !M.payd) { const sv = docRound((r.od - (r.vdDisc || 0)) * 0.175 * (1 + CFG.motor.gst), 10); if (sv > 0) ways.push(['i-gauge', 'Pay as you drive', `Driven under 5,000 km a year? About ${inr(sv)} off own damage`]); }
   if (x.od && !M.vd && CFG.motor.vd[x.cls] && CFG.motor.vd[x.cls].length > 1) { const o = CFG.motor.vd[x.cls][1]; const sv = docRound(Math.min(r.od * o[1], o[2]) * (1 - r.newNcb / 100) * (1 + CFG.motor.gst)); if (sv > 0) ways.push(['i-scale', `A ${inr(o[0])} voluntary deductible`, `About ${inr(sv)} off. You pay the first ${inr(o[0] + (x.cd || 0))} of each claim`]); }
+  return ways;
+}
+const docBuySteps = x => [['Check the covers', 'and change any you like. The price updates as you go.'], ['Verify KYC', 'with PAN, Aadhaar or DigiLocker.'], x.r.cpa ? ['Add a nominee', 'for the owner-driver accident cover.'] : null, ['Accept with a one-time code', 'and pay by UPI, card or net banking.'],
+  x.inspDue ? ['Take a short video', `of the vehicle${x.M.payd ? ', ending on the odometer' : ''}. The policy is issued once it's checked.`] : ['Your policy is issued straight away,', 'on WhatsApp and email.']].filter(Boolean);
+function motorQuoteHtml() {
+  const x = docData('quote'), { M, r, noun } = x, first = (x.name || '').split(' ')[0], tot = docQuoteTotal();
+  const ref = M.quoteNo || 'Quote';
+  const p1 = `<section class="page">${docHead(x, 'Your motor insurance quote', ref, 1)}
+    <div class="hero"><div class="hero-head"><h1>${docEsc(first ? `${first}, here's your ${noun} cover for ${inr(tot)} a year.` : `Your ${noun} cover: ${inr(tot)} a year.`)}</h1><span class="pill" style="background:var(--brand);color:#fff">${docIc('i-clock')}Valid 7 days</span></div>${docFacts(x, true)}${docTimeline(x)}</div>
+    ${docOwnDamage(x)}${docAddons(x, true)}${docPeople(x)}${docNever(x)}${docStrip(x, true)}</section>`;
+  const ways = docWaysList(x);
   const waysBox = `<div class="box soft"><div class="sh">${docIc('i-spark')}<h2>Ways to pay less</h2></div>${ways.length ? `<ul class="gtk">${ways.map(([, t, s]) => `<li><b>${docEsc(t)}:</b> ${docEsc(s)}</li>`).join('')}</ul>` : '<p class="muted" style="font-size:11.5px">You already have the best price for these covers.</p>'}</div>`;
-  const nextBox = `<div class="box"><div class="sh">${docIc('i-calendar')}<h2>How to buy</h2><div class="aside">About 5 minutes</div></div><ul class="gtk">
-    <li><b>Check the covers</b> and change any you like. The price updates as you go.</li><li><b>Verify KYC</b> with PAN, Aadhaar or DigiLocker.</li>${x.r.cpa ? '<li><b>Add a nominee</b> for the owner-driver accident cover.</li>' : ''}<li><b>Accept with a one-time code</b> and pay by UPI, card or net banking.</li>
-    ${x.inspDue ? `<li><b>Take a short video</b> of the vehicle${M.payd ? ', ending on the odometer' : ''}. The policy is issued once it's checked.</li>` : '<li><b>Your policy is issued straight away</b>, on WhatsApp and email.</li>'}</ul></div>`;
+  const nextBox = `<div class="box"><div class="sh">${docIc('i-calendar')}<h2>How to buy</h2><div class="aside">About 5 minutes</div></div><ul class="gtk">${docBuySteps(x).map(([b, t]) => `<li><b>${docEsc(b)}</b> ${docEsc(t)}</li>`).join('')}</ul></div>`;
   const p2 = `<section class="page">${docSlim(x, ref, `Valid till ${fd(addDays(TODAY, 7))} · Page 2 of 2`)}
     <div class="cols">${docReceipt(x, true)}<div style="display:flex;flex-direction:column;gap:12px">${waysBox}${nextBox}</div></div>
     ${docWhoPays(x, true)}
@@ -7029,36 +7050,463 @@ function docPageHtml(title, pages) {
 .tbl.dense td{padding:4px 10px 4px 0}
 .page.fit1{gap:10px}.page.fit1 .hero{gap:9px;padding:13px 16px 12px}
 .page.fit2 .sec{gap:7px}.page.fit2 .card{padding:7px 11px}.page.fit2 .help .ht{padding:8px 10px}.page.fit2 .box{padding:10px 12px;gap:6px}
+/* on a phone the pages flow as one column: easy to read without zooming. A4 stays for print */
+@media screen and (max-width:820px){
+  body{background:#EEEDF4}
+  .page{width:auto;height:auto;margin:10px;padding:18px 16px;zoom:1!important;overflow:visible;border-radius:14px;gap:16px;box-shadow:0 1px 3px rgba(23,20,46,.08)}
+  .page>*{zoom:1!important}
+  .top{flex-wrap:wrap;gap:8px;align-items:flex-start}.doc{text-align:left;flex-basis:100%}
+  .top.slim .brand{flex-wrap:wrap}.top.slim .meta{flex-basis:100%;margin:4px 0 0}
+  .hero{padding:14px;border-radius:14px}.hero h1{font-size:20px}.hero-head{flex-wrap:wrap;gap:10px}
+  .facts.m-facts{grid-template-columns:1fr 1fr}.fact{border-left:0;border-top:1px solid var(--line)}.fact:nth-child(-n+2){border-top:0}.fact:nth-child(even){border-left:1px solid var(--line)}
+  .tl-grid{grid-template-columns:1fr;row-gap:6px}.tl-grid>.small{display:none}.lane-l{margin-top:6px}
+  .bar{font-size:10px;padding:0 7px}.bar .end-l{font-weight:500}
+  .diag{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:14px 10px;margin-top:4px}
+  .diag .car,.diag .leaders{display:none}
+  .part{position:static!important;width:auto;top:auto!important}
+  .part.L{flex-direction:row-reverse;justify-content:flex-end;text-align:left}
+  .sh{flex-wrap:wrap}.sh .aside{margin-left:0;flex-basis:100%;flex-wrap:wrap;gap:4px 12px}
+  .tbl,.tbl tbody{display:block}.tbl thead{display:none}
+  .tbl tr{display:grid;grid-template-columns:1fr auto;column-gap:10px;border-bottom:1px solid var(--line);padding:7px 0}
+  .tbl td{border:0;padding:0!important}.tbl td:nth-child(2){grid-column:1/-1;grid-row:2;font-size:11px;margin-top:2px}.tbl td.lim{text-align:right}
+  .cards{grid-template-columns:1fr!important}
+  .never{flex-direction:column;align-items:flex-start;gap:8px}.never .t{width:auto}.never ul{grid-template-columns:1fr 1fr!important}
+  .strip{flex-wrap:wrap;margin-top:0}.strip .r{margin-left:0;text-align:left;flex-basis:100%}
+  .help{grid-template-columns:1fr 1fr}
+  .cols{grid-template-columns:1fr}
+  .legal{flex-direction:column;align-items:flex-start;margin-top:0}
+  .up-h{flex-wrap:wrap}.upsell .btn{margin-left:28px}
+  .vs>div{flex-wrap:wrap;gap:4px}
+  .g2{grid-template-columns:1fr 1fr}
+}
 </style></head><body>${DOC_SPRITE}${pages}
 <script>{const f=()=>{const z=Math.min(1,(window.innerWidth-16)/794);document.documentElement.style.setProperty('--z',z.toFixed(4))};f();window.addEventListener('resize',f);
-document.querySelectorAll('.page').forEach(p=>{for(const c of ['fit1','fit2']){if(p.scrollHeight<=p.clientHeight+1)break;p.classList.add(c)}let z=1;while(p.scrollHeight>p.clientHeight+1&&z>0.84){z=Math.round((z-0.02)*100)/100;[...p.children].forEach(k=>{k.style.zoom=z})}});}<\/script></body></html>`;
+const fit=()=>{if(window.innerWidth<=820)return;document.querySelectorAll('.page').forEach(p=>{for(const c of ['fit1','fit2']){if(p.scrollHeight<=p.clientHeight+1)break;p.classList.add(c)}let z=1;while(p.scrollHeight>p.clientHeight+1&&z>0.84){z=Math.round((z-0.02)*100)/100;[...p.children].forEach(k=>{k.style.zoom=z})}})};fit();}<\/script></body></html>`;
 }
 
-/* ---------- the viewer: save as PDF, or keep the file ---------- */
+/* ---------- the viewer: the document on screen, and a real PDF to keep ---------- */
 function docOpen(kind, s) {
   s = s || S; if (!s || !s.motor || !s.motor.v) return;
   let html; try { html = withS(s, () => kind === 'policy' ? motorScheduleHtml() : motorQuoteHtml()); } catch (e) { if (typeof toast === 'function') toast('The document couldn\'t be made just now.'); return; }
   const M = s.motor, ref = String((kind === 'policy' ? M.policyNo : M.quoteNo) || ''), title = kind === 'policy' ? 'Policy schedule' : 'Quote';
   const old = document.getElementById('docv'); if (old) old.remove();
   const d = document.createElement('div'); d.id = 'docv'; d.className = 'docv'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', title);
-  d.innerHTML = `<div class="docv-bar"><span><b>${title}</b><small>${docEsc(ref)}</small></span><button type="button" class="docv-x" data-dv="close" aria-label="Close">×</button></div><iframe title="${title} ${docEsc(ref)}"></iframe>
-    <div class="docv-acts"><button type="button" data-dv="close">Close</button><button type="button" data-dv="file">Download file</button><button type="button" class="pri" data-dv="pdf">Save as PDF</button></div>`;
+  d.innerHTML = `<div class="docv-bar"><span><b>${title}</b><small>${docEsc(ref)}</small></span><button type="button" class="docv-x" data-dv="close" aria-label="Close">×</button></div><div class="docv-scroll"><iframe title="${title} ${docEsc(ref)}" scrolling="no"></iframe></div>
+    <div class="docv-acts"><button type="button" data-dv="close">Close</button><button type="button" class="pri" data-dv="pdf">Download PDF</button></div>`;
   document.body.appendChild(d); document.body.classList.add('docv-open');
-  const fr = d.querySelector('iframe'); fr.srcdoc = html;
-  const close = () => { d.remove(); document.body.classList.remove('docv-open'); };
-  d.addEventListener('click', e => {
+  const fr = d.querySelector('iframe');
+  // the frame is as tall as the document, and the box around it scrolls: the same on every phone
+  const size = () => { try { const doc = fr.contentDocument; if (!doc || !doc.documentElement) return; fr.style.height = '0px'; fr.style.height = Math.ceil(doc.documentElement.scrollHeight) + 'px'; } catch (e) { /* the frame sizes itself */ } };
+  fr.addEventListener('load', () => { size(); setTimeout(size, 300); });
+  fr.srcdoc = html;
+  const onR = () => size(); window.addEventListener('resize', onR);
+  const close = () => { window.removeEventListener('resize', onR); d.remove(); document.body.classList.remove('docv-open'); };
+  d.addEventListener('click', async e => {
     const b = e.target.closest('[data-dv]'); if (!b) return;
     if (b.dataset.dv === 'close') close();
-    if (b.dataset.dv === 'pdf') { try { fr.contentWindow.focus(); fr.contentWindow.print(); } catch (er) { /* printing blocked here */ } }
-    if (b.dataset.dv === 'file') docSave(`NxSure-${kind}-${ref.replace(/[\/\s]+/g, '-')}.html`, html);
+    if (b.dataset.dv === 'pdf') {
+      let bytes; try { bytes = withS(s, () => motorDocPdf(kind)); } catch (er) { if (typeof toast === 'function') toast('The PDF couldn\'t be made just now.'); return; }
+      await saveFile(`NxSure-${kind === 'policy' ? 'policy' : 'quote'}-${ref.replace(/[\/\s]+/g, '-')}.pdf`, bytes);
+    }
   });
   d.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
   setTimeout(() => { const b = d.querySelector('[data-dv=pdf]'); if (b) b.focus({ preventScroll: true }); }, 50);
 }
-async function docSave(name, html) {
-  const blob = new Blob([html], { type: 'text/html' });
-  try { const dl = typeof cap === 'function' ? await cap('downloads') : null; if (dl) { try { await dl.save({ filename: name, data: blob }); return; } catch (e) { if (e && e.code === 'declined') return; } } } catch (e) { /* falls back to a plain download */ }
-  const u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000);
+
+/* ---------- the same documents as a real PDF: A4, drawn line by line, so they open properly on any phone ---------- */
+const dpF = n => (Math.round(n * 100) / 100).toString();
+const DP_MAP = { '·': 0xB7, '•': 0x95, '×': 0xD7, '–': 0x96, '—': 0x97, '‘': 0x91, '’': 0x92, '“': 0x93, '”': 0x94, '…': 0x85 };
+const DP_WX = { 0xB7: [278, 278], 0x95: [350, 350], 0xD7: [584, 584], 0x96: [556, 556], 0x97: [1000, 1000], 0x91: [222, 278], 0x92: [222, 278], 0x93: [333, 500], 0x94: [333, 500], 0x85: [1000, 1000] };
+// text as the standard PDF character set; the rupee sign is drawn, so it is kept as a marker
+function dpEnc(s) {
+  let out = '';
+  for (const ch of String(s ?? '').replace(/→/g, 'to').replace(/[−‑]/g, '-').replace(/ /g, ' ')) {
+    const c = ch.codePointAt(0);
+    if (ch === '₹') out += '₹'; else if (c >= 32 && c < 127) out += ch; else if (DP_MAP[ch]) out += String.fromCharCode(DP_MAP[ch]);
+  }
+  return out;
+}
+class DPdf {
+  constructor() { this.W = 595.28; this.H = 841.89; this.pages = []; this.add(); }
+  add() { this.o = []; this.pages.push(this.o); }
+  col(h) { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255].map(v => (v / 255).toFixed(3)).join(' '); }
+  paint(path, fill, stroke, lw, o = {}) { this.o.push(`q ${fill ? this.col(fill) + ' rg ' : ''}${stroke ? `${this.col(stroke)} RG ${dpF(lw || 0.8)} w ${o.cap === 0 ? 0 : 1} J 1 j ` : ''}${o.dash ? `[${o.dash}] 0 d ` : ''}${path} ${fill && stroke ? 'B' : fill ? 'f' : 'S'} Q`); }
+  rr(x, y, w, h, r, fill, stroke, lw, o) {
+    r = Math.max(0, Math.min(r, w / 2, h / 2)); const k = 0.5523 * r, T = this.H - y, B = T - h, R = x + w, f = dpF;
+    this.paint(`${f(x + r)} ${f(T)} m ${f(R - r)} ${f(T)} l ${f(R - r + k)} ${f(T)} ${f(R)} ${f(T - r + k)} ${f(R)} ${f(T - r)} c ${f(R)} ${f(B + r)} l ${f(R)} ${f(B + r - k)} ${f(R - r + k)} ${f(B)} ${f(R - r)} ${f(B)} c ${f(x + r)} ${f(B)} l ${f(x + r - k)} ${f(B)} ${f(x)} ${f(B + r - k)} ${f(x)} ${f(B + r)} c ${f(x)} ${f(T - r)} l ${f(x)} ${f(T - r + k)} ${f(x + r - k)} ${f(T)} ${f(x + r)} ${f(T)} c h`, fill, stroke, lw, o);
+  }
+  rect(x, y, w, h, fill) { this.paint(`${dpF(x)} ${dpF(this.H - y - h)} ${dpF(w)} ${dpF(h)} re`, fill); }
+  line(x1, y1, x2, y2, c, lw = 0.6, o) { this.paint(`${dpF(x1)} ${dpF(this.H - y1)} m ${dpF(x2)} ${dpF(this.H - y2)} l`, null, c, lw, o); }
+  poly(pts, c, lw, o) { this.paint(pts.map(([px, py], i) => `${dpF(px)} ${dpF(this.H - py)} ${i ? 'l' : 'm'}`).join(' '), null, c, lw, o); }
+  circle(cx, cy, r, fill, stroke, lw) {
+    const k = 0.5523 * r, Y = this.H - cy, f = dpF;
+    this.paint(`${f(cx + r)} ${f(Y)} m ${f(cx + r)} ${f(Y + k)} ${f(cx + k)} ${f(Y + r)} ${f(cx)} ${f(Y + r)} c ${f(cx - k)} ${f(Y + r)} ${f(cx - r)} ${f(Y + k)} ${f(cx - r)} ${f(Y)} c ${f(cx - r)} ${f(Y - k)} ${f(cx - k)} ${f(Y - r)} ${f(cx)} ${f(Y - r)} c ${f(cx + k)} ${f(Y - r)} ${f(cx + r)} ${f(Y - k)} ${f(cx + r)} ${f(Y)} c h`, fill, stroke, lw);
+  }
+  // an arc clockwise from twelve o'clock, as a share of a full turn
+  arc(cx, cy, r, frac, c, lw) {
+    if (frac <= 0) return; if (frac >= 0.999) { this.circle(cx, cy, r, null, c, lw); return; }
+    const Y = this.H - cy, seg = Math.max(1, Math.ceil(frac * 4)), d = frac * 2 * Math.PI / seg, k = 4 / 3 * Math.tan(d / 4) * r, f = dpF;
+    let a = Math.PI / 2, p = `${f(cx + r * Math.cos(a))} ${f(Y + r * Math.sin(a))} m`;
+    for (let i = 0; i < seg; i++) { const b = a - d; p += ` ${f(cx + r * Math.cos(a) + k * Math.sin(a))} ${f(Y + r * Math.sin(a) - k * Math.cos(a))} ${f(cx + r * Math.cos(b) - k * Math.sin(b))} ${f(Y + r * Math.sin(b) + k * Math.cos(b))} ${f(cx + r * Math.cos(b))} ${f(Y + r * Math.sin(b))} c`; a = b; }
+    this.paint(p, null, c, lw, { cap: 0 });
+  }
+  w(s, size, bold) { s = dpEnc(s); let w = 0; for (const ch of s) { const c = ch.charCodeAt(0); w += ch === '₹' ? 600 : c < 127 ? ((bold ? HBW : HW)[c - 32] ?? 556) : (DP_WX[c] || [556, 556])[bold ? 1 : 0]; } return w * size / 1000; }
+  rupee(x, y, s, col, bold) {
+    const X = u => dpF(x + 0.03 * s + u * s), Yp = v => dpF(this.H - y + v * s);
+    this.o.push(`q ${this.col(col)} RG ${dpF((bold ? 0.092 : 0.068) * s)} w 1 J 1 j ${X(0)} ${Yp(0.7)} m ${X(0.5)} ${Yp(0.7)} l ${X(0)} ${Yp(0.53)} m ${X(0.5)} ${Yp(0.53)} l S ${X(0.08)} ${Yp(0.7)} m ${X(0.44)} ${Yp(0.7)} ${X(0.44)} ${Yp(0.36)} ${X(0.07)} ${Yp(0.36)} c ${X(0.37)} ${Yp(0)} l S Q`);
+  }
+  t(x, y, s, o = {}) {
+    const size = o.size || 9, bold = !!o.bold, col = o.color || '#17142E'; s = dpEnc(s);
+    const W = this.w(s, size, bold); let X = o.align === 'right' ? x - W : o.align === 'center' ? x - W / 2 : x;
+    s.split('₹').forEach((seg, i) => {
+      if (i) { this.rupee(X, y, size, col, bold); X += 0.6 * size; }
+      if (seg) { this.o.push(`${this.col(col)} rg BT /${bold ? 'F2' : 'F1'} ${dpF(size)} Tf ${dpF(X)} ${dpF(this.H - y)} Td (${seg.replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)')}) Tj ET`); X += this.w(seg, size, bold); }
+    });
+    if (o.strike) this.line(o.align === 'right' ? x - W : x, y - size * 0.3, (o.align === 'right' ? x : x + W), y - size * 0.3, col, 0.6);
+    return W;
+  }
+  wrap(s, size, bold, maxW) {
+    const words = String(s ?? '').split(/\s+/).filter(Boolean), lines = []; let cur = '';
+    for (const wd of words) { const t = cur ? cur + ' ' + wd : wd; if (this.w(t, size, bold) > maxW && cur) { lines.push(cur); cur = wd; } else cur = t; }
+    if (cur) lines.push(cur); return lines.length ? lines : [''];
+  }
+  // a paragraph with bold and plain parts, wrapped: segs is [[text, bold, color], ...]
+  rich(x, y, segs, size, maxW, lh, color) {
+    const toks = []; segs.forEach(([t, b, c]) => String(t).split(/(\s+)/).forEach(w => { if (w) toks.push([w, !!b, c]); }));
+    let cx = x, cy = y, n = 1;
+    toks.forEach(([w, b, c]) => {
+      if (/^\s+$/.test(w)) { cx += this.w(' ', size, b); return; }
+      const ww = this.w(w, size, b);
+      if (cx + ww > x + maxW + 0.5 && cx > x) { cx = x; cy += lh; n++; }
+      this.t(cx, cy, w, { size, bold: b, color: c || color }); cx += ww;
+    });
+    return n;
+  }
+  bytes(title) {
+    const objs = [], n = this.pages.length;
+    objs[1] = '<< /Type /Catalog /Pages 2 0 R >>';
+    objs[2] = `<< /Type /Pages /Kids [${this.pages.map((_, i) => `${6 + 2 * i} 0 R`).join(' ')}] /Count ${n} >>`;
+    objs[3] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
+    objs[4] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
+    objs[5] = `<< /Title (${dpEnc(title).replace(/[()\\₹]/g, '')}) /Producer (NxSure) >>`;
+    this.pages.forEach((ops, i) => {
+      const st = ops.join('\n');
+      objs[6 + 2 * i] = `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${this.W} ${this.H}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${7 + 2 * i} 0 R >>`;
+      objs[7 + 2 * i] = `<< /Length ${st.length} >>\nstream\n${st}\nendstream`;
+    });
+    let out = '%PDF-1.4\n%âãÏÓ\n'; const offs = [];
+    for (let i = 1; i < objs.length; i++) { offs[i] = out.length; out += `${i} 0 obj\n${objs[i]}\nendobj\n`; }
+    const xref = out.length;
+    out += `xref\n0 ${objs.length}\n0000000000 65535 f \n` + offs.slice(1).map(o => String(o).padStart(10, '0') + ' 00000 n \n').join('');
+    out += `trailer\n<< /Size ${objs.length} /Root 1 0 R /Info 5 0 R >>\nstartxref\n${xref}\n%%EOF`;
+    const b = new Uint8Array(out.length); for (let i = 0; i < out.length; i++) b[i] = out.charCodeAt(i) & 255; return b;
+  }
+}
+const DPC = { ink: '#17142E', ink2: '#4A4766', ink3: '#7B7893', line: '#E6E4F0', line2: '#D9D6E6', soft: '#F6F5FB', brand: '#5B3DF5', brandD: '#3A23B5', brandT: '#EFECFF', mint: '#3FE0B5', ok: '#0A7558', okM: '#17A57C', okT: '#E3F5EE', warn: '#8F4700', warnM: '#E8A23A', warnT: '#FFF3DC', you: '#F4D6A0', fix: '#CBC7DC', no: '#B02A30', noT: '#FCEDEE', track: '#ECEAF3' };
+function motorDocPdf(kind) {
+  const x = docData(kind), quote = kind !== 'policy', { M, r, v, noun } = x, C = DPC;
+  const P = new DPdf(), L = 34, R = P.W - 34, Wd = R - L, BOT = P.H - 30;
+  const ref = String((quote ? M.quoteNo : M.policyNo) || ''), first = (x.name || '').split(' ')[0], tot = quote ? docQuoteTotal() : (S.paid && S.paid.amount) || r.total;
+  const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+  // marks
+  const logo = (lx, ly, s) => { P.rr(lx, ly, s, s, s * 0.29, C.brand); P.poly([[lx + 0.3 * s, ly + 0.71 * s], [lx + 0.3 * s, ly + 0.3 * s], [lx + 0.7 * s, ly + 0.7 * s], [lx + 0.7 * s, ly + 0.29 * s]], '#FFFFFF', s * 0.093); P.circle(lx + 0.78 * s, ly + 0.22 * s, s * 0.075, C.mint); };
+  const tick = (cx, cy, rad, bg = C.ok, fg = '#FFFFFF') => { P.circle(cx, cy, rad, bg); P.poly([[cx - rad * 0.42, cy + rad * 0.02], [cx - rad * 0.1, cy + rad * 0.34], [cx + rad * 0.45, cy - rad * 0.32]], fg, rad * 0.22); };
+  const cross = (cx, cy, rad) => { P.circle(cx, cy, rad, C.noT); P.line(cx - rad * 0.35, cy - rad * 0.35, cx + rad * 0.35, cy + rad * 0.35, C.no, rad * 0.2); P.line(cx + rad * 0.35, cy - rad * 0.35, cx - rad * 0.35, cy + rad * 0.35, C.no, rad * 0.2); };
+  const pill = (xr, py, t, bg, fg) => { const w = P.w(t, 7.5, true) + 16; P.rr(xr - w, py, w, 15, 7.5, bg); P.t(xr - w / 2, py + 10.3, t, { size: 7.5, bold: true, color: fg, align: 'center' }); return w; };
+  const chip = (cx, cy, t, o = {}) => { const s = o.size || 7.2, w = P.w(t, s, !o.off) + 14 + (o.extra ? P.w(o.extra, s, true) + 4 : 0); P.rr(cx, cy, w, 14, 7, o.off ? '#FFFFFF' : C.okT, o.off ? C.line2 : null, 0.6, o.off ? { dash: '2 1.5' } : undefined); P.t(cx + 7, cy + 9.6, t, { size: s, bold: !o.off, color: o.off ? C.ink3 : C.ok }); if (o.extra) P.t(cx + 7 + P.w(t, s, false) + 4, cy + 9.6, o.extra, { size: s, bold: true, color: C.brand }); return w; };
+  const sec = (sy, title, aside) => { P.rr(L, sy - 8.5, 9, 9, 2.5, C.brand); P.t(L + 15, sy, title, { size: 11, bold: true }); if (aside) P.t(R, sy, aside, { size: 7, color: C.ink3, align: 'right' }); };
+  const header = n => {
+    logo(L, 28, 22); const w1 = P.t(L + 29, 44, 'Nx', { size: 15, bold: true }); P.t(L + 29 + w1, 44, 'Sure', { size: 15, bold: true, color: C.brand });
+    P.t(R, 37, quote ? 'Your motor insurance quote' : 'Policy schedule and certificate of insurance', { size: 10, bold: true, align: 'right' });
+    P.t(R, 49, `${docPlanTitle(x)} · ${ref} · Page ${n} of 2`, { size: 7.5, color: C.ink2, align: 'right' });
+  };
+  const slim = () => {
+    logo(L, 26, 17); const w1 = P.t(L + 23, 39, 'Nx', { size: 12, bold: true }); const w2 = P.t(L + 23 + w1, 39, 'Sure', { size: 12, bold: true, color: C.brand });
+    P.t(L + 23 + w1 + w2 + 10, 38.5, [ref, x.name, M.reg.display].filter(Boolean).join(' · '), { size: 7.5, color: C.ink2 });
+    P.t(R, 38.5, quote ? `Valid till ${fd(addDays(TODAY, 7))} · Page 2 of 2` : 'Page 2 of 2', { size: 7.5, color: C.ink2, align: 'right' });
+    P.line(L, 50, R, 50, C.line, 0.7);
+  };
+  /* ======== page 1 ======== */
+  header(1);
+  let y = 66;
+  // hero: the line, the facts, the two covers
+  const pillTxt = quote ? 'Valid 7 days' : x.inspDue ? 'Video check due' : r.start > TODAY ? `Starts ${fd(r.start)}` : 'Active';
+  const pillW = P.w(pillTxt, 7.5, true) + 16;
+  const h1 = quote ? (first ? `${first}, here's your ${noun} cover for ₹${Math.round(tot).toLocaleString('en-IN')} a year.` : `Your ${noun} cover: ₹${Math.round(tot).toLocaleString('en-IN')} a year.`) : (first ? `${first}, your ${r.age < 0.5 && !M.prev ? 'new ' : ''}${noun} is insured.` : `Your ${noun} is insured.`);
+  const h1L = P.wrap(h1, 17, true, Wd - 28 - pillW - 12);
+  // the timeline's shape decides the hero's height
+  const yrs = r.saod ? Math.max(1, Math.min(5, Math.ceil((r.tpUntil - r.start) / (365.25 * 864e5)))) : 1;
+  const lanes = []; if (x.od) lanes.push('od'); if (r.tp || r.saod) lanes.push('tp');
+  const tlH = 22 + lanes.length * 25 + 30;
+  const heroH = 14 + h1L.length * 20 + 6 + 52 + 8 + tlH + 12;
+  P.rr(L, y, Wd, heroH, 12, C.soft);
+  h1L.forEach((ln, i) => P.t(L + 14, y + 26 + i * 20, ln, { size: 17, bold: true }));
+  pill(R - 14, y + 13, pillTxt, quote ? C.brand : x.inspDue ? C.warnT : C.ok, quote ? '#FFFFFF' : x.inspDue ? C.warn : '#FFFFFF');
+  let fy = y + 14 + h1L.length * 20 + 6;
+  P.rr(L + 12, fy, Wd - 24, 52, 9, '#FFFFFF', C.line, 0.7);
+  const fw = [1.1, 1.45, 1, 0.9], fsum = fw.reduce((a, b) => a + b, 0), fcol = fw.map(w => w / fsum * (Wd - 24));
+  let fx = L + 12;
+  // plate
+  P.rr(fx + 11, fy + 10, P.w(M.reg.display, 11.5, true) + 22, 19, 4, '#FFFFFF', C.ink, 1.3); P.rect(fx + 11.7, fy + 10.7, 5, 17.6, C.brand);
+  P.t(fx + 23, fy + 23.5, M.reg.display, { size: 11.5, bold: true });
+  P.t(fx + 11, fy + 42, `${v.make} ${v.model} · ${v.regDate.getFullYear()}`, { size: 7, color: C.ink2 });
+  const fact = (i, k, val, sub, o = {}) => {
+    const cx = L + 12 + fcol.slice(0, i).reduce((a, b) => a + b, 0); P.line(cx, fy + 8, cx, fy + 44, C.line, 0.7);
+    P.t(cx + 10, fy + 15, k, { size: 7, color: C.ink3 }); P.t(cx + 10, fy + 30, val, { size: 12.5, bold: true, color: o.muted ? C.ink3 : C.ink });
+    if (o.was) { const ww = P.t(cx + 10, fy + 42, o.was, { size: 7, color: C.ink3, strike: true }); P.t(cx + 14 + ww, fy + 42, sub, { size: 7, color: C.ink2 }); } else P.t(cx + 10, fy + 42, sub, { size: 7, color: C.ink2 });
+  };
+  const rti = x.has('rti') && v.price > r.idv;
+  if (x.od) fact(1, 'If stolen or written off, we pay', inr(rti ? v.price : r.idv), rti ? `${noun} value · with return to invoice` : `the ${noun}'s insured value (IDV)`, rti ? { was: inr(r.idv) } : {});
+  else fact(1, 'If stolen or written off', 'Not covered', 'third-party cover only', { muted: true });
+  if (x.od) fact(2, 'You pay first', x.cd != null ? inr(x.ded) : x.vd ? inr(x.vd) : 'As per wording', x.cd != null || x.vd ? 'of every claim' : 'see the policy wording');
+  else fact(2, 'Other people\'s property', String(CFG.motor.tppd[x.cls] || ''), 'injury or death: no limit');
+  fact(3, quote ? 'Premium for a year' : 'You paid', inr(tot), 'GST included');
+  // the two covers, side by side
+  let ty = fy + 60;
+  P.rr(L + 12, ty, Wd - 24, tlH, 9, '#FFFFFF', C.line, 0.7);
+  const bx = L + 12 + 118, bw = R - 12 - 12 - bx, cw = bw / yrs;
+  P.t(L + 24, ty + 15, lanes.length > 1 ? (r.saod ? 'Two covers, two end dates' : 'Both covers, one year') : 'Your cover', { size: 7, bold: true, color: C.ink2 });
+  for (let i = 0; i < yrs; i++) { P.line(bx + i * cw, ty + 8, bx + i * cw, ty + 18, C.line2, 0.6); P.t(bx + i * cw + 4, ty + 15, i === 0 ? fd(r.start) : `${MON[r.start.getMonth()]} ${r.start.getFullYear() + i}`, { size: 6.8, bold: true, color: C.ink3 }); }
+  P.t(bx + bw, ty + 15, r.saod ? fd(r.tpUntil) : fd(r.end), { size: 6.8, bold: true, color: C.ink3, align: 'right' }); P.line(bx + bw, ty + 8, bx + bw, ty + 18, C.line2, 0.6);
+  let ly = ty + 22;
+  lanes.forEach(k => {
+    const od = k === 'od';
+    const lab = od ? (P.w(`Damage to your ${noun}`, 8, true) > 104 ? 'Damage to your vehicle' : `Damage to your ${noun}`) : r.saod ? 'Other people' : 'Other people, and you';
+    P.t(L + 24, ly + 9, lab, { size: 8, bold: true });
+    P.t(L + 24, ly + 18, od ? 'Own damage · 1 year' : r.saod ? 'Third party · your existing cover' : `Third party${r.cpa ? ' + you' : ''} · 1 year`, { size: 6.8, color: C.ink2 });
+    if (od) {
+      P.rr(bx, ly + 2, cw - 3, 17, 4.5, C.brand); P.t(bx + 7, ly + 13.5, '1 year', { size: 7, bold: true, color: '#FFFFFF' }); P.t(bx + cw - 10, ly + 13.5, `ends ${fd(r.end)}`, { size: 7, color: '#FFFFFF', align: 'right' });
+      for (let i = 1; i < yrs; i++) { P.rr(bx + i * cw, ly + 2, cw - 3, 17, 4.5, '#F7F5FF', '#C6BFF0', 0.9, { dash: '2.5 2' }); P.t(bx + i * cw + 7, ly + 13.5, 'Renew every year', { size: 7, bold: true, color: C.brandD }); }
+    } else {
+      P.rr(bx, ly + 2, bw, 17, 4.5, C.brandD); P.t(bx + 7, ly + 13.5, r.saod ? `${yrs} year${yrs > 1 ? 's' : ''} left` : '1 year', { size: 7, bold: true, color: '#FFFFFF' }); P.t(bx + bw - 8, ly + 13.5, `ends ${fd(r.saod ? r.tpUntil : r.end)}`, { size: 7, color: '#FFFFFF', align: 'right' });
+    }
+    ly += 25;
+  });
+  const al = x.inspDue ? [['Own damage starts once the vehicle video is checked.', true], [quote ? ' After paying, a short video of the vehicle on your phone.' : ` Record it in the NxSure app: all four sides${M.payd ? ', ending on the odometer' : ''}.`, false]]
+    : x.od ? [[`Renew ${r.saod ? 'own damage ' : ''}by ${fd(r.end)}`, true], [`, or ${r.saod ? `repairs to your own ${noun} stop` : 'your cover stops'}. We will remind you on WhatsApp.`, false]]
+      : [[`Renew by ${fd(r.end)}.`, true], [' Driving without third-party cover is against the law. We will remind you on WhatsApp.', false]];
+  P.rr(L + 24, ly + 2, Wd - 48, 21, 6, C.warnT);
+  P.rich(L + 33, ly + 15.5, al.map(([t, b]) => [t, b, b ? '#6B3500' : C.warn]), 7.6, Wd - 66, 10, C.warn);
+  y += heroH + 18;
+  // own damage: the share of each repair we pay
+  if (x.od) {
+    sec(y, `Your ${noun}: share of each repair we pay`); y += 10;
+    let cx = L; P.t(cx, y + 10, 'Covered for', { size: 7.2, bold: true, color: C.ink3 }); cx += P.w('Covered for', 7.2, true) + 6;
+    ['Accident', 'Fire', 'Flood', 'Storm', 'Earthquake', 'Theft', 'Riot'].forEach(t => { cx += chip(cx, y, t) + 5; });
+    y += 22;
+    const parts = docPartsList(x), tw = (Wd - 16) / 3;
+    parts.forEach(([t, p, s2], i) => {
+      const tx = L + (i % 3) * (tw + 8), tyy = y + Math.floor(i / 3) * 46;
+      P.rr(tx, tyy, tw, 40, 9, '#FFFFFF', C.line, 0.7);
+      const rcx = tx + 20, rcy = tyy + 20;
+      if (p === 'ok') tick(rcx, rcy, 12); else if (p === 'no') cross(rcx, rcy, 12); else { P.circle(rcx, rcy, 10, null, C.track, 4); P.arc(rcx, rcy, 10, p / 100, C.okM, 4); }
+      P.t(tx + 38, tyy + 12, t.length > 30 ? t.replace(', if water gets in', ' water damage') : t, { size: 7.6, bold: true });
+      P.t(tx + 38, tyy + 25, p === 'ok' ? 'Covered' : p === 'no' ? 'Not covered' : `${p}%`, { size: 12, bold: true, color: p === 'no' ? C.no : C.ok });
+      P.t(tx + 38, tyy + 34.5, p === 'ok' ? (v.fuel === 'Electric' ? 'with battery protect' : 'with engine protect') : p === 'no' ? (v.fuel === 'Electric' ? 'add battery protect' : 'add engine protect') : s2, { size: 6.6, color: C.ink2 });
+    });
+    y += 92 + 16;
+  } else {
+    sec(y, `Your ${noun}`); y += 8;
+    P.rr(L, y, Wd, 30, 8, C.soft); P.rich(L + 10, y + 13, [[`Damage to your own ${noun} isn't covered.`, true], [' This is a third-party policy: it covers what you owe other people. Own-damage cover can be added in the NxSure app.', false]], 7.8, Wd - 20, 10, C.ink2);
+    y += 46;
+  }
+  // add-ons
+  if (x.od) {
+    const r0 = motorCalc(Object.assign({}, M, { plan: 'comp' })), chosen = r.addons.map(a => a.k), notCh = ADDONS.filter(a => r0.avail[a.k] && !chosen.includes(a.k));
+    sec(y, quote ? 'Add-ons in this quote' : 'Add-ons you bought'); y += 10;
+    if (chosen.length) {
+      const dense = chosen.length > 5, c2 = L + 128, cL = R;
+      P.t(L, y + 8, 'Add-on', { size: 7, bold: true, color: C.ink3 }); P.t(c2, y + 8, 'What it pays for', { size: 7, bold: true, color: C.ink3 }); P.t(cL, y + 8, quote ? 'Limit' : 'Your limit', { size: 7, bold: true, color: C.ink3, align: 'right' });
+      y += 12; P.line(L, y, R, y, C.line, 0.7);
+      r.addons.forEach(a => {
+        const lim = docAddLimit(x, a.k), lw = P.w(lim, 8, true), lines = P.wrap(DOC_ADD_SAY[a.k] || docAddDesc(a.k), 7.6, false, cL - lw - 14 - c2);
+        const rh = (dense ? 6 : 9) + lines.length * 9.5;
+        P.circle(L + 3, y + rh / 2 + 0.5, 2.6, C.okM); P.t(L + 10, y + rh / 2 + 3, a.label, { size: 8, bold: true });
+        lines.forEach((ln, i) => P.t(c2, y + (dense ? 9.5 : 11.5) + i * 9.5, ln, { size: 7.6, color: C.ink2 }));
+        P.t(cL, y + rh / 2 + 3, lim, { size: 8, bold: true, align: 'right' });
+        y += rh; P.line(L, y, R, y, C.line, 0.6);
+      });
+      y += 6;
+    } else { P.t(L, y + 9, 'No add-ons: the basic own-damage cover only.', { size: 8, color: C.ink2 }); y += 16; }
+    if (notCh.length) {
+      let cx = L; P.t(cx, y + 10, quote ? 'Can be added' : 'Not chosen', { size: 7.2, bold: true, color: C.ink3 }); cx += P.w(quote ? 'Can be added' : 'Not chosen', 7.2, true) + 6;
+      notCh.forEach(a => { const extra = quote ? `+₹${docRound(addonAmt(a, x.cls, r0.idv, r0.od, r0.age) * (1 + CFG.motor.gst)).toLocaleString('en-IN')}` : ''; const w = P.w(a.label, 7.2, false) + 14 + (extra ? P.w(extra, 7.2, true) + 4 : 0); if (cx + w > R) { cx = L + 60; y += 17; } cx += chip(cx, y, a.label, { off: true, extra }) + 5; });
+      y += 20;
+    }
+    y += 10;
+  }
+  // people
+  sec(y, 'People'); y += 9;
+  const P2 = M.paPax || {}, paN = r.paPax ? Math.min(P2.n || x.pax, x.pax) : 0, cws = [1.35, 1, 1].map(w => w / 3.35 * (Wd - 16));
+  const card = (i, title, on, kv, note, offLab) => {
+    const cx = L + cws.slice(0, i).reduce((a, b) => a + b, 0) + i * 8, w = cws[i];
+    P.rr(cx, y, w, 56, 9, on ? '#FFFFFF' : '#FBFBFD', on ? C.line : C.line2, 0.7, on ? undefined : { dash: '3 2' });
+    P.t(cx + 10, y + 14, title, { size: 7.8, bold: true });
+    if (on) tick(cx + w - 13, y + 11, 5.5); else P.t(cx + w - 10, y + 14, offLab || 'Not chosen', { size: 6.8, bold: true, color: C.ink3, align: 'right' });
+    let kx = cx + 10; kv.forEach(([k, val]) => { P.t(kx, y + 27, k, { size: 6.8, color: C.ink2 }); P.t(kx, y + 41, val, { size: on ? 12 : 10, bold: on, color: on ? C.ink : C.ink3 }); kx += Math.max(P.w(k, 6.8, false), P.w(val, 12, true)) + 14; });
+    if (note) P.t(cx + 10, y + 51.5, note, { size: 6.4, color: C.ink3 });
+  };
+  const tpOn = !!(r.tp || r.saod);
+  card(0, `If your ${noun} hurts someone else`, tpOn, [['Injury or death', 'No limit'], ['Their property', String(CFG.motor.tppd[x.cls] || CFG.motor.tppd.car)]], r.saod ? `Under your existing long-term cover, till ${fd(r.tpUntil)}` : r.llOcc ? `${x.bike ? 'The pillion rider' : 'Your passengers'} too, if they claim against you` : r.ll ? 'Your paid driver too' : '', 'Not included');
+  card(1, 'If you are hurt while driving', !!r.cpa, r.cpa ? [['Death or permanent disability', '₹15,00,000']] : [[M.cpaHave ? 'Covered by your other policy' : 'Owner-driver accident cover', M.cpaHave ? 'Elsewhere' : 'Not covered']], '', M.cpaHave ? 'Your own cover' : 'Not included');
+  card(2, x.bike ? 'Your pillion rider' : 'Your passengers', !!paN, paN ? [['Hurt or killed, each', siLabel(P2.si)], ...(x.bike ? [] : [['People', String(paN)]])] : [['Hurt or killed', 'Not covered']], '');
+  y += 66;
+  // never covered
+  P.rr(L, y, Wd, 30, 9, C.noT);
+  P.t(L + 12, y + 13, 'Never', { size: 9.5, bold: true, color: C.no }); P.t(L + 12, y + 24, 'covered', { size: 9.5, bold: true, color: C.no });
+  const nev = ['Drink or drugs', 'No valid licence', x.com ? 'No permit, or overloading' : 'Taxi, rental or delivery', 'Wear, rust, breakdowns', 'Outside India'], nw = (Wd - 70) / 5;
+  nev.forEach((t, i) => { const nx = L + 64 + i * nw; cross(nx + 6, y + 15, 6); P.wrap(t, 7.2, true, nw - 18).slice(0, 2).forEach((ln, j, all) => P.t(nx + 16, y + 17.5 - (all.length - 1) * 4.2 + j * 8.4, ln, { size: 7.2, bold: true, color: '#5C1F23' })); });
+  y += 40;
+  // the strip at the foot of the page
+  const sy = Math.max(y, BOT - 32);
+  P.rr(L, sy, Wd, 32, 9, C.ink); P.circle(L + 18, sy + 16, 7, C.mint);
+  if (quote) {
+    const ag = CFG.channel !== 'web' && CFG.agent && CFG.agent.name;
+    P.rich(L + 32, sy + 19, ag ? [['Your NxSure advisor: ', false, '#FFFFFF'], [CFG.agent.name, true, '#FFFFFF'], [CFG.agent.mobile ? ` · ${CFG.agent.mobile}` : '', false, '#FFFFFF']] : [['Ready? ', false, '#FFFFFF'], ['Buy in a few minutes', true, '#FFFFFF'], [' on the NxSure app or website', false, '#FFFFFF']], 8.5, Wd - 200, 10, '#FFFFFF');
+    P.t(R - 12, sy + 13.5, `Valid till ${fd(addDays(TODAY, 7))}`, { size: 7, color: '#C9C5DE', align: 'right' }); P.t(R - 12, sy + 23, 'What it costs and how to buy: page 2', { size: 7, color: '#C9C5DE', align: 'right' });
+  } else {
+    const a1 = P.t(L + 32, sy + 19.5, 'Stuck on the road? ', { size: 8.5, color: '#FFFFFF' }); const a2 = P.t(L + 32 + a1, sy + 19.5, '1800 000 1111', { size: 11, bold: true, color: '#FFFFFF' }); P.t(L + 38 + a1 + a2, sy + 19.5, 'Roadside help, 24x7', { size: 8.5, color: '#FFFFFF' });
+    P.t(R - 12, sy + 13.5, 'Claim, renew or change anything in the NxSure app', { size: 7, color: '#C9C5DE', align: 'right' }); P.t(R - 12, sy + 23, 'How it works: page 2', { size: 7, color: '#C9C5DE', align: 'right' });
+  }
+  /* ======== page 2 ======== */
+  P.add(); slim(); y = 64;
+  const colW = (Wd - 14) / 2, L2 = L + colW + 14;
+  const box = (bx2, by, bw2, bh, soft) => P.rr(bx2, by, bw2, bh, 11, soft ? C.soft : '#FFFFFF', soft ? null : C.line, 0.7);
+  const boxHead = (bx2, by, bw2, title, aside) => { P.rr(bx2 + 12, by + 10, 8, 8, 2.2, C.brand); P.t(bx2 + 25, by + 17.5, title, { size: 10, bold: true }); if (aside) P.t(bx2 + bw2 - 12, by + 17.5, aside, { size: 6.8, color: C.ink3, align: 'right' }); };
+  // receipt and details (and, on the quote, ways to pay less and how to buy)
+  const receipt = (bx2, by, bw2) => {
+    const D = docReceiptData(x, quote), m = n => `${n < 0 ? '- ' : ''}${inr(Math.abs(n))}`; let yy = by + 34;
+    const lines = D.groups.reduce((a, g) => a + 1 + g.subs.length, 0), bh = 34 + (D.line ? 12 : 0) + lines * 10.5 + D.groups.length * 3 + 30;
+    box(bx2, by, bw2, bh); boxHead(bx2, by, bw2, quote ? 'Your price' : 'What you paid', D.meta);
+    if (D.line) { P.t(bx2 + 12, yy, D.line, { size: 6.8, color: C.ink3 }); yy += 4; P.line(bx2 + 12, yy, bx2 + bw2 - 12, yy, C.line2, 0.6, { dash: '2 2' }); yy += 9; }
+    D.groups.forEach(g => {
+      const hw = P.t(bx2 + 12, yy, g.h, { size: 8, bold: true }); if (g.hs) P.t(bx2 + 16 + hw, yy, `· ${g.hs}`, { size: 6.6, color: C.ink3 });
+      P.t(bx2 + bw2 - 12, yy, m(g.amt), { size: 8, bold: true, align: 'right' }); yy += 10.5;
+      g.subs.forEach(([t, n]) => { P.t(bx2 + 20, yy, t, { size: 7.4, color: C.ink2 }); P.t(bx2 + bw2 - 12, yy, m(n), { size: 7.4, color: C.ink2, align: 'right' }); yy += 10.5; });
+      yy += 3;
+    });
+    P.line(bx2 + 12, yy - 4, bx2 + bw2 - 12, yy - 4, C.ink, 0.9); P.t(bx2 + 12, yy + 12, 'Total', { size: 9.5, bold: true }); P.t(bx2 + bw2 - 12, yy + 13, inr(D.tot), { size: 15, bold: true, align: 'right' });
+    return bh;
+  };
+  const details = (bx2, by, bw2, bh) => {
+    const k = x.k, D0 = x.D, addr = k.addr ? `${k.addr}, ${k.city || ''} ${k.pin || ''}`.replace(/\s+/g, ' ').trim() : D0.addr || '';
+    const eng = v.fuel === 'Electric' ? `${v.kw || ''} kW` : `${v.cc || ''} cc`;
+    const cells = [['Model', `${v.make} ${v.model}`], ['Variant', [v.variant, v.fuel, v.regDate.getFullYear()].filter(Boolean).join(' · ')], ['Engine', `${eng} · ${x.seats} seat${x.seats > 1 ? 's' : ''}`], ['Registered at', v.rto ? v.rto.label : '']];
+    if (!quote) cells.push(['Engine no.', v.engine || ''], ['Chassis no.', v.chassis || ''], ['Owner', x.name || '—'], ['Nominee', r.cpa ? (M.nominee ? `${M.nominee} (${String(M.nomRel || 'Spouse').toLowerCase()})` : '—') : 'Not needed']);
+    else { cells.push([r.breakIn ? 'Current cover expired' : 'Current cover ends', fd(fromIso(M.expiry))], ['No-claim bonus', M.claimed || r.lapsed > 90 ? 'Back to 0%' : `${M.curNcb}% now, ${r.newNcb}% with this`]); if (x.name) cells.push(['Owner', x.name]); }
+    const rowsN = Math.ceil(cells.length / 2), extra = !quote && (addr || x.mob), hh = bh || (34 + rowsN * 25 + (extra ? 30 : 0) + 6);
+    box(bx2, by, bw2, hh); boxHead(bx2, by, bw2, `Your ${noun} and you`);
+    const gw = (bw2 - 24 - 10) / 2;
+    cells.forEach(([a, b], i) => { const gx = bx2 + 12 + (i % 2) * (gw + 10), gy = by + 34 + Math.floor(i / 2) * 25; P.t(gx, gy + 7, a, { size: 6.4, color: C.ink3 }); P.t(gx, gy + 17, P.wrap(b, 7.8, true, gw)[0], { size: 7.8, bold: true }); P.line(gx, gy + 22, gx + gw, gy + 22, C.line, 0.5); });
+    if (extra) { const gy = by + 34 + rowsN * 25; P.t(bx2 + 12, gy + 7, 'Address and mobile', { size: 6.4, color: C.ink3 }); P.wrap([addr, x.mob ? maskMobile(x.mob) : ''].filter(Boolean).join(' · '), 7.8, true, bw2 - 24).slice(0, 2).forEach((ln, i) => P.t(bx2 + 12, gy + 17 + i * 9.5, ln, { size: 7.8, bold: true })); }
+    return hh;
+  };
+  const whoPays = (wy) => {
+    if (!x.od) return wy;
+    const W2 = docWhoCalc(x), bill = W2.bill;
+    sec(wy, `Who pays? Example: a ${inr(bill)} repair`, `${cap(noun)} ${docAgeText(r.age)}. A real claim follows the survey.`); wy += 12;
+    P.t(L, wy + 8, quote ? 'With this quote' : 'With your cover today', { size: 8, bold: true }); P.t(R, wy + 8, `You pay ${inr(bill - W2.we)}`, { size: 8.5, bold: true, color: C.warn, align: 'right' }); wy += 13;
+    const seg = (sx, w, col) => { if (w > 0) P.rect(sx, wy, w, 17, col); return sx + w; };
+    P.rr(L, wy, Wd, 17, 5, C.track); let sx = L;
+    sx = seg(sx, W2.we / bill * Wd, C.okM); sx = seg(sx, W2.wear / bill * Wd, C.you); sx = seg(sx, W2.cu / bill * Wd, '#F0C783'); seg(sx, W2.d / bill * Wd, C.fix);
+    P.t(L + 8, wy + 11.8, `We pay ${inr(W2.we)}`, { size: 7.6, bold: true, color: '#FFFFFF' }); wy += 25;
+    let lx = L; [[W2.wear, C.you, `Wear and tear on parts ${inr(W2.wear)}`], [W2.cu, '#F0C783', `Oil, nuts, clips ${inr(W2.cu)}`], [W2.d, C.fix, `First ${inr(W2.d)} of every claim`]].forEach(([n, c, t]) => { if (!n) return; P.rr(lx, wy - 6.5, 8, 8, 2, c); lx += 12 + P.t(lx + 12, wy, t, { size: 7, color: C.ink2 }) + 12; });
+    wy += 9;
+    const up = W2.can.length, uh = up ? 44 : 24; P.rr(L, wy, Wd, uh, 9, C.brandT);
+    if (up) {
+      const bt = quote ? 'Add before you buy' : 'Add in the app', btw = P.w(bt, 7.5, true) + 18;
+      P.rich(L + 12, wy + 13, [['Add ' + listText(W2.can.map(k => W2.A(k).label)) + ' for ', false], [inr(W2.addCost), true], [' a year, and you pay just ', false], [inr(W2.youAfter), true], ['.', false]], 8, Wd - btw - 40, 10, C.ink);
+      P.rr(R - 12 - btw, wy + 5, btw, 15, 6, C.brand); P.t(R - 12 - btw / 2, wy + 15.2, bt, { size: 7.5, bold: true, color: '#FFFFFF', align: 'center' });
+      let tx2 = L + 12; const tw2 = Wd - 24; P.rr(tx2, wy + 27, tw2, 11, 3.5, C.track); const aw = W2.after / bill * tw2; P.rect(tx2, wy + 27, aw, 11, C.okM); P.rect(tx2 + aw, wy + 27, (W2.youAfter - W2.d) / bill * tw2, 11, C.you); P.rect(tx2 + tw2 - W2.d / bill * tw2, wy + 27, W2.d / bill * tw2, 11, C.fix);
+      P.t(tx2 + 6, wy + 35, `We pay ${inr(W2.after)}`, { size: 6.6, bold: true, color: '#FFFFFF' });
+    } else {
+      P.rich(L + 12, wy + 15, [[x.zd ? `Zero depreciation and consumables are on, so on most repairs you pay only the first ${inr(W2.d)}.` : 'Zero depreciation is only for vehicles up to 5 years old, so wear and tear on replaced parts is shared. Consumables are on.', false]], 8, Wd - 24, 10, C.ink);
+    }
+    return wy + uh + 18;
+  };
+  const ncbBox = (bx2, by, bw2, bh) => {
+    const N = docNcbCalc(x); box(bx2, by, bw2, bh, true); boxHead(bx2, by, bw2, 'Small repair? Check before you claim');
+    let yy = by + 32; yy += 10 * P.rich(bx2 + 12, yy, [[N.prot ? 'You have no-claim bonus protect: one claim this year keeps your discount.' : 'Each claim-free year cuts your price. A claim resets it to 0%.', false]], 7.2, bw2 - 24, 10, C.ink2) + 4;
+    const lx2 = bx2 + 58, sw = (bw2 - 70) / 5;
+    [['No claim', N.no, C.okM], ['Claim now', N.cl, '#C9C5DA']].forEach(([lab, arr, c]) => {
+      P.t(bx2 + 12, yy + 20, lab, { size: 7, bold: true, color: C.ink2 });
+      arr.forEach((n, i) => { const hb = Math.max(1.5, n * 0.32); P.rr(lx2 + i * sw + 2, yy + 24 - hb, sw - 4, hb, 1.5, c); P.t(lx2 + i * sw + sw / 2, yy + 22 - hb, `${n}%`, { size: 6.4, bold: true, color: C.ink2, align: 'center' }); });
+      yy += 30;
+    });
+    N.no.forEach((_, i) => P.t(lx2 + i * sw + sw / 2, yy + 2, String(N.y0 + i), { size: 6.4, bold: true, color: C.ink3, align: 'center' })); yy += 10;
+    [[`${inr(N.scratch)} scratch: pay it yourself`, inr(N.scratch), C.ok], [`Claim it: ${inr(N.now)} now${N.lost ? ` + ${inr(N.lost)} lost discount` : ''}`, inr(N.now + N.lost), N.now + N.lost > N.scratch ? C.warn : C.ok]].forEach(([k, val, c]) => { P.rr(bx2 + 12, yy, bw2 - 24, 19, 6, '#FFFFFF'); P.t(bx2 + 20, yy + 12.5, k, { size: 7.2, color: C.ink2 }); P.t(bx2 + bw2 - 20, yy + 13, val, { size: 10, bold: true, color: c, align: 'right' }); yy += 23; });
+    P.rich(bx2 + 12, yy + 7, [['Rule of thumb: ', true, C.ink], [N.lost ? `under about ${inr(N.thr)}, paying yourself costs less.` : `with the bonus protected, a claim costs you only the first ${inr(x.ded)} and any wear and tear.`, false]], 7.2, bw2 - 24, 9.5, C.ink2);
+  };
+  const claimsBox = (bx2, by, bw2) => {
+    box(bx2, by, bw2, 62); boxHead(bx2, by, bw2, `Claims on this ${noun}`, 'Last policy');
+    if (M.claimed) { P.circle(bx2 + 26, by + 43, 12, C.warnM); P.t(bx2 + 26, by + 47, '!', { size: 12, bold: true, color: '#FFFFFF', align: 'center' }); } else tick(bx2 + 26, by + 43, 12);
+    P.t(bx2 + 46, by + 40, M.claimed ? 'A claim on the last policy' : 'No claim declared', { size: 9.5, bold: true });
+    P.t(bx2 + 46, by + 51, M.claimed ? 'So the no-claim bonus starts again at 0%.' : r.newNcb ? `So your no-claim bonus is now ${r.newNcb}%.` : 'Your no-claim bonus starts with this policy.', { size: 7.2, color: C.ink2 });
+    return 62;
+  };
+  const paydBox = (bx2, by, bw2) => {
+    if (x.cls !== 'car' || !x.od) return 0;
+    let txt, odo = null;
+    if (M.payd) { odo = M.odo ? String(M.odo).padStart(6, '0').split('') : null; txt = odo ? [['That was your odometer when cover started. Own damage covers up to ', false], [`${(M.odo + M.payd).toLocaleString('en-IN')} km`, true], ['. Need more? Top up kilometres in the app any time.', false]] : [['Own damage covers ', false], [`${M.payd.toLocaleString('en-IN')} km`, true], [' this year, counted from the odometer in your vehicle video. Top up any time.', false]]; }
+    else { const save = docRound((r.od - (r.vdDisc || 0)) * 0.175 * (1 + CFG.motor.gst), 100); if (save <= 0) return 0; txt = [['Drive under ', false], ['5,000 km', true], [` a year? Pick a kilometre plan ${quote ? 'before you buy' : 'when you renew'} and pay about `, false], [inr(save), true], [' less for own damage.', false]]; }
+    box(bx2, by, bw2, 66); boxHead(bx2, by, bw2, 'Pay as you drive');
+    if (odo) { let ox = bx2 + bw2 - 12 - 6 * 13 - 16; odo.forEach(d => { P.rr(ox, by + 7, 11, 14, 2.5, C.ink); P.t(ox + 5.5, by + 17.5, d, { size: 8.5, bold: true, color: '#FFFFFF', align: 'center' }); ox += 13; }); P.t(ox + 2, by + 17.5, 'km', { size: 7, bold: true, color: C.ink3 }); }
+    P.rich(bx2 + 12, by + 36, txt, 7.6, bw2 - 24, 10, C.ink2);
+    return 66;
+  };
+  const legal = () => {
+    const lh = 66, ly2 = BOT - lh; P.rr(L, ly2, Wd, lh, 11, C.soft);
+    const link = CFG.appUrl || 'https://adhikarymainak.github.io/nxsure/';
+    const segs = quote
+      ? [[`This quote is valid till ${fd(addDays(TODAY, 7))}`, true], [' for the details above. The price can change if a detail is different when you buy, or after the vehicle check. NxSure General Insurance Ltd · IRDAI Reg. No. [000] · UIN [UIN]. Insurance is the subject matter of solicitation. Read the policy wording before you buy. ', false], ['Scan the code', true], [' to buy, or to see the full policy wording. ', false], ['Sample, not a valid offer.', true]]
+      : [['Who can drive:', true], [' anyone with a valid licence and your permission. ', false], ['Use:', true], [` ${x.com ? 'as the permit allows' : 'private'}, in India only. If the law makes us pay a claim this policy does not cover, we can recover it from you. NxSure General Insurance Ltd · IRDAI Reg. No. [000] · UIN [UIN] · Certificate of insurance under Form 51. Signed digitally by [AUTHORISED SIGNATORY], ${fd((S.paid && S.paid.at) || TODAY)}. `, false], ['Scan the code', true], [' for the full policy wording, your tax invoice and how to raise a complaint. ', false], ['Sample, not a valid policy.', true]];
+    P.rich(L + 14, ly2 + 16, segs.map(([t, b]) => [t, b, b ? C.ink : C.ink2]), 7, Wd - 100, 9.5, C.ink2);
+    const qs = 48, qx = R - 14 - qs, qy = ly2 + 9; P.rr(qx - 4, qy - 2, qs + 8, qs + 6, 6, '#FFFFFF');
+    const n = qrRuns(link, () => {}), u = qs / (n + 6); qrRuns(link, (rr, cc, len) => P.rect(qx + (cc + 3) * u, qy + (rr + 3) * u, len * u + 0.05, u + 0.05, C.ink));
+    return ly2;
+  };
+  if (quote) {
+    // price on the left; ways to pay less and how to buy on the right
+    const rh = receipt(L, y, colW);
+    const ways = docWaysList(x), steps = docBuySteps(x);
+    let wy = y; const wl = ways.reduce((a, [, t, s]) => a + P.wrap(`${t}: ${s}`, 7.4, false, colW - 36).length, 0), wh = 34 + Math.max(1, wl) * 9.8 + ways.length * 4 + 8;
+    box(L2, wy, colW, wh, true); boxHead(L2, wy, colW, 'Ways to pay less'); let yy = wy + 34;
+    if (ways.length) ways.forEach(([, t, s]) => { P.circle(L2 + 15, yy - 2.5, 2.2, C.brand); yy += 9.8 * P.rich(L2 + 22, yy, [[t + ':', true, C.ink], [' ' + s, false]], 7.4, colW - 36, 9.8, C.ink2) + 4; });
+    else P.t(L2 + 12, yy, 'You already have the best price for these covers.', { size: 7.4, color: C.ink2 });
+    wy += wh + 10;
+    const sl = steps.reduce((a, [b, t]) => a + P.wrap(`${b} ${t}`, 7.4, false, colW - 36).length, 0), sh = 34 + sl * 9.8 + steps.length * 4 + 6;
+    box(L2, wy, colW, sh); boxHead(L2, wy, colW, 'How to buy', 'About 5 minutes'); yy = wy + 34;
+    steps.forEach(([b, t]) => { P.circle(L2 + 15, yy - 2.5, 2.2, C.brand); yy += 9.8 * P.rich(L2 + 22, yy, [[b, true, C.ink], [' ' + t, false]], 7.4, colW - 36, 9.8, C.ink2) + 4; });
+    y = Math.max(y + rh, wy + sh) + 18;
+    y = whoPays(y);
+    const legalTop = BOT - 66, h2 = Math.min(220, legalTop - 12 - y);
+    if (x.od) ncbBox(L, y, colW, h2); else claimsBox(L, y, colW);
+    details(L2, y, colW, x.od ? h2 : 0);
+    legal();
+  } else {
+    // help tiles
+    sec(y, 'If something happens, do it in the app', 'No forms, no waiting on hold'); y += 10;
+    const hw = (Wd - 24) / 4, tiles = [['Stuck on the road?', '1800 000 1111', 'Roadside help, 24x7'], ['Vehicle damaged?', '', 'Claim in the app: add photos, pick a garage. Tell us before repairs start.'], ['Theft or injury', '', 'Call 112, get a police FIR, then tell us in the app within 24 hours.'], ['Want to talk?', '', 'Tap Call me back in the app. We call you. No queue.']];
+    tiles.forEach(([t, big, s2], i) => {
+      const tx = L + i * (hw + 8), hot = i === 0; P.rr(tx, y, hw, 58, 10, hot ? C.ink : '#FFFFFF', hot ? null : C.line, 0.7);
+      P.rr(tx + 10, y + 9, 15, 15, 4.5, hot ? '#1F3B3A' : C.brandT); P.circle(tx + 17.5, y + 16.5, 3, hot ? C.mint : C.brand);
+      P.t(tx + 31, y + 19.5, t, { size: 7.8, bold: true, color: hot ? '#FFFFFF' : C.ink });
+      if (big) { P.t(tx + 10, y + 38, big, { size: 12, bold: true, color: '#FFFFFF' }); P.t(tx + 10, y + 49, s2, { size: 7, color: '#CFCBE3' }); }
+      else P.wrap(s2, 7, false, hw - 20).slice(0, 3).forEach((ln, j) => P.t(tx + 10, y + 34 + j * 8.6, ln, { size: 7, color: C.ink2 }));
+    });
+    y += 74;
+    y = whoPays(y);
+    // the no-claim check on the left; claims and pay as you drive on the right
+    if (x.od) {
+      let ry = y; const ch = claimsBox(L2, ry, colW); ry += ch + 10; const ph = paydBox(L2, ry, colW); ry += ph ? ph : -10;
+      const nh = Math.max(186, ry - y); ncbBox(L, y, colW, nh); y += nh + 14;
+    } else { claimsBox(L, y, colW); y += 76; }
+    const legalTop = BOT - 66;
+    const rh = receipt(L, y, colW); details(L2, y, colW, rh);
+    if (y + rh > legalTop - 10) { /* tight: the legal box moves to sit right below */ }
+    legal();
+  }
+  return P.bytes(`${quote ? 'NxSure quote' : 'NxSure policy'} ${ref}`);
 }
 
 
