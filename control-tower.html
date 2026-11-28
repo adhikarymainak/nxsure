@@ -661,6 +661,44 @@ body[data-sec="cc"] .fctl,body[data-sec="dms"] .fctl,body[data-sec="srch"] .fctl
 .trow.th .v{font-size:inherit;font-weight:inherit;color:inherit}
 .trow.g4{grid-template-columns:minmax(0,1fr) 50px 62px 50px}
 @media (max-width:760px){.ccrow2 .qmini{margin-left:0}.lag{grid-template-columns:1fr}}
+/* pre-inspection review */
+.pigrid2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
+.pichk{display:grid;gap:6px}.pichk div{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--ink2)}.pichk i{font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:900;flex:none;background:var(--ok-soft);color:var(--ok)}
+.pichk div.f{color:var(--ink)}.pichk div.f i{background:var(--bad-soft);color:var(--bad)}.pichk small{display:block;font-size:11.5px;color:var(--ink3)}.pichk div.f small{color:var(--bad)}
+.pichk.sm{margin:8px 0}
+.piwork{display:grid;grid-template-columns:150px minmax(0,1fr) 300px;gap:0;overflow:hidden}
+.pithumbs{border-right:1px solid var(--line);padding:10px;display:flex;flex-direction:column;gap:8px;max-height:640px;overflow-y:auto}
+.pith{border:2px solid transparent;border-radius:10px;background:var(--sub);padding:4px;cursor:pointer;text-align:left;color:var(--ink);font:inherit}.pith.on{border-color:var(--brand)}.pith:hover{border-color:var(--line2)}.pith.on:hover{border-color:var(--brand)}
+.pith svg{display:block;width:100%;height:auto;border-radius:6px}.pith span{display:block;font-size:11.5px;font-weight:700;margin-top:4px}
+.pith em{font-style:normal;font-size:10px;font-weight:800;border-radius:999px;padding:0 6px;margin-left:2px}.pith em.mk{background:#e5533d;color:#fff}.pith em.ai{background:#f5b301;color:#1a1a1a}.pith em.ms{background:var(--bad-soft);color:var(--bad)}
+.pimain{padding:12px 14px;min-width:0}.pibar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.pibar>b{font-size:14px}.pibar .cbb{margin-left:auto}
+.pitog{display:inline-flex;gap:6px;align-items:center;font-size:12.5px;color:var(--ink2);cursor:pointer}
+.pistage{position:relative;border-radius:10px;overflow:hidden;background:#111;touch-action:none;user-select:none}.pistage svg{display:block;width:100%;height:auto}.pistage.draw{cursor:crosshair}
+.pidraft{margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--sub)}.pidraft>b{font-size:13px}
+.piside{border-left:1px solid var(--line);padding:12px 14px;max-height:640px;overflow-y:auto}
+.pidmg{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.pidmg:last-of-type{border-bottom:0}.pidmg.rejected{opacity:.6}
+.pidl{flex:1;min-width:0;border:0;background:none;text-align:left;padding:0;cursor:pointer;color:inherit;font:inherit}.pidl b{display:flex;gap:6px;align-items:center;font-size:13px}.pidl small{display:block;font-size:11.5px;color:var(--ink3);margin-top:2px}
+.pidmg .pin{width:18px;height:18px;border-radius:50%;background:#e5533d;color:#fff;font-size:10px;font-weight:800;display:inline-grid;place-items:center;flex:none}
+.pidmg .x,.pidoctools .x{border:0;background:none;font-size:18px;color:var(--ink3);cursor:pointer;line-height:1}
+.pidec{position:sticky;bottom:12px;z-index:5;margin-top:16px;box-shadow:var(--sh)}.pirt{display:flex;gap:8px 16px;flex-wrap:wrap;margin:10px 0}
+.pistrip{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:6px}.pith.sm span{font-size:10.5px}
+/* the policy page */
+.pidoc{background:var(--surface);border-radius:14px;width:min(860px,96vw);max-height:92vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.pidoctools{position:sticky;top:0;display:flex;gap:10px;align-items:center;padding:12px 16px;background:var(--surface);border-bottom:1px solid var(--line);z-index:2}.pidoctools .btn{margin-left:auto}
+.pipage{background:#fff;color:#1b1d21;margin:16px;border:1px solid #e3e5e8;border-radius:6px;padding:28px 32px;font-size:12.5px}
+.pphead{display:flex;justify-content:space-between;gap:16px;border-bottom:2px solid #5b3fd6;padding-bottom:12px}.pplogo{font-size:20px;color:#5b3fd6;letter-spacing:-.02em}.pphead small{display:block;color:#5c6168;font-size:11px}.pprt{text-align:right}.pprt b{font-size:14px}
+.pph2{font-size:16px;margin:16px 0 6px}.ppnote{color:#3c4046;line-height:1.55;margin:0 0 12px}
+.ppkv{display:grid;grid-template-columns:repeat(3,auto 1fr);gap:4px 12px;margin:0 0 14px;font-size:12px}.ppkv dt{color:#6b7076}.ppkv dd{margin:0;font-weight:600}
+.ppgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}.ppgrid figure{margin:0}.ppgrid svg{width:100%;height:auto;border-radius:4px;display:block}.ppgrid figcaption{font-size:11px;color:#6b7076;margin-top:3px}
+.pptbl{width:100%;border-collapse:collapse;font-size:12px}.pptbl th,.pptbl td{border:1px solid #dfe2e6;padding:6px 8px;text-align:left}.pptbl th{background:#f4f5f7;font-weight:700}
+.ppfoot{margin:14px 0 0;color:#6b7076;font-size:11px}
+#piov.on{display:flex}
+@media print{body.print-pi>*:not(#piov){display:none!important}body.print-pi #piov{position:static;display:block;background:none;padding:0}body.print-pi .pidoc{box-shadow:none;max-height:none;width:auto;overflow:visible}body.print-pi .pidoctools{display:none}body.print-pi .pipage{margin:0;border:0}}
+@media (max-width:1180px){.piwork{grid-template-columns:120px minmax(0,1fr)}.piside{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);max-height:none}}
+@media (max-width:760px){.pigrid2{grid-template-columns:1fr}.piwork{grid-template-columns:1fr}.pithumbs{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);max-height:none}.pith{flex:0 0 110px}.ppkv{grid-template-columns:auto 1fr}.ppgrid{grid-template-columns:1fr}.pipage{padding:18px}}
+.pipass{margin-top:10px}.pipass summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--ok)}.pipass .pichk{margin-top:8px}
+.pinot{margin:6px 0 0;font-size:13px;color:var(--bad)}.pinot b{color:var(--ink)}
+.piwork+.pigrid2{margin-top:16px}
 
 </style>
 </head>
@@ -1395,7 +1433,7 @@ function uwPage() {
   <div class="stats"><div class="kpi"><small>Pending with customer</small><b>${n('cust')}</b><em>reminders going out</em></div><div class="kpi ${nl('uw') ? 'red' : ''}"><small>Pending with underwriter</small><b>${n('uw')}</b><em>${nl('uw') ? `<span class="late">${nl('uw')} over 1 hour</span>` : 'none over 1 hour'}</em></div><div class="kpi ${nl('vendor') ? 'red' : ''}"><small>Pending with vendor</small><b>${n('vendor')}</b><em>${nl('vendor') ? `<span class="late">${nl('vendor')} over 1 hour</span>` : 'pre-inspection or medical'}</em></div><div class="kpi"><small>Decided</small><b>${S.tf === 'open' ? '–' : fmt(base.filter(u => u.at).length)}</b><em>${S.tf === 'open' ? 'choose a period' : 'leads created ' + w.label.toLowerCase()}</em></div></div>
   <div class="card"><div class="toolbar"><div class="seg">${[['cust', 'Pending with customer'], ['uw', 'Pending with underwriter'], ['vendor', 'Pending with vendor'], ['done', 'Decided']].map(([k, l]) => `<button data-uq="${k}" aria-pressed="${q === k}">${l}<span class="n">${k === 'done' ? '' : n(k)}</span></button>`).join('')}</div></div>
   <div style="overflow-x:auto"><table class="tbl stack"><thead><tr><th>Proposal</th><th>Customer</th><th>Why referred</th><th>${q === 'done' ? 'Decision' : 'Waiting for'}</th><th>${q === 'done' ? 'Decided' : 'Waiting'}</th>${custTab ? '<th>Last message</th>' : ''}<th>7-day decision clock</th></tr></thead><tbody>
-  ${list.slice(S.pg * PAGE, S.pg * PAGE + PAGE).map(u => { const p = person(u.j), late = lateU(u), due = u.t + 7 * DAY, left = due - Date.now(); return `<tr class="rw ${late ? 'hot' : ''}" data-u="${U.indexOf(u)}"><td data-l="Proposal"><b>${pid(u.j)}</b><span class="sub">referred ${dt(u.t)}</span></td><td data-l="Customer">${esc(p.name)}<span class="sub">${PROD[PK[JP[u.j]]].n} · ${esc(jsrc(u.j))}</span></td><td data-l="Why referred">${esc(u.why)}</td>
+  ${list.slice(S.pg * PAGE, S.pg * PAGE + PAGE).map(u => { const p = person(u.j), late = lateU(u), due = u.t + 7 * DAY, left = due - Date.now(); return `<tr class="rw ${late ? 'hot' : ''}" data-u="${U.indexOf(u)}"><td data-l="Proposal"><b>${pid(u.j)}</b><span class="sub">referred ${dt(u.t)}</span></td><td data-l="Customer">${esc(p.name)}<span class="sub">${PROD[PK[JP[u.j]]].n} · ${esc(jsrc(u.j))}</span></td><td data-l="Why referred">${esc(u.why)}${isPI(u) && u.phases.some(ph => /upload the report/.test(ph.n) && ph.to) ? `<span class="sub"><span class="pill sky">Photos in</span> ${piOf(u).ai.length} found by AI${u.cur && u.cur.w === 'uw' ? ' · ' + [...piOf(u).fail].length + ([...piOf(u).fail].length > 1 ? ' checks failed' : ' check failed') : ''}</span>` : ''}</td>
     <td data-l="${q === 'done' ? 'Decision' : 'Waiting for'}">${q === 'done' ? `<span class="pill ${OUT[u.state][1]}">${OUT[u.state][0]}</span>` : esc(u.cur.n) + (u.cur.slot ? `<span class="sub">booked for ${dt(u.cur.slot)} · report due ${dt(u.cur.due)}</span>` : u.cur.due ? `<span class="sub">due ${dt(u.cur.due)}</span>` : '')}</td><td data-l="${q === 'done' ? 'Decided' : 'Waiting'}">${q === 'done' ? dt(u.at) : `<span class="${late ? 'late' : ''}">${dur(Date.now() - u.cur.from)}</span>${late ? '<span class="sub">over 1 hour</span>' : ''}`}</td>${custTab ? `<td data-l="Last message"><span class="sub" style="color:var(--ink2)">${esc(lastMsg(uComms(u))) || 'first message due'}</span></td>` : ''}<td data-l="Decision clock">${u.at ? `<span class="sub">decided in ${dur(u.at - u.t)}</span>` : left < 0 ? `<span class="pill red">${dur(-left)} over</span>` : `<span class="${left < 2 * DAY ? 'pill amber' : ''}">${dur(left)} left</span>`}</td></tr>`; }).join('') || `<tr><td colspan="${custTab ? 7 : 6}" class="empty">Nothing waiting here.</td></tr>`}
   </tbody></table></div>${pager(list.length, 'proposal', 'proposals', pages)}</div>`;
   $('#main').innerHTML = h;
@@ -1494,15 +1532,17 @@ function openU(i) {
   u.phases.forEach(ph => { tl.push({ t: ph.from, x: `${ph.n}: started`, c: '' }); if (ph.to) tl.push({ t: ph.to, x: `${ph.n}: done in ${dur(ph.to - ph.from)}`, c: 'ok' }); });
   if (u.at) tl.push({ t: u.at, x: outTxt[u.state], c: u.state === 'approved' || u.state === 'changes' ? 'ok' : 'bad' });
   (u.log || []).forEach(l => tl.push({ t: l.t, x: l.txt, c: '', w: 'Ops' }));
-  const wc = u.cur && u.cur.w === 'cust';
-  const act = !u.cur ? '<span class="note" style="margin:0">Decided. Nothing to do.</span>' : wc ? remindFoot(isPartner(u.j)) : u.cur.w === 'vendor' ? '<button class="btn pri" data-ua="vendor">Chase the vendor</button>' : '<button class="btn pri" data-ua="esc">Escalate to the UW lead</button>';
+  const wc = u.cur && u.cur.w === 'cust', pi = isPI(u) && u.phases.some(ph => /upload the report/.test(ph.n) && ph.to) ? piOf(u) : null, piLive = pi && u.cur && u.cur.w === 'uw';
+  const piSec = pi ? `<div class="sec"><h4>Pre-inspection photos</h4><div class="pistrip">${pi.views.slice(0, 4).map((v, k) => `<button class="pith sm" data-pi="open:${i}" title="Open ${esc(v.n.toLowerCase())}">${piPhoto(pi, k, { small: 1 })}<span>${esc(v.n)}</span></button>`).join('')}</div><div class="pichk sm">${PI_CHECKS.filter(([k]) => pi.fail.has(k)).map(([k, n]) => `<div class="f"><i>✗</i><span><b>${esc(n)}</b><small>${esc(piCheck(pi, k))}</small></span></div>`).join('')}</div>${pi.marks.length ? `<p class="note">${pi.marks.length} pre-existing damage${pi.marks.length > 1 ? 's' : ''} on the policy.</p>` : ''}${piLive ? '' : `<button class="btn sm" data-pi="open:${i}">See the photos${pi.marks.length ? ' and marked damage' : ''}</button>`}</div>` : '';
+  const act = piLive ? `<button class="btn pri" data-pi="open:${i}">Review photos and decide</button><button class="btn" data-ua="esc">Escalate to the UW lead</button>` : !u.cur ? '<span class="note" style="margin:0">Decided. Nothing to do.</span>' : wc ? remindFoot(isPartner(u.j)) : u.cur.w === 'vendor' ? '<button class="btn pri" data-ua="vendor">Chase the vendor</button>' : '<button class="btn pri" data-ua="esc">Escalate to the UW lead</button>';
   panel(`<div><h2>${esc(u.why)}</h2><small>${pid(u.j)} · referred ${dt(u.t)}</small><div class="tags">${u.cur ? `<span class="pill ${late ? 'red' : wc ? 'amber' : 'blue'}">Pending with ${WHO[u.cur.w].toLowerCase()} · ${dur(Date.now() - u.cur.from)}</span>` : `<span class="pill ${OUT[u.state][1]}">${esc(outTxt[u.state])}</span>`}</div></div>`,
     `<dl class="kv"><dt>Customer</dt><dd>${esc(p.name)} · ${p.mob}</dd><dt>Product</dt><dd>${PROD[PK[JP[u.j]]].n}</dd><dt>Came from</dt><dd>${esc(jsrc(u.j))}</dd>${u.cur ? `<dt>Waiting for</dt><dd>${esc(u.cur.n)}</dd>${u.cur.slot ? `<dt>Booked slot</dt><dd>${dt(u.cur.slot)}</dd>` : ''}${u.cur.due ? `<dt>Due by</dt><dd>${dt(u.cur.due)}${lateU(u) ? ' · <span class="late">' + dur(Date.now() - u.cur.due) + ' late</span>' : ''}</dd>` : ''}` : ''}<dt>Decision due</dt><dd>${dt(due)} · ${u.at ? 'decided in ' + dur(u.at - u.t) : due < Date.now() ? '<span class="pill red">overdue</span>' : dur(due - Date.now()) + ' left'}</dd></dl>
     <div class="sec"><h4>Journey</h4>${steps(u.j, SI.uw, !!u.cur)}</div>
+    ${piSec}
     ${u.docs.length ? `<div class="sec"><h4>Asked for, in one go</h4><div class="ckl">${u.docs.map(d => { const vDoc = /vendor|inspection/i.test(d), done = vDoc ? u.phases.some(ph => ph.w === 'vendor' && /report/.test(ph.n) && ph.to) : custDone; return `<div><i class="${done ? 'y' : 'n'}">${done ? '✓' : '✗'}</i>${esc(d)}</div>`; }).join('')}</div></div>` : ''}
     ${msgs.length || wc ? commsBlock(msgs, 'customer') : ''}
     <div class="sec"><h4>Timeline</h4><div class="tl">${tl.sort((a, b) => a.t - b.t).map(x => `<div class="${x.c}">${esc(x.x)}<small>${dt(x.t)}${x.w ? ' · ' + x.w : ''}</small></div>`).join('')}</div></div>
-    <p class="note" style="margin:0">The underwriter decides in the underwriting workbench. Ops can only chase whoever the case is waiting on.</p>`,
+    <p class="note" style="margin:0">${piLive ? 'Check the photos, mark any damage that goes on the policy, then approve, ask for new photos or decline.' : 'The underwriter decides in the underwriting workbench. Ops can only chase whoever the case is waiting on.'}</p>`,
     act, { k: 'u', i });
 }
 function uAction(a) {
@@ -1668,7 +1708,7 @@ function callAct(a) {
 // reopened items: tag labels, and one tag handler per module (filled in by each module)
 const REO_TAG = { new: ['New request', 'blue'], incorrect: ['Incorrect closure', 'red'] };
 const REO = {};
-const PAGE_SEC = { home: 'nb', stage: 'nb', uw: 'nb', kycr: 'nb', shome: 'svc', slist: 'svc', appr: 'svc', ghome: 'grv', glist: 'grv', cc: 'cc', dhome: 'dms', ddoc: 'dms', dash: 'dash', srch: 'srch' };
+const PAGE_SEC = { home: 'nb', stage: 'nb', uw: 'nb', kycr: 'nb', pirev: 'nb', shome: 'svc', slist: 'svc', appr: 'svc', ghome: 'grv', glist: 'grv', cc: 'cc', dhome: 'dms', ddoc: 'dms', dash: 'dash', srch: 'srch' };
 const SEC_HOME = { nb: 'home', svc: 'shome', grv: 'ghome', cc: 'cc', dms: 'dhome', dash: 'dash' };
 const SEC_NAME = { nb: 'New business', svc: 'Servicing', grv: 'Grievance', cc: 'Contact centre', dms: 'Documents', dash: 'Dashboard', srch: 'Search' };
 function render() {
@@ -1679,9 +1719,9 @@ function render() {
   ({ nb: nbRender, svc: svcRender, grv: grvRender, cc: ccRender, dms: dmsRender, dash: dashRender, srch: srchPage })[sec]();
   if (typeof gsSync === 'function') gsSync();
 }
-function nbRender() { if (S.page === 'home') home(); else if (S.page === 'stage') stagePage(); else if (S.page === 'uw') uwPage(); else if (S.page === 'kycr') kycPage(); }
+function nbRender() { if (S.page === 'home') home(); else if (S.page === 'stage') stagePage(); else if (S.page === 'uw') uwPage(); else if (S.page === 'kycr') kycPage(); else if (S.page === 'pirev') piPage(); }
 const SVC_PAGES = ['shome', 'slist', 'appr'];
-const snap = () => ({ q: S.q, qs: S.qs, fid: S.fid, cat: S.cat, age: S.age, scope: S.scope, tf: S.tf, page: S.page, st: S.st, fs: S.fs, ft: S.ft, fk: S.fk, uq: S.uq, dq: S.dq, pg: S.pg, sv: S.sv, sq: S.sq, sf: S.sf, sid: S.sid, sfr: S.sfr, scat: S.scat, skind: S.skind, sage: S.sage, qo: S.qo, qt: S.qt, gq: S.gq, gcat: S.gcat, gage: S.gage, gid: S.gid, gfr: S.gfr, grs: S.grs, did: S.did, dmq: S.dmq, ccv: S.ccv, dsec: S.dsec });
+const snap = () => ({ pu: S.pu, q: S.q, qs: S.qs, fid: S.fid, cat: S.cat, age: S.age, scope: S.scope, tf: S.tf, page: S.page, st: S.st, fs: S.fs, ft: S.ft, fk: S.fk, uq: S.uq, dq: S.dq, pg: S.pg, sv: S.sv, sq: S.sq, sf: S.sf, sid: S.sid, sfr: S.sfr, scat: S.scat, skind: S.skind, sage: S.sage, qo: S.qo, qt: S.qt, gq: S.gq, gcat: S.gcat, gage: S.gage, gid: S.gid, gfr: S.gfr, grs: S.grs, did: S.did, dmq: S.dmq, ccv: S.ccv, dsec: S.dsec });
 function syncTf() { $$('#tf button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tf === S.tf))); }
 function go(page, o = {}) { S.hist.push(snap()); Object.assign(S, { page, pg: 0 }, o); closePanel(); render(); window.scrollTo({ top: 0 }); }
 function back() { const prev = S.hist.pop(); Object.assign(S, prev || { page: SEC_HOME[PAGE_SEC[S.page] || 'nb'] }); syncTf(); closePanel(); render(); window.scrollTo({ top: 0 }); }
@@ -1727,7 +1767,8 @@ document.addEventListener('click', ev => {
   if (c('[data-kcopy]')) return copyLink(S.fid * 13 + 3);
   if ((x = c('tr[data-f]'))) return openF(+x.dataset.f);
   if ((x = c('tr[data-j]'))) return openJ(+x.dataset.j);
-  if ((x = c('tr[data-u]'))) return openU(+x.dataset.u);
+  // a pre-inspection case with its photos in opens straight on the photos
+  if ((x = c('tr[data-u]'))) { const i = +x.dataset.u, u = U[i]; return isPI(u) && u.phases.some(ph => /upload the report/.test(ph.n) && ph.to) ? go('pirev', { pu: i }) : openU(i); }
   if ((x = c('tr[data-d]'))) return openD(+x.dataset.d);
 });
 document.addEventListener('change', ev => { if (ev.target.id === 'stSel') { S.st = ev.target.value; S.pg = 0; render(); } });
@@ -1737,6 +1778,257 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (P) clo
 $('#logo').innerHTML = LOGO;
 const tick = () => { $('#clock').textContent = 'Updated ' + tstr(Date.now()); };
 tick(); setInterval(tick, 30000);
+
+/* ============ new business: pre-inspection review by the underwriter ============ */
+const PIRC = ['BREAKIN', 'OLD15'];
+const isPI = u => !!u && PIRC.includes(u.rc) && PK[JP[u.j]] !== 'health';
+const PI_INSP = [['vendor', 'Pre-inspection vendor to assign an inspector'], ['cust', 'Customer to complete the pre-inspection', 'insp'], ['vendor', 'Pre-inspection vendor to upload the report']];
+// rebuild the inspection steps so they end when the underwriter's review starts
+function piPhases(u, uwFrom) {
+  const t = u.t, span = uwFrom - t, cut = [0, .12, .8, 1];
+  u.phases = PI_INSP.map(([w, n, tpl], k) => { const from = t + span * cut[k], ph = { w, n, from, to: t + span * cut[k + 1] }; if (tpl) ph.tpl = tpl; else ph.due = from + HR; return ph; });
+  const ph = { w: 'uw', n: 'Underwriter review', from: uwFrom, to: null, due: uwFrom + HR }; u.phases.push(ph); u.cur = ph;
+}
+// keep a handful of pre-inspection cases waiting on the underwriter
+(() => {
+  const r = RNG(9137), want = 6, ins = UWR.motor.find(x => x[0] === 'BREAKIN'), now = Date.now();
+  const waiting = () => U.filter(u => isPI(u) && u.cur && u.cur.w === 'uw').length;
+  for (const u of U.filter(u => !isPI(u) && u.cur && u.cur.w === 'uw' && PK[JP[u.j]] !== 'health' && u.cur.from - u.t >= 40 * MIN)) { if (waiting() >= want) break; u.rc = ins[0]; u.why = ins[1]; u.docs = ins[4]; piPhases(u, u.cur.from); }
+  for (const u of U.filter(u => isPI(u) && u.cur && u.cur.w !== 'uw' && now - u.t > 90 * MIN && now - u.t < 3 * DAY).sort((a, b) => b.t - a.t)) { if (waiting() >= want) break; piPhases(u, now - btw(r, 8 * MIN, 75 * MIN)); }
+})();
+
+/* ---- the photos: drawn views of the vehicle, with what the inspection found ---- */
+const PIV = {
+  car: [
+    { n: 'Front', k: 'front', parts: { 'Front bumper': [76, 166, 248, 34], 'Bonnet': [100, 116, 200, 24], 'Right headlamp': [82, 134, 50, 26], 'Left headlamp': [268, 134, 50, 26], 'Grille': [148, 140, 104, 26], 'Windshield': [130, 88, 140, 36], 'Number plate': [164, 168, 72, 20] } },
+    { n: 'Rear', k: 'rear', parts: { 'Rear bumper': [76, 166, 248, 34], 'Boot lid': [108, 124, 184, 40], 'Left tail lamp': [82, 130, 52, 26], 'Right tail lamp': [266, 130, 52, 26], 'Rear windshield': [130, 88, 140, 36], 'Number plate': [164, 140, 72, 20] } },
+    { n: 'Left side', k: 'side', parts: { 'Front left fender': [40, 146, 96, 46], 'Front left door': [138, 140, 80, 52], 'Rear left door': [218, 140, 80, 52], 'Rear left quarter panel': [298, 140, 70, 52], 'Left mirror': [104, 132, 22, 18], 'Front left wheel': [78, 168, 56, 56], 'Rear left wheel': [272, 168, 56, 56], 'Roof': [170, 98, 96, 12] } },
+    { n: 'Right side', k: 'side', flip: 1, parts: { 'Front right fender': [264, 146, 96, 46], 'Front right door': [182, 140, 80, 52], 'Rear right door': [102, 140, 80, 52], 'Rear right quarter panel': [32, 140, 70, 52], 'Right mirror': [274, 132, 22, 18], 'Front right wheel': [266, 168, 56, 56], 'Rear right wheel': [72, 168, 56, 56], 'Roof': [134, 98, 96, 12] } },
+    { n: 'Odometer', k: 'odo', parts: { 'Instrument cluster': [60, 46, 280, 156] } },
+    { n: 'Chassis number', k: 'vin', parts: { 'Chassis plate': [56, 78, 288, 96] } },
+    { n: 'Engine bay', k: 'eng', parts: { 'Engine bay': [40, 40, 320, 178] } },
+  ],
+  bike: [
+    { n: 'Front', k: 'bfront', parts: { 'Headlamp': [178, 84, 44, 42], 'Handlebar': [136, 66, 128, 24], 'Front mudguard': [180, 138, 40, 24], 'Front tyre': [184, 150, 32, 72], 'Right mirror': [128, 48, 32, 24], 'Left mirror': [240, 48, 32, 24] } },
+    { n: 'Rear', k: 'brear', parts: { 'Tail lamp': [178, 96, 44, 24], 'Number plate': [170, 122, 60, 26], 'Rear tyre': [184, 150, 32, 72], 'Grab rail': [148, 78, 104, 18] } },
+    { n: 'Left side', k: 'bside', parts: { 'Headlamp': [108, 94, 34, 30], 'Fuel tank': [148, 92, 84, 38], 'Side panel': [226, 118, 50, 36], 'Engine': [158, 138, 72, 46], 'Exhaust': [226, 168, 104, 22], 'Front mudguard': [68, 148, 64, 26], 'Front wheel': [62, 152, 76, 76], 'Rear wheel': [262, 152, 76, 76] } },
+    { n: 'Right side', k: 'bside', flip: 1, parts: { 'Headlamp': [258, 94, 34, 30], 'Fuel tank': [168, 92, 84, 38], 'Side panel': [124, 118, 50, 36], 'Engine': [170, 138, 72, 46], 'Exhaust': [70, 168, 104, 22], 'Front mudguard': [268, 148, 64, 26], 'Front wheel': [262, 152, 76, 76], 'Rear wheel': [62, 152, 76, 76] } },
+    { n: 'Odometer', k: 'bodo', parts: { 'Instrument cluster': [110, 50, 180, 150] } },
+    { n: 'Chassis number', k: 'vin', parts: { 'Chassis plate': [56, 78, 288, 96] } },
+  ],
+};
+const PI_DT = ['Scratch', 'Dent', 'Crack', 'Broken', 'Missing', 'Rust', 'Paint faded', 'Tyre worn'];
+const PI_SEV = ['Minor', 'Moderate', 'Severe'];
+const piGlass = p => /windshield|lamp|headlamp|mirror/i.test(p);
+const piType = (r, p) => /windshield/i.test(p) ? 'Crack' : /lamp|mirror/i.test(p) ? pick(r, ['Broken', 'Crack']) : /wheel|tyre/i.test(p) ? 'Tyre worn' : /plate/i.test(p) ? 'Dent' : pick(r, ['Dent', 'Scratch', 'Scratch', 'Dent', 'Rust']);
+const PI_EST = { Scratch: [1500, 4500], Dent: [3000, 9500], Crack: [6500, 19000], Broken: [3500, 12000], Missing: [2000, 8000], Rust: [2500, 7000], 'Paint faded': [2000, 6000], 'Tyre worn': [2500, 6000] };
+const PI_CHECKS = [
+  ['photos', 'Every photo is there'], ['geo', 'Photos taken within 2 km of the address on the proposal'], ['light', 'Photos taken in daylight'], ['odo', 'Odometer can be read'], ['vin', 'Chassis number matches the RC'],
+  ['conf', 'Each damage read at 85% confidence or more'], ['safety', 'No damage to glass, lamps or mirrors'], ['cost', 'Repair estimate under ₹15,000'], ['age', 'Vehicle not older than 15 years'],
+];
+const PI_SHORT = { photos: 'a photo is missing', geo: 'photos taken away from the address', light: 'photos taken after dark', odo: 'odometer not readable', vin: 'chassis number does not match the RC', conf: 'damage read below 85%', safety: 'damage to glass, lamps or mirrors', cost: 'repair estimate over ₹15,000', age: 'vehicle over 15 years old' };
+const PIM = new Map();
+function piOf(u) {
+  if (!isPI(u)) return null; if (PIM.has(u)) return PIM.get(u);
+  const r = RNG((u.seed ^ 0x5bd1e995) >>> 0), bike = PK[JP[u.j]] === 'bike', p = person(u.j), old = u.rc === 'OLD15', views = PIV[bike ? 'bike' : 'car'];
+  const model = old ? pick(r, bike ? ['Hero Honda Splendor', 'Bajaj Discover 125', 'TVS Victor GLX'] : ['Maruti Alto LXi', 'Hyundai Santro Xing', 'Honda City ZX', 'Maruti Wagon R LXi', 'Tata Indica V2']) : pick(r, bike ? ['Honda Activa 5G', 'Hero Splendor Plus', 'Bajaj Pulsar 150', 'TVS Apache RTR 160', 'Royal Enfield Classic 350'] : ['Maruti Swift VXi', 'Hyundai i20 Sportz', 'Honda City V', 'Tata Nexon XM', 'Maruti Baleno Delta', 'Hyundai Creta S']);
+  const yr = old ? 2007 + Math.floor(r() * 4) : 2015 + Math.floor(r() * 8), color = pick(r, ['#c5c9cf', '#eeeeea', '#8f1d1d', '#1f3b5c', '#2a2b2e', '#6a6f76', '#b5862f']);
+  const ab = 'ABCDEFGHJKLMNPRSTUVWXYZ0123456789', vin = 'MA' + pick(r, ['3', '1', 'L']) + Array.from({ length: 14 }, () => ab[Math.floor(r() * ab.length)]).join('');
+  const insp = u.phases.find(ph => ph.w === 'cust' && ph.tpl === 'insp'), at = insp && insp.to ? insp.to : (u.cur ? u.cur.from - 25 * MIN : u.t + 3 * HR);
+  const fail = new Set(); if (old) fail.add('age');
+  const extra = ['geo', 'light', 'odo', 'vin', 'photos'].sort(() => r() - .5).slice(0, r() < .45 ? 1 : r() < .75 ? 0 : 2); extra.forEach(x => fail.add(x));
+  // what the AI found on the outside photos
+  const ext = [0, 1, 2, 3], nd = 1 + Math.floor(r() * 3), ai = [];
+  for (let k = 0; k < nd; k++) {
+    const ph = pick(r, ext), v = views[ph], parts = Object.keys(v.parts).filter(x => !/wheel|tyre|Roof/.test(x)), part = pick(r, parts), b = v.parts[part];
+    if (ai.some(x => x.part === part)) continue;
+    const w = b[2] * btw(r, .32, .62), h = b[3] * btw(r, .42, .8), x = b[0] + (b[2] - w) * r(), y = b[1] + (b[3] - h) * r(), type = piType(r, part), e = PI_EST[type];
+    ai.push({ ph, part, type, sev: pick(r, type === 'Scratch' ? ['Minor', 'Minor', 'Moderate'] : ['Minor', 'Moderate', 'Moderate', 'Severe']), conf: Math.round(btw(r, .58, .97) * 100) / 100, est: Math.round(btw(r, e[0], e[1]) / 100) * 100, x, y, w, h, st: 'open' });
+  }
+  if (!ai.length) ai.push({ ph: 0, part: Object.keys(views[0].parts)[0], type: 'Scratch', sev: 'Minor', conf: .72, est: 2200, x: 120, y: 172, w: 60, h: 18, st: 'open' });
+  if (ai.some(x => x.conf < .85)) fail.add('conf'); if (ai.some(x => piGlass(x.part))) fail.add('safety'); if (ai.reduce((s, x) => s + x.est, 0) > 15000) fail.add('cost');
+  if (!fail.size || (fail.size === 1 && fail.has('age') && !old)) fail.add('conf');
+  const night = fail.has('light'), hr = night ? 19 + Math.floor(r() * 2) : 9 + Math.floor(r() * 7), atT = sod(at) + hr * HR + Math.floor(r() * 59) * MIN;
+  const vinPhoto = fail.has('vin') ? vin.slice(0, 9) + (vin[9] === '8' ? 'B' : '8') + vin.slice(10, 15) + (vin[15] === '0' ? 'D' : '0') + vin[16] : vin;
+  const o = { u, bike, model, yr, color, reg: p.reg, vin, vinPhoto, eng: (bike ? 'JA' : 'K') + Math.floor(r() * 9e6 + 1e6), odo: old ? Math.floor(btw(r, 98000, 186000)) : Math.floor(btw(r, 12000, 84000)),
+    at: atT, how: r() < .62 ? 'self' : 'visit', insp: pick(r, ['R. Shinde', 'A. Kulkarni', 'M. Thomas', 'S. Reddy', 'P. Yadav']), dist: fail.has('geo') ? Math.round(btw(r, 6, 22)) : Math.round(btw(r, 1, 18)) / 10,
+    lat: (17 + r() * 3).toFixed(4), lng: (73 + r() * 4).toFixed(4), lapse: old ? Math.floor(btw(r, 5, 400)) : Math.floor(btw(r, 95, 420)), miss: fail.has('photos') ? views.length - 1 : -1, views, fail, ai, marks: [], cur: 0, showAi: true, draft: null, ref: 'PI-' + (840000 + U.indexOf(u)) };
+  // decided cases carry the damages the underwriter confirmed
+  if (!u.cur && (u.state === 'approved' || u.state === 'changes')) { ai.forEach(x => { if (x.conf >= .66) { x.st = 'accepted'; o.marks.push(piMark(o, x, 'ai')); } else x.st = 'rejected'; }); o.done = { t: u.at, who: 'Underwriter', what: 'approved' }; }
+  if (!u.cur && u.state === 'declined') o.done = { t: u.at, who: 'Underwriter', what: 'declined' };
+  PIM.set(u, o); return o;
+}
+const piMark = (o, x, src) => ({ id: (o.mk = (o.mk || 0) + 1), ph: x.ph, part: x.part, type: x.type, sev: x.sev, note: x.note || '', x: x.x, y: x.y, w: x.w, h: x.h, src });
+const piCheck = (o, k) => ({ photos: o.miss < 0 ? `${o.views.length} of ${o.views.length}` : `${o.views.length - 1} of ${o.views.length}: ${o.views[o.miss].n.toLowerCase()} missing`, geo: `${o.dist} km away`, light: `taken at ${tstr(o.at)}${o.fail.has('light') ? ', after dark' : ''}`, odo: o.fail.has('odo') ? 'read at 38%: blurred, glare on the display' : `${fmt(o.odo)} km, read at 96%`, vin: o.fail.has('vin') ? `photo reads ${o.vinPhoto}; RC has ${o.vin}` : 'matches', conf: o.ai.filter(x => x.conf < .85).length ? `${o.ai.filter(x => x.conf < .85).length} of ${o.ai.length} below 85%` : `all ${o.ai.length} at 85% or more`, safety: o.ai.filter(x => piGlass(x.part)).map(x => x.part.toLowerCase()).join(', ') || 'none', cost: inr(o.ai.reduce((s, x) => s + x.est, 0)), age: `${2026 - o.yr} years` })[k];
+
+/* ---- drawing ---- */
+const piShade = (hex, f) => { const n = parseInt(hex.slice(1), 16), c = [n >> 16, (n >> 8) & 255, n & 255].map(v => Math.max(0, Math.min(255, Math.round(f < 0 ? v * (1 + f) : v + (255 - v) * f)))); return '#' + c.map(v => v.toString(16).padStart(2, '0')).join(''); };
+function piScene(o, vi) {
+  const v = o.views[vi], c = o.color, dk = piShade(c, -.28), lt = piShade(c, .35), glass = 'url(#g' + vi + ')', id = 'p' + o.ref.slice(3) + vi;
+  const bg = { odo: 1, bodo: 1, vin: 1, eng: 1 }[v.k] ? `<rect width="400" height="260" fill="#2b2d31"/><rect width="400" height="260" fill="url(#m${id})"/>` : `<rect width="400" height="160" fill="url(#s${id})"/><rect y="150" width="400" height="110" fill="url(#r${id})"/><path d="M0,226 L400,226" stroke="rgba(255,255,255,.08)" stroke-width="2"/>`;
+  const defs = `<defs><linearGradient id="s${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfd8e0"/><stop offset="1" stop-color="#eef1f3"/></linearGradient><linearGradient id="r${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a8d90"/><stop offset="1" stop-color="#5d6063"/></linearGradient><radialGradient id="m${id}" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#4a4d52"/><stop offset="1" stop-color="#1c1d20"/></radialGradient><linearGradient id="g${vi}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a9c0d1"/><stop offset=".55" stop-color="#7f97aa"/><stop offset="1" stop-color="#5c7184"/></linearGradient><filter id="b${id}"><feGaussianBlur stdDeviation="2.4"/></filter></defs>`;
+  let car = '';
+  const plate = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="#f7f7f2" stroke="#333" stroke-width=".8"/><text x="${x + w / 2}" y="${y + h * .72}" font-size="${h * .55}" text-anchor="middle" font-family="monospace" font-weight="700" fill="#222">${esc(o.reg)}</text>`;
+  if (v.k === 'front' || v.k === 'rear') {
+    const fr = v.k === 'front';
+    car = `<ellipse cx="200" cy="222" rx="150" ry="8" fill="rgba(0,0,0,.28)"/><rect x="78" y="186" width="40" height="36" rx="6" fill="#1e1f22"/><rect x="282" y="186" width="40" height="36" rx="6" fill="#1e1f22"/>
+      <path d="M72,196 L72,150 Q74,132 96,126 L122,92 Q132,80 152,78 L248,78 Q268,80 278,92 L304,126 Q326,132 328,150 L328,196 Q328,202 320,202 L80,202 Q72,202 72,196 Z" fill="${c}" stroke="${dk}" stroke-width="1.2"/>
+      <path d="M130,122 L148,90 L252,90 L270,122 Z" fill="${glass}"/><path d="M150,94 L170,94 L156,118 L140,118 Z" fill="rgba(255,255,255,.22)"/>
+      <path d="M104,128 Q200,${fr ? 120 : 136} 296,128" fill="none" stroke="${dk}" stroke-width="1.2"/>
+      ${fr ? `<path d="M84,140 L124,138 L128,152 L88,156 Z" fill="#eef2f5" stroke="${dk}"/><path d="M316,140 L276,138 L272,152 L312,156 Z" fill="#eef2f5" stroke="${dk}"/><rect x="150" y="140" width="100" height="24" rx="6" fill="#26282c"/><path d="M158,148 H242 M158,154 H242 M158,160 H242" stroke="#3b3e43"/><circle cx="200" cy="152" r="5" fill="${lt}"/>`
+        : `<path d="M84,136 L130,134 L132,152 L86,156 Z" fill="#a3221c" stroke="${dk}"/><path d="M316,136 L270,134 L268,152 L314,156 Z" fill="#a3221c" stroke="${dk}"/><path d="M108,126 L292,126 L286,166 L114,166 Z" fill="${lt}" opacity=".35"/>${plate(166, 142, 68, 16)}`}
+      <rect x="76" y="168" width="248" height="30" rx="8" fill="${dk}" opacity=".55"/>${fr ? `${plate(166, 171, 68, 15)}<rect x="150" y="188" width="100" height="8" rx="3" fill="#26282c"/>` : '<rect x="120" y="186" width="160" height="6" rx="3" fill="#26282c"/>'}
+      <ellipse cx="86" cy="120" rx="12" ry="7" fill="${c}" stroke="${dk}"/><ellipse cx="314" cy="120" rx="12" ry="7" fill="${c}" stroke="${dk}"/>`;
+  } else if (v.k === 'side') {
+    car = `<g ${v.flip ? 'transform="translate(400,0) scale(-1,1)"' : ''}><ellipse cx="203" cy="222" rx="170" ry="8" fill="rgba(0,0,0,.28)"/>
+      <path d="M38,192 L40,166 Q42,152 66,148 L116,142 Q146,112 172,104 L262,102 Q292,106 318,140 L350,144 Q364,148 366,166 L368,192 Q368,198 360,198 L46,198 Q38,198 38,192 Z" fill="${c}" stroke="${dk}" stroke-width="1.2"/>
+      <circle cx="106" cy="198" r="31" fill="#1b1c1f"/><circle cx="300" cy="198" r="31" fill="#1b1c1f"/>
+      <path d="M124,140 Q150,114 176,110 L214,109 L214,140 Z" fill="${glass}"/><path d="M222,109 L260,108 Q284,112 306,139 L222,140 Z" fill="${glass}"/>
+      <path d="M138,144 L138,192 M218,110 L218,194 M298,142 Q300,166 296,190" fill="none" stroke="${dk}" stroke-width="1.2"/><path d="M70,184 L338,184" stroke="${dk}" stroke-width="1.5" opacity=".6"/>
+      <rect x="192" y="150" width="16" height="4" rx="2" fill="${dk}"/><rect x="272" y="150" width="16" height="4" rx="2" fill="${dk}"/>
+      <path d="M122,140 L106,136 L106,148 L122,150 Z" fill="${c}" stroke="${dk}"/><path d="M40,160 L58,156 L60,166 L41,168 Z" fill="#eef2f5"/><path d="M352,150 L366,154 L366,166 L352,164 Z" fill="#a3221c"/>
+      ${[106, 300].map(x => `<circle cx="${x}" cy="198" r="26" fill="#222326"/><circle cx="${x}" cy="198" r="15" fill="#b9bec4"/><circle cx="${x}" cy="198" r="4" fill="#55595e"/>${[0, 72, 144, 216, 288].map(a => `<line x1="${x}" y1="198" x2="${x + 13 * Math.cos(a * Math.PI / 180)}" y2="${198 + 13 * Math.sin(a * Math.PI / 180)}" stroke="#8b9096" stroke-width="2"/>`).join('')}`).join('')}</g>`;
+  } else if (v.k === 'bside') {
+    car = `<g ${v.flip ? 'transform="translate(400,0) scale(-1,1)"' : ''}><ellipse cx="200" cy="226" rx="150" ry="7" fill="rgba(0,0,0,.28)"/>
+      ${[100, 300].map(x => `<circle cx="${x}" cy="190" r="34" fill="none" stroke="#1d1e21" stroke-width="10"/><circle cx="${x}" cy="190" r="24" fill="none" stroke="#9aa0a6" stroke-width="1.5"/>${[0, 30, 60, 90, 120, 150].map(a => `<line x1="${x - 24 * Math.cos(a * Math.PI / 180)}" y1="${190 - 24 * Math.sin(a * Math.PI / 180)}" x2="${x + 24 * Math.cos(a * Math.PI / 180)}" y2="${190 + 24 * Math.sin(a * Math.PI / 180)}" stroke="#9aa0a6" stroke-width=".8"/>`).join('')}<circle cx="${x}" cy="190" r="5" fill="#55595e"/>`).join('')}
+      <path d="M100,190 L128,96" stroke="#7d8288" stroke-width="5"/><path d="M118,84 L146,80" stroke="#2a2b2e" stroke-width="5" stroke-linecap="round"/><path d="M70,156 Q100,140 130,156" fill="none" stroke="${c}" stroke-width="7"/>
+      <path d="M150,100 Q190,86 232,102 L226,128 Q190,134 156,126 Z" fill="${c}" stroke="${dk}"/><path d="M226,108 L300,116 L296,128 L222,126 Z" fill="#1f2023"/>
+      <path d="M228,122 L280,128 L270,154 L232,150 Z" fill="${c}" stroke="${dk}"/><path d="M280,126 L340,138 L332,148 L276,140 Z" fill="${dk}"/>
+      <rect x="160" y="138" width="68" height="44" rx="8" fill="#55595e"/><path d="M168,148 H220 M168,158 H220 M168,168 H220" stroke="#6e7378"/>
+      <path d="M150,130 L300,190 M160,180 L226,180" stroke="#4a4e53" stroke-width="5"/><path d="M228,172 L328,182 L326,190 L226,184 Z" fill="#c8ccd1" stroke="#8b9096"/>
+      <circle cx="126" cy="108" r="13" fill="#eef2f5" stroke="${dk}" stroke-width="2"/></g>`;
+  } else if (v.k === 'bfront' || v.k === 'brear') {
+    const fr = v.k === 'bfront';
+    car = `<ellipse cx="200" cy="226" rx="60" ry="6" fill="rgba(0,0,0,.28)"/><rect x="184" y="150" width="32" height="74" rx="12" fill="#1d1e21"/>
+      <path d="M186,96 L176,150 M214,96 L224,150" stroke="#7d8288" stroke-width="5"/><path d="M136,78 L264,78" stroke="#2a2b2e" stroke-width="6" stroke-linecap="round"/>
+      ${fr ? `<path d="M150,76 L140,56 M250,76 L260,56" stroke="#2a2b2e" stroke-width="3"/><ellipse cx="142" cy="58" rx="12" ry="8" fill="#2a2b2e"/><ellipse cx="258" cy="58" rx="12" ry="8" fill="#2a2b2e"/><path d="M174,92 Q200,70 226,92 L222,120 L178,120 Z" fill="${c}" stroke="${dk}"/><circle cx="200" cy="105" r="17" fill="#eef2f5" stroke="${dk}" stroke-width="2"/><path d="M182,140 Q200,132 218,140 L216,156 L184,156 Z" fill="${c}"/>`
+        : `<path d="M150,86 L250,86" stroke="#55595e" stroke-width="5" stroke-linecap="round"/><path d="M168,92 Q200,84 232,92 L228,124 L172,124 Z" fill="${c}" stroke="${dk}"/><rect x="180" y="100" width="40" height="16" rx="5" fill="#a3221c"/>${plate(172, 124, 56, 22)}`}`;
+  } else if (v.k === 'odo' || v.k === 'bodo') {
+    const blur = o.fail.has('odo'), dial = (x, rr, lab) => `<circle cx="${x}" cy="124" r="${rr}" fill="#15161a" stroke="#3a3d42" stroke-width="3"/>${Array.from({ length: 11 }, (_, i) => { const a = (210 - i * 24) * Math.PI / 180; return `<line x1="${x + (rr - 4) * Math.cos(a)}" y1="${124 - (rr - 4) * Math.sin(a)}" x2="${x + (rr - 12) * Math.cos(a)}" y2="${124 - (rr - 12) * Math.sin(a)}" stroke="#d9dde2" stroke-width="2"/>`; }).join('')}<line x1="${x}" y1="124" x2="${x + (rr - 16) * Math.cos(2.4)}" y2="${124 - (rr - 16) * Math.sin(2.4)}" stroke="#e5533d" stroke-width="3"/><text x="${x}" y="${124 + rr * .55}" font-size="9" text-anchor="middle" fill="#9aa0a6" font-family="sans-serif">${lab}</text>`;
+    const car2 = v.k === 'odo';
+    car = `<rect x="${car2 ? 60 : 110}" y="46" width="${car2 ? 280 : 180}" height="156" rx="26" fill="#0e0f12" stroke="#2c2e33" stroke-width="2"/>${car2 ? dial(140, 56, 'km/h') + dial(260, 56, 'x1000 rpm') : dial(200, 62, 'km/h')}
+      <g ${blur ? `filter="url(#b${id})"` : ''}><rect x="${car2 ? 158 : 166}" y="168" width="${car2 ? 84 : 68}" height="22" rx="4" fill="#9fd4a8"/><text x="200" y="184" font-size="12" text-anchor="middle" font-family="monospace" font-weight="700" fill="#173b20">${String(o.odo).padStart(6, '0')} km</text></g>
+      ${blur ? '<ellipse cx="214" cy="176" rx="46" ry="18" fill="rgba(255,255,255,.55)"/>' : ''}`;
+  } else if (v.k === 'vin') {
+    car = `<rect x="56" y="78" width="288" height="96" rx="8" fill="#c9ccd0" stroke="#8b9096" stroke-width="2"/>${[[66, 88], [334, 88], [66, 164], [334, 164]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4" fill="#8b9096"/>`).join('')}
+      <text x="76" y="104" font-size="10" font-family="sans-serif" fill="#55595e" font-weight="700">CHASSIS NO.</text><text x="200" y="138" font-size="21" text-anchor="middle" font-family="monospace" font-weight="700" fill="#4a4e53" letter-spacing="1.5">${o.vinPhoto}</text>
+      <text x="76" y="162" font-size="10" font-family="sans-serif" fill="#55595e">MFG ${String(1 + (o.yr % 12)).padStart(2, '0')}/${o.yr}</text>`;
+  } else if (v.k === 'eng') {
+    car = `<rect x="96" y="70" width="170" height="120" rx="14" fill="#3d4045" stroke="#56595e" stroke-width="2"/><path d="M110,92 H250 M110,112 H250 M110,132 H250 M110,152 H250" stroke="#4d5055" stroke-width="6"/>
+      <rect x="282" y="76" width="70" height="52" rx="5" fill="#141518"/><rect x="290" y="68" width="12" height="10" fill="#b3261e"/><rect x="330" y="68" width="12" height="10" fill="#222"/>
+      <rect x="50" y="80" width="38" height="56" rx="10" fill="rgba(220,230,235,.55)" stroke="#8b9096"/><rect x="50" y="110" width="38" height="26" rx="6" fill="rgba(80,200,170,.5)"/>
+      <rect x="282" y="140" width="80" height="60" rx="10" fill="#26282c"/><circle cx="180" cy="56" r="14" fill="#26282c" stroke="#56595e"/>`;
+  }
+  const missing = vi === o.miss;
+  return `${defs}${bg}${missing ? '' : car}`;
+}
+// marks of real damage drawn on the photo where the AI found it
+function piDamageArt(d) {
+  const { x, y, w, h, type } = d, cx = x + w / 2, cy = y + h / 2;
+  if (type === 'Dent') return `<ellipse cx="${cx}" cy="${cy}" rx="${w * .42}" ry="${h * .38}" fill="rgba(0,0,0,.22)"/><ellipse cx="${cx - w * .06}" cy="${cy - h * .08}" rx="${w * .26}" ry="${h * .2}" fill="rgba(255,255,255,.18)"/><ellipse cx="${cx + w * .05}" cy="${cy + h * .06}" rx="${w * .2}" ry="${h * .16}" fill="rgba(0,0,0,.2)"/>`;
+  if (type === 'Scratch' || type === 'Paint faded') return [0, 1, 2].map(i => `<path d="M${x + w * .08},${y + h * (.3 + i * .2)} l${w * .2},${-h * .08} l${w * .2},${h * .1} l${w * .22},${-h * .12} l${w * .2},${h * .08}" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="1.2"/>`).join('') + `<path d="M${x + w * .1},${y + h * .55} L${x + w * .9},${y + h * .42}" stroke="rgba(0,0,0,.35)" stroke-width="1"/>`;
+  if (type === 'Crack') return [[-.45, -.4], [.45, -.35], [-.4, .42], [.42, .4], [0, -.48], [.48, .05], [-.5, 0]].map(([a, b]) => `<path d="M${cx},${cy} L${cx + w * a * .6},${cy + h * b * .5} L${cx + w * a},${cy + h * b}" fill="none" stroke="rgba(255,255,255,.95)" stroke-width="1"/>`).join('') + `<circle cx="${cx}" cy="${cy}" r="2.5" fill="#fff"/>`;
+  if (type === 'Broken' || type === 'Missing') return `<path d="M${x + w * .15},${y + h * .25} L${x + w * .45},${y + h * .1} L${x + w * .55},${y + h * .4} L${x + w * .85},${y + h * .3} L${x + w * .75},${y + h * .8} L${x + w * .4},${y + h * .9} L${x + w * .2},${y + h * .65} Z" fill="rgba(25,25,28,.65)"/><path d="M${x + w * .3},${y + h * .35} L${x + w * .6},${y + h * .6} M${x + w * .5},${y + h * .25} L${x + w * .4},${y + h * .7}" stroke="rgba(255,255,255,.7)" stroke-width="1"/>`;
+  if (type === 'Rust') return `<ellipse cx="${cx}" cy="${cy}" rx="${w * .4}" ry="${h * .35}" fill="rgba(139,69,19,.55)"/><circle cx="${cx - w * .15}" cy="${cy + h * .1}" r="${Math.min(w, h) * .12}" fill="rgba(110,50,10,.6)"/>`;
+  return `<rect x="${x + w * .2}" y="${y + h * .2}" width="${w * .6}" height="${h * .6}" fill="rgba(0,0,0,.2)"/>`;
+}
+// one photo: the scene, the damage the camera caught, the AI's boxes and the underwriter's marks
+function piPhoto(o, vi, opt = {}) {
+  const v = o.views[vi], missing = vi === o.miss, night = o.fail.has('light'), ai = o.ai.filter(x => x.ph === vi), mk = o.marks.filter(m => m.ph === vi);
+  const showAi = opt.ai !== false && o.showAi, boxes = (opt.boxes !== false);
+  const aiB = showAi && boxes ? ai.filter(x => x.st !== 'accepted').map(x => `<g class="aib ${x.st}"><rect x="${x.x}" y="${x.y}" width="${x.w}" height="${x.h}" rx="3" fill="none" stroke="${x.st === 'rejected' ? '#9aa0a6' : '#f5b301'}" stroke-width="2" stroke-dasharray="5 3"/>${opt.small ? '' : (() => { const lab = `AI · ${x.type} ${Math.round(x.conf * 100)}%`, lw = lab.length * 6.3 + 10, ly = x.y < 18 ? x.y + x.h + 2 : x.y - 16, lx = Math.min(x.x, 400 - lw); return `<rect x="${lx}" y="${ly}" width="${lw}" height="14" rx="3" fill="${x.st === 'rejected' ? '#6b7076' : '#f5b301'}"/><text x="${lx + 5}" y="${ly + 10}" font-size="10" font-weight="700" fill="#1a1a1a" font-family="sans-serif">${lab}</text>`; })()}</g>`).join('') : '';
+  const mkB = boxes ? mk.map(m => { const n = o.marks.indexOf(m) + 1; return `<g><rect x="${m.x}" y="${m.y}" width="${m.w}" height="${m.h}" rx="3" fill="rgba(229,83,61,.08)" stroke="#e5533d" stroke-width="2.4"/><circle cx="${m.x}" cy="${m.y}" r="9" fill="#e5533d"/><text x="${m.x}" y="${m.y + 3.5}" font-size="10" font-weight="800" text-anchor="middle" fill="#fff" font-family="sans-serif">${n}</text></g>`; }).join('') : '';
+  const dr = opt.draft ? `<rect x="${opt.draft.x}" y="${opt.draft.y}" width="${opt.draft.w}" height="${opt.draft.h}" fill="rgba(229,83,61,.12)" stroke="#e5533d" stroke-width="2" stroke-dasharray="4 3"/>` : '';
+  const stamp = opt.small ? '' : `<rect y="238" width="400" height="22" fill="rgba(0,0,0,.55)"/><text x="8" y="253" font-size="10" fill="#fff" font-family="sans-serif">${dstr(o.at)} ${new Date(o.at).getFullYear()}, ${tstr(o.at)} · ${o.lat} N, ${o.lng} E · ${esc(v.n)} · ${o.how === 'self' ? 'NxSure inspection app' : 'Inspector ' + esc(o.insp)}</text>`;
+  return `<svg viewBox="0 0 400 260" class="pisvg" role="img" aria-label="${esc(v.n)} photo${missing ? ', not uploaded' : ''}" preserveAspectRatio="xMidYMid meet">${piScene(o, vi)}${missing ? `<text x="200" y="128" font-size="16" text-anchor="middle" fill="#c9ccd0" font-family="sans-serif" font-weight="700">Not uploaded</text><text x="200" y="150" font-size="11" text-anchor="middle" fill="#9aa0a6" font-family="sans-serif">The customer skipped this photo</text>` : ai.map(piDamageArt).join('')}${night && !missing ? '<rect width="400" height="260" fill="rgba(8,12,30,.5)"/>' : ''}${aiB}${mkB}${dr}${stamp}</svg>`;
+}
+
+/* ---- the review page ---- */
+function piPage() {
+  const u = U[S.pu], o = piOf(u); if (!o) { $('#main').innerHTML = crumb('Underwriting') + '<p class="note">This proposal has no pre-inspection.</p>'; return; }
+  const p = person(u.j), live = !!(u.cur && u.cur.w === 'uw'), late = lateU(u), v = o.views[o.cur], est = o.ai.reduce((s, x) => s + x.est, 0);
+  const failed = PI_CHECKS.filter(([k]) => o.fail.has(k)), passed = PI_CHECKS.filter(([k]) => !o.fail.has(k));
+  const state = live ? `<span class="pill ${late ? 'red' : 'blue'}">Waiting on you · ${dur(Date.now() - u.cur.from)}${late ? ', over 1 hour' : ''}</span>` : u.cur ? `<span class="pill amber">${esc(u.cur.n)}</span>` : `<span class="pill ${OUT[u.state][1]}">${OUT[u.state][0]}${u.at ? ' · ' + dt(u.at) : ''}</span>`;
+  $('#main').innerHTML = crumb(`<button data-uwpage>Underwriting</button> / Pre-inspection`) + `
+  <div class="ph"><div><h1>Pre-inspection · ${pid(u.j)}</h1><p>${PROD[PK[JP[u.j]]].n} · <b>${esc(o.model)}</b> ${o.yr} · ${esc(o.reg)} · ${esc(p.name)} · ${esc(jsrc(u.j))}. ${u.rc === 'OLD15' ? `The vehicle is ${2026 - o.yr} years old, so photos are needed before cover starts.` : `The last policy lapsed ${o.lapse} days ago, so photos are needed before cover starts.`}</p><p class="pinot"><b>Not approved by the system:</b> ${failed.map(([k, n]) => esc(PI_SHORT[k] || n)).join(' · ')}</p></div><div class="tags">${state}</div></div>
+  <div class="card piwork"><div class="pithumbs">${o.views.map((w, i) => { const n = o.marks.filter(m => m.ph === i).length, a = o.ai.filter(x => x.ph === i && x.st === 'open').length; return `<button class="pith ${i === o.cur ? 'on' : ''}" data-pi="ph:${i}" aria-pressed="${i === o.cur}">${piPhoto(o, i, { small: 1 })}<span>${esc(w.n)}${n ? ` <em class="mk">${n}</em>` : ''}${a && live ? ` <em class="ai">AI ${a}</em>` : ''}${i === o.miss ? ' <em class="ms">missing</em>' : ''}</span></button>`; }).join('')}</div>
+    <div class="pimain"><div class="pibar"><b>${esc(v.n)}</b><span class="mute">${live ? 'Drag on the photo to mark a damage. It goes on the policy.' : 'Marked damages are on the policy.'}</span><label class="pitog"><input type="checkbox" id="piAi" ${o.showAi ? 'checked' : ''}> Show AI findings</label><span class="cbb" style="margin:0"><button class="btn sm" data-pi="ph:${(o.cur + o.views.length - 1) % o.views.length}" aria-label="Previous photo">‹</button><button class="btn sm" data-pi="ph:${(o.cur + 1) % o.views.length}" aria-label="Next photo">›</button></span></div>
+      <div class="pistage ${live && o.cur !== o.miss ? 'draw' : ''}" id="piStage">${piPhoto(o, o.cur, { draft: o.draft })}</div>
+      ${o.draft ? piDraftForm(o) : ''}</div>
+    <div class="piside"><h4 class="dh" style="margin-top:0">Found by the AI</h4>${o.ai.map((x, i) => `<div class="pidmg ${x.st}"><button class="pidl" data-pi="ph:${x.ph}"><b>${esc(x.part)}</b><small>${esc(x.type)} · ${esc(x.sev.toLowerCase())} · ${Math.round(x.conf * 100)}% sure · ${inr(x.est)} · ${esc(o.views[x.ph].n.toLowerCase())}</small></button>${x.st === 'open' ? (live ? `<span class="cbb" style="margin:0"><button class="btn sm ok" data-pi="acc:${i}">Accept</button><button class="btn sm" data-pi="rej:${i}">Not damage</button></span>` : '') : `<span class="pill ${x.st === 'accepted' ? 'green' : 'grey'}">${x.st === 'accepted' ? 'Accepted' : 'Not damage'}</span>`}</div>`).join('')}
+      <h4 class="dh">On the policy <span class="pill ${o.marks.length ? 'red' : 'grey'}">${o.marks.length}</span></h4>${o.marks.map((m, i) => `<div class="pidmg mk"><button class="pidl" data-pi="ph:${m.ph}"><b><span class="pin">${i + 1}</span>${esc(m.part)}</b><small>${esc(m.type)} · ${esc(m.sev.toLowerCase())} · ${esc(o.views[m.ph].n.toLowerCase())}${m.note ? ' · ' + esc(m.note) : ''} · ${m.src === 'ai' ? 'AI, accepted' : 'marked by you'}</small></button>${live ? `<button class="x" data-pi="del:${m.id}" aria-label="Remove damage ${i + 1}">×</button>` : ''}</div>`).join('') || '<p class="note" style="margin:0">No damage marked yet. Accept what the AI found, or drag on a photo.</p>'}
+      <button class="btn sm" data-pi="doc" style="margin-top:12px;width:100%">Preview the policy page</button></div></div>
+  <div class="pigrid2"><div class="card"><div class="card-h"><h3>Why the system did not approve it</h3><small>${failed.length} of ${PI_CHECKS.length} checks failed</small></div><div class="card-b"><div class="pichk">${failed.map(([k, n]) => `<div class="f"><i>✗</i><span><b>${esc(n)}</b><small>${esc(piCheck(o, k))}</small></span></div>`).join('')}</div><details class="pipass"><summary>${passed.length} checks passed</summary><div class="pichk">${passed.map(([k, n]) => `<div><i>✓</i><span>${esc(n)}<small>${esc(piCheck(o, k))}</small></span></div>`).join('')}</div></details></div></div>
+    <div class="card"><div class="card-h"><h3>Inspection</h3><small>${o.ref}</small></div><div class="card-b"><dl class="kv sm"><dt>How</dt><dd>${o.how === 'self' ? 'Self-inspection on the NxSure app, guided video' : 'Inspector visit · ' + esc(o.insp) + ', SAMPLE Inspections'}</dd><dt>When</dt><dd>${dfull(o.at)}, ${tstr(o.at)}</dd><dt>Where</dt><dd>${o.lat} N, ${o.lng} E · ${o.dist} km from the address</dd><dt>Odometer</dt><dd>${o.fail.has('odo') ? '<span class="late">Not readable</span>' : fmt(o.odo) + ' km'}</dd><dt>Chassis number</dt><dd>${o.vin}${o.fail.has('vin') ? ` <span class="late">photo: ${o.vinPhoto}</span>` : ''}</dd><dt>Engine number</dt><dd>${o.eng}</dd><dt>Photos</dt><dd>${o.views.length - (o.miss >= 0 ? 1 : 0)} of ${o.views.length}</dd><dt>AI repair estimate</dt><dd>${inr(est)} for ${o.ai.length} damage${o.ai.length > 1 ? 's' : ''}</dd></dl></div></div></div>
+  ${live ? `<div class="pidec card"><div class="card-b">${o.ask === 'retake' ? piRetakeForm(o) : o.ask === 'decline' ? piDeclineForm() : `<div class="cbb" style="margin:0"><button class="btn pri" data-pi="approve">${o.marks.length ? `Approve: issue with ${o.marks.length} damage${o.marks.length > 1 ? 's' : ''} excluded` : 'Approve: no damage'}</button><button class="btn" data-pi="ask:retake">Ask for new photos</button><button class="btn" data-pi="ask:decline">Decline</button><span class="mute">${o.ai.some(x => x.st === 'open') ? `${o.ai.filter(x => x.st === 'open').length} AI finding${o.ai.filter(x => x.st === 'open').length > 1 ? 's' : ''} still to check.` : 'Every AI finding is checked.'}</span></div>`}</div></div>` : o.done ? `<div class="resb ${o.done.what === 'approved' ? 'ok' : 'amb'}">${o.done.what === 'approved' ? `✓ Approved ${dt(o.done.t)}. ${o.marks.length ? `${o.marks.length} pre-existing damage${o.marks.length > 1 ? 's are' : ' is'} printed on the policy and excluded from cover.` : 'No damage on the policy.'}` : `Declined ${dt(o.done.t)}${o.done.why ? ': ' + esc(o.done.why) : ''}.`}</div>` : ''}`;
+  piBind(o);
+}
+function piDraftForm(o) {
+  const d = o.draft, v = o.views[o.cur], cx = d.x + d.w / 2, cy = d.y + d.h / 2, ps = Object.entries(v.parts), inside = ps.filter(([, b]) => cx >= b[0] && cx <= b[0] + b[2] && cy >= b[1] && cy <= b[1] + b[3]).sort((a, b) => a[1][2] * a[1][3] - b[1][2] * b[1][3]);
+  const near = (inside[0] || ps.sort((a, b) => Math.hypot(a[1][0] + a[1][2] / 2 - cx, a[1][1] + a[1][3] / 2 - cy) - Math.hypot(b[1][0] + b[1][2] / 2 - cx, b[1][1] + b[1][3] / 2 - cy))[0])[0];
+  return `<div class="pidraft"><b>New damage on the ${esc(v.n.toLowerCase())} photo</b><div class="fgrid"><label class="field">Part<select class="sel" id="pdPart">${Object.keys(v.parts).map(k => `<option ${k === near ? 'selected' : ''}>${esc(k)}</option>`).join('')}</select></label><label class="field">Damage<select class="sel" id="pdType">${PI_DT.map(t => `<option ${t === piType(RNG(Math.round(cx)), near) ? 'selected' : ''}>${t}</option>`).join('')}</select></label><label class="field">Severity<select class="sel" id="pdSev">${PI_SEV.map(t => `<option>${t}</option>`).join('')}</select></label><label class="field">Note<input class="inp" id="pdNote" placeholder="Optional, printed with the damage"></label></div><div class="cbb"><button class="btn pri" data-pi="save">Add to the policy</button><button class="btn" data-pi="cancel">Cancel</button></div></div>`;
+}
+function piRetakeForm(o) {
+  return `<b>Ask the customer for new photos</b><div class="pirt">${o.views.map((v, i) => `<label class="pitog"><input type="checkbox" class="piRt" value="${i}" ${i === o.miss || (o.fail.has('odo') && /Odometer/.test(v.n)) || (o.fail.has('vin') && /Chassis/.test(v.n)) || (o.fail.has('light') && i < 4) || o.ai.some(x => x.ph === i && x.conf < .85 && x.st === 'open') ? 'checked' : ''}> ${esc(v.n)}</label>`).join('')}</div><label class="field">Message to the customer<textarea class="ta" id="piRtMsg" rows="2">${esc(`Please retake ${o.fail.has('light') ? 'the photos in daylight' : 'the photos listed in the link, close up and in good light'}${o.fail.has('geo') ? ', at your registered address' : ''}. It takes about 3 minutes in the NxSure app.`)}</textarea></label><div class="cbb"><button class="btn pri" data-pi="retake">Send the link</button><button class="btn" data-pi="ask:">Back</button></div>`;
+}
+function piDeclineForm() {
+  return `<b>Decline the proposal</b><div class="fgrid"><label class="field">Reason<select class="sel" id="piDecWhy"><option>Heavy damage already on the vehicle</option><option>Vehicle not roadworthy</option><option>Chassis number does not match the RC</option><option>Photos are not of the insured vehicle</option></select></label></div><div class="cbb"><button class="btn bad" data-pi="decline">Decline and tell the customer</button><button class="btn" data-pi="ask:">Back</button></div>`;
+}
+// drawing a box on the photo
+function piBind(o) {
+  const st = $('#piStage'); if (!st || !st.classList.contains('draw')) return;
+  let s = null; const pt = e => { const svg = st.querySelector('svg'), r = svg.getBoundingClientRect(), k = Math.min(r.width / 400, r.height / 260), ox = (r.width - 400 * k) / 2, oy = (r.height - 260 * k) / 2; return [Math.max(0, Math.min(400, (e.clientX - r.left - ox) / k)), Math.max(0, Math.min(238, (e.clientY - r.top - oy) / k))]; };
+  st.onpointerdown = e => { if (e.button) return; s = pt(e); st.setPointerCapture(e.pointerId); e.preventDefault(); };
+  st.onpointermove = e => { if (!s) return; const q = pt(e); o.draft = { x: Math.min(s[0], q[0]), y: Math.min(s[1], q[1]), w: Math.abs(q[0] - s[0]), h: Math.abs(q[1] - s[1]) }; st.innerHTML = piPhoto(o, o.cur, { draft: o.draft }); };
+  st.onpointerup = () => { if (!s) return; s = null; if (!o.draft || o.draft.w < 8 || o.draft.h < 8) { o.draft = null; st.innerHTML = piPhoto(o, o.cur); return; } piPage(); const f = $('#pdPart'); if (f) f.focus({ preventScroll: true }); };
+}
+function piAct(k, arg) {
+  const u = U[S.pu], o = piOf(u), now = Date.now(), live = !!(u.cur && u.cur.w === 'uw');
+  if (k === 'ph') { o.cur = +arg; o.draft = null; return piPage(); }
+  if (k === 'doc') return piDoc(o);
+  if (!live) return;
+  if (k === 'acc' || k === 'rej') { const x = o.ai[+arg]; x.st = k === 'acc' ? 'accepted' : 'rejected'; if (k === 'acc') o.marks.push(piMark(o, x, 'ai')); o.cur = x.ph; u.log = u.log || []; u.log.push({ t: now, txt: `${k === 'acc' ? 'Accepted' : 'Rejected'} the AI finding: ${x.type.toLowerCase()} on the ${x.part.toLowerCase()}` }); return piPage(); }
+  if (k === 'save') { const d = o.draft; o.marks.push(piMark(o, { ph: o.cur, part: $('#pdPart').value, type: $('#pdType').value, sev: $('#pdSev').value, note: $('#pdNote').value.trim(), x: d.x, y: d.y, w: d.w, h: d.h }, 'uw')); o.draft = null; toast('Damage added. It will be printed on the policy.'); return piPage(); }
+  if (k === 'cancel') { o.draft = null; return piPage(); }
+  if (k === 'del') { const i = o.marks.findIndex(m => m.id === +arg), m = o.marks[i]; o.marks.splice(i, 1); const x = m && m.src === 'ai' && o.ai.find(a => a.ph === m.ph && a.part === m.part && a.st === 'accepted'); if (x) x.st = 'open'; return piPage(); }
+  if (k === 'ask') { o.ask = arg || null; return piPage(); }
+  if (k === 'approve') {
+    const open = o.ai.filter(x => x.st === 'open').length; if (open) { toast(`Check the ${open} AI finding${open > 1 ? 's' : ''} first: accept or mark as not damage.`); return; }
+    u.cur.to = now; u.cur = null; u.state = 'approved'; u.at = now; o.done = { t: now, who: 'You', what: 'approved' };
+    u.log = u.log || []; u.log.push({ t: now, txt: `Approved after pre-inspection review; ${o.marks.length ? o.marks.length + ' pre-existing damage' + (o.marks.length > 1 ? 's' : '') + ' printed on the policy and excluded' : 'no damage on the policy'}` });
+    PT[u.j * NS + SI.uw] = now; JS[u.j] = 2; JX[u.j] = SI.uw + 1;
+    toast(o.marks.length ? `Approved. ${o.marks.length} damage${o.marks.length > 1 ? 's' : ''} will be printed on the policy.` : 'Approved with no damage on the policy.'); return piPage();
+  }
+  if (k === 'retake') { const pics = $$('.piRt:checked').map(x => o.views[+x.value].n); if (!pics.length) { toast('Pick the photos to retake.'); return; } u.cur.to = now; const ph = { w: 'cust', n: `Customer to retake ${pics.length} photo${pics.length > 1 ? 's' : ''}: ${pics.join(', ').toLowerCase()}`, tpl: 'insp', from: now, to: null }; u.phases.push(ph); u.cur = ph; o.ask = null; o.retake = pics; u.log = u.log || []; u.log.push({ t: now, txt: `Asked the customer for new photos: ${pics.join(', ').toLowerCase()}` }); toast('Link sent. The case waits on the customer.'); return piPage(); }
+  if (k === 'decline') { const why = $('#piDecWhy').value; u.cur.to = now; u.cur = null; u.state = 'declined'; u.at = now; o.done = { t: now, who: 'You', what: 'declined', why }; u.log = u.log || []; u.log.push({ t: now, txt: 'Declined after pre-inspection review: ' + why }); toast('Declined. The customer is told with the reason.'); return piPage(); }
+}
+// the page of the policy that lists the damages found at the inspection
+function piDoc(o) {
+  const u = o.u, p = person(u.j), used = [...new Set(o.marks.map(m => m.ph))].sort((a, b) => a - b), car = !o.bike;
+  let ov = $('#piov'); if (!ov) { ov = document.createElement('div'); ov.id = 'piov'; ov.className = 'mailov'; document.body.appendChild(ov); }
+  ov.innerHTML = `<div class="pidoc" role="dialog" aria-label="Policy page with pre-existing damages"><div class="pidoctools"><b>Policy page preview</b><span class="mute">This page is part of the policy document.</span><button class="btn sm pri" data-pi="print">Print</button><button class="x" data-pi="docx" aria-label="Close">×</button></div>
+    <div class="pipage"><div class="pphead"><div><b class="pplogo">NxSure</b><small>${car ? 'Private car package policy' : 'Two-wheeler package policy'} · Schedule, page 2</small></div><div class="pprt"><small>Policy number</small><b>${u.at && !u.cur && u.state !== 'declined' ? (car ? 'NXM-' : 'NXM-') + (2700000 + u.j % 99999) : 'Given on issue'}</b><small>Proposal ${pid(u.j)}</small></div></div>
+      <h2 class="pph2">Damage already on the vehicle</h2>
+      <p class="ppnote">We inspected this vehicle on ${dfull(o.at)} at ${tstr(o.at)} (reference ${o.ref}). The damages listed here were already on it. Repairs to these parts are not covered by this policy unless the damage is repaired and the vehicle is inspected again.</p>
+      <dl class="ppkv"><dt>Insured</dt><dd>${esc(p.name)}</dd><dt>Vehicle</dt><dd>${esc(o.model)} · ${o.yr}</dd><dt>Registration</dt><dd>${esc(o.reg)}</dd><dt>Chassis number</dt><dd>${o.vin}</dd><dt>Engine number</dt><dd>${o.eng}</dd><dt>Odometer at inspection</dt><dd>${o.fail.has('odo') ? 'Not readable' : fmt(o.odo) + ' km'}</dd></dl>
+      ${o.marks.length ? `<div class="ppgrid">${used.map(i => `<figure>${piPhoto(o, i, { ai: false })}<figcaption>${esc(o.views[i].n)}</figcaption></figure>`).join('')}</div>
+      <table class="pptbl"><thead><tr><th>No.</th><th>Part</th><th>Damage</th><th>Severity</th><th>Photo</th><th>Note</th></tr></thead><tbody>${o.marks.map((m, i) => `<tr><td>${i + 1}</td><td>${esc(m.part)}</td><td>${esc(m.type)}</td><td>${esc(m.sev)}</td><td>${esc(o.views[m.ph].n)}</td><td>${esc(m.note || '')}</td></tr>`).join('')}</tbody></table>` : '<p class="ppnote"><b>No damage was found at the inspection.</b></p>'}
+      <p class="ppfoot">Inspection ${o.how === 'self' ? 'done by the customer on the NxSure app, guided video' : 'done by ' + esc(o.insp) + ', SAMPLE Inspections'} · reviewed by the underwriter${o.done && o.done.t ? ' on ' + dfull(o.done.t) : ''}. Photos are kept with the policy and can be seen in the NxSure app.</p></div></div>`;
+  ov.classList.add('on');
+}
+document.addEventListener('click', ev => {
+  const t = ev.target, c = s => t.closest(s); let x;
+  if ((x = c('[data-pi]'))) { const [k, ...r] = x.dataset.pi.split(':'), a = r.join(':');
+    if (k === 'print') { document.body.classList.add('print-pi'); setTimeout(() => { window.print(); document.body.classList.remove('print-pi'); }, 50); return; }
+    if (k === 'docx') { $('#piov').classList.remove('on'); return; }
+    if (k === 'open') return go('pirev', { pu: +a });
+    if (S.page === 'pirev') return piAct(k, a);
+  }
+  if (t.id === 'piov') return t.classList.remove('on');
+  if (c('[data-uwpage]')) { const u = U[S.pu]; return go('uw', { uq: u && u.cur ? u.cur.w : 'done' }); }
+});
+document.addEventListener('change', ev => { if (ev.target.id === 'piAi' && S.page === 'pirev') { piOf(U[S.pu]).showAi = ev.target.checked; piPage(); } });
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape') { const ov = $('#piov'); if (ov && ov.classList.contains('on')) ov.classList.remove('on'); } });
 
 /* =====================================================================
    SERVICING: endorsements and cancellations
