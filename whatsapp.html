@@ -4172,6 +4172,42 @@ body.rec-env .recwin video,body.rec-env .fg-cam video,body.rec-env .fs-cam video
 .mcl-mv .mv-mvf .mv-plate{flex:1;min-width:0}
 .mcl-mv .mv-mvr{grid-template-columns:minmax(0,1fr) auto}
 .mcl-mv .mv-mvr .pf-plate{grid-column:1/-1;justify-self:start}
+/* a long Continue label: Send quote shortens to "Quote", then to its icon */
+.pf-foot.qs-t1 .pf-qs .qs-l{display:none}
+.pf-foot.qs-t1 .pf-qs .qs-s{display:inline}
+.pf-foot.qs-t2 .pf-qs{width:46px;padding:0;gap:0}
+.pf-foot.qs-t2 .pf-qs .qs-s{display:none}
+/* the partner app: the actions, without the explanations. Partners know the products. */
+.newgrid.lean{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.newc.lean{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px;padding:14px 16px}
+.newc.lean b{font-size:15px}
+.newc.lean .nc-ic{width:38px;height:38px}
+.newc.hero.lean{grid-template-columns:auto minmax(0,1fr) auto;width:100%;margin-bottom:10px}
+.new-h.lean{margin:22px 0 10px;font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--p-ink3)}
+@media (max-width:640px){.newgrid.lean{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.newc.lean{gap:10px;padding:12px}.newc.lean b{font-size:14px;line-height:1.25}.newc.lean .nc-ic{width:34px;height:34px}}
+/* the bank's New policy: the same, without the descriptions */
+.bk-rs-h p,.bk-rp-tx p,.bk-rp-tx small,.p-view .pc:has(.steps4){display:none!important}
+.p-view .ph:has(+ .bk-tabs) p,.p-view .ph:has(~ .bk-rs) p{display:none}
+/* the journey screens: the question, the choices, the numbers and the buttons */
+body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] :is(
+  p.p-muted:not(.keep),
+  .pf-opt small, .pf-add small, .pf-plan small, .pf-xsell small,
+  .mv-doc small, .mv-bulkt small, .mv-xsi small, .mv-oppl small, .mv-rb > small, .mv-q em, .mv-sech small, .mv-bxn,
+  .mv-idvh small, .mv-low small, .mv-gsh2 small, .mv-earnh > span:not(.mv-earnp), .mv-opp > p, .mv-more > p, .hl-cam small,
+  .mylink p, .pf-say, .q-help, .q-body > p.hint, .sm-srcs small, .sm-srcs .hint, .tour-intro p, .sw > small, .sw small:not(.hint),
+  .mv-ol small, .mv-dt small, .pf-dt small, .hl-port small, .mv-auto small
+){display:none!important}
+body:not(.nx-web):not(.nx-wa) .pf .mv-tease{display:none!important}
+/* tighter, now the text is gone */
+body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .pf-opt{padding:12px 14px;align-items:center}
+body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .mv-doc{align-items:center}
+body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .mv-earnh>div>span{font-size:0}
+body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .mv-earnh>div>span>span{display:none}
+body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .mv-earnh>div>span b{font-size:15px}
+body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .mv-gsout:has(em.eq) .mv-gswhat{display:none}
+body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .tile-sub[data-lean=hide]{display:none}
+.qs-m .pf-opt small,.qs-m .pf-msg>small:last-child{display:none}
+.qs-m .qs-how .pf-opt{padding:10px 14px;align-items:center}
 /* motor: from the vehicle number to the policy */
 .mv-startc{padding:24px}
 .mv-start{display:grid;gap:18px}
@@ -21843,7 +21879,7 @@ PFV.family = () => {
       <div class="pf-acts">${pbtn('Add them to the proposal', 'data-pa="famadd"', 'pri', 'plus')}${pbtn('Not now', 'data-pa="famskip"', 'ghost')}</div></div>` : '';
   if (F.kidsQ === 'yes' && !F.kids.length) F.kids.push({ id: uid(), rel: 'son', age: '' });
   if (mode === 'added') { const c = famCompare(H); fam = `<div class="pd-ok">${pi('check')}<span><b>${esc(listText(H.famAdded.map(id => H.members.find(m => m.id === id)).filter(Boolean).map(m => `${relLabel(H, m)}, ${m.age}`)))} added</b><small>One family cover, ${siLabel(H.si)} shared${c.save ? `. ${inr(c.save)} less than a separate policy for each of them` : ''}. Their health details are in.</small></span></div>`; }
-  else if (mode === 'switch') { const a = famTotal(H, active(H), 'individual'), f = famTotal(H, active(H), 'floater'), sw = H.type === 'individual' || H.famSwitched != null; fam = `${sw ? `<p class="p-muted small">Separate cover for each person costs ${inr(a)}. One family cover, ${siLabel(H.si)} shared, costs ${inr(f)}${a > f ? `: ${inr(a - f)} less` : ''}.</p>${pfSeg('famsw', [['yes', 'Switch to one family cover'], ['no', 'Keep separate covers']], H.famSwitched === false ? 'no' : H.famSwitched || H.type === 'floater' ? 'yes' : '')}` : ''}${kidsOn ? '' : kidsQ + rows(false, F.kidsQ === 'yes')}`; }
+  else if (mode === 'switch') { const a = famTotal(H, active(H), 'individual'), f = famTotal(H, active(H), 'floater'), sw = H.type === 'individual' || H.famSwitched != null; fam = `${sw ? `<p class="p-muted small keep">Separate cover for each person costs ${inr(a)}. One family cover, ${siLabel(H.si)} shared, costs ${inr(f)}${a > f ? `: ${inr(a - f)} less` : ''}.</p>${pfSeg('famsw', [['yes', 'Switch to one family cover'], ['no', 'Keep separate covers']], H.famSwitched === false ? 'no' : H.famSwitched || H.type === 'floater' ? 'yes' : '')}` : ''}${kidsOn ? '' : kidsQ + rows(false, F.kidsQ === 'yes')}`; }
   else fam = `<div class="p-f"><span>Is ${nm} married?</span>${pfSeg('fam', [['single', 'Single'], ['married', 'Married']], F.status)}</div>${F.status === 'married' || (F.status === 'single' && trig) ? kidsQ : ''}${rows(F.status === 'married', F.kidsQ === 'yes')}`;
   const wear = H.wear && H.wear.steps ? wearResHtml(H, false) : rem || pfLinkOf('wear') ? pfLinkHtml('wear', 'connect their fitness app or watch', S.kyc && S.kyc.mobile) : `<p class="p-muted small">${nm} signs in to their own account on this device. It's read-only.</p>${wearProvHtml()}<button type="button" class="pf-alt" data-pl="wear">${pi('link')}<span>Or send a link to connect it on their own phone</span></button>`;
   return {
@@ -21968,7 +22004,7 @@ PFV.review = () => {
   let sum, extra = '';
   if (prop) {
     const b = S.biz, T = b.terms; sum = pfPropSum(b, smeCalc());
-    if (T) extra += pfCard('The underwriter\'s terms', `<ol class="pf-decl">${T.conds.map(x => `<li>${esc(x)}</li>`).join('')}</ol><p class="p-muted small">Valid till ${fd(T.validTill)}. ${esc(T.by)}. ${esc(pfFirst())} accepts these with the declarations.</p>`, ppill('Final', 'ok'));
+    if (T) extra += pfCard('The underwriter\'s terms', `<ol class="pf-decl">${T.conds.map(x => `<li>${esc(x)}</li>`).join('')}</ol><p class="p-muted small keep">Valid till ${fd(T.validTill)}. ${esc(T.by)}. ${esc(pfFirst())} accepts these with the declarations.</p>`, ppill('Final', 'ok'));
   } else if (mot) { const M = S.motor, r = motorCalc(M), v = M.v; sum = kv([['Vehicle', `${esc(vName(v))} ${esc(v.variant || '')}<small class="sub">${esc(M.reg.display)}, ${esc(vClass(v))}</small>`], ['Cover', `${esc(planName(r))}<small class="sub">${r.plan === 'tp' ? '' : `IDV ${inr(r.idv)}, `}${fd(r.start)} to ${fd(r.end)}</small>`], ['Add-ons', esc(r.addons.map(a => a.label).join(', ') || 'None')], ['Other covers', esc(typeof mvOtherCovers === 'function' ? mvOtherCovers(M, r) : '')], ['Policyholder', `${esc(k.name)}<small class="sub">${esc(k.addr)}, ${esc(k.city)} ${esc(k.pin)}</small>`], r.cpa ? ['Nominee', `${esc(M.nominee)} (${esc(M.nomRel || 'Spouse')})`] : ['', '']]); }
   else {
     const H = S.health, others = active(H).filter(m => m.rel !== 'self');
@@ -22068,7 +22104,7 @@ PFV.pay = () => {
 PFV.sent = () => {
   const r = S.sent, ev = S.custSeen;
   return {
-    html: pfCard(`Proposal sent to ${esc(first(r.name))}`, `<p class="p-muted">On ${esc(r.via)} to ${esc(maskMobile(r.to))}. The policy is issued as soon as they accept and pay.</p>
+    html: pfCard(`Proposal sent to ${esc(first(r.name))}`, `<p class="p-muted keep">On ${esc(r.via)} to ${esc(maskMobile(r.to))}. The policy is issued as soon as they accept and pay.</p>
       <ol class="ptl">${[['Prepared by you', REC.forS(S) ? 'Recorded on video' : S.verifyCall ? 'Not recorded: a verification call is due' : '', true], [`Sent ${fdt(r.at)}`, `Link ${r.token}`, true], ['Opened by the customer', '', !!ev], [S.product === 'health' || hasHealthExtra(S) ? 'Photo, final checks and acceptance' : 'Accepted with a one-time code', '', !!S.custOk], ['Paid, and the policy issued', '', !!S.paid]].map(([t, s2, d], i, a) => `<li class="${d ? 'done' : a.findIndex(x => !x[2]) === i ? 'now' : ''}"><span class="d">${d ? pi('check') : ''}</span><span><b>${esc(t)}</b>${s2 ? `<small>${esc(s2)}</small>` : ''}</span></li>`).join('')}</ol>
       <div class="pf-acts">${pbtn('See what the customer sees', 'data-pa="cust"', 'pri', 'mobile')}${pbtn('Send again', 'data-pa="again"', 'ghost', 'send')}</div>`, ppill('With the customer', 'info')),
     next: null, foot: false,
@@ -22090,8 +22126,8 @@ PFV.done = () => {
     html: pfCard(mot || !S.health.proposalNo ? 'Policy issued' : 'Proposal received', main + (S.photoReview && mot ? `<div class="pd-note">${pi('info')}<span>NxSure looks at the photo within a working day and calls the customer if anything isn't clear.</span></div>` : ''), ppill(mot || !S.health.proposalNo ? 'Issued' : 'Pending', mot || !S.health.proposalNo ? 'ok' : 'warn'))
       + pfNextCard()
       + (X.length ? pfCard('Also covered from today', `<dl class="pf-rows">${X.map(x => `<div><dt>${esc(x.name)}<small class="mono">${esc(x.no)}</small></dt><dd>${inr(x.total)}</dd></div>`).join('')}</dl>`) : '')
-      + (insp ? pfCard('Vehicle inspection', S.motor.inspectedAt ? `<div class="pd-ok">${pi('check')}<span><b>Approved</b><small>Own-damage cover starts today</small></span></div>` : `<p class="p-muted">The previous policy lapsed, so own-damage cover starts after four photos of the vehicle: front, back and both sides.</p><label class="pb ghost">${pi('camera')}Upload 4 photos<input type="file" accept="image/*" multiple hidden data-x="insp"></label>`) : '')
-      + `<div class="pf-two">${rec ? pfCard('The recording', `<div class="mylink"><span class="qr">${qrSvg(REC.link(rec.ref), '#15132A')}</span><span><b>${esc(rec.ref)}</b><p class="p-muted small">${mmss(rec.dur || 0)} of video and sound. The same QR code is in the policy document.</p></span></div>`) : ''}${pfCard('The NxSure app', `<div class="mylink"><span class="qr">${qrSvg(CFG.appUrl, '#15132A', 'QR code to get the NxSure app')}</span><span><b>Get ${esc(first(k.name))} on the app</b><p class="p-muted small">They scan this with their phone camera and log in with their mobile number.</p></span></div>`)}</div>`
+      + (insp ? pfCard('Vehicle inspection', S.motor.inspectedAt ? `<div class="pd-ok">${pi('check')}<span><b>Approved</b><small>Own-damage cover starts today</small></span></div>` : `<p class="p-muted keep">The previous policy lapsed, so own-damage cover starts after four photos of the vehicle: front, back and both sides.</p><label class="pb ghost">${pi('camera')}Upload 4 photos<input type="file" accept="image/*" multiple hidden data-x="insp"></label>`) : '')
+      + `<div class="pf-two">${rec ? pfCard('The recording', `<div class="mylink"><span class="qr">${qrSvg(REC.link(rec.ref), '#15132A')}</span><span><b>${esc(rec.ref)}</b><p class="p-muted small keep">${mmss(rec.dur || 0)} of video and sound. The same QR code is in the policy document.</p></span></div>`) : ''}${pfCard('The NxSure app', `<div class="mylink"><span class="qr">${qrSvg(CFG.appUrl, '#15132A', 'QR code to get the NxSure app')}</span><span><b>Get ${esc(first(k.name))} on the app</b><p class="p-muted small">They scan this with their phone camera and log in with their mobile number.</p></span></div>`)}</div>`
       + (xs && !(S.pf && S.pf.mv2) ? pfCard('', `<div class="pf-xsell"><span class="pf-oi">${ndIco('heart')}</span><span><b>${aaDone(S) ? `Health cover, made for ${esc(first(k.name))}` : `Health cover for ${esc(first(k.name))}'s family`}</b><small>${S.needs && S.needs.healthLater ? 'They mentioned a condition, so it needs the full health questions. KYC and the bank statement are already done.' : aaDone(S) ? 'Pre-approved from what they shared. KYC and the bank statement are done, so it\'s quick.' : 'KYC is done, so it\'s quick.'}</small></span>${pbtn('Start a health quote', 'data-pa="xsell"', 'pri', 'chevR')}</div>`) : ''),
     next: null,
     foot: false,
@@ -23430,7 +23466,7 @@ function mvAwaitView() {
   const M = S.motor, nm = pfFirst(), w = mvInspWhy(M).join(', and ');
   return {
     html: pfCard('Payment received', `<div class="pd-note">${pi('clock')}<span><b>${inr(S.paid.amount)} paid · ${esc(S.paid.method)}</b><br>The policy is issued once the vehicle video is checked.</span></div>`, ppill('Video due', 'warn'))
-      + pfCard('Vehicle video', `<p class="p-muted">${esc(w.charAt(0).toUpperCase() + w.slice(1))}, so ${esc(nm)} records a short video on their phone: all four sides${M.payd ? ', then the odometer' : ''}. The link went by SMS and WhatsApp.</p><div class="pf-acts">${pbtn('Record it here with them', 'data-mvi="here"', 'pri', 'camera')}${pbtn('See what they see', 'data-mvi="cust"', 'ghost', 'mobile')}${pbtn('Send the link again', 'data-mvi="send"', 'ghost', 'send')}</div>`),
+      + pfCard('Vehicle video', `<p class="p-muted keep">${esc(w.charAt(0).toUpperCase() + w.slice(1))}, so ${esc(nm)} records a short video on their phone: all four sides${M.payd ? ', then the odometer' : ''}. The link went by SMS and WhatsApp.</p><div class="pf-acts">${pbtn('Record it here with them', 'data-mvi="here"', 'pri', 'camera')}${pbtn('See what they see', 'data-mvi="cust"', 'ghost', 'mobile')}${pbtn('Send the link again', 'data-mvi="send"', 'ghost', 'send')}</div>`),
     next: null, foot: false,
     wire(api) {
       if (!S.pf.vidSent) { S.pf.vidSent = true; mvVideoLink(); upsertJ(S, 'Vehicle video due'); }
@@ -23806,8 +23842,7 @@ function mvMoreWire(api) {
 }
 // the agent's step, straight after KYC
 PFV.morev = () => {
-  const n = mvMoreIn(S).length;
-  return { html: mvMoreHtml(), next: n ? `Continue with ${n + 1} vehicles` : 'Continue', wire(api) { mvMoreWire(api); } };
+  return { html: mvMoreHtml(), next: 'Continue', wire(api) { mvMoreWire(api); } };
 };
 // after the first policy is paid for: the rest in one more payment
 function mvMorePay(api) {
@@ -24311,7 +24346,7 @@ function hlPortHtml(H) {
   if (X.ped.length) rows.push(['Conditions listed', X.ped.map(x => `${esc(x.what)}${x.who ? ` (${esc(x.who)})` : ''}`).join(', ')]);
   return pfCard(`Read from ${esc(pfFirst() === 'the customer' ? 'their' : pfFirst() + '\'s')} current policy`, `${kv(rows)}
     <div class="pd-ok hl-port">${pi('shield')}<span><b>Porting: ${X.years ? `${X.years} year${X.years === 1 ? '' : 's'} of cover carry over` : 'the cover carries over'}</b><small>Waiting periods already served with ${esc(X.insurer)} count here, up to the ${inr(X.si)} they had. Anything above that starts fresh.${X.ped.length ? ' The conditions listed are confirmed in the health questions.' : ''}</small></span></div>
-    ${X.premium ? `<p class="small p-muted">Last year's premium ${inr(X.premium)}${p ? `. NxSure: ${inr(p.total)}${save ? `, ${inr(save)} less` : ''}` : ''}.</p>` : ''}${X.sample ? '<p class="small p-muted">Document reading isn\'t switched on here, so a sample policy was read.</p>' : ''}
+    ${X.premium ? `<p class="small p-muted keep">Last year's premium ${inr(X.premium)}${p ? `. NxSure: ${inr(p.total)}${save ? `, ${inr(save)} less` : ''}` : ''}.</p>` : ''}${X.sample ? '<p class="small p-muted keep">Document reading isn\'t switched on here, so a sample policy was read.</p>' : ''}
     <div class="pf-acts"><label class="pb ghost sm hl-upagain">${pi('upload')}Upload another<input type="file" accept="image/*,application/pdf" data-hlup hidden></label>${pbtn('Clear it', 'data-hlport="clear"', 'ghost sm', 'undo')}</div>`, ppill(`${X.years ? X.years + ' yrs' : 'Porting'}`, 'ok'));
 }
 const hlUpHtml = () => pfCard('', `<label class="mv-doc hl-up"><span class="pf-oi">${pi('doc')}</span><span><b>Have their current health policy? Upload it</b><small>A photo or PDF of the policy schedule. Who's covered, their ages, the cover, the insurer and the renewal date are read, and the quote fills itself. Waiting periods already served carry over.</small></span><input type="file" accept="image/*,application/pdf" data-hlup hidden></label><div data-x="hlrd"></div>`, '', 'hl-upc');
@@ -24762,6 +24797,18 @@ function qsDone(r, p, hand) {
 }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-pfqs]'); if (b) { e.preventDefault(); pfQuoteSend(); } });
 
+// a long Continue label: Send quote shortens to "Quote", then to its icon, so Continue reads in full
+function pfFootFit() {
+  const f = document.querySelector('.pf .pf-foot'); if (!f) return;
+  const nl = f.querySelector('.pf-nl'); f.classList.remove('qs-t1', 'qs-t2'); if (!nl || !f.querySelector('[data-pfqs]')) return;
+  const cut = () => nl.scrollWidth > nl.clientWidth + 1;
+  if (cut()) { f.classList.add('qs-t1'); if (cut()) f.classList.add('qs-t2'); }
+}
+let pfFitQ = false;
+const pfFitSoon = () => { if (pfFitQ) return; pfFitQ = true; requestAnimationFrame(() => { pfFitQ = false; try { pfFootFit(); } catch (e) { /* no footer */ } }); };
+new MutationObserver(ms => { if (ms.some(m => { const t = m.target.nodeType === 1 ? m.target : m.target.parentElement; return t && (t.closest('.pf-foot') || (t.querySelector && t.querySelector('.pf-foot'))); })) pfFitSoon(); }).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+addEventListener('resize', pfFitSoon);
+
 /* ================= Leads: kept on this device, and opened where they were left =================
    Leads made here (an Excel or photo upload, a quote sent, another vehicle for later, one added by hand) are kept on
    this device, so they're still in Leads after the page is closed or refreshed. Opening a lead goes straight to where
@@ -24828,6 +24875,30 @@ document.addEventListener('click', e => {
   const b = e.target.closest && e.target.closest('[data-bkl]'); if (!b) return;
   e.preventDefault(); P.f.lsrc = b.dataset.bkl; P.f.lsort = 'latest'; P.f.lst = 'open'; P.f.lq = ''; P.f.lview = 'list'; closeLayers(); nxLeadsSave(); location.hash = 'leads';
 });
+
+/* ================= The partner app: the actions, without the explanations =================
+   Partners know the products. New policy is a grid of products to start, and the journey screens keep the questions,
+   the choices, the numbers and the buttons; the lines explaining them are left out (lean.css). */
+{
+  const vNew0 = V.new;
+  V.new = () => {
+    if (!P || !P.role) return vNew0();
+    const dealer = P.role === 'dealer';
+    const tile = ([k, ic, t]) => `<button type="button" class="newc lean" data-start="${k}"><span class="nc-ic">${pi(ic)}</span><b>${esc(t)}</b></button>`;
+    const people = [['motor', 'car', 'Motor'], ['health', 'hospital', 'Health']].concat(dealer ? [] : [['home', 'home', 'Home']]);
+    const biz = dealer ? [] : [['shop', 'store', 'Shop'], ['fire', 'flame', 'Fire and property'], ['lop', 'chart', 'Loss of profit'], ['marine', 'truck', 'Marine cargo'], ['wc', 'users', 'Workers\' compensation'], ['dno', 'brief', 'Directors and officers']];
+    return { title: 'New policy', html: `${phead('New policy', '', pbtn('Send a link', 'data-start="link"', 'ghost', 'link'))}
+      ${dealer ? `<button type="button" class="newc hero lean" data-nav="deliveries"><span class="nc-ic">${pi('car')}</span><b>A new vehicle at delivery</b><em>${counts().deliv} to insure this week</em></button>` : ''}
+      <div class="newgrid lean">${people.map(tile).join('')}</div>
+      ${biz.length ? `<h2 class="new-h lean">Business</h2><div class="newgrid lean">${biz.map(tile).join('')}</div>` : ''}` };
+  };
+}
+// a choice's line under its name goes, unless it carries a price or a number
+{
+  const pass = () => { document.querySelectorAll('.pf [data-pfmain] .tile-sub:not([data-lean])').forEach(el => { el.dataset.lean = /₹|\d/.test(el.textContent) ? 'keep' : 'hide'; }); };
+  let q = false;
+  new MutationObserver(() => { if (q || !document.querySelector('.pf [data-pfmain] .tile-sub:not([data-lean])')) return; q = true; requestAnimationFrame(() => { q = false; pass(); }); }).observe(document.documentElement, { childList: true, subtree: true });
+}
 
 /* ================= NxSure Partners: home, shop and business covers =================
    The website's own steps for these run here, inside the stepped form: public records, the place and where it is on
