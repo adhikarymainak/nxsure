@@ -1,5 +1,5 @@
 /* NxSure offline worker: keeps the website, the partner portal, the workbench and the ops control tower on the device, so they open instantly and work offline. */
-const CACHE = 'nxsure-app-ed171f61cb';
+const CACHE = 'nxsure-app-d35ca1e6ed';
 const FILES = ["./", "./index.html", "./partners.html", "./motor.html", "./whatsapp.html", "./ops.html", "./control-tower.html", "./manifest.webmanifest", "./partners.webmanifest", "./apple-touch-icon.png", "./favicon-32.png", "./icon-192.png", "./icon-512.png", "./icon.svg", "./maskable-192.png", "./maskable-512.png"];
 
 self.addEventListener('install', e => {

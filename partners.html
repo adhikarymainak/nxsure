@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <link rel="manifest" href="partners.webmanifest">
 <meta name="theme-color" content="#15132A">
 <meta name="mobile-web-app-capable" content="yes">
@@ -4099,11 +4099,6 @@ html.pv-open,html.pv-open body{overflow:hidden}
 .hl-pednote{margin-bottom:14px}
 .hl-cam{margin:12px 0 4px}
 .hl-cam small{display:block;margin-top:6px;color:var(--p-muted,#6B6880);font-size:12.5px;line-height:1.45}
-.pf-foot .hl-send{margin-left:auto;margin-right:10px}
-.pf-foot .hl-send em{font-style:normal}
-@media (max-width:860px){.pf-foot .hl-send{margin-right:8px;padding-left:12px;padding-right:12px}.pf-foot .hl-send em{display:none}}
-@media (max-width:420px){.pf-foot .hl-send{padding:0 10px;white-space:nowrap}.pf-foot [data-pf=back]{padding-left:12px;padding-right:12px}}
-.pf-foot .hl-send{align-self:stretch;min-height:44px}
 .fs-f.unsure img,.fs-f.unsure .fk-ic{outline:3px solid #E8A23A;outline-offset:-3px}
 .fs-f.unsure .d{background:#E8A23A;color:#fff}
 .hl-fsc{display:block;font-size:11.5px;font-weight:500;opacity:.8;margin-top:2px}
@@ -4121,6 +4116,61 @@ body.rec-env .recwin video,body.rec-env .fg-cam video,body.rec-env .fs-cam video
 .fstrip:has(.hl-fsc){grid-template-columns:repeat(auto-fill,136px)}
 .fs-f figcaption:has(.hl-fsc){flex-wrap:wrap;row-gap:2px}
 .fs-f figcaption .hl-fsc{flex-basis:100%;padding-left:24px;margin:0}
+/* the footer: Back, Send quote and Continue in one line, on a laptop and on a phone */
+.pf-foot{gap:10px}
+.pf-foot .pb{min-height:42px}
+.pf-foot .pf-qs{margin-left:auto}
+.pf-foot .pf-qs .qs-s{display:none}
+.pf-foot [data-pf=next]{min-width:0}
+.pf-foot .pf-nl{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:860px){
+  .pf-foot{gap:8px;flex-wrap:nowrap}
+  .pf-foot>span:empty{display:none}
+  .pf-foot .pb{min-height:46px;margin:0}
+  .pf-foot .pf-qs{flex:none;margin-left:0;padding-left:12px;padding-right:12px}
+  .pf-foot .pb.pri{flex:1 1 auto;min-width:0;padding-left:14px;padding-right:12px}
+  .pf-foot>span:empty+.pf-qs{margin-left:0}
+}
+@media (max-width:440px){
+  .pf-foot [data-pf=back]{flex:none;width:46px;padding:0;font-size:0;gap:0}
+  .pf-foot [data-pf=back] .pi{width:20px;height:20px}
+}
+@media (max-width:374px){
+  .pf-foot .pf-qs .qs-l{display:none}
+  .pf-foot .pf-qs .qs-s{display:inline}
+}
+@media (max-width:340px){
+  .pf-foot .pf-qs{width:46px;padding:0;gap:0}
+  .pf-foot .pf-qs .qs-s{display:none}
+  .pf-foot .pf-qs .pi{width:19px;height:19px}
+}
+/* the Send quote window */
+.qs-m .pd-b{gap:12px}
+.qs-sum{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border-radius:12px;background:var(--p-brand-soft)}
+.qs-sum b{display:block;font-size:14px}
+.qs-no{white-space:nowrap}
+.qs-sum small{display:block;font-size:12.5px;color:var(--p-ink3);line-height:1.4}
+.qs-amt{text-align:right}
+.qs-amt b{font:700 18px/1.2 var(--p-font)}
+.qs-how{display:grid;gap:8px}
+.qs-how .pf-opt{padding:12px 14px}
+.qs-how .pf-opt small{font-size:12.5px}
+.qs-x{display:grid;gap:6px}
+.qs-x>small{font-size:12px;font-weight:600;color:var(--p-ink3)}
+.qs-pdf{display:inline-flex;align-items:center;gap:6px;margin:2px 0 6px;padding:6px 10px;border-radius:8px;background:var(--p-card);border:1px solid var(--p-line);font-size:12.5px;font-weight:600}
+.qs-pdf .pi{width:15px;height:15px}
+.pf-msg p{margin:4px 0 6px}
+@media (max-width:520px){.qs-sum{grid-template-columns:auto minmax(0,1fr)}.qs-amt{grid-column:1/-1;text-align:left;display:flex;gap:8px;align-items:baseline}}
+/* the first screen has no price yet: no premium panel there */
+.pf[data-step="start"] .pf-side{display:none}
+.pf[data-step="start"] .pf-grid:not(:has(.pf-recslot > *)){grid-template-columns:minmax(0,1fr)}
+.pf[data-step="start"] .pf-grid:not(:has(.pf-recslot > *)) .pf-sidecol{display:none}
+.pf[data-step="start"] .pf-main{max-width:860px}
+/* another vehicle, on the customer's phone */
+.mcl-mv .mv-mvf{display:flex;gap:8px}
+.mcl-mv .mv-mvf .mv-plate{flex:1;min-width:0}
+.mcl-mv .mv-mvr{grid-template-columns:minmax(0,1fr) auto}
+.mcl-mv .mv-mvr .pf-plate{grid-column:1/-1;justify-self:start}
 /* motor: from the vehicle number to the policy */
 .mv-startc{padding:24px}
 .mv-start{display:grid;gap:18px}
@@ -5046,6 +5096,19 @@ body.docv-open .pwa-tip,body.mcl-open .pwa-tip,body:has(.p-layer) .pwa-tip{displ
   body.pf-on .p-ask{bottom:calc(84px + env(safe-area-inset-bottom))}
   body.pf-on .pwa-tip{bottom:calc(92px + env(safe-area-inset-bottom))}
 }
+
+/* on a phone, while typing: the footer with Back and Continue sits just above the keypad, overlays fit the part of
+   the screen that's still visible, and the floating extras step aside */
+html.kb-on .pwa-tip,html.kb-on .p-ask,html.kb-on .hl-heard{display:none!important}
+html.kb-on .pf-foot,html.kb-on .q>.q-foot{bottom:var(--kb,0px)!important}
+html.kb-on body{padding-bottom:var(--kb,0px)}
+html.kb-on .p-layer,html.kb-on .mcl,html.kb-on .pvx{top:var(--vvt,0px)!important;bottom:auto!important;height:var(--vvh,100%)!important}
+html.kb-on .p-layer.center .p-modal,html.kb-on .p-layer .p-drawer{max-height:100%}
+html.kb-on body.nx-wa{height:auto;padding-bottom:0}
+html.kb-on body.nx-wa .wa-app{position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100dvh)}
+html.kb-on body.nx-wa .wa{height:100%}
+html.kb-on body.nx-web .mcl{top:auto!important;height:auto!important}
+html.kb-on body.nx-web .mcl-foot{bottom:var(--kb,0px)!important}
 </style>
 </head>
 <body>
@@ -21255,7 +21318,7 @@ HX.learn = id => {
    the customer journey, opened from here to show what they see. */
 const PF_STEPS = {
   // after KYC: the discount tiles and consents; for health, the declaration, the photo, then cover made for them
-  motor: [['vehicle', 'Vehicle'], ['cover', 'Quote'], ['mdisc', 'More discount'], ['customer', 'KYC and nominee'], ['offers', 'Made for them'], ['xsetup', 'Extra covers'], ['hdecl', 'Health declaration'], ['photo', 'Photo'], ['review', 'Review and consent'], ['pay', 'Payment']],
+  motor: [['vehicle', 'Vehicle'], ['cover', 'Quote'], ['mdisc', 'More discount'], ['customer', 'KYC and nominee'], ['morev', 'Other vehicles'], ['offers', 'Made for them'], ['xsetup', 'Extra covers'], ['hdecl', 'Health declaration'], ['photo', 'Photo'], ['review', 'Review and consent'], ['pay', 'Payment']],
   health: [['start', 'Setup'], ['people', 'People and plan'], ['customer', 'Customer and KYC'], ['data', 'Discounts'], ['health', 'Health details'], ['family', 'Family and wellness'], ['scan', 'Face scan'], ['photo', 'Full-length photo'], ['offers', 'Made for them'], ['xsetup', 'Extra covers'], ['assess', 'Assessment'], ['review', 'Review and consent'], ['pay', 'Checks and payment']],
 };
 const pfFirst = () => { const n = (S.kyc && S.kyc.name) || (S.sent && S.sent.name) || (S.pfKyc && S.pfKyc.doc && S.pfKyc.doc.f && S.pfKyc.doc.f.name); return n ? first(n) : 'the customer'; };
@@ -21265,7 +21328,7 @@ function pfSteps() {
   if (pfIsProp()) return pfPropSteps();
   const mot = S.product === 'motor';
   return PF_STEPS[S.product].filter(([id]) => {
-    if (mot && S.pf && S.pf.mv2) { if (id === 'mdisc') return !!(S.motor && S.motor.v && S.motor.plan !== 'tp'); if (id === 'offers') return aaDone(S) || bureauDone(S); }
+    if (mot && S.pf && S.pf.mv2) { if (id === 'mdisc') return !!(S.motor && S.motor.v && S.motor.plan !== 'tp'); if (id === 'offers') return aaDone(S) || bureauDone(S); if (id === 'morev') return !!(S.motor && S.motor.v); }
     // health: the photo is taken here only when the proposal goes straight through; otherwise Nyra takes it on the video exam
     if (id === 'photo') return !pfRem() && !(S.photo && S.photo.by === 'vmer') && (mot ? hasHealthExtra(S) : true);
     if (id === 'hdecl') return mot && hasHealthExtra(S);
@@ -21360,14 +21423,14 @@ V.flow = () => {
   return {
     title: `New ${PF_PKICK[S.product] || 'policy'}`,
     html: `<div class="pf" data-step="${id}">${head}${rail}<div class="pf-grid"><div class="pf-main"><div data-pfmain>${v.html}</div><p class="p-err pf-err" data-pferr hidden></p>
-      ${v.foot === false ? '' : `<div class="pf-foot">${i > 0 && !S.paid && !S.sent && v.back !== false ? pbtn('Back', 'data-pf="back"', 'ghost', 'chevL') : '<span></span>'}${typeof hlSendBtn === 'function' ? hlSendBtn(v) : ''}${v.next === null ? '' : `<button type="button" class="pb pri" data-pf="next" ${v.dis ? 'disabled' : ''} ${v.hide ? 'hidden' : ''}>${esc(v.next || 'Continue')}${pi('chevR')}</button>`}</div>`}</div>
+      ${v.foot === false ? '' : `<div class="pf-foot">${i > 0 && !S.paid && !S.sent && v.back !== false ? pbtn('Back', 'data-pf="back"', 'ghost', 'chevL') : '<span></span>'}${typeof pfQuoteBtn === 'function' ? pfQuoteBtn(v) : ''}${v.next === null ? '' : `<button type="button" class="pb pri" data-pf="next" ${v.dis ? 'disabled' : ''} ${v.hide ? 'hidden' : ''}><span class="pf-nl">${esc(v.next || 'Continue')}</span>${pi('chevR')}</button>`}</div>`}</div>
       <div class="pf-sidecol"><div class="rec-slot pf-recslot" data-recslot="side"></div><aside class="pf-side" data-pfside>${pfSide()}</aside></div></div></div>`,
     wire(host) {
       document.body.classList.add('pf-on');
       // listeners go on this paint's own elements; lookups made later (after a repaint) find the live ones
       const root = host.querySelector('.pf'), live = sel => $(`.pf ${sel}`);
       const err = m => { const e = live('[data-pferr]'); if (!e) return; e.hidden = !m; e.textContent = m || ''; if (m) e.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
-      const api = { root, get main() { return live('[data-pfmain]') || root.querySelector('[data-pfmain]'); }, err, live: pfLive, setNext(t, on = true) { const b = live('[data-pf=next]'); if (!b) return; if (t) b.firstChild.nodeValue = t; b.disabled = !on; }, repaint: pfPaint };
+      const api = { root, get main() { return live('[data-pfmain]') || root.querySelector('[data-pfmain]'); }, err, live: pfLive, setNext(t, on = true) { const b = live('[data-pf=next]'); if (!b) return; if (t) { const l = b.querySelector('.pf-nl'); if (l) l.textContent = t; else b.firstChild.nodeValue = t; } b.disabled = !on; }, repaint: pfPaint };
       root.addEventListener('click', async e => {
         const g = e.target.closest('[data-pfgo]'); if (g) { FL.go(g.dataset.pfgo); return; }
         const b = e.target.closest('[data-pf]'); if (!b) return;
@@ -23097,16 +23160,13 @@ PFV.mdisc = () => {
   };
 };
 
-/* ---------------- step 4: KYC and nominee, or a link for the customer to finish ---------------- */
+/* ---------------- step 4: KYC and nominee ----------------
+   Sending it to the customer to finish is in the footer, with Send quote, on every step that has a price. */
 const pfCustomerBase = PFV.customer;
 PFV.customer = () => {
   if (!mvOn()) return pfCustomerBase();
   if (S.pf.via === 'link' && !S.kyc) return mvLinkView();
-  const v = pfCustomerBase();
-  if (S.kyc) return v;
-  const bar = `<div class="mv-linkbar"><span class="pf-oi">${pi('send')}</span><span><b>Customer not with you?</b><small>Send a link. They do KYC, add a nominee, accept with a code and pay on their phone.</small></span>${pbtn('Send a link', 'data-mvk="link"', 'ghost sm', 'link')}</div>`;
-  const w = v.wire;
-  return Object.assign({}, v, { html: bar + v.html, wire(api) { api.main.addEventListener('click', e => { if (e.target.closest('[data-mvk=link]')) { S.pf.via = 'link'; pfMark('Agent chose to send the customer a link'); api.repaint(); } }); if (w) w.call(v, api); } });
+  return pfCustomerBase();
 };
 // cross-sell, picked before the link goes: the customer sees these once the motor cover is paid for
 const MV_LX = { health: ['heart', 'Health cover for {n}\'s family', 'A family floater for hospital bills. The KYC from this link carries over.', () => ERATE.health], home: ['home', 'Home insurance for {n}', 'The home and what\'s in it, against fire, flood, burglary and more.', () => ERATE.home] };
@@ -23400,15 +23460,15 @@ PFV.done = () => {
   if (mvOn() && S.paid && mvInspNeeded() && !S.motor.inspectedAt) return mvAwaitView();
   const v = pfDoneBase(), M = S.motor;
   if (mvOn() && S.paid) {
-    v.html = v.html.replace('<div class="pf-two">', mvXsellHtml() + mvMoreHtml() + mvPayAutoNote(true) + '<div class="pf-two">');
-    const w0 = v.wire; v.wire = api => { if (w0) w0(api); mvMoreWire(api); api.main.addEventListener('click', e => { if (e.target.closest('[data-mvx=link]')) { const kk = S.kyc; simSms(`To ${(kk && kk.name) || 'the customer'}`, `Thanks for choosing NxSure for your ${mvNoun(S.motor.v)}. Health and home cover, priced for you: nxsure.in/x/${code(6)}`); toast('Link sent'); } }); };
+    v.html = v.html.replace('<div class="pf-two">', mvXsellHtml() + mvPayAutoNote(true) + '<div class="pf-two">');
+    const w0 = v.wire; v.wire = api => { if (w0) w0(api); api.main.addEventListener('click', e => { if (e.target.closest('[data-mvx=link]')) { const kk = S.kyc; simSms(`To ${(kk && kk.name) || 'the customer'}`, `Thanks for choosing NxSure for your ${mvNoun(S.motor.v)}. Health and home cover, priced for you: nxsure.in/x/${code(6)}`); toast('Link sent'); } }); };
   }
   if (mvOn() && M && M.odo) v.html = v.html.replace('<div class="pf-two">', pfCard('Pay as you drive', `<div class="pd-ok">${pi('route')}<span><b>Odometer at the start: ${M.odo.toLocaleString('en-IN')} km</b><small>Covered up to ${(M.odo + M.payd).toLocaleString('en-IN')} km. Kilometres can be topped up any time in the app.</small></span></div>`) + '<div class="pf-two">');
   return v;
 };
 
 /* ---------------- the customer's link, on their own phone ---------------- */
-const MCL_STEPS = [['quote', 'Quote'], ['kyc', 'KYC'], ['save', 'Save'], ['nominee', 'Nominee'], ['accept', 'Accept'], ['pay', 'Pay'], ['video', 'Video'], ['done', 'Done']];
+const MCL_STEPS = [['quote', 'Quote'], ['kyc', 'KYC'], ['more', 'Vehicles'], ['save', 'Save'], ['nominee', 'Nominee'], ['accept', 'Accept'], ['pay', 'Pay'], ['video', 'Video'], ['done', 'Done']];
 function mclSteps() {
   const C = S.mcl, r = motorCalc(S.motor);
   return MCL_STEPS.filter(([id]) => id === 'quote' ? !window.NX_WEB : id === 'kyc' ? !C.kycBefore : id === 'save' ? (!C.saveBefore && dataSave(S) > 0) : id === 'nominee' ? r.cpa : id === 'video' ? mvInspNeeded() || !!S.motor.inspectedAt : true);
@@ -23465,6 +23525,10 @@ MCLV.quote = () => {
   const body = C.edit ? mvCoverHtml(M, { cust: true }) : `<ul class="mcl-cov">${mvSumm(M, r, true).map(([t, s2]) => `<li><b>${esc(t)}</b>${s2 ? `<small>${esc(s2)}</small>` : ''}</li>`).join('')}</ul>${mvInspNeeded(M) ? mvInspNote(M, true) : ''}<button type="button" class="mcl-link" data-mcl="edit">${pi('edit')}Change covers</button>`;
   const more = mvMoreIn(S).length ? `<div class="mcl-more"><b>Also in this proposal, with the same covers</b>${mvMoreIn(S).map(x => { const r2 = motorCalc(x.M); return `<div><span class="pf-plate sm">${esc(x.M.reg.display)}</span><span>${esc(vName(x.M.v))}<small>From ${fd(r2.start)}</small></span><b>${inr(r2.total)}</b></div>`; }).join('')}</div>` : '';
   return { html: head + veh + prem + body + more, foot: mclFt(C.edit ? 'Done' : 'Continue', C.edit ? 'editdone' : 'next') };
+};
+MCLV.more = () => {
+  const n = mvMoreIn(S).length;
+  return { html: `<h2>Another vehicle to insure?</h2>${mvMoreHtml(true)}`, foot: mclFt(n ? 'Continue' : 'No, continue', 'next'), wire(body) { mvMoreWire({ main: body, repaint: () => mclRender() }); } };
 };
 MCLV.kyc = () => {
   const K = S.mcl.k, k = S.kyc;
@@ -23680,60 +23744,70 @@ const mvMoreIn = s => (s && s.moreV ? s.moreV.list.filter(x => x.st === 'in') : 
     return Object.assign({}, R, { items: R.items.concat(add), extras: R.extras + add.reduce((a, o) => a + o.total, 0) });
   };
 }
-function mvMoreHtml() {
-  const X = mvMore(), M = S.motor, nm = mvLinkNm(), paid = !!S.paid, q = X.list.filter(x => x.st === 'q');
+// a vehicle's cover can be renewed up to 90 days ahead: further off than that, it waits and we reach out
+const mvMoreFar = M => !!(fromIso(M.expiry) && fromIso(M.expiry) > addDays(TODAY, 90));
+function mvMoreLead(x) {
+  x.st = 'later'; if (x.lead || !P.role || typeof book !== 'function' || !book()) return;
+  const B = book(), who = (S.kyc && S.kyc.name) || (S.sent && S.sent.name) || (S.docOwner && S.docOwner.name) || 'Customer', mob = (S.kyc && S.kyc.mobile) || (S.sent && S.sent.to) || (S.docOwner && S.docOwner.mobile) || '';
+  let id; do { id = 'LD-' + (5000 + Math.floor(Math.random() * 4999)); } while (B.leads.some(l => l.id === id)); x.lead = id;
+  B.leads.unshift({ id, name: who, mobile: mob, source: 'Another vehicle', product: mvBulkProd(x.M.v), stage: 'New', expected: motorCalc(x.M).total, at: new Date(), next: `Call ${mvMoreWhen(x.M)}`, score: 78, reg: x.M.reg.display, quoteNo: x.M.quoteNo, what: `${vName(x.M.v)}, same pack as ${S.motor.reg.display}`, mine: true });
+  if (typeof nxLeadsSave === 'function') nxLeadsSave();
+}
+// right after KYC, for the agent and on the customer's own phone: each one added goes into this proposal and its one payment
+function mvMoreHtml(cust) {
+  const X = mvMore(), M = S.motor, nm = mvLinkNm(), paid = !!S.paid;
   const row = (x, i) => {
     const r = motorCalc(x.M), miss = [...M.addons].filter(k => !r.avail[k]).map(k => mvAdd(k).label.toLowerCase()), st = x.st, no = st === 'paid' ? x.no : st === 'in' && paid ? mvMoreNo(x) : '';
-    const badge = no ? `<em class="ok">${pi('check')}Policy ${esc(no)}</em>` : st === 'in' ? `<em class="in">${pi('check')}In this proposal</em>` : st === 'later' ? `<em class="later">${pi('clock')}We reach out ${mvMoreWhen(x.M)}</em>` : '';
-    const can = st === 'q' || st === 'later' || (st === 'in' && !paid);
-    return `<li class="mv-mvr"><span class="pf-plate">${esc(x.M.reg.display)}</span><span class="mv-mvb"><b>${esc(vName(x.M.v))}</b><small>${esc(vClass(x.M.v))} · ${r.plan === 'tp' ? 'third party only' : `IDV ${inr(r.idv)}`} · current cover ${r.breakIn ? 'lapsed on' : 'ends'} ${fd(fromIso(x.M.expiry))}</small>${miss.length ? `<small class="mv-mvm">Not available for this one: ${esc(listText(miss))}</small>` : ''}${badge}</span><span class="mv-mvp"><b>${inr(r.total)}</b>${can ? `<span>${st !== 'q' ? `<button type="button" class="mv-mvl" data-mvm="undo:${i}">Change</button>` : ''}<button type="button" class="mv-mvx" data-mvm="rm:${i}" aria-label="Remove ${esc(x.M.reg.display)}">${pi('x')}</button></span>` : ''}</span></li>`;
+    const badge = no ? `<em class="ok">${pi('check')}Policy ${esc(no)}</em>` : st === 'in' ? `<em class="in">${pi('check')}In this proposal</em>` : st === 'later' ? `<em class="later">${pi('clock')}${cust ? `We remind you ${mvMoreWhen(x.M)}` : `We reach out ${mvMoreWhen(x.M)}`}</em>` : '';
+    const far = mvMoreFar(x.M), act = paid ? '' : st === 'in' ? `<button type="button" class="mv-mvl" data-mvm="later:${i}">${cust ? 'Remind me later instead' : 'Later instead'}</button>` : st === 'later' && !far ? `<button type="button" class="mv-mvl" data-mvm="in:${i}">Add to this proposal</button>` : '';
+    return `<li class="mv-mvr"><span class="pf-plate">${esc(x.M.reg.display)}</span><span class="mv-mvb"><b>${esc(vName(x.M.v))}</b><small>${esc(vClass(x.M.v))} · ${r.plan === 'tp' ? 'third party only' : `IDV ${inr(r.idv)}`} · current cover ${r.breakIn ? 'lapsed on' : 'ends'} ${fd(fromIso(x.M.expiry))}${far ? '. It can be renewed from 90 days before then' : ''}</small>${miss.length ? `<small class="mv-mvm">Not available for this one: ${esc(listText(miss))}</small>` : ''}${badge}</span><span class="mv-mvp"><b>${inr(r.total)}</b>${paid ? '' : `<span>${act}<button type="button" class="mv-mvx" data-mvm="rm:${i}" aria-label="Remove ${esc(x.M.reg.display)}">${pi('x')}</button></span>`}</span></li>`;
   };
-  const qSum = q.reduce((a, x) => a + motorCalc(x.M).total, 0), qEarn = q.reduce((a, x) => a + mvEarn(motorCalc(x.M)), 0), main = motorCalc(M).total;
-  const sum = q.length ? `<div class="mv-mvs"><div><small>${paid ? `${q.length} more ${q.length > 1 ? 'vehicles' : 'vehicle'}` : `All ${q.length + 1} vehicles together`}</small><b>${inr(paid ? qSum : main + qSum)}</b><span>${paid ? '' : `This one ${inr(main)} + ${q.length > 1 ? `${q.length} more` : 'one more'} ${inr(qSum)} · `}You earn ${inr(qEarn)} more</span></div>
-      <div class="mv-mvsb">${pbtn(`Buy all now · ${inr(qSum)}`, 'data-mvm="now"', 'pri sm', 'check')}${pbtn('Reach out at the right time', 'data-mvm="later"', 'ghost sm', 'clock')}</div>
-      <p class="small p-muted">${paid ? 'Buy now: one payment, KYC carries over.' : 'Buy now: added to this proposal, so it\'s one payment.'} Each policy starts when that vehicle's current cover ends. Or we remind you and ${esc(nm)} 30 days before each one ends.</p></div>` : '';
-  return pfCard(`Another vehicle to insure?`, `<div class="mv-more" data-mvmore><p class="p-muted small">Add the number. We copy this pack, ${esc(mvPackText(M))}, and price it. Add as many as ${esc(nm)} has.${M.cpa ? ' Owner-driver cover is on this policy, so it isn\'t charged again.' : ''}</p>
-    <div class="mv-find mv-mvf"><label class="mv-plate"><span class="mv-ind" aria-hidden="true">IND</span><input name="mvmore" placeholder="KA 01 AB 1234" maxlength="14" autocomplete="off" spellcheck="false" aria-label="Another vehicle's number"></label>${pbtn('Add and price it', 'data-mvm="add"', 'ghost', 'plus')}</div><p class="p-err small" data-mvmerr hidden></p>
-    ${X.list.length ? `<ul class="mv-mvl0">${X.list.map(row).join('')}</ul>` : ''}${sum}</div>`, X.list.length ? ppill(`${X.list.length} more`, 'brand') : '');
+  const ins = X.list.filter(x => x.st === 'in'), inSum = ins.reduce((a, x) => a + motorCalc(x.M).total, 0), inEarn = ins.reduce((a, x) => a + mvEarn(motorCalc(x.M)), 0), main = motorCalc(M).total;
+  const sum = ins.length ? `<div class="mv-mvs"><div><small>All ${ins.length + 1} vehicles together</small><b>${inr(main + inSum)}</b><span>${cust ? 'Your' : 'This'} ${esc(M.reg.display)} ${inr(main)} + ${ins.length > 1 ? `${ins.length} more` : 'one more'} ${inr(inSum)}${cust ? '' : ` · You earn ${inr(inEarn)} more`}</span></div>
+      <p class="small p-muted">One proposal and one payment, with KYC done once. Each policy starts when that vehicle's current cover ends${ins.some(x => motorCalc(x.M).breakIn) ? ', and a lapsed one after a short video of it' : ''}.</p></div>` : '';
+  const intro = cust ? `Add its number. We copy your covers, ${esc(mvPackText(M))}, price it and add it to this proposal, so you pay once.${M.cpa ? ' Owner-driver cover is on your first policy, so it isn\'t charged again.' : ''}`
+    : `Add the number. We copy this pack, ${esc(mvPackText(M))}, price it and add it to this proposal, so ${esc(nm)} pays once. Add as many as ${esc(nm)} has.${M.cpa ? ' Owner-driver cover is on this policy, so it isn\'t charged again.' : ''}`;
+  const inner = `<div class="mv-more${cust ? ' mcl-mv' : ''}" data-mvmore><p class="p-muted small">${intro}</p>
+    ${paid ? '' : `<div class="mv-find mv-mvf"><label class="mv-plate"><span class="mv-ind" aria-hidden="true">IND</span><input name="mvmore" placeholder="KA 01 AB 1234" maxlength="14" autocomplete="off" spellcheck="false" aria-label="Another vehicle's number"></label>${pbtn(cust ? 'Add it' : 'Add and price it', 'data-mvm="add"', 'ghost', 'plus')}</div><p class="p-err small" data-mvmerr hidden></p>`}
+    ${X.list.length ? `<ul class="mv-mvl0">${X.list.map(row).join('')}</ul>` : ''}${sum}</div>`;
+  return cust ? inner : pfCard('Another vehicle to insure?', inner, X.list.length ? ppill(ins.length ? `${ins.length} more in this proposal` : `${X.list.length} more`, 'brand') : '');
 }
 function mvMoreWire(api) {
   const box = api.main.querySelector('[data-mvmore]'); if (!box) return;
-  const err = m => { const e = box.querySelector('[data-mvmerr]'); e.hidden = !m; e.textContent = m || ''; };
-  const again = () => { api.repaint(); pfLive(); };
+  const err = m => { const e = box.querySelector('[data-mvmerr]'); if (!e) return; e.hidden = !m; e.textContent = m || ''; };
+  const up = () => { if (P.role && typeof book === 'function' && book() && book().proposals.some(x => x.sref === S)) upsertJ(S); };
+  const again = () => { api.repaint(); pfLive(); if (typeof mclLive === 'function') mclLive(); };
   const add = async () => {
     const inp = box.querySelector('[name=mvmore]'), rr = parseReg(inp.value) || spokenReg(inp.value), X = mvMore();
     if (!rr) { err(inp.value.trim() ? 'That doesn\'t look like a vehicle number. Try KA 01 AB 1234.' : 'Enter the vehicle number.'); inp.focus(); return; }
-    if (S.motor.reg && rr.raw === S.motor.reg.raw) { err('That\'s the vehicle on this policy.'); return; }
+    if (S.motor.reg && rr.raw === S.motor.reg.raw) { err(window.NX_WEB || box.classList.contains('mcl-mv') ? 'That\'s the vehicle you\'re buying for already.' : 'That\'s the vehicle on this policy.'); return; }
     if (X.list.some(x => x.M.reg.raw === rr.raw)) { err('That one is already on the list.'); return; }
     if (X.list.length >= 10) { err('Up to 10 here. For a whole fleet, use the bulk upload on the first page.'); return; }
     err(''); const b = box.querySelector('[data-mvm=add]'); b.disabled = true; b.innerHTML = '<span class="spin"></span>Checking VAHAN…';
     await sleep(REDUCED ? 40 : 600);
-    const M2 = mvQuoteFor(rr, S.motor); X.list.push({ M: M2, st: 'q' });
-    pfMark(`Another vehicle, same pack: ${rr.display}, ${inr(motorCalc(M2).total)}`);
+    const M2 = mvQuoteFor(rr, S.motor), x = { M: M2, st: 'in' }; X.list.push(x);
+    if (mvMoreFar(M2)) mvMoreLead(x);
+    pfMark(`Another vehicle, same pack: ${rr.display}, ${inr(motorCalc(M2).total)}${x.st === 'in' ? `, added to this proposal. Total ${inr(mvTot())}` : `, renewal due later: lead ${x.lead || ''}`}`);
+    up();
     again(); setTimeout(() => { const i = api.main.querySelector('[data-mvmore] [name=mvmore]'); if (i) i.focus({ preventScroll: true }); }, 30);
   };
   box.addEventListener('keydown', e => { if (e.target.name === 'mvmore' && e.key === 'Enter') { e.preventDefault(); add(); } });
   box.addEventListener('input', e => { if (e.target.name === 'mvmore') err(''); });
   box.addEventListener('click', e => {
     const a = e.target.closest('[data-mvm]'); if (!a || a.disabled) return;
-    const k = a.dataset.mvm, X = mvMore(), q = X.list.filter(x => x.st === 'q');
+    const k = a.dataset.mvm, X = mvMore();
     if (k === 'add') { add(); return; }
-    if (k.startsWith('rm:')) { const [x] = X.list.splice(Number(k.slice(3)), 1); if (x) pfMark(`Removed ${x.M.reg.display} from the bundle`); again(); return; }
-    if (k.startsWith('undo:')) { const x = X.list[Number(k.slice(5))]; if (x && (x.st === 'later' || (x.st === 'in' && !S.paid))) { if (x.lead) { const B = book(); B.leads = B.leads.filter(l => l.id !== x.lead); x.lead = null; } x.st = 'q'; } again(); return; }
-    if (k === 'later') {
-      // each one becomes a lead, with the call due 30 days before its cover ends
-      const B = book(), who = (S.kyc && S.kyc.name) || (S.sent && S.sent.name) || (S.docOwner && S.docOwner.name) || 'Customer', mob = (S.kyc && S.kyc.mobile) || (S.sent && S.sent.to) || '';
-      q.forEach(x => { x.st = 'later'; let id; do { id = 'LD-' + (5000 + Math.floor(Math.random() * 4999)); } while (B.leads.some(l => l.id === id)); x.lead = id; B.leads.unshift({ id, name: who, mobile: mob, source: 'Another vehicle', product: mvBulkProd(x.M.v), stage: 'New', expected: motorCalc(x.M).total, at: new Date(), next: `Call ${mvMoreWhen(x.M)}`, score: 78, reg: x.M.reg.display, what: `${vName(x.M.v)}, same pack as ${S.motor.reg.display}` }); });
-      pfMark(`We reach out at the right time: ${q.map(x => `${x.M.reg.display} ${mvMoreWhen(x.M)} (lead ${x.lead})`).join('; ')}`); again();
-      toast(`Added to your Leads, each with a call due 30 days before its cover ends.`); return;
-    }
-    if (k === 'now') {
-      if (S.paid) { mvMorePay(api); return; }
-      q.forEach(x => { x.st = 'in'; }); pfMark(`Added to this proposal: ${q.map(x => x.M.reg.display).join(', ')}. Total ${inr(mvTot())}`);
-      again(); toast(`Added to this proposal. Total ${inr(mvTot())}.`);
-    }
+    const x = X.list[Number(k.split(':')[1])]; if (!x || S.paid) return;
+    if (k.startsWith('rm:')) { X.list.splice(X.list.indexOf(x), 1); if (x.lead) { const B = book(); B.leads = B.leads.filter(l => l.id !== x.lead); } pfMark(`Removed ${x.M.reg.display}`); up(); again(); return; }
+    if (k.startsWith('later:')) { mvMoreLead(x); pfMark(`${x.M.reg.display} taken out of this proposal: we reach out ${mvMoreWhen(x.M)}${x.lead ? ` (lead ${x.lead})` : ''}`); up(); again(); toast(P.role && !window.NX_WEB ? `Saved to your Leads, with a call due ${mvMoreWhen(x.M)}.` : `We'll remind you ${mvMoreWhen(x.M)}.`); return; }
+    if (k.startsWith('in:')) { if (x.lead) { const B = book(); B.leads = B.leads.filter(l => l.id !== x.lead); x.lead = null; } x.st = 'in'; pfMark(`Added to this proposal: ${x.M.reg.display}. Total ${inr(mvTot())}`); up(); again(); }
   });
 }
+// the agent's step, straight after KYC
+PFV.morev = () => {
+  const n = mvMoreIn(S).length;
+  return { html: mvMoreHtml(), next: n ? `Continue with ${n + 1} vehicles` : 'Continue', wire(api) { mvMoreWire(api); } };
+};
 // after the first policy is paid for: the rest in one more payment
 function mvMorePay(api) {
   const X = mvMore(), q = X.list.filter(x => x.st === 'q'), sum = q.reduce((a, x) => a + motorCalc(x.M).total, 0), nm = mvLinkNm(); if (!q.length) return;
@@ -23897,18 +23971,18 @@ async function mvBulk(kind, files) {
     const M = mvQuoteFor(rr, null), r = motorCalc(M);
     if (!name) name = MV_OWNERS[hash('owner' + rr.raw) % MV_OWNERS.length];
     let id; do { id = 'LD-' + (5000 + Math.floor(Math.random() * 4999)); } while (B.leads.some(l => l.id === id));
-    B.leads.unshift({ id, name, mobile, source: kind === 'xl' ? 'Bulk upload' : 'Photo upload', product: mvBulkProd(M.v), stage: 'New', expected: r.total, at: new Date(), next: 'Call today', score: 72, reg: rr.display, what: `${vName(M.v)} · quote ${M.quoteNo}` });
+    B.leads.unshift({ id, name, mobile, source: kind === 'xl' ? 'Bulk upload' : 'Photo upload', product: mvBulkProd(M.v), stage: 'New', expected: r.total, at: new Date(), next: 'Call today', score: 72, reg: rr.display, quoteNo: M.quoteNo, mine: true, what: `${vName(M.v)} · quote ${M.quoteNo}` });
     rows.push({ id, reg: rr, src: rr.display, name, mobile, v: M.v, ends: fromIso(M.expiry), lapsed: r.breakIn, total: r.total, pack: mvPackText(M), quote: M.quoteNo, status: 'Lead created', how });
     if (i % 8 === 7) await sleep(REDUCED ? 0 : 60);
   }
   const ok = rows.filter(x => x.id);
   if (kind === 'ph' && sampled) note = [note, `Document reading isn't switched on here, so ${sampled === items.length ? 'each photo was' : `${sampled} photos were`} read as a sample vehicle. Check the numbers before calling.`].filter(Boolean).join(' ');
   pfMark(`${kind === 'xl' ? 'Bulk upload' : 'Photo upload'}: ${ok.length} lead${ok.length === 1 ? '' : 's'} created, ${inr(ok.reduce((a, x) => a + x.total, 0))} in premium`);
-  S.bulk = rows;
+  S.bulk = rows; if (typeof nxLeadsSave === 'function') nxLeadsSave();
   host.innerHTML = `<div class="mv-bks"><div><small>Leads created</small><b>${ok.length}</b></div><div><small>Premium, recommended pack</small><b>${inr(ok.reduce((a, x) => a + x.total, 0))}</b></div><div><small>Not created</small><b>${rows.length - ok.length}</b></div></div>
     ${note ? `<p class="mv-bkn">${pi('info')}<span>${esc(note)}</span></p>` : ''}
     <div class="mv-bkt"><table><thead><tr><th>Lead ID</th><th>Vehicle</th><th>Customer</th><th>Cover ends</th><th class="n">Premium</th><th></th></tr></thead><tbody>${rows.map((x, i) => x.id ? `<tr><td class="mono">${esc(x.id)}</td><td><span class="pf-plate sm">${esc(x.reg.display)}</span><small>${esc(vName(x.v))}${x.how ? ` · ${esc(x.how)}` : ''}</small></td><td>${esc(x.name)}${x.mobile ? `<small>${esc(maskMobile(x.mobile))}</small>` : ''}</td><td>${x.lapsed ? `<em class="bad">Lapsed ${fd(x.ends)}</em>` : fd(x.ends)}</td><td class="n"><b>${inr(x.total)}</b></td><td><button type="button" class="pb ghost sm" data-bko="${i}">Open${pi('chevR')}</button></td></tr>` : `<tr class="no"><td>—</td><td colspan="4"><b>${esc(x.src || '(empty)')}</b><small>${esc(x.status)}</small></td><td></td></tr>`).join('')}</tbody></table></div>
-    <div class="pf-acts">${pbtn('Download the Excel', 'data-bkx', 'pri', 'download')}${pbtn('Done', 'data-close', 'ghost')}</div>
+    <div class="pf-acts">${pbtn('Download the Excel', 'data-bkx', 'pri', 'download')}${ok.length ? pbtn('See them in Leads', `data-bkl="${kind === 'xl' ? 'Bulk upload' : 'Photo upload'}"`, 'ghost', 'target') : ''}${pbtn('Done', 'data-close', 'ghost')}</div>
     <p class="small p-muted">The leads are in your Leads list, marked ${kind === 'xl' ? '"Bulk upload"' : '"Photo upload"'}. Each premium is for the recommended pack; open one to change the covers.</p>`;
   host.addEventListener('click', e => {
     if (e.target.closest('[data-bkx]')) {
@@ -23916,7 +23990,8 @@ async function mvBulk(kind, files) {
       mvSaveAs(`NxSure-motor-leads-${iso(TODAY)}.xlsx`, xlBook('Leads', out, [11, 16, 22, 13, 30, 22, 20, 18, 60, 15, 30]), XL_TYPE); return;
     }
     const o = e.target.closest('[data-bko]'); if (!o) return;
-    const x = rows[Number(o.dataset.bko)]; closeLayers();
+    const x = rows[Number(o.dataset.bko)], l = book().leads.find(y => y.id === x.id); closeLayers();
+    if (l && typeof mvOpenLead === 'function' && mvOpenLead(l)) return;
     S.leadId = x.id; S.docOwner = { name: x.name, mobile: x.mobile || '' };
     const inp = document.querySelector('.pf[data-step="vehicle"] [name=reg]'), b = document.querySelector('.pf [data-mv=find]');
     if (inp && b) { inp.value = x.reg.display; b.click(); }
@@ -23956,11 +24031,7 @@ const pfCustomerH0 = PFV.customer;
 PFV.customer = () => {
   if (!S || S.product !== 'health' || (typeof pfIsProp === 'function' && pfIsProp())) return pfCustomerH0();
   if (S.pf.via === 'link' && !S.kyc) return hlLinkView();
-  const v = pfCustomerH0();
-  if (S.kyc) return v;
-  const bar = `<div class="mv-linkbar"><span class="pf-oi">${pi('send')}</span><span><b>Customer not with you?</b><small>Send a link. They do KYC, the health questions and the video exam if it's needed, then accept and pay on their phone.</small></span>${pbtn('Send a link', 'data-hlk="link"', 'ghost sm', 'link')}</div>`;
-  const w = v.wire;
-  return Object.assign({}, v, { html: bar + v.html, wire(api) { api.main.addEventListener('click', e => { if (e.target.closest('[data-hlk=link]')) { S.pf.via = 'link'; pfMark('Agent chose to send the customer a link'); api.repaint(); } }); if (w) w.call(v, api); } });
+  return pfCustomerH0();
 };
 // what the customer sees: the whole journey from KYC on, on their phone, not only the acceptance
 setTimeout(() => {
@@ -24497,7 +24568,8 @@ function hlVoice(text) {
     const click = sel => { const el = main.querySelector(sel) || document.querySelector(sel); if (el && !el.disabled) { el.click(); return true; } return false; };
     if (/^(next|continue|go ahead|proceed|aage|aage chalo|done|ok next)$/.test(low) || /\b(go to the next|next step|next screen)\b/.test(low)) { const n = document.querySelector('.pf [data-pf=next]'); if (n && !n.disabled && !n.hidden) return done('Next', () => n.click()); return false; }
     if (/^(back|go back|previous|peeche)$/.test(low)) { const n = document.querySelector('.pf [data-pf=back]'); if (n) return done('Back', () => n.click()); return false; }
-    if (/\bsend (it|the|a)? ?link\b|send it to (her|him|them|the customer)/.test(low) && document.querySelector('[data-hlsend]')) return done('Sending a link', () => hlSendNow());
+    if (/\bsend (it|the|a)? ?link\b|send it to (her|him|them|the customer)/.test(low) && document.querySelector('[data-pfqs]')) return done('Sending a link', () => pfQuoteSend('phone'));
+    if (/\bsend (the |a )?quote\b/.test(low) && document.querySelector('[data-pfqs]')) return done('Sending the quote', () => pfQuoteSend());
     if (st === 'start') {
       if (/\b(with (the )?customer|customer is (here|with me)|i'?m with)\b/.test(low)) return done('With the customer', () => click('[name=mode][value=assisted]'));
       if (/\b(not with me|customer isn'?t|customer is not|remote)\b/.test(low)) return done('The customer isn\'t with you', () => click('[name=mode][value=remote]'));
@@ -24566,6 +24638,196 @@ function hlListening() { return !!(typeof VMH !== 'undefined' && VMH.passive) ||
 // for the automated checks only
 if (window.__vmTestHook) window.__hlTest = { faceCompare, hlfFace, hlVoice, hlFromPolicy, hlGoalRange, hlComm, photoMatch: s => photoMatch(s), faceHold: on => { if (typeof faceHold === 'function') faceHold(on); if (FACE.gate && typeof faceGate === 'function') faceGate(false); } };
 
+/* ================= Send quote, in the footer of every step that has a price =================
+   Back, Send quote and Continue sit in one line. Send quote sends the quote as it stands to the customer on WhatsApp,
+   SMS or email, with the quote PDF, and saves a lead. For health at any step, and for motor before KYC is done, the
+   agent can also let the customer finish it on their own phone: the proposal goes with the link, as it is. */
+const QS_NO = ['start', 'vehicle', 'sent', 'done'];
+function qsPrice() {
+  let p = null; try { p = priceInfo(); } catch (e) { p = null; }
+  if (!p || !(p.total > 0)) return null;
+  // motor: the pack as it's set up on the screen, not the cheapest plan
+  if (S.product === 'motor' && S.motor && S.motor.v && S.pf && S.pf.mv2 && typeof mvTot === 'function') return { total: mvTot(), from: false, sub: 'for a year, with GST' };
+  return p;
+}
+function pfQsOk() {
+  if (!S || !S.pf || !S.product || S.paid || S.sent || window.NX_WEB || window.NX_WA) return false;
+  if (QS_NO.includes(S.pf.step) || (S.pfPay && S.pfPay.phase === 'wait')) return false;
+  return !!qsPrice();
+}
+function pfQuoteBtn() {
+  if (!pfQsOk()) return '';
+  return `<button type="button" class="pb ghost pf-qs" data-pfqs aria-label="Send the quote to the customer">${pi('send')}<span class="qs-l">Send quote</span><span class="qs-s" aria-hidden="true">Quote</span></button>`;
+}
+// a price can appear, or go, while a step is open: the button follows it
+function pfQsSync() {
+  const f = document.querySelector('.pf .pf-foot'); if (!f) return;
+  const b = f.querySelector('[data-pfqs]'), ok = pfQsOk();
+  if (ok && !b) { const n = f.querySelector('[data-pf=next]'); if (n) n.insertAdjacentHTML('beforebegin', pfQuoteBtn()); else f.insertAdjacentHTML('beforeend', pfQuoteBtn()); }
+  else if (!ok && b) b.remove();
+}
+{ const pfLive0 = pfLive; pfLive = function () { pfLive0.apply(this, arguments); try { pfQsSync(); } catch (e) { /* the footer isn't on screen */ } }; }
+
+function qsNo() {
+  if (pfIsProp()) { const b = S.biz, c = (SME[b.p || S.product] || {}).code || 'B'; return (b.quoteNo = b.quoteNo || `NX-${c}Q-${code(6)}`); }
+  if (S.product === 'motor') return (S.motor.quoteNo = S.motor.quoteNo || 'NX-MQ-' + code(6));
+  return (S.health.quoteNo = S.health.quoteNo || 'NX-HQ-' + code(6));
+}
+function qsProd() {
+  if (pfIsProp()) return (SME[S.product] && SME[S.product].short) || 'Insurance';
+  if (S.product === 'motor') return S.motor && S.motor.v && typeof mvBulkProd === 'function' ? mvBulkProd(S.motor.v) : 'Car';
+  const n = (typeof active === 'function' ? active(S.health) : S.health.members).length;
+  return n > 1 ? 'Health, family' : 'Health';
+}
+// handing over: health from any step, motor while KYC isn't done yet
+function qsCanHand() {
+  if (pfIsProp()) return '';
+  if (S.product === 'health' && S.health) return 'health';
+  if (S.product === 'motor' && S.pf.mv2 && S.motor && S.motor.v && !S.kyc) return 'motor';
+  return '';
+}
+function qsName() { const k = S.kyc, D = S.docOwner || {}, q = S.quoteSent || {}; return { nm: q.name || (S.sent && S.sent.name) || (k && k.name) || D.name || '', mob: q.to || (S.sent && S.sent.to) || (k && k.mobile) || D.mobile || S.mvMob || '', em: q.email || (k && k.email) || '' }; }
+
+function pfQuoteSend(how) {
+  // the customer isn't with the agent: finishing on their phone comes first
+  if (!how && S && S.mode === 'remote') how = 'phone';
+  const p = qsPrice(); if (!p) { toast('The quote is ready once there\'s a price.'); return; }
+  const no = qsNo(), hand = qsCanHand(), N = qsName(), noun = pfProdNoun(S.product), what0 = (jInfo(S, {}).what || '').replace(/, details to come$/, ''), what = pfIsProp() ? what0.split(', ').slice(1).join(', ') : what0;
+  const amt = `${p.from ? 'from ' : ''}${inr(p.total)}`;
+  const xs = hand === 'motor' && typeof MV_LX !== 'undefined' ? Object.keys(MV_LX).filter(k => !(k === 'health' && (S.extras || []).some(x => x.k === 'health'))) : [];
+  const handTxt = hand === 'health' ? 'They open it on their phone where you stopped and finish it: KYC, the health questions, the video exam if it\'s needed, then pay.' : 'They check the quote, do KYC, add a nominee, accept with a code and pay on their phone.';
+  const d = pmodal('Send the quote', `<div class="qs-sum"><span class="pf-oi">${pi('doc')}</span><span><b>${esc(noun.replace(/^./, c => c.toUpperCase()))} quote <span class="qs-no">${esc(no)}</span></b><small>${esc(what || PF_PKICK[S.product] || '')}</small></span><span class="qs-amt"><b>${amt}</b><small>${esc(p.sub || '')}</small></span></div>
+    <div class="pf-row">${fld('Customer\'s name', `<input name="nm" value="${esc(N.nm)}" autocomplete="off">`)}${fld('Mobile', `<input name="mob" value="${esc(N.mob)}" inputmode="numeric" maxlength="10" autocomplete="off">`)}</div>
+    <div class="p-f"><span>Send by</span>${pfSeg('via', [['WhatsApp', 'WhatsApp'], ['SMS', 'SMS'], ['Email', 'Email']], (S.quoteSent && S.quoteSent.via) || 'WhatsApp')}</div><label class="p-f" data-em ${(S.quoteSent && S.quoteSent.via) === 'Email' ? '' : 'hidden'}><span>Email</span><input name="em" type="email" value="${esc(N.em)}" autocomplete="off"></label>
+    ${hand ? `<div class="qs-how" role="radiogroup" aria-label="After the quote">${pfOpt('qshow', 'here', 'users', 'Send the quote and carry on here', 'They get the quote to look at. You keep going with them.', how !== 'phone')}${pfOpt('qshow', 'phone', 'mobile', 'Let them finish it on their phone', handTxt, how === 'phone')}</div>` : ''}
+    ${xs.length ? `<div class="qs-x" data-qsx ${how === 'phone' ? '' : 'hidden'}><small>Also offer in the same link</small><div class="pf-chips">${xs.map(k => pfChk('qsx', k, esc(MV_LX[k][1].replace('{n}', first(N.nm) || 'the customer')), !!(S.linkX && S.linkX[k]))).join('')}</div></div>` : ''}
+    <div class="pf-msg" data-msg></div><p class="p-err" data-err hidden></p>`, pbtn('Cancel', 'data-close', 'ghost') + pbtn('Send quote', 'data-qsgo', 'pri', 'send'));
+  d.querySelector('.p-modal').classList.add('qs-m');
+  const v = n => { const i = d.querySelector(`[name=${n}]`); return i ? i.value.trim() : ''; }, err = d.querySelector('[data-err]');
+  const handOn = () => { const r = d.querySelector('[name=qshow]:checked'); return !!(hand && r && r.value === 'phone'); };
+  const msg = () => {
+    const ph = handOn();
+    d.querySelector('[data-msg]').innerHTML = `<small>Message preview</small><p>Hi ${esc(first(v('nm')) || 'there')}, ${esc(P.user.who)} from NxSure here. Your ${esc(noun)} quote${what ? ` for ${esc(what)}` : ''} is ${esc(amt)}${p.sub ? `, ${esc(p.sub)}` : ''}. Quote ${esc(no)}, valid for 7 days. ${ph ? 'Check it, finish it and pay here' : 'See the details and buy it here'}: <u>secure link</u></p>${p.from ? '' : `<span class="qs-pdf">${pi('doc')}NxSure-quote-${esc(no)}.pdf</span>`}<small>The link opens after a one-time code to this mobile.</small>`;
+    d.querySelector('[data-qsgo]').lastChild.nodeValue = ph ? 'Send the link' : 'Send quote';
+  };
+  msg();
+  d.addEventListener('input', e => { if (e.target.name === 'mob') e.target.value = e.target.value.replace(/\D/g, '').slice(0, 10); msg(); err.hidden = true; });
+  d.addEventListener('change', e => {
+    if (e.target.name === 'via') d.querySelector('[data-em]').hidden = e.target.value !== 'Email';
+    if (e.target.name === 'qshow') { const x = d.querySelector('[data-qsx]'); if (x) x.hidden = !handOn(); }
+    msg();
+  });
+  d.addEventListener('click', e => {
+    if (!e.target.closest('[data-qsgo]')) return;
+    const nm = v('nm').replace(/\s+/g, ' '), m = v('mob'), via = d.querySelector('[name=via]:checked').value;
+    if (nm.length < 2) { err.hidden = false; err.textContent = 'Enter the customer\'s name.'; return; }
+    if (!/^[6-9]\d{9}$/.test(m)) { err.hidden = false; err.textContent = 'Enter a valid 10-digit mobile number.'; return; }
+    if (via === 'Email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('em'))) { err.hidden = false; err.textContent = 'Enter a valid email address.'; return; }
+    const ph = handOn(), r = { kind: ph ? 'proposal' : 'quote', name: nm, to: m, via, email: via === 'Email' ? v('em') : '', at: new Date(), token: 'NX-L-' + code(6), quoteNo: no, total: p.total, from: !!p.from };
+    if (ph && xs.length) { S.linkX = S.linkX || {}; xs.forEach(k => { const c = d.querySelector(`[name=qsx][value=${k}]`); S.linkX[k] = !!(c && c.checked); }); }
+    closeLayers();
+    qsDone(r, p, ph ? hand : '');
+  });
+  setTimeout(() => { const i = d.querySelector(N.nm ? (N.mob ? '[data-qsgo]' : '[name=mob]') : '[name=nm]'); if (i) i.focus(); }, 60);
+}
+function qsDone(r, p, hand) {
+  const B = book(), at = (pfSteps().find(x => x[0] === S.pf.step) || [, 'this step'])[1];
+  S.quoteSent = r; (S.quotes = S.quotes || []).push(r);
+  // the lead: the one this journey came from, or a new one
+  let ld = S.leadId && B.leads.find(l => l.id === S.leadId);
+  if (!ld) { let id; do { id = 'LD-' + (5000 + Math.floor(Math.random() * 4999)); } while (B.leads.some(l => l.id === id)); ld = { id, source: 'Quote sent from the journey', score: 76, mine: true }; B.leads.unshift(ld); S.leadId = id; const pr = B.proposals.find(x => x.sref === S); if (pr) pr.lead = id; }
+  Object.assign(ld, { name: r.name, mobile: r.to, product: qsProd(), stage: ld.stage === 'Won' ? 'Won' : 'Quoted', expected: p.total, at: new Date(), next: hand ? 'Customer finishing on their phone' : 'Follow up on the quote', what: `${(jInfo(S, r).what || '').replace(/, details to come$/, '')} · quote ${r.quoteNo}`, quoteNo: r.quoteNo });
+  if (S.product === 'motor' && S.motor && S.motor.reg) ld.reg = S.motor.reg.display;
+  simSms(`To ${r.name}`, `Hi ${first(r.name)}, ${P.user.who} from NxSure here. Your ${pfProdNoun(S.product)} quote is ${r.from ? 'from ' : ''}${inr(r.total)}. Quote ${r.quoteNo}, valid for 7 days. ${hand ? 'Check it, finish it and pay here' : 'See it and buy it here'}: nxsure.in/q/${code(6)}`);
+  if (typeof nxLeadsSave === 'function') nxLeadsSave();
+  if (!hand) {
+    pfMark(`Quote ${r.quoteNo} sent to the customer on ${r.via}: ${r.from ? 'from ' : ''}${inr(r.total)}`);
+    upsertJ(S, B.proposals.some(x => x.sref === S) ? null : 'Draft', r); pfLive();
+    toast(`Quote sent to ${maskMobile(r.to)} on ${r.via}. Lead ${ld.id} saved.`);
+    return;
+  }
+  // they finish it on their phone: the proposal goes with the link
+  S.sent = r; S.custSeen = false; S.custOk = null; S.productLocked = true;
+  if (REC.cur && REC.cur.s === S) REC.stop('closed');
+  if (hand === 'health') { S.mode = 'remote'; S.linkFull = true; }
+  else {
+    const M = S.motor; M.planChosen = true; M.addonsDone = true;
+    const xs = Object.keys(S.linkX || {}).filter(k => S.linkX[k]); if (xs.length) pfMark(`Cross-sell in the link: ${listText(xs.map(k => k === 'health' ? 'health' : 'home insurance'))}`);
+    S.mode = 'remote'; S.pf.done.add('customer'); M.agreedTotal = motorCalc(M).total; S.mcl = null;
+  }
+  pfMark(`Sent to the customer from ${at.toLowerCase()}: they finish it on their phone`);
+  upsertJ(S, 'With the customer', r);
+  FL.go('sent'); toast(`Lead ${ld.id} saved. ${first(r.name)} carries on from ${at.toLowerCase()} on their phone.`);
+}
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-pfqs]'); if (b) { e.preventDefault(); pfQuoteSend(); } });
+
+/* ================= Leads: kept on this device, and opened where they were left =================
+   Leads made here (an Excel or photo upload, a quote sent, another vehicle for later, one added by hand) are kept on
+   this device, so they're still in Leads after the page is closed or refreshed. Opening a lead goes straight to where
+   it was left: a journey that was started carries on from its step, and an uploaded vehicle opens at its quote. */
+const NXL = { seed: null };
+const nxlKey = () => `nx-leads:${P.role || ''}:${(P.user && P.user.code) || ''}`;
+function nxLeadsSave() {
+  try {
+    const B = P.role && P.d && P.d.book; if (!B || !NXL.seed) return;
+    const mine = B.leads.filter(l => l && (l.mine || !NXL.seed.has(l.id))).slice(0, 800).map(l => { const o = {}; Object.keys(l).forEach(k => { const v = l[k]; if (v instanceof Date) o[k] = v.toISOString(); else if (v == null || ['string', 'number', 'boolean'].includes(typeof v)) o[k] = v; }); return o; });
+    localStorage.setItem(nxlKey(), JSON.stringify(mine));
+  } catch (e) { /* kept for this visit only */ }
+}
+function nxLeadsLoad() {
+  const B = P.d && P.d.book; if (!B) return;
+  NXL.seed = new Set(B.leads.map(l => l.id));
+  try {
+    const raw = localStorage.getItem(nxlKey()); if (!raw) return;
+    const have = new Set(B.leads.map(l => l.id)), got = JSON.parse(raw);
+    got.slice().reverse().forEach(l => { if (!l || !l.id || have.has(l.id)) return; l.at = l.at ? new Date(l.at) : new Date(); l.mine = true; B.leads.unshift(l); });
+  } catch (e) { /* nothing kept */ }
+}
+{ const loadRole0 = loadRole; loadRole = function () { const r = loadRole0.apply(this, arguments); nxLeadsLoad(); return r; }; }
+addEventListener('hashchange', nxLeadsSave); addEventListener('pagehide', nxLeadsSave);
+document.addEventListener('visibilitychange', () => { if (document.hidden) nxLeadsSave(); });
+
+// an uploaded vehicle opens at its quote: the same vehicle, the same recommended pack and the same quote number
+function mvOpenLead(l) {
+  const rr = l && l.reg && (parseReg(l.reg) || spokenReg(l.reg)); if (!rr) return false;
+  closeLayers(); if (P.view === 'flow' && S && S.pf) FL.leave();
+  FL.open({ product: 'motor', reg: rr.display });
+  S.leadId = l.id;
+  const M = mvFresh(); setVehicle(rr, vahan(rr), null); mvVahanOwner(rr); mvVahanIns(M); mvInit(M, false);
+  if (l.quoteNo) M.quoteNo = l.quoteNo;
+  const D = S.docOwner || {}; S.docOwner = Object.assign({}, D, { name: l.name || D.name || '', mobile: l.mobile || D.mobile || '' });
+  pfMark(`Lead ${l.id} opened at its quote: ${rr.display}`);
+  FL.next();
+  toast(`${first(l.name || 'The customer')}'s quote for ${rr.display}, where it was left.`);
+  return true;
+}
+const nxIsMotorLead = l => !!(l && l.reg && /car|two-wheeler|taxi|goods|commercial|bike|motor/i.test(l.product || ''));
+function nxLeadOpen(l) {
+  if (!l) return false;
+  const B = book(), jp = B.proposals.find(x => x.lead === l.id && x.sref && !x.sref.paid);
+  if (jp) { closeLayers(); if (P.view === 'flow' && S && S.pf && S !== jp.sref) FL.leave(); FL.open({ resume: jp.sref }); return true; }
+  if (nxIsMotorLead(l) && typeof mvOpenLead === 'function') return mvOpenLead(l);
+  return false;
+}
+{ const lq0 = HX.leadQuote; HX.leadQuote = id => { const l = book().leads.find(x => x.id === id); if (l && nxLeadOpen(l)) return; lq0(id); }; }
+// on Leads, a lead or a draft opens where it was left; anything else opens its details
+{
+  const openRow0 = openRow;
+  openRow = function (go) {
+    if (P.view === 'leads') {
+      const [k, ...rest] = String(go).split(':'), id = rest.join(':'), B = book();
+      if (k === 'lead') { const l = B.leads.find(x => x.id === id); if (l && l.stage !== 'Lost' && l.stage !== 'Won' && nxLeadOpen(l)) return; }
+      if (k === 'proposal') { const p = B.proposals.find(x => x.id === id); if (p && p.status === 'Draft' && p.sref && !p.sref.paid) { closeLayers(); FL.open({ resume: p.sref }); return; } }
+    }
+    return openRow0.apply(this, arguments);
+  };
+}
+// after an upload: straight to those leads, newest first
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-bkl]'); if (!b) return;
+  e.preventDefault(); P.f.lsrc = b.dataset.bkl; P.f.lsort = 'latest'; P.f.lst = 'open'; P.f.lq = ''; P.f.lview = 'list'; closeLayers(); nxLeadsSave(); location.hash = 'leads';
+});
+
 /* ================= NxSure Partners: home, shop and business covers =================
    The website's own steps for these run here, inside the stepped form: public records, the place and where it is on
    the map, the video tour, the digital assessment, the plan and the quote. KYC, the customer's consent, the
@@ -24606,7 +24868,7 @@ function pfEngView(id) {
         q: { querySelector: s2 => (map(s2) ? root.querySelector(s2) : nb()), querySelectorAll: s2 => root.querySelectorAll(s2), classList: root.classList },
         body: root.querySelector('.q-body'),
         err: m => api.err(m),
-        setNext(label, on = true) { const b = nb(); if (!b) return; if (label != null && b.firstChild && b.firstChild.nodeType === 3) b.firstChild.nodeValue = label; b.disabled = !on; b.hidden = false; },
+        setNext(label, on = true) { const b = nb(); if (!b) return; if (label != null) { const l = b.querySelector('.pf-nl'); if (l) l.textContent = label; else if (b.firstChild && b.firstChild.nodeType === 3) b.firstChild.nodeValue = label; } b.disabled = !on; b.hidden = false; },
         hideNext(h = true) { const b = nb(); if (b) b.hidden = h; },
         live() { pfLive(); },
         next: () => api.advance(),
@@ -28683,7 +28945,7 @@ function webRender() {
 }
 function webSteps() {
   const box = $('[data-wsteps]'); if (!box) return;
-  const later = S.mcl ? mclSteps().filter(x => x[0] !== 'done') : [['kyc', 'KYC'], ['accept', 'Accept'], ['pay', 'Pay']];
+  const later = S.mcl ? mclSteps().filter(x => x[0] !== 'done') : [['kyc', 'KYC'], ['more', 'Vehicles'], ['accept', 'Accept'], ['pay', 'Pay']];
   const all = [['vehicle', 'Vehicle'], ['quote', 'Quote'], ...later], cur = W.step === 'mcl' ? (S.mcl && S.mcl.step) : W.step, at = all.findIndex(x => x[0] === cur);
   box.innerHTML = cur === 'done' ? '' : all.map(([k, l], i) => `<li class="${i < at ? 'ok' : i === at ? 'on' : ''}"><button type="button" data-wgo="${k}" ${i < at && !S.paid && (k === 'vehicle' || k === 'quote') ? '' : 'disabled'}>${i < at ? pi('check') : `<i>${i + 1}</i>`}<span>${esc(l)}</span></button></li>`).join('');
 }
@@ -29478,15 +29740,15 @@ function jInfo(s, r) {
     const mot = s.product === 'motor', M = s.motor, H = s.health;
     if (pfIsProp(s)) {
       const b = s.biz; let premium = 0; try { const c = smeCalc(s); premium = c ? c.total : 0; } catch (e) { /* not priced yet */ }
-      const nm = (r && r.name) || (s.sent && s.sent.name) || (s.handoff && s.handoff.name) || (s.kyc && s.kyc.name) || (s.docOwner && s.docOwner.name) || 'New customer';
+      const nm = (r && r.name) || (s.sent && s.sent.name) || (s.handoff && s.handoff.name) || (s.kyc && s.kyc.name) || (s.quoteSent && s.quoteSent.name) || (s.docOwner && s.docOwner.name) || 'New customer';
       const biz = b.who === 'biz' && b.src ? (b.src.gst.trade || b.src.gst.legal) : '';
       const place = b.loc && b.loc.addr ? b.loc.addr.split(',').slice(-2).join(',').trim() : '';
-      return { customer: nm, mobile: (r && r.to) || (s.kyc && s.kyc.mobile) || (s.docOwner && s.docOwner.mobile) || '', type: s.product, what: `${SME[s.product].short}${biz ? `, ${biz}` : place ? `, ${place}` : ''}`, premium, recorded: true, mode: s.mode === 'remote' ? 'Customer not present, link sent' : 'With the customer', id: b.policyNo || b.proposalNo || b.quoteNo || ('NX-P' + SME[s.product].code + '-' + digits(9)) };
+      return { customer: nm, mobile: (r && r.to) || (s.kyc && s.kyc.mobile) || (s.quoteSent && s.quoteSent.to) || (s.docOwner && s.docOwner.mobile) || '', type: s.product, what: `${SME[s.product].short}${biz ? `, ${biz}` : place ? `, ${place}` : ''}`, premium, recorded: true, mode: s.mode === 'remote' ? 'Customer not present, link sent' : 'With the customer', id: b.policyNo || b.proposalNo || b.quoteNo || ('NX-P' + SME[s.product].code + '-' + digits(9)) };
     }
     let premium = 0, what = '', type = mot ? (M && M.v && M.v.cls === 'bike' ? 'bike' : 'car') : 'health';
     try { if (mot && M && M.v) { premium = motorCalc(M).total; what = `${M.reg ? M.reg.display : ''}, ${M.v.make} ${M.v.model}`; } else if (H && H.tier && H.si) { const p = healthCalc(H); premium = p ? p.total : 0; what = `Health ${TIERS[H.tier].name}, ${siLabel(H.si)}`; } } catch (e) { /* not priced yet */ }
-    const name = (r && r.name) || (s.sent && s.sent.name) || (s.handoff && s.handoff.name) || (s.kyc && s.kyc.name) || (s.docOwner && s.docOwner.name) || 'New customer';
-    return { customer: name, mobile: (r && r.to) || (s.kyc && s.kyc.mobile) || (s.docOwner && s.docOwner.mobile) || '', type, what: what || (mot ? 'Motor, details to come' : 'Health, details to come'), premium, recorded: !!REC.forS(s) || !s.verifyCall, withHealth: mot && typeof hasHealthExtra === 'function' && hasHealthExtra(s), mode: s.mode === 'remote' ? 'Customer not present, link sent' : s.mode === 'link' ? 'The customer is buying on their own' : 'With the customer', id: (mot ? (M && (M.policyNo || M.quoteNo)) : (H && (H.policyNo || H.proposalNo || H.quoteNo))) || ('NX-P' + (mot ? 'M' : 'H') + '-' + digits(9)) };
+    const name = (r && r.name) || (s.sent && s.sent.name) || (s.handoff && s.handoff.name) || (s.kyc && s.kyc.name) || (s.quoteSent && s.quoteSent.name) || (s.docOwner && s.docOwner.name) || 'New customer';
+    return { customer: name, mobile: (r && r.to) || (s.kyc && s.kyc.mobile) || (s.quoteSent && s.quoteSent.to) || (s.docOwner && s.docOwner.mobile) || '', type, what: what || (mot ? 'Motor, details to come' : 'Health, details to come'), premium, recorded: !!REC.forS(s) || !s.verifyCall, withHealth: mot && typeof hasHealthExtra === 'function' && hasHealthExtra(s), mode: s.mode === 'remote' ? 'Customer not present, link sent' : s.mode === 'link' ? 'The customer is buying on their own' : 'With the customer', id: (mot ? (M && (M.policyNo || M.quoteNo)) : (H && (H.policyNo || H.proposalNo || H.quoteNo))) || ('NX-P' + (mot ? 'M' : 'H') + '-' + digits(9)) };
   });
 }
 function upsertJ(s, status, r) {
@@ -29593,6 +29855,74 @@ function jxDoneExtra() {
   addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); ask = e; setTimeout(function () { show('Install it on this device. It opens like an app, and works offline.', true); }, 3500); });
   addEventListener('appinstalled', function () { var d = document.querySelector('.pwa-tip'); if (d) d.remove(); });
   if (ios) setTimeout(function () { show('To install it, tap Share, then Add to Home Screen.', false); }, 3500);
+})();
+</script>
+<script>
+/* ================= On a phone, the field being typed in stays above the keypad =================
+   The keypad covers the bottom of the screen. While a field has focus, the bars fixed to the bottom step aside,
+   overlays fit the part of the screen that's still visible, and the field is scrolled into that part: as the keypad
+   opens, and again as it finishes opening. Nothing changes on a laptop. */
+(() => {
+  if (window.__nxKb) return; window.__nxKb = true;
+  const R = document.documentElement, vv = window.visualViewport;
+  const TEXT = 'input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=button]):not([type=submit]):not([type=reset]):not([type=color]):not([type=image]):not([readonly]):not([disabled]),textarea:not([readonly]):not([disabled]),[contenteditable="true"],[contenteditable=""]';
+  const isText = el => !!(el && el.matches && el.matches(TEXT));
+  const phone = () => { try { return (matchMedia('(pointer: coarse)').matches || window.__kbForce) && Math.min(screen.width, innerWidth) <= 1024; } catch (e) { return false; } };
+  let cur = null, timers = [];
+  const vis = () => ({ top: vv ? vv.offsetTop : 0, h: vv ? vv.height : innerHeight });
+  function setVars() {
+    const v = vis(), kb = Math.max(0, Math.round(innerHeight - v.h - v.top));
+    R.style.setProperty('--kb', kb + 'px'); R.style.setProperty('--vvh', Math.round(v.h) + 'px'); R.style.setProperty('--vvt', Math.round(v.top) + 'px');
+  }
+  // a bar fixed to the top (the app's header) or to the bottom (Back and Continue) shouldn't cover the field either
+  function cover(v, el, atTop) {
+    let b = 0;
+    try {
+      document.elementsFromPoint(innerWidth / 2, atTop ? v.top + 2 : v.top + v.h - 2).forEach(n => {
+        if (n === document.body || n === R || n.contains(el)) return;
+        const p = getComputedStyle(n).position;
+        if (p === 'fixed' || p === 'sticky') { const r = n.getBoundingClientRect(); if (r.height < v.h / 3) b = Math.max(b, atTop ? r.bottom - v.top : v.top + v.h - r.top); }
+      });
+    } catch (e) { /* not supported: no allowance */ }
+    return b;
+  }
+  function ensure() {
+    const el = cur; if (!el || !el.isConnected || document.activeElement !== el) return;
+    const v = vis(), r = el.getBoundingClientRect();
+    const lo = v.top + cover(v, el, true) + 12, hi = v.top + v.h - cover(v, el, false) - 14;
+    if (hi - lo < 40) return;
+    let d = 0;
+    if (r.bottom > hi) d = Math.min(r.bottom - hi, r.top - lo);
+    else if (r.top < lo) d = r.top - lo;
+    if (Math.abs(d) < 2) return;
+    // the nearest box that scrolls takes it first, then the page
+    let p = el.parentElement;
+    while (p && p !== document.body && p !== R && Math.abs(d) >= 2) {
+      const cs = getComputedStyle(p);
+      if (/(auto|scroll|overlay)/.test(cs.overflowY) && p.scrollHeight > p.clientHeight + 2) { const b0 = p.scrollTop; p.scrollTop = b0 + d; d -= p.scrollTop - b0; }
+      if (cs.position === 'fixed') return;
+      p = p.parentElement;
+    }
+    if (Math.abs(d) >= 2) { const se = document.scrollingElement || R; se.scrollTop += d; }
+  }
+  const kick = () => { timers.forEach(clearTimeout); timers = [40, 220, 450, 800].map(t => setTimeout(() => { setVars(); ensure(); }, t)); };
+  document.addEventListener('focusin', e => {
+    if (!isText(e.target) || !phone()) return;
+    cur = e.target; R.classList.add('kb-on'); setVars(); kick();
+  });
+  document.addEventListener('focusout', e => {
+    if (e.target !== cur) return;
+    setTimeout(() => {
+      const a = document.activeElement;
+      if (isText(a) && phone()) { cur = a; return; }
+      cur = null; R.classList.remove('kb-on'); ['--kb', '--vvh', '--vvt'].forEach(k => R.style.removeProperty(k));
+    }, 150);
+  });
+  if (vv) { vv.addEventListener('resize', () => { if (cur) { setVars(); ensure(); } }); vv.addEventListener('scroll', () => { if (cur) setVars(); }); }
+  addEventListener('resize', () => { if (cur) { setVars(); ensure(); } });
+  // a long answer in a text box grows towards the keypad
+  document.addEventListener('input', e => { if (e.target === cur && e.target.tagName === 'TEXTAREA') ensure(); });
+  window.__kbEnsure = ensure;
 })();
 </script>
 </body>

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F6F5FB">
 <meta name="mobile-web-app-capable" content="yes">
@@ -3641,6 +3641,19 @@ body.docv-open .pwa-tip,body.mcl-open .pwa-tip,body:has(.p-layer) .pwa-tip{displ
 .pvx-dev iframe{display:block;width:430px;height:932px;border:0;border-radius:40px;background:#fff;clip-path:inset(0 round 40px)}
 html.pv-open,html.pv-open body{overflow:hidden}
 @media (max-width:760px){.pvx{display:none!important}}
+
+/* on a phone, while typing: the footer with Back and Continue sits just above the keypad, overlays fit the part of
+   the screen that's still visible, and the floating extras step aside */
+html.kb-on .pwa-tip,html.kb-on .p-ask,html.kb-on .hl-heard{display:none!important}
+html.kb-on .pf-foot,html.kb-on .q>.q-foot{bottom:var(--kb,0px)!important}
+html.kb-on body{padding-bottom:var(--kb,0px)}
+html.kb-on .p-layer,html.kb-on .mcl,html.kb-on .pvx{top:var(--vvt,0px)!important;bottom:auto!important;height:var(--vvh,100%)!important}
+html.kb-on .p-layer.center .p-modal,html.kb-on .p-layer .p-drawer{max-height:100%}
+html.kb-on body.nx-wa{height:auto;padding-bottom:0}
+html.kb-on body.nx-wa .wa-app{position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100dvh)}
+html.kb-on body.nx-wa .wa{height:100%}
+html.kb-on body.nx-web .mcl{top:auto!important;height:auto!important}
+html.kb-on body.nx-web .mcl-foot{bottom:var(--kb,0px)!important}
 </style>
 </head>
 <body>
@@ -23052,6 +23065,74 @@ addEventListener('resize', pvFit);
 // pages whose top bar is plain HTML get the switch in a slot
 function pvFill() { document.querySelectorAll('.pv-host:empty').forEach(h => { h.innerHTML = pvSw(); }); }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pvFill); else pvFill();
+</script>
+<script>
+/* ================= On a phone, the field being typed in stays above the keypad =================
+   The keypad covers the bottom of the screen. While a field has focus, the bars fixed to the bottom step aside,
+   overlays fit the part of the screen that's still visible, and the field is scrolled into that part: as the keypad
+   opens, and again as it finishes opening. Nothing changes on a laptop. */
+(() => {
+  if (window.__nxKb) return; window.__nxKb = true;
+  const R = document.documentElement, vv = window.visualViewport;
+  const TEXT = 'input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=button]):not([type=submit]):not([type=reset]):not([type=color]):not([type=image]):not([readonly]):not([disabled]),textarea:not([readonly]):not([disabled]),[contenteditable="true"],[contenteditable=""]';
+  const isText = el => !!(el && el.matches && el.matches(TEXT));
+  const phone = () => { try { return (matchMedia('(pointer: coarse)').matches || window.__kbForce) && Math.min(screen.width, innerWidth) <= 1024; } catch (e) { return false; } };
+  let cur = null, timers = [];
+  const vis = () => ({ top: vv ? vv.offsetTop : 0, h: vv ? vv.height : innerHeight });
+  function setVars() {
+    const v = vis(), kb = Math.max(0, Math.round(innerHeight - v.h - v.top));
+    R.style.setProperty('--kb', kb + 'px'); R.style.setProperty('--vvh', Math.round(v.h) + 'px'); R.style.setProperty('--vvt', Math.round(v.top) + 'px');
+  }
+  // a bar fixed to the top (the app's header) or to the bottom (Back and Continue) shouldn't cover the field either
+  function cover(v, el, atTop) {
+    let b = 0;
+    try {
+      document.elementsFromPoint(innerWidth / 2, atTop ? v.top + 2 : v.top + v.h - 2).forEach(n => {
+        if (n === document.body || n === R || n.contains(el)) return;
+        const p = getComputedStyle(n).position;
+        if (p === 'fixed' || p === 'sticky') { const r = n.getBoundingClientRect(); if (r.height < v.h / 3) b = Math.max(b, atTop ? r.bottom - v.top : v.top + v.h - r.top); }
+      });
+    } catch (e) { /* not supported: no allowance */ }
+    return b;
+  }
+  function ensure() {
+    const el = cur; if (!el || !el.isConnected || document.activeElement !== el) return;
+    const v = vis(), r = el.getBoundingClientRect();
+    const lo = v.top + cover(v, el, true) + 12, hi = v.top + v.h - cover(v, el, false) - 14;
+    if (hi - lo < 40) return;
+    let d = 0;
+    if (r.bottom > hi) d = Math.min(r.bottom - hi, r.top - lo);
+    else if (r.top < lo) d = r.top - lo;
+    if (Math.abs(d) < 2) return;
+    // the nearest box that scrolls takes it first, then the page
+    let p = el.parentElement;
+    while (p && p !== document.body && p !== R && Math.abs(d) >= 2) {
+      const cs = getComputedStyle(p);
+      if (/(auto|scroll|overlay)/.test(cs.overflowY) && p.scrollHeight > p.clientHeight + 2) { const b0 = p.scrollTop; p.scrollTop = b0 + d; d -= p.scrollTop - b0; }
+      if (cs.position === 'fixed') return;
+      p = p.parentElement;
+    }
+    if (Math.abs(d) >= 2) { const se = document.scrollingElement || R; se.scrollTop += d; }
+  }
+  const kick = () => { timers.forEach(clearTimeout); timers = [40, 220, 450, 800].map(t => setTimeout(() => { setVars(); ensure(); }, t)); };
+  document.addEventListener('focusin', e => {
+    if (!isText(e.target) || !phone()) return;
+    cur = e.target; R.classList.add('kb-on'); setVars(); kick();
+  });
+  document.addEventListener('focusout', e => {
+    if (e.target !== cur) return;
+    setTimeout(() => {
+      const a = document.activeElement;
+      if (isText(a) && phone()) { cur = a; return; }
+      cur = null; R.classList.remove('kb-on'); ['--kb', '--vvh', '--vvt'].forEach(k => R.style.removeProperty(k));
+    }, 150);
+  });
+  if (vv) { vv.addEventListener('resize', () => { if (cur) { setVars(); ensure(); } }); vv.addEventListener('scroll', () => { if (cur) setVars(); }); }
+  addEventListener('resize', () => { if (cur) { setVars(); ensure(); } });
+  // a long answer in a text box grows towards the keypad
+  document.addEventListener('input', e => { if (e.target === cur && e.target.tagName === 'TEXTAREA') ensure(); });
+  window.__kbEnsure = ensure;
+})();
 </script>
 </body>
 </html>
