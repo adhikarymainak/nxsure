@@ -4085,8 +4085,8 @@ div.cc-mini{cursor:default}
 .pvx-t{opacity:.72}
 .pvx-a{color:#C9BFFF;text-decoration:underline;text-underline-offset:3px}
 .pvx-x{border:0;background:rgba(255,255,255,.14);color:#fff;width:34px;height:34px;border-radius:50%;font-size:22px;line-height:1;cursor:pointer}
-.pvx-dev{--pvs:1;position:relative;width:418px;height:872px;padding:14px;border-radius:58px;background:#0B0A14;box-shadow:0 0 0 2px #2B2840,0 30px 80px -20px rgba(0,0,0,.7);transform:scale(var(--pvs));transform-origin:top center;flex:none;margin-bottom:calc((var(--pvs) - 1) * 872px)}
-.pvx-dev iframe{display:block;width:390px;height:844px;border:0;border-radius:44px;background:#fff}
+.pvx-dev{--pvs:1;position:relative;width:454px;height:956px;padding:12px;border-radius:50px;background:#0B0A14;box-shadow:0 0 0 2px #2B2840,0 30px 80px -20px rgba(0,0,0,.7);transform:scale(var(--pvs));transform-origin:top center;flex:none}
+.pvx-dev iframe{display:block;width:430px;height:932px;border:0;border-radius:40px;background:#fff;clip-path:inset(0 round 40px)}
 html.pv-open,html.pv-open body{overflow:hidden}
 @media (max-width:760px){.pvx{display:none!important}}
 /* health with the agent: the policy upload, porting, the link from any step, the face match and voice */
@@ -28247,17 +28247,25 @@ const LOGIN = { step: 'who', kind: null, id: '', code: '', tries: 0 };
    stays open in the background, so going back to Mobile carries on where it was left. Inside the frame, and on a
    real phone, the switch isn't shown. */
 const PVX = { inner: (() => { try { return new URLSearchParams(location.search).get('pv') === '1'; } catch (e) { return false; } })(), el: null, on: false };
-if (PVX.inner) document.documentElement.classList.add('pv-in');
+// inside another page's frame (a preview, or the phone frame itself) the switch isn't shown
+if (PVX.inner || (() => { try { return window.top !== window.self; } catch (e) { return true; } })()) document.documentElement.classList.add('pv-in');
 function pvSw() {
   const ph = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.4"/><path d="M11 18.5h2"/></svg>';
   const web = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 20.5h8M12 17v3.5"/></svg>';
   return `<div class="pv-sw" role="group" aria-label="View as"><button type="button" data-pv="web" aria-pressed="${!PVX.on}">${web}<span>Web</span></button><button type="button" data-pv="phone" aria-pressed="${PVX.on}">${ph}<span>Mobile</span></button></div>`;
 }
 function pvSync() { document.querySelectorAll('.pv-sw [data-pv]').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.pv === 'phone') === PVX.on))); }
+// a large phone, 430 wide, as tall as the window allows: the screens inside are shown at their real size
+const PV_W = 430, PV_H = 932, PV_PAD = 12;
 function pvFit() {
-  const d = PVX.el && PVX.el.querySelector('.pvx-dev'); if (!d) return;
-  const s = Math.min(1, (innerHeight - 96) / 872, (innerWidth - 32) / 418);
-  d.style.setProperty('--pvs', Math.max(0.45, s).toFixed(3));
+  const d = PVX.el && PVX.el.querySelector('.pvx-dev'), f = d && d.querySelector('iframe'); if (!d || !f) return;
+  const avail = innerHeight - 84, h = Math.round(Math.max(600, Math.min(PV_H, avail - PV_PAD * 2))), H = h + PV_PAD * 2, W = PV_W + PV_PAD * 2;
+  f.style.width = PV_W + 'px'; f.style.height = h + 'px';
+  d.style.width = W + 'px'; d.style.height = H + 'px';
+  // only a very short or narrow window shrinks the phone
+  const s = Math.max(0.5, Math.min(1, avail / H, (innerWidth - 32) / W));
+  d.style.setProperty('--pvs', s.toFixed(3)); d.style.marginBottom = `${Math.round((s - 1) * H)}px`;
+  const t = PVX.el.querySelector('.pvx-t'); if (t) t.textContent = `How it looks on a phone, ${PV_W} × ${h}`;
 }
 function pvUrl() {
   const u = new URL(location.href); u.searchParams.set('pv', '1'); return u.toString();
@@ -28265,7 +28273,7 @@ function pvUrl() {
 function pvOpen() {
   if (!PVX.el) {
     const x = document.createElement('div'); x.className = 'pvx'; x.setAttribute('role', 'dialog'); x.setAttribute('aria-modal', 'true'); x.setAttribute('aria-label', 'Mobile view');
-    x.innerHTML = `<div class="pvx-bar">${pvSw()}<span class="pvx-t">How it looks on a phone, 390 × 844</span><a class="pvx-a" href="${pvUrl()}" target="_blank" rel="noopener">Open in a new tab</a><button type="button" class="pvx-x" data-pv="web" aria-label="Back to the web view">×</button></div>
+    x.innerHTML = `<div class="pvx-bar">${pvSw()}<span class="pvx-t">How it looks on a phone</span><a class="pvx-a" href="${pvUrl()}" target="_blank" rel="noopener">Open in a new tab</a><button type="button" class="pvx-x" data-pv="web" aria-label="Back to the web view">×</button></div>
       <div class="pvx-dev"><iframe title="Mobile view" src="${pvUrl()}" allow="camera; microphone; geolocation; clipboard-write; autoplay; fullscreen; display-capture"></iframe></div>`;
     document.body.appendChild(x); PVX.el = x;
     x.addEventListener('click', e => { if (e.target === x) pvClose(); });
