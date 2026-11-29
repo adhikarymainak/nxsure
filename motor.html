@@ -4065,6 +4065,9 @@ div.cc-mini{cursor:default}
 .p-modal .cc-use{margin:12px 0 0}
 @media (max-width:900px){.cc-how{grid-template-columns:1fr}.cc-how>.pc:first-child{grid-row:auto}}
 @media (max-width:560px){.cc-op{grid-template-columns:auto minmax(0,1fr)}.cc-op-r{grid-column:2;text-align:left;justify-items:start;max-width:none}.cc-op-a{justify-content:flex-start}.cc-cons{flex-wrap:wrap}.cc-two{grid-template-columns:1fr}.cc-rec{grid-template-columns:minmax(0,1fr)}.cc-rec .cc-pri{justify-self:start}.cc-rec-r{justify-items:start;text-align:left}.cc-ptsbar .cc-next{display:none}.cc-lv{grid-template-columns:1fr}}
+
+/* Nyra on her live voice */
+.vm.vm-live .vm-rec::after{content:'Live voice';margin-left:8px;padding:2px 8px;border-radius:999px;background:rgba(91,61,245,.9);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.02em}
 /* motor: from the vehicle number to the policy */
 .mv-startc{padding:24px}
 .mv-start{display:grid;gap:18px}
@@ -6316,7 +6319,7 @@ const STEP = {};
 const HOOKS = { shown: [], restart: [], kycDone: [] };
 // after KYC: the discount tiles and the consents, then (health) the declaration, the photo and cover made for them
 const MOTOR_IDS = ['vehicle', 'confirm', 'policy', 'plan', 'addons', 'quote', 'kyc', 'data', 'aa', 'bureau', 'needs', 'xsetup', 'hdecl', 'photo', 'pcheck', 'review', 'sent', 'inspect', 'done'];
-const HEALTH_IDS = ['members', 'pincode', 'cover', 'tier', 'tune', 'hquote', 'kyc', 'data', 'aa', 'bureau', 'health', 'family', 'wellness', 'scan', 'outcome', 'photo', 'needs', 'xsetup', 'pcheck', 'review', 'sent', 'done'];
+const HEALTH_IDS = ['members', 'pincode', 'cover', 'tier', 'tune', 'hquote', 'kyc', 'data', 'aa', 'bureau', 'health', 'family', 'wellness', 'scan', 'needs', 'xsetup', 'outcome', 'photo', 'pcheck', 'review', 'sent', 'done'];
 function fresh(keep) { return { product: null, cur: 'product', furthest: 'product', seen: new Set(), motor: null, health: null, kyc: keep ? keep.kyc : null, docOwner: keep ? keep.docOwner : null, issued: keep ? keep.issued : [], paid: null, enter: null, mute: 0 }; }
 // the steps depend on who is using the journey: a customer on the website ('web'), an agent ('agent'),
 // or a customer opening an agent's proposal link to accept and pay ('cust')
@@ -11144,7 +11147,7 @@ STEP.needs = {
     ndPrep(S);
     const any = aaDone(S) || bureauDone(S);
     return {
-      say: any ? 'Last thing before you pay. Each of these is pre-approved from what you\'ve shared, and all of it is optional.' : 'A few covers that people in your situation usually need. All optional.',
+      say: S.product === 'health' && !(S.health && S.health.accepted) ? (any ? 'Before we finish your health check: each of these is pre-approved from what you\'ve shared, and all of it is optional.' : 'Before we finish your health check, a few covers people in your situation usually need. All optional.') : any ? 'Last thing before you pay. Each of these is pre-approved from what you\'ve shared, and all of it is optional.' : 'A few covers that people in your situation usually need. All optional.',
       title: 'Cover made for you',
       help: 'Tap a cover to see how I found it and what it covers, and to change the plan. Everything is paid together, in one payment.',
       body: '<div data-x="nd"></div>', next: 'Continue', hint: 'Say “add cyber cover” or “continue”',
@@ -16032,6 +16035,7 @@ function voiceTurnEnd() {
   VOICE.heard = ''; VOICE.interim = ''; VOICE.turn0 = 0; VOICE.conf = 1;
   voicePaint();
   if (!t || voiceEcho(t)) return;
+  if (typeof vmhScan === 'function' && typeof REC !== 'undefined' && REC.cur && REC.cur.status === 'recording' && !document.body.classList.contains('vm-open')) vmhScan(t, 'rec');
   const why = voiceNoise(t, t0, conf), top0 = voiceTop();
   // a filler sound is never an answer. Unclear or quiet speech can still be one, if it plainly matches a choice on screen
   if (why === 'filler' || (why && !(top0 && top0.weak))) { VOICE.dropped++; if (top0 && top0.noise) top0.noise(t, why); return; }
@@ -16341,6 +16345,10 @@ function vmScript(s) {
   Q.push({ id: 'hi', say: `Hi ${nm}, I'm Nyra, ${CFG.brand}'s AI medical examiner. This video call is recorded, and everything we say is written down below, so you can check it as we go. It takes about ten minutes, and you can stop and carry on later. Answer out loud once I've finished speaking, or tap your answer. Shall we start?`, chips: [['yes', 'Yes, let\'s start']] });
   Q.push({ id: 'room', kind: 'room' });
   Q.push({ id: 'id', kind: 'identity', say: 'First, please look at the camera, and tell me your full name and your date of birth.' });
+  (s.heard || []).filter(x => x.where !== 'vmer').forEach((x, i) => {
+    if (x.kind === 'coach') Q.push({ id: `heard-${i}`, say: `During the proposal recording earlier, it sounded like someone said “${x.words}”. Is someone helping you with the answers?`, chips: [['no', 'No, it\'s just me'], ['yes', 'Yes, someone is']], then: a => { x.asked = true; V.review = true; return a.v === 'yes' ? [{ id: `heard-${i}-who`, say: 'That\'s fine. Who is it, and how are they related to you? The answers need to be your own.', open: true }] : null; } });
+    else Q.push({ id: `heard-${i}`, say: `One thing from the proposal recording earlier. I heard ${lc1(x.topic)} mentioned: “${x.words}”. Can you tell me about that?`, open: true, then: () => { x.asked = true; V.review = true; return null; } });
+  });
   active(H).forEach(m => {
     const w = who(m);
     if (m.rel !== 'self' && (m.conds.size || m.flags.has('hosp')) && Number(m.age) >= 18) Q.push({ id: `${m.id}-here`, kind: 'member', m });
@@ -16471,6 +16479,18 @@ function vmCall(s, o = {}) {
     document.body.appendChild(ov); document.body.classList.add('vm-open');
     const $v = x => ov.querySelector(`[data-x=${x}]`), video = ov.querySelector('video'), txl = $v('tx'), reply = $v('reply');
     let own = null, ended = false, voice = !REDUCED && 'speechSynthesis' in window, t0 = performance.now() - (resume ? (V.dur || 0) * 1000 : 0);
+    // Nyra's live voice, when the agent can be reached; otherwise this device's own voice, as before
+    let EL = null;
+    const elTry = typeof vmElOpen === 'function' && (window.__vmElUrl || (/^https:$/.test(location.protocol) && !navigator.webdriver));
+    if (elTry) EL = vmElOpen(s, video, {
+      answer: (code, words) => elAnswer(code, words),
+      text: (who, t, fix) => elText(who, t, fix),
+      flag: n => { if (!n || ended) return; V.flags.push('nyra'); V.review = true; line('note', `Nyra noted: ${n}`, { fixed: true }); aaMark(`Video exam: ${n}`); },
+      pause: () => { if (!ended && EL) EL.idle(9000).then(() => finish('park')); },
+      drop: () => { if (ended) return; EL = null; ov.classList.remove('vm-live'); ban('Nyra\'s live voice dropped. She carries on with this device\'s voice', VM_ICO.voice); setTimeout(() => ban(''), 6000); audioWait(); const top = stack[stack.length - 1]; if (top) aside(top.ask || 'Please answer the question below.'); },
+      level: r => { VOICE.level = r; },
+      talk: on => { const o = $v('orb'); if (o) o.classList.toggle('talk', !!on); micPaint(); },
+    });
     if (typeof faceHold === 'function') faceHold(true);
     aaMark(resume ? 'Video medical exam resumed with Nyra' : 'Video medical exam started with Nyra');
     // the camera: the recording's stream if one is running, otherwise its own
@@ -16483,11 +16503,11 @@ function vmCall(s, o = {}) {
       li.innerHTML = `<span class="vm-who">${L.who === 'ai' ? 'Nyra' : L.who === 'note' ? 'Note' : esc(nm)}<small>${L.t}</small></span>${L.img ? `<img src="${L.img}" alt="${L.doc ? 'A page shown to the camera' : 'Full-length photo taken on the call'}" class="${L.doc ? 'doc' : ''}">` : ''}<p>${L.said && !L.edited ? `“${esc(L.said)}” <small class="vm-as">${esc(L.text)}</small>` : esc(L.shown != null ? L.shown : L.text)}${L.cut ? ' <small class="vm-as">You spoke, so Nyra stopped here</small>' : ''}${L.audio ? ` <button type="button" class="vm-play" data-play="${i}" aria-label="Play your answer">${VM_ICO.play}</button>` : ''}</p>${L.who === 'me' && !L.img && !L.fixed ? `<button type="button" class="vm-fix" data-fix="${i}">${VM_ICO.edit}<span>${L.edited ? 'Corrected' : 'Correct'}</span></button>` : ''}`;
       txl.parentElement.scrollTop = txl.parentElement.scrollHeight;
     };
-    const line = (who, text, extra = {}) => { if (who === 'me') { if (lastAns && lastAns.said && text === lastAns.text && !extra.said) extra = Object.assign({ said: lastAns.said }, extra); lastAns = null; } V.tx.push(Object.assign({ who, text, t: stamp() }, extra)); paintLine(V.tx.length - 1); return V.tx.length - 1; };
+    const line = (who, text, extra = {}) => { if (who === 'me' && EL && EL.on && !extra.el && !extra.img && !extra.fixed && lastAns && lastAns.voice) { lastAns = null; return V.tx.length - 1; } if (who === 'me') { if (lastAns && lastAns.said && text === lastAns.text && !extra.said) extra = Object.assign({ said: lastAns.said }, extra); lastAns = null; } V.tx.push(Object.assign({ who, text, t: stamp() }, extra)); paintLine(V.tx.length - 1); return V.tx.length - 1; };
     V.tx.forEach((_, i) => paintLine(i));
     // Nyra speaks: the words appear as she says them, her voice can be muted, and she stops when the customer talks over her
     let speaking = Promise.resolve(), sayN = 0, lastAsk = '';
-    const say = text => (speaking = new Promise(res => {
+    const say = text => (EL && EL.on && !ended) ? (sayN++, lastAsk = text, EL.say(text), speaking = EL.idle(), Promise.resolve()) : (speaking = new Promise(res => {
       if (ended) { res(); return; }
       sayN++; lastAsk = text;
       const i = line('ai', text, { shown: '' }), words = text.split(' '), ms = REDUCED ? 60 : Math.min(9000, 700 + words.length * 290);
@@ -16514,7 +16534,7 @@ function vmCall(s, o = {}) {
       const q = top.q;
       if (q.check) { const m = q.check(a); if (m) { err(m); if (a.voice) aside(m); return; } }
       if (stack[stack.length - 1] !== top) return;
-      stack.pop(); renderAns(); heard('');
+      stack.pop(); renderAns(); heard(''); if (EL && EL.on) { if (!a.voice) EL.tapped(a.text); if (stack.length) { const t2 = stack[stack.length - 1]; EL.ask(t2.q, t2.ask, true); } }
       const url = await clipStop(); if (a.voice && (q.open || q.input) && url) a.audio = url;
       lastAns = a; top.res(a);
     };
@@ -16542,8 +16562,8 @@ function vmCall(s, o = {}) {
       }
     };
     const answer = q => new Promise(res => {
-      const top = { q, res, ask: lastAsk, miss: 0, busy }; stack.push(top); reply.classList.remove('hold'); renderAns();
-      if (q.open || q.input) clipStart();
+      const top = { q, res, ask: lastAsk, miss: 0, busy }; stack.push(top); reply.classList.remove('hold'); renderAns(); if (EL && EL.on) EL.ask(q, lastAsk);
+      if ((q.open || q.input) && !(EL && EL.on)) clipStart();
       // said while Nyra was still asking: that's the answer
       if (pend && pend.n === sayN && Date.now() - pend.at < 9000) { const t = pend.t; pend = null; setTimeout(() => hear(t), 30); } else pend = null;
     });
@@ -16554,8 +16574,30 @@ function vmCall(s, o = {}) {
       if (pend && pend.n === sayN) { const t = pend.t; pend = null; hear(t); }
     }
     // something said out loud, understood against the question that's waiting
+    function elAnswer(code, words) {
+      const top = stack[stack.length - 1];
+      if (!top) return 'WAIT: (no question is waiting right now; stay quiet)';
+      const q = top.q, chips = (q.chips || []).filter(c => c[0] !== 'upload'), open = !!(q.open || q.input);
+      const opts = chips.map(c => `${c[0]} = ${c[1]}`).join(' | ') + (open ? `${chips.length ? ' | ' : ''}text = their own words` : '');
+      let a = null;
+      const m = code !== 'text' && (chips.find(c => c[0] === code) || chips.find(c => String(c[1]).toLowerCase() === String(code).toLowerCase()));
+      if (m) a = { v: m[0], text: m[1], said: words, voice: true };
+      else if (open && (words || code)) a = { v: 'text', text: words || code, voice: true };
+      else if (chips.length && words) { const vm = vMatch(chips, words); if (vm) a = { v: vm[0], text: vm[1], said: words, voice: true }; }
+      if (!a) return `That doesn't match one of the answers. ASK [${opts}]: ${top.ask || 'Ask the question again, simply.'}`;
+      if (q.check) { const msg = q.check(a); if (msg) { err(msg); return `SAY: ${msg}\nASK [${opts}]: ${top.ask || 'Ask again.'}`; } }
+      heard(words || a.text);
+      give(top, a);
+      return '';
+    }
+    function elText(who, t, fix) {
+      if (ended) return;
+      if (who === 'ai') { if (fix) { for (let i = V.tx.length - 1; i >= 0; i--) if (V.tx[i].who === 'ai') { V.tx[i].text = t; paintLine(i); break; } } else line('ai', t); $v('cap').textContent = t; return; }
+      line('me', t, { el: true }); heard(t, true); if (typeof vmhScan === 'function') vmhScan(t, 'vmer');
+    }
     function hear(t) {
       if (ended || !t) return;
+      if (typeof vmhScan === 'function') vmhScan(t, 'vmer');
       const top = stack[stack.length - 1];
       if (!top || reply.classList.contains('hold') || (busy && !top.busy)) { pend = { t, at: Date.now(), n: sayN }; return; }
       heard(t);
@@ -16595,7 +16637,7 @@ function vmCall(s, o = {}) {
     });
     const lvlPaint = rms => { const l = $v('lvl'), b = $v('thr'); if (!l || $v('micpop').hidden) return; const sc = v => Math.min(100, Math.round(Math.sqrt(Math.min(1, v / 0.25)) * 100)); l.style.width = `${sc(rms)}%`; b.style.left = `${sc(VOICE.thr)}%`; };
     VOICE.lv.add(lvlPaint);
-    const micPaint = () => { const m = $v('mic'), l = $v('lst'); if (m) { m.classList.toggle('on', VOICE.want); m.classList.toggle('talk', VOICE.talk); m.querySelector('span').textContent = VOICE.want ? (VOICE.talk ? 'Hearing you' : `Mic on · ${VOICE_SENS[VOICE.sens].label}`) : VOICE.blocked ? 'Mic off' : vOn ? 'Mic on' : 'No voice'; } if (l) l.textContent = $v('orb').classList.contains('talk') ? 'Nyra is speaking' : VOICE.talk ? 'Hearing you' : 'Listening'; };
+    const micPaint = () => { const m = $v('mic'), l = $v('lst'); if (m) { m.classList.toggle('on', VOICE.want || !!(EL && EL.on)); m.classList.toggle('talk', VOICE.talk); m.querySelector('span').textContent = EL && EL.on ? 'Mic on · live voice' : VOICE.want ? (VOICE.talk ? 'Hearing you' : `Mic on · ${VOICE_SENS[VOICE.sens].label}`) : VOICE.blocked ? 'Mic off' : vOn ? 'Mic on' : 'No voice'; } if (l) l.textContent = $v('orb').classList.contains('talk') ? 'Nyra is speaking' : VOICE.talk ? 'Hearing you' : 'Listening'; };
     VOICE.ui.add(micPaint);
 
     /* the picture, checked every second: who's in the frame, the light, whether it's a live person, and where they look */
@@ -16657,16 +16699,16 @@ function vmCall(s, o = {}) {
       const own = Math.max(0.03, VOICE.cust || 0.06), words = !!(VOICE.heard || VOICE.interim);
       const low = !navigator.webdriver && VOICE.meter && rms > Math.max(0.012, VOICE.noise * 3) && rms < own * 0.5 && !words;
       T.voiceMs = waiting && ((sim && sim.voice) || low) ? T.voiceMs + 200 : 0;
-      if (T.voiceMs >= 1800 && performance.now() - T.voiceAt > 60000 && !busy && !W.gate) { T.voiceAt = performance.now(); T.voiceMs = 0; raise('voice'); }
+      if (T.voiceMs >= 1800 && performance.now() - T.voiceAt > 60000 && !busy && !W.gate && !(EL && EL.on)) { T.voiceAt = performance.now(); T.voiceMs = 0; raise('voice'); }
     }, 200) };
     // the camera's stream carries the microphone: the voice engine listens to it, so nothing is asked for again
     const audioWait = () => new Promise(r => { const t0 = performance.now(), iv = setInterval(() => { const st = video.srcObject; if (st || ended || performance.now() - t0 > 6000) { clearInterval(iv); if (!ended) voiceOn(st || null); micPaint(); r(); } }, 300); });
-    audioWait();
+    (EL ? EL.ready : Promise.resolve(false)).then(ok => { if (!ok || !EL) audioWait(); else micPaint(); });
     // when the sound level shows someone speaking but no words come through, the recogniser is started afresh, and
     // the customer is told plainly that they can tap or type
     let deafQ = null, deafMs = 0, deafAt = 0;
     const deaf = setInterval(() => {
-      if (ended || !vOn || window.__vmWatch) return;
+      if (ended || !vOn || window.__vmWatch || (EL && EL.on)) return;
       const top = stack[stack.length - 1], waiting = top && !reply.classList.contains('hold') && !$v('orb').classList.contains('talk');
       if (!waiting) { deafMs = 0; return; }
       if (deafQ !== top) { deafQ = top; deafMs = 0; deafAt = Date.now(); return; }
@@ -16682,7 +16724,7 @@ function vmCall(s, o = {}) {
     const events = [];
     const raise = ev => { if (!events.includes(ev)) events.push(ev); if (ev === 'many') W.manyAt = performance.now(); if (!busy) drain(); };
     function gateOff() { W.gate = null; ban(''); if (gateRes) { const r = gateRes; gateRes = null; r(); } }
-    const drop = q => { const i = stack.findIndex(x => x.q === q); if (i >= 0) { stack.splice(i, 1); renderAns(); } };
+    const drop = q => { const i = stack.findIndex(x => x.q === q); if (i >= 0) { stack.splice(i, 1); renderAns(); } if (EL && EL.on) { EL.drop(q); if (i >= 0 && stack.length) { const t2 = stack[stack.length - 1]; EL.ask(t2.q, t2.ask, true); } } };
     const RELS = [['spouse', 'My spouse'], ['parent', 'A parent'], ['child', 'My son or daughter'], ['family', 'Someone else in the family'], ['friend', 'A friend or helper']];
     // an interruption: Nyra lets her sentence finish, deals with it, then carries on with the question she was on
     async function drain() {
@@ -16916,10 +16958,17 @@ function vmCall(s, o = {}) {
     async function crossSell() {
       ndPrep(s);
       const N = s.needs, offs = needOffers(s).filter(o => o.pre === 'yes' && !o.main && !['motor', 'health'].includes(o.k) && !N.picked.has(o.k)).slice(0, 2);
+      // the covers were offered before the exam: if something was picked, nothing more is said; if not, Nyra asks first
+      if (N.picked.size || (s.extras || []).length) return;
+      if (offs.length) {
+        await say(`Before we finish, ${nm}: you haven't picked any of the covers made for you. May I take a minute to explain ${offs.length > 1 ? 'two that suit' : 'one that suits'} you?`);
+        const a0 = await answer({ chips: [['yes', 'Yes, tell me'], ['no', 'No, thank you']] }); line('me', a0.text);
+        if (a0.v !== 'yes') { aaMark('Video exam: other covers not explained, at the customer\'s choice'); await say('No problem.'); return; }
+      }
       for (const [j, o] of offs.entries()) {
         if (ended) return;
         xsShow(o, 'ask');
-        await say(`${j === 0 ? 'Before we finish: based on what you\'ve shared, ' : 'And '}${lc1(o.name.split(',')[0])} could help. ${o.why[0]}. It's ${inr(o.total)} a year${o.health ? '' : ', with GST'}. Shall I add it to your plan? You can change it before you pay.`);
+        await say(`${j === 0 ? 'Based on what you\'ve shared, ' : 'And '}${lc1(o.name.split(',')[0])} could help. ${o.why[0]}. It's ${inr(o.total)} a year${o.health ? '' : ', with GST'}. Shall I add it to your plan? You can change it before you pay.`);
         const a = await answer({ chips: [['add', 'Add it'], ['no', 'Not now']] }); line('me', a.text);
         if (a.v === 'add') { ndApply(s, o.k, { plan: o.plans[0] ? o.plans[0].cur : null, tier: o.plans[1] ? o.plans[1].cur : undefined, adds: o.covers.filter(c => c.on).map(c => c.k) }); N.picked.add(o.k); aaMark(`Added on the video exam: ${o.name}`); }
         xsShow(o, a.v === 'add' ? 'on' : 'off');
@@ -16985,7 +17034,7 @@ function vmCall(s, o = {}) {
       // each step on its own: if one fails, the call still closes
       const safe = f => { try { f(); } catch (e) { /* carry on closing */ } };
       safe(() => { clearInterval(tick); clearInterval(watch); if (aud) clearInterval(aud.t); clearInterval(deaf); });
-      safe(() => speechSynthesis.cancel());
+      safe(() => speechSynthesis.cancel()); safe(() => { if (EL) EL.close(how !== 'ok' && how !== 'park'); });
       safe(() => { clipStop(); }); safe(vRel); safe(() => { VOICE.ui.delete(micPaint); VOICE.lv.delete(lvlPaint); }); safe(() => { if (VOICE.tts) VOICE.tts.cut(); }); safe(() => { if (!vWas) voiceOff(); });
       safe(() => { if (own && VOICE.meter && VOICE.meter.st === own) { voiceMeterStop(); if (typeof REC !== 'undefined' && REC.cur) voiceMeter(REC.cur.stream); } });
       safe(() => { if (own) own.getTracks().forEach(t => t.stop()); video.srcObject = null; });
@@ -17012,7 +17061,7 @@ function vmCall(s, o = {}) {
       const b = e.target.closest('[data-vm]');
       if (b && b.dataset.vm === 'micset') { const p = $v('micpop'); p.hidden = !p.hidden; b.setAttribute('aria-expanded', String(!p.hidden)); return; }
       if (!e.target.closest('.vm-micw') && !$v('micpop').hidden) { $v('micpop').hidden = true; $v('mic').setAttribute('aria-expanded', 'false'); }
-      if (b && b.dataset.vm === 'voice') { voice = !voice; b.classList.toggle('on', voice); b.setAttribute('aria-pressed', String(voice)); if (!voice) try { speechSynthesis.cancel(); } catch (er) { /* no speech */ } return; }
+      if (b && b.dataset.vm === 'voice') { voice = !voice; b.classList.toggle('on', voice); b.setAttribute('aria-pressed', String(voice)); if (EL) EL.mute(!voice); if (!voice) try { speechSynthesis.cancel(); } catch (er) { /* no speech */ } return; }
       if (b && b.dataset.vm === 'later') { confirmBox('Stop here and carry on later? Everything so far is saved, and you pick up from this point.', 'Save and leave', 'Keep going', () => finish('park')); return; }
       if (b && b.dataset.vm === 'end') {
         if (V.confirmed) { finish('ok'); return; }
@@ -17032,6 +17081,12 @@ function vmCall(s, o = {}) {
     // saying "later" in an answer offers to stop and carry on later
     const LATER = /\b(continue|carry on|finish|do (this|it)|call( me)?( back)?)\s+(it\s+)?later\b|another time|not now,? later/i;
     (async () => {
+      if (EL) {
+        $v('cap').textContent = 'Connecting you to Nyra…';
+        const ok = await EL.ready; if (ended) return;
+        if (!ok) { EL.close(true); EL = null; } else { if (VOICE.want) voiceOff(); ov.classList.add('vm-live'); aaMark('Video exam: Nyra on her live voice'); }
+        $v('cap').textContent = ''; micPaint();
+      }
       const Q = vmScript(s), done = new Set(V.doneIds || []);
       if (resume) { await say(`Welcome back, ${nm}. We'd already covered ${done.size} question${done.size === 1 ? '' : 's'}, so let's carry on from there. Please look at the camera for a moment.`); await sleep(REDUCED ? 30 : 900); }
       while (Q.length && !ended) {
@@ -17046,7 +17101,7 @@ function vmCall(s, o = {}) {
         else if (q.kind === 'xsell') await crossSell();
         else if (q.kind === 'scan') await scanCall();
         else {
-          await say(typeof q.say === 'function' ? q.say() : q.say);
+          await say(EL && EL.on && q.id === 'hi' ? String(q.say).replace(/^Hi [^,]+, I'm Nyra, [^.]+\.\s*/, '').replace('Answer out loud once I\'ve finished speaking, or tap your answer. ', 'Just answer out loud, or tap your answer. ') : typeof q.say === 'function' ? q.say() : q.say);
           if (ended) return;
           if (q.kind === 'auto') await sleep(REDUCED ? 20 : 500);
           else if (q.kind === 'photo') { const a = await answer({ chips: [['ready', 'I\'m ready']] }); line('me', a.text); await takePhoto(0); }
@@ -17054,7 +17109,7 @@ function vmCall(s, o = {}) {
             const a = await answer({ chips: [['ok', 'Everything is correct']] }); line('me', a.text);
             V.confirmed = true; V.confirmedAt = new Date();
             await say('Thank you. The transcript goes into your policy document. I\'m ending the call now. Take care.');
-            await sleep(REDUCED ? 40 : 900); finish('ok'); return;
+            await (EL && EL.on ? EL.idle(9000) : sleep(REDUCED ? 40 : 900)); finish('ok'); return;
           } else {
             W.during = false;
             const a = await answer(q);
@@ -17062,7 +17117,7 @@ function vmCall(s, o = {}) {
             if (a.v === 'text' && LATER.test(a.text)) {
               await say('Would you like to stop here and carry on later? Everything so far is saved.');
               const b = await answer({ chips: [['park', 'Yes, carry on later'], ['go', 'No, let\'s keep going']] }); line('me', b.text);
-              if (b.v === 'park') { V.doneIds.push(q.id); await say('No problem. When you come back, we\'ll pick up from here. Take care.'); await sleep(REDUCED ? 30 : 700); finish('park'); return; }
+              if (b.v === 'park') { V.doneIds.push(q.id); await say('No problem. When you come back, we\'ll pick up from here. Take care.'); await (EL && EL.on ? EL.idle(9000) : sleep(REDUCED ? 30 : 700)); finish('park'); return; }
             }
             if (/-else$/.test(q.id)) V.review = true;
             const more = q.then && q.then(a); if (more && more.length) Q.unshift(...more);
@@ -17075,6 +17130,234 @@ function vmCall(s, o = {}) {
     async function drainWait() { await speaking; if (events.length) await drain(); while (busy && !ended) await sleep(120); }
   });
 }
+
+/* ================= Nyra's live voice: the video medical exam over an ElevenLabs agent =================
+   The exam itself stays here: the questions built from the proposal, the camera checks, the photo, the scan, the
+   tests and the transcript. The agent is Nyra's voice and ears. The app tells her what to say next with an [app]
+   message (or as the result of her record_answer tool); she says it naturally, listens, works out which answer the
+   customer gave, and calls record_answer. Anything said that doesn't match the declaration, or another voice
+   prompting, she asks about and notes with flag_concern.
+   If the agent can't be reached in a few seconds (offline, blocked, or the page isn't on an allowed site), the exam
+   runs as before, with the browser's own voice. */
+const VMEL = {
+  agent: 'agent_8701m8kg2be2fe7szkadas15yhz1',
+  url: 'wss://api.elevenlabs.io/v1/convai/conversation',
+  wait: 7000,
+};
+// what was declared, in plain words, so Nyra can tell when something said doesn't fit
+function vmDeclared(s) {
+  const H = s.health; if (!H) return 'Nothing declared.';
+  const out = active(H).map(m => {
+    const who = m.rel === 'self' ? `${first(s.kyc ? s.kyc.name : 'The customer')} (the customer), ${m.age}` : `${relLabel(H, m)}, ${m.age}`;
+    const c = [...m.conds].map(k => vmCondLine(m, k)), f = [...m.flags].map(k => (FLAGS.find(x => x.k === k) || { label: k }).label.toLowerCase());
+    return `${who}: ${c.length || f.length ? [...c, ...f].join('; ') : 'no conditions, no hospital stays, no tobacco or alcohol declared'}`;
+  });
+  return out.join('. ') + '.';
+}
+const vmHeardText = s => { const L = (s.heard || []).filter(x => !x.asked); return L.length ? L.map(x => `${x.topic}: “${x.words}”${x.kind === 'coach' ? ' (sounded like someone prompting the answer)' : ''}`).join('; ') : 'Nothing.'; };
+
+/* the connection. hooks: answer(code, words) -> '' or an error to say; flag(note); pause(); text(who, t, fix);
+   drop(); level(rms). Returns the bridge, whose ready promise says whether the agent is live */
+function vmElOpen(s, video, hooks) {
+  const url = window.__vmElUrl || `${VMEL.url}?agent_id=${VMEL.agent}`;
+  const B = { on: false, ws: null, ctx: null, pend: null, out: [], q: null, sentQ: null, speaking: false, lastAudio: 0, idleW: [], closed: false, ready: null, conv: '' };
+  let readyRes, playAt = 0, srcs = [], micNode = null, micSrc = null, buf = [], bufN = 0, inRate = 16000, outRate = 16000, firstDone = false, firstT = 0;
+  B.ready = new Promise(r => { readyRes = r; });
+  const done = ok => { if (readyRes) { const r = readyRes; readyRes = null; r(ok); } };
+  const send = o => { try { if (B.ws && B.ws.readyState === 1) B.ws.send(JSON.stringify(o)); } catch (e) { /* closed */ } };
+  // audio out: the agent's PCM, played in order, cut short when the customer talks over her
+  const stopPlay = () => { srcs.forEach(x => { try { x.stop(); } catch (e) { /* ended */ } }); srcs = []; playAt = 0; B.speaking = false; idleCheck(); };
+  const play = b64 => {
+    if (!B.ctx) return;
+    const bin = atob(b64), n = bin.length >> 1, f = new Float32Array(n);
+    for (let i = 0; i < n; i++) { let v = bin.charCodeAt(i * 2) | (bin.charCodeAt(i * 2 + 1) << 8); if (v >= 32768) v -= 65536; f[i] = v / 32768; }
+    if (!n) return;
+    const ab = B.ctx.createBuffer(1, n, outRate); ab.copyToChannel(f, 0);
+    if (!B.gain) { B.gain = B.ctx.createGain(); B.gain.connect(B.ctx.destination); B.gain.gain.value = B.muted ? 0 : 1; }
+    const src = B.ctx.createBufferSource(); src.buffer = ab; src.connect(B.gain);
+    const t = Math.max(B.ctx.currentTime + 0.02, playAt); src.start(t); playAt = t + ab.duration;
+    srcs.push(src); B.speaking = true; B.lastAudio = performance.now();
+    src.onended = () => { srcs = srcs.filter(x => x !== src); if (!srcs.length) { B.speaking = false; setTimeout(idleCheck, 250); } };
+    if (hooks.talk) hooks.talk(true);
+  };
+  // idle: nothing waiting to be said, and her voice has stopped for a moment
+  const isIdle = () => !B.speaking && !B.out.length && performance.now() - B.lastAudio > 500 && !B.await;
+  function idleCheck() {
+    if (!isIdle()) return;
+    if (hooks.talk) hooks.talk(false);
+    const w = B.idleW; B.idleW = []; w.forEach(f => f());
+  }
+  B.idle = (ms = 20000) => new Promise(r => { if (isIdle() || !B.on) { r(); return; } const t = setTimeout(() => { B.idleW = B.idleW.filter(x => x !== go); r(); }, ms); const go = () => { clearTimeout(t); r(); }; B.idleW.push(go); });
+  // what the app wants said next, as one instruction: the lines, then the question waiting for an answer
+  const opt = q => (q.chips || []).filter(c => c[0] !== 'upload').map(c => `${c[0]} = ${String(c[1]).replace(/[|\]]/g, ' ')}`).join(' | ');
+  B.compose = () => {
+    const lines = B.out.splice(0), q = B.q && B.q !== B.sentQ ? B.q : null;
+    if (!lines.length && !q) return '';
+    const last = q ? (lines.length ? lines.pop() : B.qTxt || '') : '';
+    const parts = lines.map(t => `SAY: ${t}`);
+    if (q) {
+      B.sentQ = q;
+      const o = opt(q), open = q.open || q.input;
+      parts.push(o ? `ASK [${o}${open ? ' | text = anything else they say in their own words' : ''}]: ${last || 'Ask for their answer to the question on the screen.'}` : `ASK OPEN: ${last || 'Ask for their answer.'}`);
+    } else if (parts.length && /ending the call now|pick up from here|carry on later|Take care\.?$/i.test(parts[parts.length - 1])) parts[parts.length - 1] = parts[parts.length - 1].replace(/^SAY:/, 'END:');
+    else parts.push('WAIT: (stay quiet while the app works on the screen)');
+    return parts.join('\n');
+  };
+  let flushT = 0;
+  // the next instruction goes back as the tool's result if she's waiting on one, or as an [app] message
+  B.flush = () => {
+    clearTimeout(flushT); flushT = 0;
+    if (!B.on) return;
+    const txt = B.compose(); if (!txt) return;
+    B.await = true;
+    if (B.pend) { const p = B.pend; B.pend = null; clearTimeout(p.t); send({ type: 'client_tool_result', tool_call_id: p.id, result: txt, is_error: false }); }
+    else send({ type: 'user_message', text: `[app] ${txt}` });
+  };
+  B.say = t => { B.out.push(String(t).replace(/\s+/g, ' ').trim()); if (!flushT) flushT = setTimeout(B.flush, 380); };
+  B.ask = (q, txt, force) => { B.q = q; B.qTxt = txt || ''; if (force && B.sentQ === q) B.sentQ = null; clearTimeout(flushT); flushT = setTimeout(B.flush, 60); };
+  B.drop = q => { if (B.q === q) B.q = null; };
+  B.note = t => send({ type: 'contextual_update', text: `[app] ${t}` });
+  // the speaker button: her voice off, the words still written below
+  B.mute = on => { B.muted = !!on; if (B.gain) B.gain.gain.value = on ? 0 : 1; };
+  B.tapped = t => send({ type: 'contextual_update', text: `[app] The customer answered on the screen: “${t}”. Don't ask that question again.` });
+  // the microphone: the call's own stream, 16 kHz mono PCM in small chunks
+  const micStart = () => {
+    const st = video.srcObject; if (!st || !st.getAudioTracks().length || !B.ctx || micNode) return;
+    try {
+      micSrc = B.ctx.createMediaStreamSource(new MediaStream(st.getAudioTracks()));
+      micNode = B.ctx.createScriptProcessor(4096, 1, 1);
+      const ratio = B.ctx.sampleRate / inRate;
+      micNode.onaudioprocess = ev => {
+        if (!B.on) return;
+        const d = ev.inputBuffer.getChannelData(0); let sum = 0;
+        const outN = Math.floor(d.length / ratio), o = new Int16Array(outN);
+        for (let i = 0; i < outN; i++) { const v = d[Math.floor(i * ratio)]; sum += v * v; o[i] = Math.max(-1, Math.min(1, v)) * 0x7fff; }
+        if (hooks.level) hooks.level(Math.sqrt(sum / Math.max(1, outN)));
+        buf.push(o); bufN += outN;
+        if (bufN >= inRate * 0.1) {
+          const all = new Int16Array(bufN); let p = 0; buf.forEach(x => { all.set(x, p); p += x.length; }); buf = []; bufN = 0;
+          const u = new Uint8Array(all.buffer); let bin = ''; for (let i = 0; i < u.length; i += 0x8000) bin += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000));
+          send({ user_audio_chunk: btoa(bin) });
+        }
+      };
+      micSrc.connect(micNode); const mute = B.ctx.createGain(); mute.gain.value = 0; micNode.connect(mute); mute.connect(B.ctx.destination);
+    } catch (e) { micNode = null; }
+  };
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext; B.ctx = AC ? new AC() : null;
+    if (B.ctx && B.ctx.state === 'suspended') B.ctx.resume().catch(() => {});
+    if (!B.ctx || !window.WebSocket) { done(false); return B; }
+    B.ws = new WebSocket(url);
+  } catch (e) { done(false); return B; }
+  const timer = setTimeout(() => { if (!B.on) { done(false); B.close(true); } }, VMEL.wait);
+  B.ws.onopen = () => {
+    send({ type: 'conversation_initiation_client_data', dynamic_variables: { customer_name: first(s.kyc ? s.kyc.name : '') || 'there', brand: CFG.brand || 'NxSure', declared: vmDeclared(s), heard: vmHeardText(s) } });
+  };
+  B.ws.onmessage = ev => {
+    let m; try { m = JSON.parse(ev.data); } catch (e) { return; }
+    switch (m.type) {
+      case 'conversation_initiation_metadata': {
+        const md = m.conversation_initiation_metadata_event || {};
+        const r = f => { const x = String(f || '').match(/pcm_(\d+)/); return x ? Number(x[1]) : 16000; };
+        inRate = r(md.user_input_audio_format); outRate = r(md.agent_output_audio_format); B.conv = md.conversation_id || '';
+        B.on = true; clearTimeout(timer); firstT = performance.now();
+        const wv = () => { if (video.srcObject) micStart(); else setTimeout(wv, 200); }; wv();
+        // the exam starts once her first line has been said, so the two don't run into each other
+        const go = () => { if (firstDone) return; firstDone = true; done(true); };
+        setTimeout(function chk() { if (firstDone) return; if (performance.now() - firstT > 9000 || (B.lastAudio && !B.speaking && performance.now() - B.lastAudio > 350)) go(); else setTimeout(chk, 150); }, 400);
+        break;
+      }
+      case 'audio': { const a = m.audio_event || {}; if (a.audio_base_64) play(a.audio_base_64); break; }
+      case 'agent_response': { const t = (m.agent_response_event || {}).agent_response; if (t && hooks.text) hooks.text('ai', t); B.await = false; setTimeout(idleCheck, 600); break; }
+      case 'agent_response_correction': { const c = m.agent_response_correction_event || {}; if (hooks.text && c.corrected_agent_response) hooks.text('ai', c.corrected_agent_response, true); break; }
+      case 'user_transcript': { const t = (m.user_transcription_event || {}).user_transcript; if (t && !/^\s*\[app\]/i.test(t) && hooks.text) hooks.text('me', t); break; }
+      case 'interruption': stopPlay(); break;
+      case 'ping': { const p = m.ping_event || {}; setTimeout(() => send({ type: 'pong', event_id: p.event_id }), Math.min(500, p.ping_ms || 0)); break; }
+      case 'client_tool_call': {
+        const c = m.client_tool_call || {}, id = c.tool_call_id, args = c.parameters || {};
+        if (c.tool_name === 'flag_concern') { if (hooks.flag) hooks.flag(String(args.note || '')); if (c.expects_response) send({ type: 'client_tool_result', tool_call_id: id, result: 'Noted.', is_error: false }); break; }
+        if (c.tool_name === 'pause_exam') { send({ type: 'client_tool_result', tool_call_id: id, result: 'END: Say that their answers so far are saved, and they can carry on from here later. Then say goodbye.', is_error: false }); B.await = true; if (hooks.pause) setTimeout(() => hooks.pause(), 200); break; }
+        if (c.tool_name === 'record_answer') {
+          const errMsg = hooks.answer ? hooks.answer(String(args.code || ''), String(args.words || '')) : 'No question is waiting.';
+          if (errMsg) { send({ type: 'client_tool_result', tool_call_id: id, result: errMsg, is_error: false }); break; }
+          // the answer is taken: the result is whatever the app says next. If the app is busy on the screen for a
+          // while (a photo, a scan), she's told to wait, and the next instruction comes as an [app] message
+          B.pend = { id, t: setTimeout(() => { if (B.pend && B.pend.id === id) { B.pend = null; send({ type: 'client_tool_result', tool_call_id: id, result: 'WAIT: (the app is working on the screen; stay quiet)', is_error: false }); } }, 2500) };
+          if (B.out.length || (B.q && B.q !== B.sentQ)) B.flush();
+          break;
+        }
+        if (c.expects_response) send({ type: 'client_tool_result', tool_call_id: id, result: 'Not available.', is_error: true });
+        break;
+      }
+      default: break;
+    }
+  };
+  B.ws.onerror = () => { if (!B.on) { clearTimeout(timer); done(false); } };
+  B.ws.onclose = () => { const was = B.on; B.on = false; clearTimeout(timer); done(false); stopPlay(); if (was && !B.closed && hooks.drop) hooks.drop(); };
+  // closing: her last words are allowed to finish
+  B.close = async now => {
+    if (B.closed) return; B.closed = true;
+    if (!now && B.on) await B.idle(7000);
+    B.on = false;
+    try { if (micNode) { micNode.disconnect(); micNode.onaudioprocess = null; } if (micSrc) micSrc.disconnect(); } catch (e) { /* gone */ }
+    stopPlay();
+    try { if (B.ws) B.ws.close(); } catch (e) { /* closed */ }
+    try { if (B.ctx) B.ctx.close(); } catch (e) { /* closed */ }
+  };
+  return B;
+}
+// automated checks only: a test page can reach the exam directly. Nothing happens unless the test asks for it
+if (window.__vmTestHook) { try { window.__vmTestHook({ vmCall, fresh, newHealth, newMember, setS: x => { S = x; }, getS: () => S }); } catch (e) { /* not a test */ } }
+
+/* ---------- heard during the recording: anything that doesn't fit the declaration ----------
+   While a health proposal is recorded, what's said is listened to. A condition, a medicine, a hospital stay, tobacco
+   or alcohol that nobody declared, or something that sounds like someone prompting the answer, is kept for Nyra to
+   ask about on the video exam. Nothing is decided from it: it's a question on the record. */
+const VMH_COND = {
+  diabetes: ['Diabetes', /\b(sugar|diabet\w*|insulin|metformin|glucose)\b/],
+  bp: ['Blood pressure', /\b(bp|blood pressure|hypertension|amlodipine|telma\w*|pressure (ki|ka) (goli|dawa|tablet))\b/],
+  thyroid: ['Thyroid', /\b(thyroid|thyronorm|eltroxin)\b/],
+  heart: ['A heart condition', /\b(heart|stent|bypass|angioplasty|cardiac|chest pain)\b/],
+  lung: ['Asthma or a lung condition', /\b(asthma|inhaler|breathless\w*|copd|wheez\w*)\b/],
+  kidney: ['A kidney condition', /\b(kidney|dialysis|creatinine)\b/],
+  liver: ['A liver condition', /\b(liver|hepatitis|jaundice)\b/],
+  cancer: ['Cancer or a tumour', /\b(cancer|tumou?r|chemo\w*|radiation)\b/],
+  neuro: ['A stroke, fits or epilepsy', /\b(stroke|paraly\w*|epilep\w*|fits|seizures?)\b/],
+};
+const VMH_FLAG = {
+  hosp: ['A hospital stay or surgery', /\b(hospital\w*|surgery|operation|operated|admitted|icu)\b/],
+  tobacco: ['Tobacco', /\b(smok\w*|cigarettes?|bidis?|beedis?|gutka|tobacco|khaini)\b/],
+  alcohol: ['Alcohol', /\b(alcohol|daaru|daru|beer|whisky|vodka|drinking|pegs?)\b/],
+};
+const VMH_COACH = /\b(say|bolo|bol do|keh do|bata do) (no|nahi|nahin|na)\b|\bdon'?t (tell|mention|say) (them|her|that|about)\b|\bmat (batao|bolo)\b|\bjust say no\b|\bbatana mat\b/;
+function vmhSnip(t, re) { const w = t.split(/\s+/), i = w.findIndex(x => re.test(x.toLowerCase())); const a = Math.max(0, (i < 0 ? 0 : i) - 4); return w.slice(a, a + 9).join(' ').replace(/[.,;:!?]+$/, ''); }
+function vmhScan(t, where) {
+  const s = S; if (!s || !t) return;
+  const H = s.health; if (!H || !H.members || !(s.product === 'health' || (typeof hasHealthExtra === 'function' && hasHealthExtra(s)))) return;
+  const low = String(t).toLowerCase(), mem = active(H), add = (kind, k, topic, words) => {
+    s.heard = s.heard || [];
+    if (s.heard.some(x => x.k === k) || s.heard.length >= 6) return;
+    s.heard.push({ kind, k, topic, words, at: new Date(), where });
+    if (typeof aaMark === 'function') aaMark(`${where === 'vmer' ? 'Video exam' : 'Proposal recording'}: heard “${words}”, not in the declaration`);
+    if (where === 'vmer' && H.vmer) { H.vmer.review = true; H.vmer.flags = H.vmer.flags || []; if (!H.vmer.flags.includes('heard')) H.vmer.flags.push('heard'); }
+  };
+  if (VMH_COACH.test(low)) add('coach', 'coach', 'Someone prompting the answers', vmhSnip(t, /say|bolo|keh|bata|mat|tell|mention/));
+  Object.entries(VMH_COND).forEach(([k, [topic, re]]) => { if (re.test(low) && !mem.some(m => m.conds.has(k))) add('cond', k, topic, vmhSnip(t, re)); });
+  Object.entries(VMH_FLAG).forEach(([k, [topic, re]]) => { if (re.test(low) && !mem.some(m => m.flags.has(k))) add('flag', k, topic, vmhSnip(t, re)); });
+}
+// in the partner portal the recogniser runs quietly while a health proposal is recorded; the agent's own mic and
+// the video exam pause it
+const VMH = { passive: false, paused: false };
+function vmhTick() {
+  try {
+    const rec = typeof REC !== 'undefined' && REC.cur && REC.cur.status === 'recording', hl = S && (S.product === 'health' || (typeof hasHealthExtra === 'function' && hasHealthExtra(S)));
+    const want = rec && hl && CFG.channel === 'agent' && !VMH.paused && !document.body.classList.contains('vm-open') && voiceOk() && !voiceSim();
+    if (want && !VOICE.want) { if (voiceOn(REC.cur.stream)) VMH.passive = true; }
+    else if (!want && VMH.passive) { VMH.passive = false; if (!document.body.classList.contains('vm-open') && !VOICE.subs.length) voiceOff(); }
+  } catch (e) { /* listening is optional */ }
+}
+setInterval(vmhTick, 3000);
+window.vmhPause = on => { VMH.paused = !!on; vmhTick(); };
 
 /* ---------- the choice on the assessment screen ---------- */
 function vmCardHtml(s, o = {}) {
@@ -17895,7 +18178,7 @@ function recAsk() {
   if (REC.cur || !S || S.recAsked || S.paid || $('.rec-consent')) return;
   S.recAsked = true;
   const ag = CFG.channel === 'agent', cu = CFG.channel === 'cust';
-  const T = ag ? ['This proposal is recorded on video', 'From now until the proposal is paid, the camera and microphone on this device record the sale. If the customer is with you, show them this.', ['The proposal pauses if no one is in the frame, and carries on when someone is back', 'Every question shown is marked in the recording', 'The policy document carries a QR code for the recording'], 'Start the camera', 'The camera isn\'t working']
+  const T = ag ? ['This proposal is recorded on video', 'From now until the proposal is paid, the camera and microphone on this device record the sale. If the customer is with you, show them this.', ['The proposal pauses if no one is in the frame, and carries on when someone is back', 'Every question shown is marked in the recording', 'The policy document carries a QR code for the recording', ...(S.product === 'health' || (typeof hasHealthExtra === 'function' && hasHealthExtra(S)) ? ['What\'s said is listened to, and anything that needs a closer look is asked about on the video medical exam'] : [])], 'Start the camera', 'The camera isn\'t working']
     : S.product === 'motor' ? ['I\'ll record your health answers on video', 'Health cover needs your answers on video. From here until you pay, your camera and microphone record you answering. The car insurance itself isn\'t recorded.', ['You\'ll see yourself in a small window that you can move or shrink', 'Stay in the frame. If I can\'t see you, the journey pauses until you\'re back', 'Recording stops the moment you pay'], 'Allow camera and start', 'I can\'t use a camera']
     : [cu ? 'I\'ll record your acceptance on video' : 'I\'ll record your purchase on video', cu ? 'While you check and accept your proposal, your camera and microphone record you. It\'s kept with your proposal and linked from your policy document by a QR code.' : 'From here until you pay, your camera and microphone record you answering. It\'s the record of what you told us, kept with your proposal and linked from your policy document by a QR code.', ['You\'ll see yourself in a small window that you can move or shrink', 'Stay in the frame. If I can\'t see you, the journey pauses until you\'re back', 'Recording stops the moment you pay'], 'Allow camera and start', 'I can\'t use a camera'];
   const ov = el(`<div class="rec-consent" role="dialog" aria-modal="true" aria-labelledby="recT"><div class="rec-card">
@@ -20682,7 +20965,7 @@ HX.learn = id => {
 const PF_STEPS = {
   // after KYC: the discount tiles and consents; for health, the declaration, the photo, then cover made for them
   motor: [['vehicle', 'Vehicle'], ['cover', 'Quote'], ['mdisc', 'More discount'], ['customer', 'KYC and nominee'], ['offers', 'Made for them'], ['xsetup', 'Extra covers'], ['hdecl', 'Health declaration'], ['photo', 'Photo'], ['review', 'Review and consent'], ['pay', 'Payment']],
-  health: [['start', 'Setup'], ['people', 'People and plan'], ['customer', 'Customer and KYC'], ['data', 'Discounts'], ['health', 'Health details'], ['family', 'Family and wellness'], ['scan', 'Face scan'], ['assess', 'Assessment'], ['photo', 'Photo'], ['offers', 'Made for them'], ['xsetup', 'Extra covers'], ['review', 'Review and consent'], ['pay', 'Checks and payment']],
+  health: [['start', 'Setup'], ['people', 'People and plan'], ['customer', 'Customer and KYC'], ['data', 'Discounts'], ['health', 'Health details'], ['family', 'Family and wellness'], ['scan', 'Face scan'], ['offers', 'Made for them'], ['xsetup', 'Extra covers'], ['assess', 'Assessment'], ['photo', 'Photo'], ['review', 'Review and consent'], ['pay', 'Checks and payment']],
 };
 const pfFirst = () => { const n = (S.kyc && S.kyc.name) || (S.sent && S.sent.name) || (S.pfKyc && S.pfKyc.doc && S.pfKyc.doc.f && S.pfKyc.doc.f.name); return n ? first(n) : 'the customer'; };
 const pfRem = () => S.mode === 'remote';
@@ -21207,7 +21490,7 @@ PFV.family = () => {
   if (mode === 'added') { const c = famCompare(H); fam = `<div class="pd-ok">${pi('check')}<span><b>${esc(listText(H.famAdded.map(id => H.members.find(m => m.id === id)).filter(Boolean).map(m => `${relLabel(H, m)}, ${m.age}`)))} added</b><small>One family cover, ${siLabel(H.si)} shared${c.save ? `. ${inr(c.save)} less than a separate policy for each of them` : ''}. Their health details are in.</small></span></div>`; }
   else if (mode === 'switch') { const a = famTotal(H, active(H), 'individual'), f = famTotal(H, active(H), 'floater'), sw = H.type === 'individual' || H.famSwitched != null; fam = `${sw ? `<p class="p-muted small">Separate cover for each person costs ${inr(a)}. One family cover, ${siLabel(H.si)} shared, costs ${inr(f)}${a > f ? `: ${inr(a - f)} less` : ''}.</p>${pfSeg('famsw', [['yes', 'Switch to one family cover'], ['no', 'Keep separate covers']], H.famSwitched === false ? 'no' : H.famSwitched || H.type === 'floater' ? 'yes' : '')}` : ''}${kidsOn ? '' : kidsQ + rows(false, F.kidsQ === 'yes')}`; }
   else fam = `<div class="p-f"><span>Is ${nm} married?</span>${pfSeg('fam', [['single', 'Single'], ['married', 'Married']], F.status)}</div>${F.status === 'married' || (F.status === 'single' && trig) ? kidsQ : ''}${rows(F.status === 'married', F.kidsQ === 'yes')}`;
-  const wear = H.wear && H.wear.steps ? wearResHtml(H, false) : rem ? pfLinkHtml('wear', 'connect their fitness app or watch', S.kyc && S.kyc.mobile) : `<p class="p-muted small">${nm} signs in to their own account on this device. It's read-only.</p>${wearProvHtml()}`;
+  const wear = H.wear && H.wear.steps ? wearResHtml(H, false) : rem || pfLinkOf('wear') ? pfLinkHtml('wear', 'connect their fitness app or watch', S.kyc && S.kyc.mobile) : `<p class="p-muted small">${nm} signs in to their own account on this device. It's read-only.</p>${wearProvHtml()}<button type="button" class="pf-alt" data-pl="wear">${pi('link')}<span>Or send a link to connect it on their own phone</span></button>`;
   return {
     html: pfCard('Family cover', fam, mode === 'added' || H.famSwitched ? ppill('One shared cover', 'ok') : '')
       + pfCard('Active lifestyle', gym ? `<div class="pd-ok">${pi('check')}<span><b>Their bank statement shows a fitness membership</b><small>Appreciate it: it earns ${CFG.wellness.fit}% off their share of the premium. Then ask how often they work out.</small></span></div><div class="p-f"><span>How often does ${nm} work out?</span>${pfSeg('wk', WORKOUT, H.workout)}</div>` : `<div class="p-f"><span>How often does ${nm} work out?</span>${pfSeg('wk', WORKOUT, H.workout)}</div><p class="p-muted small">A fitness app or watch below can earn them a discount.</p>`, gym ? ppill(`${CFG.wellness.fit}% off`, 'ok') : '')
@@ -21714,7 +21997,7 @@ PFV.data = () => {
     if (aaDone(S)) aa = `<div class="pd-ok">${pi('check')}<span><b>Shared from ${esc(bk()[1])} ••••${esc(A.acct)}</b><small>12 months${dataOff(S, 'aaAmt') ? `, ${inr(dataOff(S, 'aaAmt'))} off` : ''}. What it shows stays with underwriting and the offers at the end.</small></span></div>`;
     else if (A.phase === 'fetch') aa = '<div class="pf-busy"><span class="spin"></span>Fetching 12 months of transactions…</div>';
     else if (A.phase === 'code') aa = pfCodeHtml('aa', `Ask ${esc(pfFirst())} for the code ${esc(bk()[1])} and the account aggregator sent to ${esc(maskMobile(mob))}`, 'share their bank statement', mob);
-    else aa = `<div class="pf-row">${fld('Their main bank', `<select name="aabank">${AA_BANKS.map(([y, n]) => `<option value="${y}" ${A.bank === y ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>`)}</div><ul class="pf-ticks"><li>Categories of spending only: health, fuel and FASTag, EMIs, travel, salary</li><li>Fetched again once a month until renewal. They can withdraw consent any time</li></ul><div class="pf-acts">${pbtn(rem ? 'Continue' : 'Send the consent request', 'data-pa="aago"', 'pri', rem ? 'chevR' : 'send')}</div>`;
+    else aa = `<div class="pf-row">${fld('Their main bank', `<select name="aabank">${AA_BANKS.map(([y, n]) => `<option value="${y}" ${A.bank === y ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>`)}</div><ul class="pf-ticks"><li>Categories of spending only: health, fuel and FASTag, EMIs, travel, salary</li><li>Fetched again once a month until renewal. They can withdraw consent any time</li></ul><div class="pf-acts">${pbtn(rem ? 'Send a link to their phone' : 'Send the consent request', 'data-pa="aago"', 'pri', rem ? 'link' : 'send')}${rem ? '' : pbtn('Or send a link to their phone', 'data-pl="aa"', 'ghost', 'link')}</div>`;
   }
   let cb = '';
   if (D.cb) {
@@ -21723,7 +22006,7 @@ PFV.data = () => {
     else if (B.phase === 'code') cb = pfCodeHtml('cb', `Ask ${esc(pfFirst())} for the code sent to ${esc(maskMobile(mob))}`, 'share their credit report', mob);
     else cb = `<ul class="pf-ticks"><li>Loans, cards and repayment record. Not the bank balance</li><li>Used to underwrite this proposal and to find cover their loans need</li></ul>
       ${rem ? '<p class="p-muted small">The customer gives this consent themselves, on the link.</p>' : `<label class="pf-agree"><input type="checkbox" name="cbok" ${B.agreed ? 'checked' : ''}><span>${esc(pfFirst())} agrees to ${esc(CFG.insurer)} fetching their credit report from a credit bureau, for underwriting this proposal and to suggest cover that fits their loans. Valid for 6 months.</span></label>`}
-      <div class="pf-acts">${pbtn(rem ? 'Continue' : 'Send the consent code', 'data-pa="cbgo"', 'pri', rem ? 'chevR' : 'send')}</div>`;
+      <div class="pf-acts">${pbtn(rem ? 'Send a link to their phone' : 'Send the consent code', 'data-pa="cbgo"', 'pri', rem ? 'link' : 'send')}${rem ? '' : pbtn('Or send a link to their phone', 'data-pl="cb"', 'ghost', 'link')}</div>`;
   }
   return {
     html: pfCard(x ? `Save up to ${inr(x * 2)}` : 'Cover made for them', `<p class="p-muted">${mot ? (x ? 'The discount is on the own-damage part of the premium. Third-party cover is priced by law.' : 'There\'s no discount on third-party cover. Sharing still pre-approves cover made for them.') : 'Each is optional, and pre-approves cover made for them at the end.'} The customer approves each one ${rem ? 'on their own phone, from a link' : 'with a code on their phone'}.</p>${tiles}`)
@@ -21744,7 +22027,7 @@ PFV.data = () => {
           if (!D.aa && aaDone(S)) { S.aa = { phase: 'bank', decision: 'no' }; } if (!D.cb && bureauDone(S)) S.bureau = { phase: 'skip' };
           dataFlags(S); api.err(''); api.repaint(); pfLive(); return;
         }
-        const pl = e.target.closest('[data-pl]'); if (pl) { const k = pl.dataset.pl; if (k === 'aa') { A.bank = A.bank || b.querySelector('[name=aabank]') && b.querySelector('[name=aabank]').value || 'HDFC'; A.phase = 'code'; } else B.phase = 'code'; pfLinkSend(k, mob, k === 'aa' ? 'share your bank statement' : 'share your credit report'); api.repaint(); return; }
+        const pl = e.target.closest('[data-pl]'); if (pl) { const k = pl.dataset.pl; if (k === 'aa') { A.bank = (b.querySelector('[name=aabank]') && b.querySelector('[name=aabank]').value) || A.bank || 'HDFC'; A.acct = A.acct || String(1000 + (hash(mob + A.bank) % 9000)); A.consentId = A.consentId || 'NX-AA-' + code(8); A.phase = 'code'; } else B.phase = 'code'; if (S.pfCodes) delete S.pfCodes[k]; pfLinkSend(k, mob, k === 'aa' ? 'share your bank statement' : 'share your credit report'); api.repaint(); return; }
         const pv = e.target.closest('[data-plv]'); if (pv) { pfCustSheet(custView(pv.dataset.plv)); return; }
         const a = e.target.closest('[data-pa]'); if (!a) return;
         if (a.dataset.pa === 'aago') {
@@ -23350,6 +23633,60 @@ async function mvBulk(kind, files) {
 }
 document.addEventListener('change', e => { const t = e.target; if (!t.matches || !t.matches('.pf [data-bulk]')) return; const f = [...(t.files || [])]; t.value = ''; mvBulk(t.dataset.bulk, f); });
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.pf [data-bulk=tpl]'); if (b) mvBulkTemplate(); });
+
+/* ================= Health, the same way as motor: a link at KYC, and links for the discounts =================
+   When the customer isn't with the agent, the agent sends a link at the KYC step, as in motor. The customer opens it
+   and finishes the proposal on their phone: KYC, the discounts, the health questions, the face scan, the video exam
+   with Nyra if it's needed, then acceptance and payment. The agent sees each step as it's done. */
+function hlLinkView() {
+  const H = S.health, p = healthCalc(H), nm = pfFirst();
+  const steps = [
+    ['Check the quote', 'The plan, who is on it and the price. They can change the cover amount.'],
+    ['Verify KYC', 'PAN, Aadhaar or DigiLocker, with a code to their mobile.'],
+    ['Save with their own data', 'Optional: the bank statement and credit report, 5% off each, and a fitness app or watch.'],
+    ['Answer the health questions', 'For everyone on the policy, in their own words.'],
+    ['A short video exam, if it\'s needed', 'With Nyra, our AI medical examiner, straight away or at a time they book.'],
+    ['Accept and pay', 'The declarations with a one-time code, then UPI.'],
+  ];
+  return {
+    html: pfCard('Send it to the customer', `<p class="p-muted">${esc(nm === 'the customer' ? 'They open' : `${nm} opens`)} the link on their phone, then:</p><ol class="mv-ol">${steps.map(([b, s2]) => `<li><b>${b}</b><small>${s2}</small></li>`).join('')}</ol><p class="p-muted small">You see each step as it's done, and the proposal stays tagged to you.</p>
+      <button type="button" class="pf-alt" data-hlk="here">${pi('users')}<span>The customer is with you after all? Do KYC here</span></button>`, ppill(inr(p.total), 'brand')),
+    next: 'Send the link',
+    wire(api) { api.main.addEventListener('click', e => { if (e.target.closest('[data-hlk=here]')) { S.pf.via = ''; pfMark('Agent chose to do KYC with the customer'); api.repaint(); } }); },
+    async commit() {
+      const r = await pfSendModal('proposal'); if (!r) return 'STAY';
+      S.mode = 'remote'; S.linkFull = true; S.pf.done.add('customer'); S.custSeen = false; S.custOk = null; S.productLocked = true;
+      pfMark('Proposal sent at KYC: the customer finishes it on their phone');
+      FL.go('sent'); return 'STAY';
+    },
+  };
+}
+const pfCustomerH0 = PFV.customer;
+PFV.customer = () => {
+  if (!S || S.product !== 'health' || (typeof pfIsProp === 'function' && pfIsProp())) return pfCustomerH0();
+  if (S.pf.via === 'link' && !S.kyc) return hlLinkView();
+  const v = pfCustomerH0();
+  if (S.kyc) return v;
+  const bar = `<div class="mv-linkbar"><span class="pf-oi">${pi('send')}</span><span><b>Customer not with you?</b><small>Send a link. They do KYC, the health questions and the video exam if it's needed, then accept and pay on their phone.</small></span>${pbtn('Send a link', 'data-hlk="link"', 'ghost sm', 'link')}</div>`;
+  const w = v.wire;
+  return Object.assign({}, v, { html: bar + v.html, wire(api) { api.main.addEventListener('click', e => { if (e.target.closest('[data-hlk=link]')) { S.pf.via = 'link'; pfMark('Agent chose to send the customer a link'); api.repaint(); } }); if (w) w.call(v, api); } });
+};
+// what the customer sees: the whole journey from KYC on, on their phone, not only the acceptance
+setTimeout(() => {
+  if (typeof JX === 'undefined') return;
+  const jxCust0 = JX.cust;
+  JX.cust = function (on) {
+    if (on && S && S.linkFull && !S.paid && S.product === 'health') {
+      CFG.channel = 'web'; S.custSeen = true; S.productLocked = true;
+      const nm = first((S.sent && S.sent.name) || (S.kyc && S.kyc.name) || 'the customer');
+      $('#jxCust').hidden = false; $('#jxCustT').textContent = `This is what ${nm} sees after opening your link.`;
+      $('#jx').hidden = false; document.body.classList.add('jx-open'); closeRail(); closePop();
+      const ids = order(), id = ids.find(x => STEP[x] && STEP[x].done && !STEP[x].done()) || ids[0];
+      show(id, 1); upsertJ(S); return;
+    }
+    return jxCust0.call(JX, on);
+  };
+}, 0);
 
 /* ================= NxSure Partners: home, shop and business covers =================
    The website's own steps for these run here, inside the stepped form: public records, the place and where it is on
@@ -27378,7 +27715,9 @@ function stSpeak() {
         : e.error === 'network' ? '<b>Voice needs an internet connection</b><span>Check the connection and tap the mic again, or type it below.</span>'
         : '<b>I didn\'t catch that</b><span>Tap the mic and try again, or type it below.</span>';
     };
-    r.onend = () => { box.classList.remove('on'); r = null; if (!done && !quiet && !heard) msg.innerHTML = '<b>I didn\'t catch that</b><span>Tap the mic and speak, or type it below.</span>'; };
+    r.onend = () => { box.classList.remove('on'); r = null; if (window.vmhPause) setTimeout(() => window.vmhPause(false), 400); if (!done && !quiet && !heard) msg.innerHTML = '<b>I didn\'t catch that</b><span>Tap the mic and speak, or type it below.</span>'; };
+    // the quiet listening during a recorded health proposal steps aside while the agent speaks to the portal
+    if (window.vmhPause) { window.vmhPause(true); try { if (VOICE.r) VOICE.r.abort(); } catch (e) { /* not running */ } }
     try { r.start(); } catch (e) { r = null; }
   };
   box.addEventListener('click', e => {
