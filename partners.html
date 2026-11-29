@@ -5340,6 +5340,49 @@ body.nx-wa{height:100dvh;overflow:hidden}
   .wa-tick{left:auto;right:4px;top:6px;transform:none}
   .wa-tipbar .pb{margin:0}
 }
+/* the credit check discount, just before payment */
+.cb-h{display:flex;gap:12px;align-items:center;min-width:0}
+.cb-ic{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--p-ok-soft);color:var(--p-ok)}
+.cb-ic svg{width:22px;height:22px}
+.cb-h b{display:block;font-size:15px;line-height:1.3;color:var(--p-ink)}
+.cb-h small{display:block;margin-top:2px;font-size:12.5px;line-height:1.4;color:var(--p-ink2)}
+.cb-card .cb-ask{display:flex;gap:14px;align-items:center;justify-content:space-between}
+.cb-btns{display:flex;gap:8px;flex:none}
+.cb-btns .pb{margin:0}
+.cb-card .pf-acts{margin-top:12px}
+.cb-card .pf-agree{margin-top:4px}
+.cb-card .cb-f{margin-bottom:10px}
+.cb-card .cb-f input[name=cbpan]{text-transform:uppercase;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.cb-done>svg{flex:none;width:22px;height:22px;color:var(--p-ok)}
+.cb-min{padding-top:10px!important;padding-bottom:10px!important}
+.cb-row{display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:13.5px;color:var(--p-ink3)}
+.cb-row>span{display:inline-flex;gap:6px;align-items:center}
+.cb-row .pi{width:15px;height:15px}
+.cb-row .pb{margin:0}
+@media (max-width:560px){
+  .cb-card .cb-ask{flex-direction:column;align-items:stretch;gap:12px}
+  .cb-btns>.pb{flex:1;justify-content:center}
+}
+/* on the customer's phone */
+.mcl-cb{display:grid;gap:12px;padding:14px;border:1px solid var(--p-line);border-radius:16px;background:linear-gradient(180deg,var(--p-ok-soft),var(--p-card) 70%)}
+.mcl-cbb{display:flex;gap:8px}
+.mcl-cbb .mcl-btn{flex:1;width:auto}
+.mcl-btn.ghost{background:var(--p-card);color:var(--p-ink);box-shadow:inset 0 0 0 1px var(--p-line2)}
+.mcl-btn.ghost:hover{background:var(--p-sub);color:var(--p-ink)}
+.mcl-cb input[name=mclpan]{text-transform:uppercase;letter-spacing:.06em}
+.mcl-cb .mcl-link{justify-self:center;font-size:13.5px}
+.mcl-ok.cb-done>svg{flex:none;width:22px;height:22px;color:var(--p-ok)}
+/* the agent's step-rail once paid: the earlier steps stay ticked, without going back to them */
+.pf-steps li.done>span.pf-sd{color:var(--p-ink2)}
+.pf-steps li.done>span.pf-sd .pi{width:16px;height:16px;color:var(--p-ok)}
+.pf-card.mv-paid{padding:0;border:0;background:none;box-shadow:none}
+/* confirmations: a small light note at the bottom, never a black bar on top; inside a journey, only for screen readers */
+body .toast{top:auto;bottom:calc(24px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:9px;padding:9px 14px;border-radius:12px;background:var(--p-card,var(--surface,#fff));color:var(--p-ink,var(--ink));border:1px solid var(--p-line,var(--line,rgba(20,16,40,.1)));box-shadow:0 10px 28px -14px rgba(20,16,40,.32);font-weight:550;font-size:13.5px;line-height:1.35;text-align:left;white-space:normal;width:max-content;max-width:min(440px,calc(100% - 32px));animation:toastup .25s ease-out}
+body .toast::before{content:'';flex:none;width:8px;height:8px;border-radius:50%;background:var(--p-brand,var(--brand,#5b3df5))}
+body .toast.quiet{position:fixed;left:0;top:0;bottom:auto;width:1px;height:1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;box-shadow:none;animation:none}
+@keyframes toastup{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+@media (max-width:760px){body .toast{bottom:calc(140px + var(--kb,0px) + env(safe-area-inset-bottom,0px))}}
+@media (prefers-reduced-motion:reduce){body .toast{animation:none}}
 
 /* the document viewer, and phone fixes: no zoom on typing, the footer buttons always in view */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -6601,7 +6644,8 @@ async function readImage(prompt, file) {
 }
 function toast(msg) {
   $$('.toast').forEach(t => t.remove());
-  const t = el(`<div class="toast" role="status">${msg}</div>`);
+  const quiet = document.body.classList.contains('pf-on') || document.body.classList.contains('jx-open') || !!$('#mcl') || !!$('#nxwa');
+  const t = el(`<div class="toast ${quiet ? 'quiet' : ''}" role="status">${msg}</div>`);
   document.body.appendChild(t); setTimeout(() => t.remove(), 3600);
 }
 async function saveFile(filename, bytes) {
@@ -7337,7 +7381,7 @@ function reviewForMode(v) {
   if (S.mode === 'remote') {
     v.title = 'Review and send to the customer';
     v.say = 'Check this with the customer on a call. They accept the declarations and pay from a link on their phone, and the policy is issued when they pay.';
-    v.body = v.body.replace(/<label class="agree">[\s\S]*?<\/label>/, '<p class="note">The customer reads and accepts these declarations on their phone, with a one-time code, before paying.</p>').replace('Secure payment, valid for 24 hours', 'Paid by the customer after accepting');
+    v.body = v.body.replace(/<label class="agree">[\s\S]*?<\/label>/, '<p class="note">The customer reads and accepts these declarations on their phone before paying.</p>').replace('Secure payment, valid for 24 hours', 'Paid by the customer after accepting');
     v.next = 'Send proposal to the customer';
     v.hint = 'Say “send it”';
     return v;
@@ -7424,7 +7468,7 @@ STEP.review = {
     }
     api.err('');
     if (CFG.channel === 'agent' && S.mode === 'remote') { const sent = await sendLinkModal('proposal'); return sent ? '' : 'STAY'; }
-    if (CFG.channel === 'agent' && S.mode === 'assisted' && !S.custOk) return 'Ask the customer for the code sent to their mobile, to confirm they accept the proposal.';
+    if (CFG.channel === 'agent' && S.mode === 'assisted' && !S.custOk) S.custOk = { at: new Date(), how: 'declaration' };
     const got = await pay(amount, ref, label);
     if (!got) return 'STAY';
     if (typeof fitRedeem === 'function') fitRedeem(S, gross, ref);
@@ -10897,6 +10941,7 @@ const otpRow = () => `<div class="otp">${[0, 1, 2, 3, 4, 5].map(i => `<input typ
 
 /* ---------- the customer's consent with a one-time code ---------- */
 function custOtpHtml(self) {
+  if (self !== 'code') return '';
   const mob = S.kyc ? S.kyc.mobile : '';
   return `<div class="cust-otp" data-cotp><div class="co-h"><span class="co-ic">${ICO.shield}</span><span><b>${self ? 'Confirm with a one-time code' : 'The customer\'s consent'}</b><small>${self ? `We'll send a code to ${esc(maskMobile(mob))}. Entering it is your signature on this proposal.` : `We'll send a code to the customer's mobile, ${esc(maskMobile(mob))}. Ask them for it. It's their signature on this proposal.`}</small></span></div><div data-co-body></div></div>`;
 }
@@ -10927,7 +10972,7 @@ function sendLinkModal(kind) {
     const k = S.kyc, name = (S.sent && S.sent.name) || (k && k.name) || '', mob = (S.sent && S.sent.to) || (k && k.mobile) || '';
     const T = { start: ['Send the customer a link to buy it themselves', 'They get a link to the NxSure journey on their phone. The sale stays tagged to you, and you can see how far they get.'],
       continue: ['Send the rest to the customer', 'They get a link and pick up from here. Everything you\'ve filled in is saved, and the sale stays tagged to you.'],
-      proposal: ['Send the proposal to the customer', 'They get a link to check the proposal, accept it with a one-time code and pay. The policy is issued as soon as they pay.'] }[kind];
+      proposal: ['Send the proposal to the customer', 'They get a link to check the proposal, accept it and pay. The policy is issued as soon as they pay.'] }[kind];
     const ov = el(`<div class="jsheet" role="dialog" aria-modal="true" aria-labelledby="slT"><div class="jsheet-card">
       <div class="js-h"><span class="rc-ic">${ICO_LINK}</span><button type="button" class="js-x" data-a="x" aria-label="Close">×</button></div>
       <h2 id="slT">${T[0]}</h2><p>${T[1]}</p>
@@ -10972,7 +11017,7 @@ STEP.who = {
     say: `Hi ${esc(first(CFG.agent.name))}. This proposal is recorded on video from now until it's paid, as the record of the sale.`,
     title: 'Is the customer with you?',
     body: `<div class="tiles who-tiles">
-      ${tile('data-mode="assisted"', `<span class="who-ic">${ICO_USERS}</span><span class="tile-name">I'm with the customer</span><span class="tile-sub">They answer here with you, accept with a code on their phone, and pay here or on their phone.</span>`, S.mode === 'assisted')}
+      ${tile('data-mode="assisted"', `<span class="who-ic">${ICO_USERS}</span><span class="tile-name">I'm with the customer</span><span class="tile-sub">They answer here with you, accept the declarations, and pay here or on their phone.</span>`, S.mode === 'assisted')}
       ${tile('data-mode="remote"', `<span class="who-ic">${ICO_PHONE}</span><span class="tile-name">The customer isn't with me</span><span class="tile-sub">You fill in what they tell you. They check, accept and pay from a link on their phone.</span>`, S.mode === 'remote')}
     </div>
     <button type="button" class="send-cust" data-a="self"><span class="sc-ic">${ICO_LINK}</span><span><b>Or let the customer do it all themselves</b><small>Send a link to the NxSure journey. The sale stays tagged to you.</small></span></button>`,
@@ -11059,7 +11104,7 @@ STEP.sent = {
       body: `<div class="done-hero"><span class="done-badge wait">${ICO.clock}</span><h1 class="q-title" tabindex="-1">Proposal sent to ${esc(first(r.name))}</h1><p class="q-help" style="margin:0">On ${esc(r.via)} to ${esc(maskMobile(r.to))}. The policy is issued as soon as they accept and pay.</p></div>
         <div class="found"><span class="muted">Link reference</span><span class="pol-no">${esc(r.token)}</span>
           <ol class="timeline"><li><span class="dot ok">${ICO.check}</span><span>Proposal prepared by you${REC.forS() ? ', recorded on video' : ''}</span></li><li><span class="dot ok">${ICO.check}</span><span>Sent ${fdt(r.at)}</span></li>
-          <li><span class="dot ${ev ? 'ok' : ''}">${ev ? ICO.check : ''}</span><span>Opened by the customer</span></li><li><span class="dot"></span><span>Accepted with a one-time code</span></li><li><span class="dot"></span><span>Paid, and the policy issued</span></li></ol></div>
+          <li><span class="dot ${ev ? 'ok' : ''}">${ev ? ICO.check : ''}</span><span>Opened by the customer</span></li><li><span class="dot"></span><span>Accepted the declarations</span></li><li><span class="dot"></span><span>Paid, and the policy issued</span></li></ol></div>
         <div class="acts"><button type="button" class="btn-next" data-a="cust" style="margin:0"><span>See what the customer sees</span>${ICO.right}</button><button type="button" class="btn-soft" data-a="again">Send again</button></div>`,
     };
   },
@@ -11108,7 +11153,7 @@ STEP.accept = {
   },
   wire(api) { if (!(typeof isSme === 'function' && isSme(S.product))) STEP.review.wire(api); wireCustOtp(api.body, api); },
   async commit(api) {
-    if (!S.custOk) return 'Enter the code we sent to your mobile to accept the proposal.';
+    { const ag = api.body.querySelector('[name=agree]'); if (ag && !ag.checked) return 'Tick the box to accept the declarations first.'; S.custOk = S.custOk || { at: new Date(), how: 'declaration' }; }
     if (typeof isSme === 'function' && isSme(S.product)) {
       const b = B(), ag = api.body.querySelector('[name=agree]'); if (ag && !ag.checked) return 'Tick the box to accept the declarations first.';
       b.agreed = true; const c = smeCalc(), ref = 'NX-PL-' + code(6), got = await pay(c.total, ref, `${SME[b.p].short}${b.who === 'biz' ? `, ${bizName(b)}` : ''}`);
@@ -11292,7 +11337,7 @@ function aaMore(h) {
 /* ---------- the credit report, fetched with consent ---------- */
 function bureauRead(s) {
   s = s || S;
-  const k = s.kyc || {}, h = hash('bureau' + (k.idMasked || '') + (k.name || '')), I = s.aa && s.aa.insights;
+  const k = s.kyc || {}, h = hash('bureau' + (k.idMasked || (s.bureau && s.bureau.pan) || '') + (k.name || '')), I = s.aa && s.aa.insights;
   const loans = [];
   const home = I && I.emi ? I.emi : (h % 10 < 5 ? { lender: ['HDFC Bank', 'State Bank of India', 'LIC Housing Finance'][h % 3], amt: 30000 + (h % 8) * 3000 } : null);
   if (home) { const sanc = lakh((home.amt * 160) + 500000), since = YEAR - 1 - (h % 6); loans.push({ k: 'home', label: 'Home loan', lender: home.lender, sanction: sanc, outstanding: lakh(sanc * (0.55 + (h % 30) / 100)), emi: home.amt, since }); }
@@ -20586,7 +20631,7 @@ let MARKN = 0;
 const mark = (cls = '') => `<span class="p-logo ${cls}">${LOGO.replace(/lgN/g, 'lgP' + (++MARKN))}</span>`;
 const av = (name, sz = '') => `<span class="p-av ${sz}">${esc(String(name).split(' ').filter(Boolean).slice(0, 2).map(x => x[0]).join('').toUpperCase())}</span>`;
 const ppill = (t, k = 'mute') => `<span class="pp ${k}">${esc(t)}</span>`;
-const STATUS_K = { 'Draft': 'mute', 'With the underwriter': 'info', 'Terms ready': 'warn', 'With the customer': 'info', 'Link sent': 'info', 'Awaiting payment': 'warn', 'Tests booked': 'warn', 'Issued': 'ok', 'Verification call due': 'bad', 'Photo check due': 'warn', 'Vehicle video due': 'warn', 'Done': 'ok', 'Under review': 'info', 'Waiting': 'warn', 'New': 'brand', 'Contacted': 'info', 'Quoted': 'warn', 'Won': 'ok', 'Lost': 'mute', 'To insure': 'warn', 'Quote sent': 'info', 'Insured': 'ok', 'Chose another insurer': 'mute', 'Live': 'ok', 'Scheduled': 'info', 'Open': 'warn', 'Resolved': 'ok', 'Valid': 'ok', 'Renewal due': 'bad', 'Active': 'ok', 'Inactive 30 days': 'bad', 'active': 'ok', 'lapsed': 'bad' };
+const STATUS_K = { 'Draft': 'mute', 'With the underwriter': 'info', 'Terms ready': 'warn', 'With the customer': 'info', 'Link sent': 'info', 'Awaiting payment': 'warn', 'Tests booked': 'warn', 'Issued': 'ok', 'Verification call due': 'bad', 'Photo check due': 'warn', 'KYC due': 'warn', 'Vehicle video due': 'warn', 'Done': 'ok', 'Under review': 'info', 'Waiting': 'warn', 'New': 'brand', 'Contacted': 'info', 'Quoted': 'warn', 'Won': 'ok', 'Lost': 'mute', 'To insure': 'warn', 'Quote sent': 'info', 'Insured': 'ok', 'Chose another insurer': 'mute', 'Live': 'ok', 'Scheduled': 'info', 'Open': 'warn', 'Resolved': 'ok', 'Valid': 'ok', 'Renewal due': 'bad', 'Active': 'ok', 'Inactive 30 days': 'bad', 'active': 'ok', 'lapsed': 'bad' };
 const spill = t => ppill(t, STATUS_K[t] || 'mute');
 const fdS = d => d ? d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : '';
 const ago = d => { const m = Math.round((Date.now() - d) / 60000); return m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} d ago`; };
@@ -21591,17 +21636,24 @@ HX.learn = id => {
    the customer journey, opened from here to show what they see. */
 const PF_STEPS = {
   // after KYC: the discount tiles and consents; for health, the declaration, the photo, then cover made for them
-  motor: [['vehicle', 'Vehicle'], ['cover', 'Quote'], ['customer', 'KYC and nominee'], ['morev', 'Other vehicles'], ['offers', 'Made for them'], ['xsetup', 'Extra covers'], ['hdecl', 'Health declaration'], ['photo', 'Photo'], ['review', 'Review and consent'], ['pay', 'Payment']],
+  motor: [['vehicle', 'Vehicle'], ['cover', 'Quote'], ['morev', 'Other vehicles'], ['offers', 'Made for them'], ['xsetup', 'Extra covers'], ['hdecl', 'Health declaration'], ['photo', 'Photo'], ['review', 'Review'], ['pay', 'Payment'], ['customer', 'KYC and nominee']],
   health: [['start', 'Setup'], ['people', 'People and plan'], ['customer', 'Customer and KYC'], ['data', 'Discounts'], ['health', 'Health details'], ['family', 'Family and wellness'], ['scan', 'Face scan'], ['photo', 'Full-length photo'], ['offers', 'Made for them'], ['xsetup', 'Extra covers'], ['assess', 'Assessment'], ['review', 'Review and consent'], ['pay', 'Checks and payment']],
 };
-const pfFirst = () => { const n = (S.kyc && S.kyc.name) || (S.sent && S.sent.name) || (S.pfKyc && S.pfKyc.doc && S.pfKyc.doc.f && S.pfKyc.doc.f.name); return n ? first(n) : 'the customer'; };
+const pfFirst = () => { const n = (S.kyc && S.kyc.name) || (S.sent && S.sent.name) || (S.pfKyc && S.pfKyc.doc && S.pfKyc.doc.f && S.pfKyc.doc.f.name) || (S.docOwner && S.docOwner.name); return n ? first(n) : 'the customer'; };
 const pfRem = () => S.mode === 'remote';
+// motor: KYC comes after the payment, unless a health cover is in the proposal (its photo is matched to the KYC photo)
+function pfOrder() {
+  const L = PF_STEPS[S.product];
+  if (S.product !== 'motor' || !S.pf || !S.pf.mv2 || !hasHealthExtra(S)) return L;
+  const c = L.find(x => x[0] === 'customer'), r = L.filter(x => x[0] !== 'customer'), i = r.findIndex(x => x[0] === 'hdecl');
+  return [...r.slice(0, i), c, ...r.slice(i)];
+}
 function pfSteps() {
   if (!S || !S.product) return [];
   if (pfIsProp()) return pfPropSteps();
   const mot = S.product === 'motor';
-  return PF_STEPS[S.product].filter(([id]) => {
-    if (mot && S.pf && S.pf.mv2) { if (id === 'mdisc') return !!(S.motor && S.motor.v && S.motor.plan !== 'tp'); if (id === 'offers') return aaDone(S) || bureauDone(S); if (id === 'morev') return !!(S.motor && S.motor.v); }
+  return pfOrder().filter(([id]) => {
+    if (mot && S.pf && S.pf.mv2) { if (id === 'mdisc') return !!(S.motor && S.motor.v && S.motor.plan !== 'tp'); if (id === 'offers') return aaDone(S) || (bureauDone(S) && !S.bureau.atPay); if (id === 'morev') return !!(S.motor && S.motor.v); }
     // health: the photo is taken here only when the proposal goes straight through; otherwise Nyra takes it on the video exam
     if (id === 'photo') return !pfRem() && !(S.photo && S.photo.by === 'vmer') && (mot ? hasHealthExtra(S) : true);
     if (id === 'hdecl') return mot && hasHealthExtra(S);
@@ -21645,7 +21697,7 @@ const FL = {
   },
   next() {
     // the next step in the full order that still applies: answers on this step can add or remove steps
-    const all = pfIsProp() ? pfPropAll() : PF_STEPS[S.product].map(x => x[0]), on = new Set(pfSteps().map(x => x[0])), i = all.indexOf(S.pf.step);
+    const all = pfIsProp() ? pfPropAll() : pfOrder().map(x => x[0]), on = new Set(pfSteps().map(x => x[0])), i = all.indexOf(S.pf.step);
     S.pf.done.add(S.pf.step);
     const nx = all.slice(i + 1).find(x => on.has(x));
     FL.go(nx || (pfRem() ? 'sent' : 'done'));
@@ -21687,11 +21739,11 @@ V.flow = () => {
   if (!S || !S.pf) return { title: 'New policy', html: `${phead('New policy', '')}<p class="p-muted">Start a new policy from <a href="#new">New policy</a>.</p>`, wire() {} };
   const id = S.pf.step, steps = pfSteps(), i = steps.findIndex(x => x[0] === id), mot = S.product === 'motor', prop = pfIsProp();
   const ref = prop ? (S.biz.proposalNo || S.biz.quoteNo || '') : mot ? (S.motor.quoteNo || '') : (S.health.quoteNo || '');
-  const who = prop && S.biz.who === 'biz' && S.biz.src ? (S.biz.src.gst.trade || S.biz.src.gst.legal) : S.kyc ? S.kyc.name : S.sent ? S.sent.name : 'New customer';
+  const who = prop && S.biz.who === 'biz' && S.biz.src ? (S.biz.src.gst.trade || S.biz.src.gst.legal) : S.kyc ? S.kyc.name : S.sent ? S.sent.name : S.docOwner && S.docOwner.name ? titleCase(S.docOwner.name) : 'New customer';
   const head = `<div class="pf-head"><div><span class="pf-kick">New ${PF_PKICK[S.product] || 'policy'}${ref ? ` · <span class="mono">${esc(ref)}</span>` : ''}</span><h1>${esc(who)}</h1>
     <p>${S.pf.mv2 && S.mode !== 'remote' ? (S.motor && S.motor.v ? `${esc(S.motor.reg.display)} · ${esc(vName(S.motor.v))}` : 'Motor quote') : S.mode === 'assisted' ? 'With the customer' : S.mode === 'remote' ? 'Customer not present: they finish on a link' : 'Setting up'}${REC.cur && REC.cur.s === S ? ` · <span class="pf-rec"><i></i><span data-rect>Recording ${mmss((performance.now() - REC.cur.t0) / 1000)}</span></span>` : S.verifyCall ? ' · <span class="txt-bad">Not recorded: a verification call is due</span>' : ''}</p></div>
     <div class="ph-a">${S.paid || id === 'sent' ? pbtn('Leads', 'data-nav="leads"', 'ghost', 'target') : pbtn('Save and exit', 'data-pf="exit"', 'ghost', 'logout')}</div></div>`;
-  const rail = id === 'done' || id === 'sent' ? '' : `<ol class="pf-steps">${steps.map(([s, t], j) => `<li class="${j < i ? 'done' : j === i ? 'now' : ''}">${j < i ? `<button type="button" data-pfgo="${s}">${pi('check')}<span>${esc(t)}</span></button>` : `<span><b>${j + 1}</b><span>${esc(t)}</span></span>`}</li>`).join('')}</ol>`;
+  const rail = id === 'done' || id === 'sent' ? '' : `<ol class="pf-steps">${steps.map(([s, t], j) => `<li class="${j < i ? 'done' : j === i ? 'now' : ''}">${j < i ? `${S.paid && mot ? `<span class="pf-sd">${pi('check')}<span>${esc(t)}</span></span>` : `<button type="button" data-pfgo="${s}">${pi('check')}<span>${esc(t)}</span></button>`}` : `<span><b>${j + 1}</b><span>${esc(t)}</span></span>`}</li>`).join('')}</ol>`;
   const v = PFV[id] ? PFV[id]() : prop && STEP[id] ? pfEngView(id) : { html: '' };
   return {
     title: `New ${PF_PKICK[S.product] || 'policy'}`,
@@ -22241,19 +22293,18 @@ PFV.review = () => {
   if (prop) {
     const b = S.biz, T = b.terms; sum = pfPropSum(b, smeCalc());
     if (T) extra += pfCard('The underwriter\'s terms', `<ol class="pf-decl">${T.conds.map(x => `<li>${esc(x)}</li>`).join('')}</ol><p class="p-muted small keep">Valid till ${fd(T.validTill)}. ${esc(T.by)}. ${esc(pfFirst())} accepts these with the declarations.</p>`, ppill('Final', 'ok'));
-  } else if (mot) { const M = S.motor, r = motorCalc(M), v = M.v; sum = kv([['Vehicle', `${esc(vName(v))} ${esc(v.variant || '')}<small class="sub">${esc(M.reg.display)}, ${esc(vClass(v))}</small>`], ['Cover', `${esc(planName(r))}<small class="sub">${r.plan === 'tp' ? '' : `IDV ${inr(r.idv)}, `}${fd(r.start)} to ${fd(r.end)}</small>`], ['Add-ons', esc(r.addons.map(a => a.label).join(', ') || 'None')], ['Other covers', esc(typeof mvOtherCovers === 'function' ? mvOtherCovers(M, r) : '')], ['Policyholder', `${esc(k.name)}<small class="sub">${esc(k.addr)}, ${esc(k.city)} ${esc(k.pin)}</small>`], r.cpa ? ['Nominee', `${esc(M.nominee)} (${esc(M.nomRel || 'Spouse')})`] : ['', '']]); }
+  } else if (mot) { const M = S.motor, r = motorCalc(M), v = M.v; sum = kv([['Vehicle', `${esc(vName(v))} ${esc(v.variant || '')}<small class="sub">${esc(M.reg.display)}, ${esc(vClass(v))}</small>`], ['Cover', `${esc(planName(r))}<small class="sub">${r.plan === 'tp' ? '' : `IDV ${inr(r.idv)}, `}${fd(r.start)} to ${fd(r.end)}</small>`], ['Add-ons', esc(r.addons.map(a => a.label).join(', ') || 'None')], ['Other covers', esc(typeof mvOtherCovers === 'function' ? mvOtherCovers(M, r) : '')], k ? ['Policyholder', `${esc(k.name)}<small class="sub">${esc(k.addr)}, ${esc(k.city)} ${esc(k.pin)}</small>`] : ['Policyholder', `${esc(titleCase((S.docOwner && S.docOwner.name) || (S.sent && S.sent.name) || '') || 'To be verified')}<small class="sub">KYC after the payment</small>`], r.cpa && M.nominee ? ['Nominee', `${esc(M.nominee)} (${esc(M.nomRel || 'Spouse')})`] : ['', '']]); }
   else {
     const H = S.health, others = active(H).filter(m => m.rel !== 'self');
     sum = kv([['Plan', `NxSure Health ${TIERS[H.tier].name}, ${siLabel(H.si)}<small class="sub">${active(H).length < 2 ? 'Individual' : H.type === 'floater' ? 'One cover for the family' : 'Cover for each person'}, ${H.term} year${H.term > 1 ? 's' : ''}</small>`], ['People', active(H).map(m => `${esc(relLabel(H, m) === 'You' ? k.name : relLabel(H, m))}, ${m.age} ${pfPill(m)}`).join('<br>')], ['Policyholder', `${esc(k.name)}<small class="sub">${esc(k.addr)}, ${esc(k.city)} ${esc(k.pin)}</small>`]]);
     const ch = uwChanges(H), T = testPlan(H);
-    if (ch.length || T || vmLater(H)) extra += pfCard('Updated after the health assessment', `<ul class="pf-ticks">${ch.map(x => `<li>${esc(x)}</li>`).join('')}${vmLater(H) ? `<li>Video medical exam ${esc(vmSlotText(H.vmer))}</li>` : ''}${T ? `<li>${esc(tbSummary(H.booking) || 'Medical tests: a link to pick a time')}</li>` : ''}</ul><p class="p-muted small">The customer accepts these with the declarations, with a one-time code.</p>`, ppill('Updated', 'warn'));
+    if (ch.length || T || vmLater(H)) extra += pfCard('Updated after the health assessment', `<ul class="pf-ticks">${ch.map(x => `<li>${esc(x)}</li>`).join('')}${vmLater(H) ? `<li>Video medical exam ${esc(vmSlotText(H.vmer))}</li>` : ''}${T ? `<li>${esc(tbSummary(H.booking) || 'Medical tests: a link to pick a time')}</li>` : ''}</ul><p class="p-muted small">The customer accepts these with the declarations.</p>`, ppill('Updated', 'warn'));
     extra += pfCard('Names and nominee', `${others.map(m => fld(`${esc(relLabel(H, m))}'s full name`, `<input name="mn-${m.id}" value="${esc(m.name || '')}" autocomplete="off">`)).join('')}
       <div class="pf-row">${fld('Nominee', `<select name="nomPick">${others.map(m => `<option value="${m.id}" ${H.nomPick === m.id ? 'selected' : ''}>${esc(relLabel(H, m))}</option>`).join('')}<option value="other" ${H.nomPick === 'other' || !others.length ? 'selected' : ''}>Someone else</option></select>`)}${fld('Nominee\'s full name, if someone else', `<input name="nominee" value="${esc(H.nominee || '')}" autocomplete="off">`)}${fld('Relation', `<select name="nomRel">${NOM_RELS.map(x => `<option ${x === H.nomRel ? 'selected' : ''}>${x}</option>`).join('')}</select>`)}</div>`);
   }
   const bs = bundleSum(S), decl = prop ? smeDecl(S.biz) : mot ? motorDecl(S.motor, motorCalc(S.motor)) : healthDecl(S.health), tot = mainTotal(S) + bs.extras;
-  const consent = rem ? pfCard('Send it to the customer', `<p class="p-muted">${esc(pfFirst())} gets a link to check the proposal${(S.product === 'health' ? !hNstp(S.health) : hasHealthExtra(S)) && !S.photo ? ', take their full-length photo' : ''}, accept the declarations with a one-time code and pay.${S.product === 'health' && vmLater(S.health) ? ` The video medical exam is ${esc(vmSlotText(S.health.vmer))}, and Nyra takes the photo on the call.` : ''} The policy is issued as soon as they pay${S.product === 'health' && hNstp(S.health) ? ' and the assessment is complete' : ''}.</p>`)
-    : pfCard('The customer\'s consent', S.custOk ? `<div class="pd-ok">${pi('check')}<span><b>Accepted with a one-time code</b><small>Sent to ${esc(maskMobile(S.custOk.mobile))}, ${esc(fdt(S.custOk.at))}</small></span></div>`
-      : `<label class="pf-agree"><input type="checkbox" name="agree" ${S.pfAgree ? 'checked' : ''}><span>${esc(pfFirst())} has read and accepts all the declarations above.</span></label><div data-x="cotp"></div><div class="pf-acts">${pbtn('Send the code to the customer', 'data-pa="cosend"', 'ghost', 'send')}</div>`, S.custOk ? ppill('Accepted', 'ok') : '');
+  const consent = rem ? pfCard('Send it to the customer', `<p class="p-muted">${esc(pfFirst())} gets a link to check the proposal${(S.product === 'health' ? !hNstp(S.health) : hasHealthExtra(S)) && !S.photo ? ', take their full-length photo' : ''}, accept the declarations and pay.${S.product === 'health' && vmLater(S.health) ? ` The video medical exam is ${esc(vmSlotText(S.health.vmer))}, and Nyra takes the photo on the call.` : ''}${S.product === 'motor' ? ' After paying, they verify KYC and the policy is issued.' : ` The policy is issued as soon as they pay${S.product === 'health' && hNstp(S.health) ? ' and the assessment is complete' : ''}.`}</p>`)
+    : pfCard('Declaration', `<label class="pf-agree"><input type="checkbox" name="agree" ${S.pfAgree ? 'checked' : ''}><span>${esc(pfFirst().replace(/^./, c => c.toUpperCase()))} has read and accepts all the declarations above.</span></label>`, S.custOk ? ppill('Accepted', 'ok') : '');
   return {
     html: pfCard('Summary', sum) + extra + (bs.items.length ? pfCard('Other covers in this proposal', `<dl class="pf-rows">${bs.items.map(o => `<div><dt>${esc(o.name)}</dt><dd>${inr(o.total)}</dd></div>`).join('')}${bs.disc ? `<div class="neg"><dt>Bundle saving</dt><dd>- ${inr(bs.disc)}</dd></div>` : ''}<div class="tot"><dt>Total with the ${mot ? 'vehicle' : prop ? 'main' : 'health'} cover</dt><dd>${inr(tot)}</dd></div></dl>`) : '')
       + pfCard('', `<details class="pf-addd pf-decld" data-ui="decl"><summary><b>Declarations</b><em>${decl.length} for the customer to accept</em>${pi('chevD')}</summary><ol class="pf-decl">${decl.map(d => `<li>${esc(d)}</li>`).join('')}</ol></details>`) + consent,
@@ -22292,7 +22343,8 @@ PFV.review = () => {
         S.recAsked = false;
         return '';
       }
-      if (!S.custOk) return 'Get the customer\'s consent with the code first.';
+      if (!S.pfAgree) return 'Tick the box once the customer has read and accepted the declarations.';
+      if (!S.custOk) { S.custOk = { at: new Date(), how: 'declaration' }; pfMark('Customer accepted the declarations'); }
       return '';
     },
   };
@@ -22307,7 +22359,7 @@ PFV.pay = () => {
   const pay = S2.phase === 'wait' ? `<div class="pf-busy"><span class="spin"></span>${S2.how === 'link' ? `Waiting for ${esc(pfFirst())} to pay on their phone…` : 'Waiting for the UPI payment…'}</div>${S2.how === 'qr' ? `<div class="pf-qr">${qrSvg(`upi://pay?pa=nxsure@hdfcbank&pn=NxSure%20General%20Insurance&am=${tot}&tn=${encodeURIComponent((S.motor && S.motor.quoteNo) || (S.health && S.health.quoteNo) || (S.biz && (S.biz.proposalNo || S.biz.quoteNo)) || 'NxSure')}`, '#15132A', 'UPI QR code')}<small>${esc(pfFirst())} scans this with any UPI app</small></div>` : ''}`
     : `<div class="pf-opts">${S.product === 'motor' ? pfOpt('payhow', 'qr', 'qr', 'UPI, here and now (preferred)', 'Show a UPI QR on this screen. They scan it with any UPI app: instant, no card details.', S2.how === 'qr') + pfOpt('payhow', 'link', 'mobile', `${pfFirst()} pays on their phone`, 'A payment link by SMS and WhatsApp. UPI comes first; card and net banking work too.', S2.how === 'link') : pfOpt('payhow', 'link', 'mobile', `${pfFirst()} pays on their phone`, 'A payment link by SMS and WhatsApp: UPI, card or net banking.', S2.how === 'link') + pfOpt('payhow', 'qr', 'qr', 'Pay here with UPI', 'Show a UPI QR on this screen for them to scan.', S2.how === 'qr')}</div><p class="p-muted small">You never collect cash. The policy is issued as soon as the payment comes in.</p>`;
   return {
-    html: (ph ? pfCard('Final checks', '<div class="pf-pc" data-x="pc"></div>') : pfCard('Final checks', `<div class="pd-ok">${pi('shield')}<span><b>KYC verified, consent recorded</b><small>${pfIsProp() && S.biz.terms ? 'The underwriter\'s terms accepted. ' : ''}No photo is needed for this proposal</small></span></div>`))
+    html: (ph ? pfCard('Final checks', '<div class="pf-pc" data-x="pc"></div>') : S.product === 'motor' && S.pf && S.pf.mv2 ? '' : pfCard('Final checks', `<div class="pd-ok">${pi('shield')}<span><b>KYC verified, consent recorded</b><small>${pfIsProp() && S.biz.terms ? 'The underwriter\'s terms accepted. ' : ''}No photo is needed for this proposal</small></span></div>`))
       + pfCard('Payment', pts + pay, `<span class="pf-note2">${tot < gross ? `<s>${inr(gross)}</s> ` : ''}${inr(tot)}</span>`),
     next: S2.phase === 'wait' ? null : `Collect ${inr(tot)}`,
     wire(api) {
@@ -22323,14 +22375,14 @@ PFV.pay = () => {
     async commit(api) {
       if (ph) { const P2 = S.photo; if (!P2.match || P2.vision === undefined) return 'Still checking the photo. Give it a moment.'; if (photoHard(S)) return 'The photo doesn\'t match the KYC photo. Retake it, or verify with a different ID.'; if (!photoAllOk(S)) return 'Retake the photo. It\'s checked straight away.'; }
       S2.phase = 'wait'; api.repaint();
-      if (S2.how === 'link') simSms(`To ${S.kyc.name}`, `Pay ${inr(tot)} for your NxSure proposal: pay.nxsure.in/${code(8)}. ${P.user.who}`);
+      if (S2.how === 'link') simSms(`To ${(S.kyc && S.kyc.name) || (S.docOwner && S.docOwner.name) || 'the customer'}`, `Pay ${inr(tot)} for your NxSure proposal: pay.nxsure.in/${code(8)}. ${P.user.who}`);
       await sleep(REDUCED ? 80 : 2600);
       if (S.pf.step !== 'pay') return 'STAY';
       const got = { method: S2.how === 'link' ? 'UPI, on the customer\'s phone' : 'UPI, by QR', txn: digits(12), at: new Date() };
       const ref = 'NX-PL-' + code(6);
       finishPayment(got, tot, ref); fitRedeem(S, gross, ref);
       const pend = S.health && S.product === 'health' && active(S.health).some(m => m.status === 'pending');
-      upsertJ(S, S.pf.mv2 && mvInspNeeded() ? 'Vehicle video due' : S.photoReview ? 'Photo check due' : pend ? 'Tests booked' : S.verifyCall ? 'Verification call due' : 'Issued');
+      upsertJ(S, S.pf.mv2 && !S.kyc ? 'KYC due' : S.pf.mv2 && mvInspNeeded() ? 'Vehicle video due' : S.photoReview ? 'Photo check due' : pend ? 'Tests booked' : S.verifyCall ? 'Verification call due' : 'Issued');
       return '';
     },
   };
@@ -22340,8 +22392,8 @@ PFV.pay = () => {
 PFV.sent = () => {
   const r = S.sent, ev = S.custSeen;
   return {
-    html: pfCard(`Proposal sent to ${esc(first(r.name))}`, `<p class="p-muted keep">On ${esc(r.via)} to ${esc(maskMobile(r.to))}. The policy is issued as soon as they accept and pay.</p>
-      <ol class="ptl">${[['Prepared by you', REC.forS(S) ? 'Recorded on video' : S.verifyCall ? 'Not recorded: a verification call is due' : '', true], [`Sent ${fdt(r.at)}`, `Link ${r.token}`, true], ['Opened by the customer', '', !!ev], [S.product === 'health' || hasHealthExtra(S) ? 'Photo, final checks and acceptance' : 'Accepted with a one-time code', '', !!S.custOk], ['Paid, and the policy issued', '', !!S.paid]].map(([t, s2, d], i, a) => `<li class="${d ? 'done' : a.findIndex(x => !x[2]) === i ? 'now' : ''}"><span class="d">${d ? pi('check') : ''}</span><span><b>${esc(t)}</b>${s2 ? `<small>${esc(s2)}</small>` : ''}</span></li>`).join('')}</ol>
+    html: pfCard(`Proposal sent to ${esc(first(r.name))}`, `<p class="p-muted keep">On ${esc(r.via)} to ${esc(maskMobile(r.to))}. ${S.product === 'motor' ? 'They accept and pay, then verify KYC, and the policy is issued.' : 'The policy is issued as soon as they accept and pay.'}</p>
+      <ol class="ptl">${[['Prepared by you', REC.forS(S) ? 'Recorded on video' : S.verifyCall ? 'Not recorded: a verification call is due' : '', true], [`Sent ${fdt(r.at)}`, `Link ${r.token}`, true], ['Opened by the customer', '', !!ev], [S.product === 'health' || hasHealthExtra(S) ? 'Photo, final checks and acceptance' : 'Accepted the declarations', '', !!S.custOk], ...(S.product === 'motor' ? [['Paid', '', !!S.paid], ['KYC, and the policy issued', '', !!(S.paid && S.kyc)]] : [['Paid, and the policy issued', '', !!S.paid]])].map(([t, s2, d], i, a) => `<li class="${d ? 'done' : a.findIndex(x => !x[2]) === i ? 'now' : ''}"><span class="d">${d ? pi('check') : ''}</span><span><b>${esc(t)}</b>${s2 ? `<small>${esc(s2)}</small>` : ''}</span></li>`).join('')}</ol>
       <div class="pf-acts">${pbtn('See what the customer sees', 'data-pa="cust"', 'pri', 'mobile')}${pbtn('Send again', 'data-pa="again"', 'ghost', 'send')}</div>`, ppill('With the customer', 'info')),
     next: null, foot: false,
     wire(api) { api.main.addEventListener('click', async e => { const a = e.target.closest('[data-pa]'); if (!a) return; if (a.dataset.pa === 'cust') JX.cust(true); if (a.dataset.pa === 'again') { const x = await pfSendModal('proposal'); if (x) api.repaint(); } }); },
@@ -22389,7 +22441,7 @@ PFV.done = () => {
 function pfSendModal(kind) {
   return new Promise(resolve => {
     const k = S.kyc, D0 = S.docOwner || {}, nm0 = (S.sent && S.sent.name) || (k && k.name) || D0.name || '', mob0 = (S.sent && S.sent.to) || (k && k.mobile) || D0.mobile || S.mvMob || '';
-    const T = kind === 'proposal' ? ['Send the proposal', 'They check it, accept the declarations with a one-time code and pay. The policy is issued as soon as they pay.'] : ['Send the customer a link', 'They buy on their own phone. The sale stays tagged to you, and you see how far they get.'];
+    const T = kind === 'proposal' ? ['Send the proposal', 'They check it, accept the declarations and pay. The policy is issued as soon as they pay.'] : ['Send the customer a link', 'They buy on their own phone. The sale stays tagged to you, and you see how far they get.'];
     const d = pmodal(T[0], `<p class="p-muted">${T[1]}</p><div class="pf-row">${fld('Customer\'s name', `<input name="nm" value="${esc(nm0)}" autocomplete="off">`)}${fld('Mobile', `<input name="mob" value="${esc(mob0)}" inputmode="numeric" maxlength="10">`)}</div>
       <div class="p-f"><span>Send by</span>${pfSeg('via', [['WhatsApp', 'WhatsApp'], ['SMS', 'SMS'], ['Email', 'Email']], 'WhatsApp')}</div><label class="p-f" data-em hidden><span>Email</span><input name="em" type="email" value="${esc((k && k.email) || '')}"></label>
       <div class="pf-msg" data-msg></div><p class="p-err" data-err hidden></p>`, pbtn('Cancel', 'data-close', 'ghost') + pbtn('Send', 'data-sendgo', 'pri', 'send'));
@@ -22501,7 +22553,7 @@ PFV.customer = () => {
   const orgOk = !org || (orgReady && !!k && (F.rec.type === 'prop' || !!(orgAuthHtml(F) !== null && F.auth && F.auth.ok)));
   const forSeg = F.fixed ? `<div class="pf-ph"><span>Policyholder</span><b>${esc(F.rec ? (F.rec.type === 'prop' ? `${F.rec.trade}, a proprietorship` : F.rec.name) : S.biz.src.gst.legal)}</b><small>From the GST registration. ${F.rec && F.rec.type === 'prop' ? 'The proprietor verifies their own KYC.' : 'The business is verified first, then the person signing for it.'}</small></div>`
     : `<div class="p-f"><span>The policy is for</span>${pfSeg('kycfor', [['ind', 'Individual'], ['org', 'Entity']], F.kind)}</div>`;
-  const U = S.pfKyc = S.pfKyc || { type: 'pan', id: pfIsProp() && S.biz.who === 'biz' && S.biz.ent === 'prop' && S.biz.src ? S.biz.src.gst.pan : '', phase: k ? 'done' : 'id', dgOk: false, doc: { type: 'passport', front: null, back: null, thumb: '', ai: null, f: null, issues: [] } };
+  const U = S.pfKyc = S.pfKyc || { type: 'pan', id: pfIsProp() && S.biz.who === 'biz' && S.biz.ent === 'prop' && S.biz.src ? S.biz.src.gst.pan : (S.bureau && S.bureau.pan) || '', phase: k ? 'done' : 'id', dgOk: false, doc: { type: 'passport', front: null, back: null, thumb: '', ai: null, f: null, issues: [] } };
   const mobile = () => U.type === 'doc' ? U.doc.f && U.doc.f.mobile : U.rec && U.rec.mobile;
   let kyc;
   if (k) {
@@ -23451,8 +23503,10 @@ PFV.mdisc = () => {
 const pfCustomerBase = PFV.customer;
 PFV.customer = () => {
   if (!mvOn()) return pfCustomerBase();
-  if (S.pf.via === 'link' && !S.kyc) return mvLinkView();
-  return pfCustomerBase();
+  if (S.pf.via === 'link' && !S.kyc && !S.paid) return mvLinkView();
+  const v = pfCustomerBase();
+  if (S.paid) { v.html = pfCard('', `<div class="pd-ok">${pi('check')}<span><b>${inr(S.paid.amount)} paid · ${esc(S.paid.method)}</b><small>Verify KYC to issue the policy</small></span></div>`, '', 'mv-paid') + v.html; v.next = 'Issue the policy'; const c0 = v.commit; v.commit = api => { const e = c0(api); if (!e) { pfMark('Policy issued'); upsertJ(S, mvInspNeeded() && !S.motor.inspectedAt ? 'Vehicle video due' : 'Issued'); } return e; }; }
+  return v;
 };
 // cross-sell, picked before the link goes: the customer sees these once the motor cover is paid for
 const MV_LX = { health: ['heart', 'Health cover for {n}\'s family', 'A family floater for hospital bills. The KYC from this link carries over.', () => ERATE.health], home: ['home', 'Home insurance for {n}', 'The home and what\'s in it, against fire, flood, burglary and more.', () => ERATE.home] };
@@ -23466,7 +23520,7 @@ function mvLinkXHtml() {
 function mvLinkView() {
   const M = S.motor, x = dataSave(S), more = x > 0 && mvLeft() > 0;
   return {
-    html: pfCard('Send it to the customer', `<p class="p-muted">They open the link on their phone, then:</p><ol class="mv-ol"><li><b>Check the quote</b><small>They can change the covers, and the price updates as they go.</small></li><li><b>Verify KYC</b><small>PAN, Aadhaar or DigiLocker, with a code to their mobile.</small></li>${more ? `<li><b>Save ${mvLeftText(x)}</b><small>By sharing ${mvLeftWhat()}, if they want to.</small></li>` : ''}<li><b>Add a nominee, accept with a code and pay</b><small>${mvInspNeeded(M) ? 'Then a short video of the vehicle, and the policy is issued.' : 'The policy is issued as soon as they pay.'}</small></li></ol>
+    html: pfCard('Send it to the customer', `<p class="p-muted">They open the link on their phone, then:</p><ol class="mv-ol"><li><b>Check the quote</b><small>They can change the covers, and the price updates as they go.</small></li><li><b>Accept the declarations and pay</b><small>With 5% off own damage for a credit check with their PAN, if they want it.</small></li><li><b>Verify KYC and add a nominee</b><small>${mvInspNeeded(M) ? 'Then a short video of the vehicle, and the policy is issued.' : 'Then the policy is issued.'}</small></li></ol>
       <button type="button" class="pf-alt" data-mvk="here">${pi('users')}<span>The customer is with you after all? Do KYC here</span></button>`, ppill(inr(mvTot()), 'brand')) + mvLinkXHtml() + mvMoreHtml(),
     next: 'Send the link',
     wire(api) {
@@ -23754,7 +23808,7 @@ PFV.done = () => {
 };
 
 /* ---------------- the customer's link, on their own phone ---------------- */
-const MCL_STEPS = [['quote', 'Quote'], ['kyc', 'KYC'], ['more', 'Vehicles'], ['nominee', 'Nominee'], ['accept', 'Accept'], ['pay', 'Pay'], ['video', 'Video'], ['done', 'Done']];
+const MCL_STEPS = [['quote', 'Quote'], ['more', 'Vehicles'], ['accept', 'Accept'], ['pay', 'Pay'], ['kyc', 'KYC'], ['nominee', 'Nominee'], ['video', 'Video'], ['done', 'Done']];
 function mclSteps() {
   const C = S.mcl, r = motorCalc(S.motor);
   return MCL_STEPS.filter(([id]) => id === 'quote' ? !window.NX_WEB : id === 'kyc' ? !C.kycBefore : id === 'save' ? (!C.saveBefore && dataSave(S) > 0) : id === 'nominee' ? r.cpa : id === 'video' ? mvInspNeeded() || !!S.motor.inspectedAt : true);
@@ -23765,7 +23819,7 @@ function mclErr(m) { const e = $('#mcl [data-mcle]'); if (!e) { if (m) toast(m);
 function mclOpen(at) {
   if (!S.mcl) S.mcl = { step: 'quote', edit: false, kycBefore: !!S.kyc, saveBefore: aaDone(S) && bureauDone(S), k: { type: 'pan', id: '', phase: 'id' }, pay: 'upi' };
   const C = S.mcl;
-  if (at) C.step = at; else if (S.paid) C.step = mvInspNeeded() && !S.motor.inspectedAt ? 'video' : 'done';
+  if (at) C.step = at; else if (S.paid) C.step = !S.kyc ? 'kyc' : motorCalc(S.motor).cpa && !S.motor.nominee ? 'nominee' : mvInspNeeded() && !S.motor.inspectedAt ? 'video' : 'done';
   if (!S.custSeen) { S.custSeen = true; pfMark('Customer opened the link'); }
   const old = $('#mcl'); if (old) old.remove();
   const nm = first((S.sent && S.sent.name) || (S.kyc && S.kyc.name) || 'The customer');
@@ -23782,7 +23836,7 @@ function mclClose() {
   const d = $('#mcl'); if (d) d.remove();
   document.body.classList.remove('mcl-open'); $$('.sim-sms').forEach(x => x.remove());
   if (S.mclStop) { S.mclStop(); S.mclStop = null; }
-  if (S.pf) { S.pf.step = S.paid ? 'done' : 'sent'; S.cur = S.pf.step; }
+  if (S.pf) { S.pf.step = S.paid && S.kyc ? 'done' : 'sent'; S.cur = S.pf.step; }
   if (S.sent) upsertJ(S);
   if (P.view === 'flow') pfPaint(); else render();
 }
@@ -23818,10 +23872,11 @@ MCLV.more = () => {
 };
 MCLV.kyc = () => {
   const K = S.mcl.k, k = S.kyc;
+  if (!k && K.type === 'pan' && K.phase === 'id' && !K.id && S.bureau && S.bureau.pan) K.id = S.bureau.pan;
   if (k) return { html: `<h2>Identity verified</h2><div class="mcl-ok">${pi('shield')}<span><b>${esc(k.name)}</b><small>${esc(kycLabel(k))} ${esc(k.idMasked)}</small></span></div>`, foot: mclFt('Continue', 'next') };
   const D = ID[K.type];
   return {
-    html: `<h2>Verify your identity</h2><p class="mcl-sub">It takes a minute. Your name, date of birth and address come straight from the source.</p>
+    html: `${S.paid ? `<div class="mcl-ok">${pi('check')}<span><b>${inr(S.paid.amount)} paid</b><small>Last step: your KYC, and the policy is issued.</small></span></div>` : ''}<h2>Verify your identity</h2><p class="mcl-sub">It takes a minute. Your name, date of birth and address come straight from the source.</p>
       <div class="mcl-seg">${[['pan', 'PAN'], ['aadhaar', 'Aadhaar'], ['digilocker', 'DigiLocker']].map(([t, l]) => `<label><input type="radio" name="mclk" value="${t}" ${K.type === t ? 'checked' : ''} ${K.phase !== 'id' ? 'disabled' : ''}><span>${l}</span></label>`).join('')}</div>
       <label class="mcl-f"><span>${K.type === 'digilocker' ? 'Mobile or Aadhaar linked to DigiLocker' : D.label + ' number'}</span><input name="mclkid" value="${esc(K.id)}" placeholder="${D.ph}" autocomplete="off" ${K.type === 'pan' ? 'class="up"' : 'inputmode="numeric"'} ${K.phase !== 'id' ? 'disabled' : ''}></label>
       ${K.phase === 'code' ? `<div class="mcl-f"><span>Enter the code sent to ${esc(maskMobile(S.sent.to))}</span><div data-mclotp>${otpRow()}</div></div>` : ''}
@@ -23837,7 +23892,9 @@ MCLV.kyc = () => {
         S.kyc = { ...kycRecord(K.type, K.idn, null), idType: K.type, idMasked: D.mask(K.idn), verified: true };
         S.kyc.mobile = S.sent.to; if (!own && S.sent.name) S.kyc.name = titleCase(S.sent.name);
         if (K.type === 'digilocker') { S.kyc.dg = dgDocs(S, S.kyc); S.kyc.idMasked = S.kyc.dg.docs[0].detail; }
-        K.phase = 'done'; pfMark(`Customer verified KYC on the link with ${kycLabel(S.kyc)}`); upsertJ(S); mclNext();
+        K.phase = 'done'; pfMark(`Customer verified KYC on the link with ${kycLabel(S.kyc)}`);
+        if (S.paid) { pfMark('Policy issued'); upsertJ(S, mvInspNeeded() && !S.motor.inspectedAt ? 'Vehicle video due' : 'Issued'); } else upsertJ(S);
+        mclNext();
       });
       if (fresh) simSms(K.type === 'aadhaar' ? 'UIDAI' : K.type === 'digilocker' ? 'DigiLocker' : 'NxSure', `${K.code} is your code to share your KYC with ${CFG.insurer}.`, () => ctl.fill(K.code));
       const f = body.querySelector('[data-mclotp] input'); if (f) f.focus({ preventScroll: true });
@@ -23888,37 +23945,26 @@ MCLV.nominee = () => {
   };
 };
 MCLV.accept = () => {
-  const M = S.motor, r = motorCalc(M), C = S.mcl, k = S.kyc, decl = motorDecl(M, r);
-  const rows = [['Vehicle', `${M.reg.display}, ${vName(M.v)}`], ['Cover', `${planName(r)}${r.plan !== 'tp' ? `, IDV ${inr(r.idv)}` : ''}`], ['Period', r.fresh && r.tpYrs > 1 && r.tp ? `Own damage ${fd(r.start)} to ${fd(r.end)}; third party till ${fd(r.tpUntil)}` : `${fd(r.start)} to ${fd(r.end)}`], ['Policyholder', k ? k.name : ''], r.cpa ? ['Nominee', `${M.nominee || ''}${M.nomRel ? ` (${M.nomRel})` : ''}`] : null, ...mvMoreIn(S).map(x => [`Also: ${x.M.reg.display}`, `${vName(x.M.v)}, same covers, ${inr(motorCalc(x.M).total)}`])].filter(Boolean);
+  const M = S.motor, r = motorCalc(M), C = S.mcl, k = S.kyc, decl = motorDecl(M, r), who = k ? k.name : ((S.sent && S.sent.name) || (S.docOwner && S.docOwner.name) || '');
+  const rows = [['Vehicle', `${M.reg.display}, ${vName(M.v)}`], ['Cover', `${planName(r)}${r.plan !== 'tp' ? `, IDV ${inr(r.idv)}` : ''}`], ['Period', r.fresh && r.tpYrs > 1 && r.tp ? `Own damage ${fd(r.start)} to ${fd(r.end)}; third party till ${fd(r.tpUntil)}` : `${fd(r.start)} to ${fd(r.end)}`], who ? ['Policyholder', titleCase(who)] : null, r.cpa && M.nominee ? ['Nominee', `${M.nominee}${M.nomRel ? ` (${M.nomRel})` : ''}`] : null, ...mvMoreIn(S).map(x => [`Also: ${x.M.reg.display}`, `${vName(x.M.v)}, same covers, ${inr(motorCalc(x.M).total)}`])].filter(Boolean);
   return {
     html: `<h2>Check and accept</h2><dl class="mcl-kv">${rows.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}<div class="tot"><dt>Premium</dt><dd data-mcltot>${inr(mvTot())}</dd></div></dl>
       ${mvInspNeeded(M) ? mvInspNote(M, true) : ''}
       <details class="mcl-decl"><summary>Read the declarations (${decl.length})</summary><ol>${decl.map(x => `<li>${esc(x)}</li>`).join('')}</ol></details>
-      ${S.custOk ? `<div class="mcl-ok">${pi('check')}<span><b>Accepted with a code</b><small>${esc(fdt(S.custOk.at))}</small></span></div>` : `<label class="mcl-agree"><input type="checkbox" name="mcla" ${C.agree ? 'checked' : ''} ${C.otp ? 'disabled' : ''}><span>I've read the declarations and accept them. What's in this proposal is true, to the best of my knowledge.</span></label>`}
-      ${C.otp && !S.custOk ? `<div class="mcl-f"><span>Enter the code sent to ${esc(maskMobile(S.sent.to))}</span><div data-mclotp>${otpRow()}</div></div>` : ''}<p class="mcl-err" data-mcle hidden></p>`,
-    foot: S.custOk ? mclFt('Continue to payment', 'next') : C.otp ? '' : mclFt('Accept with a code', 'acc'),
-    wire(body) {
-      if (!C.otp || S.custOk) return;
-      const fresh = !C.accCode; if (fresh) C.accCode = String(100000 + Math.floor(Math.random() * 900000));
-      const ctl = otpInputs(body.querySelector('[data-mclotp] .otp'), val => {
-        if (val !== C.accCode) { mclErr('That code isn\'t right.'); ctl.clear(); return; }
-        $$('.sim-sms').forEach(x => x.remove());
-        S.custOk = { at: new Date(), mobile: S.sent.to }; M.agreed = true; M.agreedTotal = motorCalc(M).total; C.otp = false;
-        pfMark('Customer accepted the proposal with a one-time code'); upsertJ(S); mclNext();
-      });
-      if (fresh) simSms('NxSure', `${C.accCode} is your code to accept your NxSure proposal for ${inr(mvTot())}.`, () => ctl.fill(C.accCode));
-      const f = body.querySelector('[data-mclotp] input'); if (f) f.focus({ preventScroll: true });
-    },
+      ${S.custOk ? `<div class="mcl-ok">${pi('check')}<span><b>Accepted</b><small>${esc(fdt(S.custOk.at))}</small></span></div>` : `<label class="mcl-agree"><input type="checkbox" name="mcla" ${C.agree ? 'checked' : ''}><span>I've read the declarations and accept them. What's in this proposal is true, to the best of my knowledge.</span></label>`}<p class="mcl-err" data-mcle hidden></p>`,
+    foot: S.custOk ? mclFt('Continue to payment', 'next') : mclFt('Accept and continue', 'acc'),
   };
 };
 MCLV.pay = () => {
-  const C = S.mcl, tot = mvTot();
+  const C = S.mcl, tot = mvTot(), B = S.bureau = S.bureau || { phase: 'ask' }, cb = cbLinkHtml(), busy = cbBusy();
+  const sub = !S.kyc ? (mvInspNeeded() ? 'Then your KYC and a short video of the vehicle, and your policy is issued.' : 'Then a quick KYC, and your policy is issued.') : mvInspNeeded() ? 'After paying, a short video of the vehicle, and your policy is issued.' : 'Your policy is issued as soon as you pay.';
   return {
-    html: `<h2>Pay ${inr(tot)}</h2><p class="mcl-sub">${mvInspNeeded() ? 'After paying, a short video of the vehicle, and your policy is issued.' : 'Your policy is issued as soon as you pay.'}</p>
-      <div class="mcl-pays">${[['upi', 'UPI', 'Any UPI app: instant, no card details'], ['card', 'Card', 'Debit or credit card'], ['nb', 'Net banking', 'All major banks']].map(([v, t, s2]) => `<label class="mcl-pay ${v === 'upi' ? 'pref' : ''}"><input type="radio" name="mclpay" value="${v}" ${C.pay === v ? 'checked' : ''} ${C.paying ? 'disabled' : ''}><span><b>${t}${v === 'upi' ? ' <em class="mcl-pref">Preferred</em>' : ''}</b><small>${s2}</small></span></label>`).join('')}</div>
+    html: `<h2>Pay ${inr(tot)}</h2><p class="mcl-sub">${sub}</p>${cb}
+      ${busy ? '' : `<div class="mcl-pays">${[['upi', 'UPI', 'Any UPI app: instant, no card details'], ['card', 'Card', 'Debit or credit card'], ['nb', 'Net banking', 'All major banks']].map(([v, t, s2]) => `<label class="mcl-pay ${v === 'upi' ? 'pref' : ''}"><input type="radio" name="mclpay" value="${v}" ${C.pay === v ? 'checked' : ''} ${C.paying ? 'disabled' : ''}><span><b>${t}${v === 'upi' ? ' <em class="mcl-pref">Preferred</em>' : ''}</b><small>${s2}</small></span></label>`).join('')}</div>
       ${C.paying ? '' : C.pay === 'nb' ? '<p class="mcl-fine">AutoPay for the renewal works with UPI or a card.</p>' : mvAutoHtml(true)}
-      ${C.paying ? '<div class="pf-busy"><span class="spin"></span>Waiting for the payment…</div>' : ''}<p class="mcl-fine">${pi('shield')}Paid straight to ${esc(String(CFG.insurer).replace(/\.$/, ''))}.${P.user ? ` ${esc(P.user.who)} never collects cash.` : ' Nobody from NxSure will ask you for cash.'}</p>`,
-    foot: C.paying ? '' : mclFt(`Pay ${inr(tot)}`, 'pay'),
+      ${C.paying ? '<div class="pf-busy"><span class="spin"></span>Waiting for the payment…</div>' : ''}<p class="mcl-fine">${pi('shield')}Paid straight to ${esc(String(CFG.insurer).replace(/\.$/, ''))}.${P.user ? ` ${esc(P.user.who)} never collects cash.` : ' Nobody from NxSure will ask you for cash.'}</p>`}<p class="mcl-err" data-mcle hidden></p>`,
+    foot: C.paying ? '' : B.phase === 'pan' && busy ? mclFt('Get the code', 'cbgo') : busy ? '' : mclFt(`Pay ${inr(tot)}`, 'pay'),
+    wire(body) { cbLinkWire(body); },
   };
 };
 MCLV.video = () => {
@@ -23951,7 +23997,7 @@ async function mclClick(e) {
     if (C.step === 'quote' && C.edit) { C.edit = false; mclRender(true); return; }
     // a code half-entered is dropped, so the step starts clean when they come back to it
     if (C.step === 'kyc' && C.k.phase === 'code') { C.k.phase = 'id'; C.k.code = null; }
-    if (C.step === 'accept' && C.otp && !S.custOk) { C.otp = false; C.accCode = null; }
+    if (C.step === 'pay' && S.bureau && ['pan', 'code'].includes(S.bureau.phase) && !bureauDone(S)) { S.bureau.phase = 'ask'; C.cbCode = null; $$('.sim-sms').forEach(x => x.remove()); mclRender(); return; }
     if (C.step === 'save') { C.svCode = false; C.svCodeV = null; }
     $$('.sim-sms').forEach(x => x.remove());
     const s = mclSteps(), j = s.findIndex(x => x[0] === C.step);
@@ -23966,13 +24012,14 @@ async function mclClick(e) {
   if (k.startsWith('sv-')) { const w = k.slice(3); C.sv = C.sv === w ? null : w; C.svCode = false; C.svCodeV = null; mclRender(); return; }
   if (k === 'svgo') { if (C.sv === 'cb' && !S.bureau.agreed) { mclErr('Tick the box to give your consent first.'); return; } C.svCode = true; C.svCodeV = null; mclRender(); return; }
   if (k === 'nomgo') { if (!/^[A-Za-z][A-Za-z .']{2,}$/.test((M.nominee || '').trim())) { mclErr('Enter your nominee\'s full name.'); return; } M.nominee = M.nominee.trim().replace(/\s+/g, ' '); mclNext(); return; }
-  if (k === 'acc') { if (!C.agree) { mclErr('Tick the box to accept the declarations first.'); return; } C.otp = true; C.accCode = null; mclRender(); return; }
+  if (k === 'acc') { if (!C.agree) { mclErr('Tick the box to accept the declarations first.'); return; } S.custOk = { at: new Date(), mobile: S.sent && S.sent.to, how: 'declaration' }; M.agreed = true; M.agreedTotal = motorCalc(M).total; pfMark('Customer accepted the declarations'); upsertJ(S); mclNext(); return; }
+  if (k === 'cbyes' || k === 'cbno' || k === 'cbgo') { cbLinkClick(k); return; }
   if (k === 'pay') {
     C.paying = true; mclRender(); await sleep(REDUCED ? 80 : 1700); if (!$('#mcl')) { C.paying = false; return; }
     const tot = mvTot(), auto = S.autopay && S.autopay.on && C.pay !== 'nb', got = { method: { upi: 'UPI, on the customer\'s phone', card: 'Card, on the customer\'s phone', nb: 'Net banking, on the customer\'s phone' }[C.pay] + (auto ? ', AutoPay set up for the renewal' : ''), txn: digits(12), at: new Date() };
     if (!auto) S.autopay = null; else { S.autopay.at = new Date(); S.autopay.via = C.pay; }
     finishPayment(got, tot, 'NX-PL-' + code(6)); C.paying = false; if (auto) pfMark(`Customer set up ${C.pay === 'upi' ? 'UPI AutoPay' : 'card AutoPay'} for next year's renewal, up to ${inr(S.autopay.max)}`);
-    pfMark(`Customer paid ${inr(tot)} on the link`); upsertJ(S, mvInspNeeded() ? 'Vehicle video due' : 'Issued'); mclNext(); return;
+    pfMark(`Customer paid ${inr(tot)} on the link`); upsertJ(S, !S.kyc ? 'KYC due' : mvInspNeeded() ? 'Vehicle video due' : 'Issued'); mclNext(); return;
   }
   if (k === 'pdf') docOpen('policy');
 }
@@ -23984,12 +24031,13 @@ function mclChange(e) {
   if (t.name === 'mvauto') { S.autopay = t.checked ? { on: true, max: mvAutoMax() } : null; const c = t.closest('.mv-auto'); if (c) c.classList.toggle('on', t.checked); }
   if (t.name === 'mclr') M.nomRel = t.value;
   if (t.name === 'mclbank') S.aa.bank = t.value;
-  if (t.name === 'mclcb') S.bureau.agreed = t.checked;
+  if (t.name === 'mclcb' || t.name === 'mclcbok') S.bureau.agreed = t.checked;
 }
 function mclInput(e) {
   const t = e.target, C = S.mcl, M = S.motor;
   if (t.name === 'mclkid') C.k.id = t.value;
   if (t.name === 'mcln') M.nominee = t.value;
+  if (t.name === 'mclpan') { const v = t.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 10); if (t.value !== v) t.value = v; S.bureau.pan = v; }
   if (t.name === 'mcle') M.email = t.value.trim();
   mclErr('');
 }
@@ -24297,7 +24345,7 @@ function hlLinkView() {
     ['Save with their own data', 'Optional: the bank statement and credit report, 5% off each, and a fitness app or watch.'],
     ['Answer the health questions', 'For everyone on the policy, in their own words.'],
     ['A short video exam, if it\'s needed', 'With Nyra, our AI medical examiner, straight away or at a time they book.'],
-    ['Accept and pay', 'The declarations with a one-time code, then UPI.'],
+    ['Accept and pay', 'The declarations, then UPI.'],
   ];
   return {
     html: pfCard('Send it to the customer', `<p class="p-muted">${esc(nm === 'the customer' ? 'They open' : `${nm} opens`)} the link on their phone, then:</p><ol class="mv-ol">${steps.map(([b, s2]) => `<li><b>${b}</b><small>${s2}</small></li>`).join('')}</ol><p class="p-muted small">You see each step as it's done, and the proposal stays tagged to you.</p>
@@ -24974,7 +25022,7 @@ function pfQuoteSend(how) {
   const no = qsNo(), hand = qsCanHand(), N = qsName(), noun = pfProdNoun(S.product), what0 = (jInfo(S, {}).what || '').replace(/, details to come$/, ''), what = pfIsProp() ? what0.split(', ').slice(1).join(', ') : what0;
   const amt = `${p.from ? 'from ' : ''}${inr(p.total)}`;
   const xs = hand === 'motor' && typeof MV_LX !== 'undefined' ? Object.keys(MV_LX).filter(k => !(k === 'health' && (S.extras || []).some(x => x.k === 'health'))) : [];
-  const handTxt = hand === 'health' ? 'They open it on their phone where you stopped and finish it: KYC, the health questions, the video exam if it\'s needed, then pay.' : 'They check the quote, do KYC, add a nominee, accept with a code and pay on their phone.';
+  const handTxt = hand === 'health' ? 'They open it on their phone where you stopped and finish it: KYC, the health questions, the video exam if it\'s needed, then pay.' : 'They check the quote, accept the declarations and pay, then do KYC and add a nominee on their phone.';
   const d = pmodal('Send the quote', `<div class="qs-sum"><span class="pf-oi">${pi('doc')}</span><span><b>${esc(noun.replace(/^./, c => c.toUpperCase()))} quote <span class="qs-no">${esc(no)}</span></b><small>${esc(what || PF_PKICK[S.product] || '')}</small></span><span class="qs-amt"><b>${amt}</b><small>${esc(p.sub || '')}</small></span></div>
     <div class="pf-row">${fld('Customer\'s name', `<input name="nm" value="${esc(N.nm)}" autocomplete="off">`)}${fld('Mobile', `<input name="mob" value="${esc(N.mob)}" inputmode="numeric" maxlength="10" autocomplete="off">`)}</div>
     <div class="p-f"><span>Send by</span>${pfSeg('via', [['WhatsApp', 'WhatsApp'], ['SMS', 'SMS'], ['Email', 'Email']], (S.quoteSent && S.quoteSent.via) || 'WhatsApp')}</div><label class="p-f" data-em ${(S.quoteSent && S.quoteSent.via) === 'Email' ? '' : 'hidden'}><span>Email</span><input name="em" type="email" value="${esc(N.em)}" autocomplete="off"></label>
@@ -25241,6 +25289,122 @@ setTimeout(() => {
     });
   };
 }, 0);
+
+/* ================= Motor: a credit check discount, just before payment =================
+   The customer accepts the declarations (no code), and just before paying is offered 5% off the own-damage premium
+   for a soft credit check with their PAN. If they say yes: the PAN, their consent, a code to their mobile, and the
+   report comes from CRIF High Mark. KYC comes after the payment, with the PAN already filled in. */
+// what the check takes off: the main vehicle's own-damage premium, with GST
+function cbSave() {
+  const M = S.motor; if (!M || !M.v) return 0;
+  const a = motorCalc(Object.assign({}, M, { cbDisc: false })).total, b = motorCalc(Object.assign({}, M, { cbDisc: true })).total;
+  return Math.max(0, a - b);
+}
+const cbMob = () => (S.kyc && S.kyc.mobile) || (S.sent && S.sent.to) || S.mvMob || (S.docOwner && S.docOwner.mobile) || '';
+const cbBusy = () => !!(S.bureau && ['pan', 'code', 'fetch'].includes(S.bureau.phase) && !bureauDone(S));
+const cbMsg = () => `is your code to let ${CFG.insurer} fetch your credit report with your PAN. It doesn't affect your credit score.`;
+// the report comes back: the discount goes on, and the price they accepted moves with it
+function cbFetch(after) {
+  const B = S.bureau; B.consentAt = new Date(); B.phase = 'fetch'; B.atPay = true; after();
+  setTimeout(() => {
+    if (B.phase !== 'fetch') return;
+    const was = mvTot(); B.report = bureauRead(S); B.phase = 'done'; dataFlags(S); B.save = Math.max(0, was - mvTot());
+    if (S.motor.agreed) S.motor.agreedTotal = motorCalc(S.motor).total;
+    pfMark(`Credit report fetched with consent: ${inr(B.save)} off`); toast(`${inr(B.save)} off`); after(true);
+  }, REDUCED ? 60 : 1300);
+}
+const cbHead = (x, sub) => `<div class="cb-h"><span class="cb-ic">${ICO_SCORE}</span><span><b>Save ${inr(x)} with a credit check</b>${sub ? `<small>${sub}</small>` : ''}</span></div>`;
+
+/* ---------------- on the agent's payment step ---------------- */
+function cbCardHtml() {
+  const B = S.bureau = S.bureau || { phase: 'ask' }, x = cbSave(), nm = pfFirst(), Nm = nm.charAt(0).toUpperCase() + nm.slice(1), mob = cbMob();
+  if (bureauDone(S)) return pfCard('', `<div class="pd-ok cb-done">${ICO_SCORE}<span><b>${inr(B.save || x)} off with the credit check</b><small>CRIF High Mark · PAN ${esc(ID.pan.mask(B.pan || ''))} · ${esc(B.report.ref)}</small></span></div>`, '', 'cb-card');
+  if (!x) return '';
+  if (B.phase === 'skip') return pfCard('', `<div class="cb-row"><span>${pi('x')}Credit check discount: not taken</span>${pbtn(`Save ${inr(x)}`, 'data-cb="yes"', 'ghost sm')}</div>`, '', 'cb-card cb-min');
+  let body;
+  if (B.phase === 'fetch') body = '<div class="pf-busy"><span class="spin"></span>Fetching the credit report from CRIF High Mark…</div>';
+  else if (B.phase === 'code') body = `<div class="p-f"><span>Ask ${esc(nm)} for the code sent to ${esc(maskMobile(mob))}</span><div data-x="cbotp">${otpRow()}</div></div><div class="pf-acts">${pbtn('Change the PAN', 'data-cb="edit"', 'ghost sm')}${pbtn('Not now', 'data-cb="no"', 'ghost sm')}</div>`;
+  else if (B.phase === 'pan') body = `<div class="pf-row cb-f">${fld('PAN', `<input name="cbpan" value="${esc(B.pan || '')}" class="up" maxlength="10" placeholder="ABCPE1234F" autocomplete="off" autocapitalize="characters" spellcheck="false">`)}${/^[6-9]\d{9}$/.test(mob) ? '' : fld('Mobile, for the code', `<input name="cbmob" value="${esc(mob)}" inputmode="numeric" maxlength="10" placeholder="98xxxxxx10" autocomplete="off">`)}</div>
+      <label class="pf-agree"><input type="checkbox" name="cbok" ${B.agreed ? 'checked' : ''}><span>${esc(Nm)} agrees to ${esc(CFG.insurer)} fetching their credit report from CRIF High Mark with this PAN. A soft check: the credit score isn't affected.</span></label>
+      <div class="pf-acts">${pbtn('Send the code', 'data-cb="go"', 'pri sm', 'send')}${pbtn('Not now', 'data-cb="no"', 'ghost sm')}</div>`;
+  else body = `<div class="cb-ask">${cbHead(x, '5% off own damage, with their PAN. A soft check: the score isn\'t affected.')}<span class="cb-btns">${pbtn('Yes', 'data-cb="yes"', 'pri sm', 'check')}${pbtn('No thanks', 'data-cb="no"', 'ghost sm')}</span></div>`;
+  return pfCard(B.phase === 'ask' ? '' : `Save ${inr(x)} with a credit check`, body, '', 'cb-card');
+}
+{
+  const pay0 = PFV.pay;
+  PFV.pay = () => {
+    const v = pay0();
+    if (!(S.product === 'motor' && S.pf && S.pf.mv2) || S.paid || S.pfPay && S.pfPay.phase === 'wait') return v;
+    const card = cbCardHtml(); if (!card) return v;
+    const at = v.html.indexOf('<section class="pf-card "><div class="pf-ch"><h2>Payment</h2>');
+    v.html = at < 0 ? card + v.html : v.html.slice(0, at) + card + v.html.slice(at);
+    const w0 = v.wire, c0 = v.commit;
+    v.wire = api => {
+      if (w0) w0(api);
+      const b = api.main, B = S.bureau;
+      b.addEventListener('click', e => {
+        const a = e.target.closest('[data-cb]'); if (!a) return;
+        const k = a.dataset.cb; api.err('');
+        if (k === 'yes' || k === 'edit') { B.phase = 'pan'; if (S.pfCodes) delete S.pfCodes.cb; $$('.sim-sms').forEach(x => x.remove()); if (k === 'yes') pfMark('Customer wants the credit check discount'); api.repaint(); setTimeout(() => { const f = $('.pf [name=cbpan]'); if (f && !f.value) f.focus({ preventScroll: true }); }, 30); return; }
+        if (k === 'no') { B.phase = 'skip'; if (S.pfCodes) delete S.pfCodes.cb; $$('.sim-sms').forEach(x => x.remove()); pfMark('Credit check discount not taken'); api.repaint(); return; }
+        if (k === 'go') {
+          const f = b.querySelector('[name=cbpan]'), v2 = ID.pan.norm((f && f.value) || B.pan || ''), m = ID.pan.check(v2);
+          if (m) { api.err(m); if (f) f.focus(); return; }
+          if (!/^[6-9]\d{9}$/.test(cbMob())) { api.err('Enter the customer\'s 10-digit mobile number for the code.'); return; }
+          if (!B.agreed) { api.err('Tick the box once the customer agrees to the credit check.'); return; }
+          B.pan = v2; B.phase = 'code'; if (S.pfCodes) delete S.pfCodes.cb; pfMark('Customer agreed to the credit check with their PAN'); api.repaint();
+        }
+      });
+      b.addEventListener('input', e => {
+        const t = e.target;
+        if (t.name === 'cbpan') { const v2 = t.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 10); if (t.value !== v2) t.value = v2; B.pan = v2; }
+        if (t.name === 'cbmob') { t.value = t.value.replace(/\D/g, '').slice(0, 10); S.mvMob = t.value; S.docOwner = Object.assign({}, S.docOwner || {}, { mobile: t.value }); }
+      });
+      b.addEventListener('change', e => { if (e.target.name === 'cbok') B.agreed = e.target.checked; });
+      if (B.phase === 'code') pfCode(api, 'cb', 'CRIF High Mark', cbMsg(), () => cbFetch(done => { if (S.pf.step !== 'pay') return; api.repaint(); if (done) pfLive(); }));
+    };
+    v.commit = async api => {
+      const B = S.bureau;
+      if (cbBusy()) return B.phase === 'fetch' ? 'Still fetching the credit report. Give it a moment.' : B.phase === 'code' ? 'Enter the code from the customer\'s phone, or tap Not now to pay without the discount.' : 'Send the code for the credit check, or tap Not now to pay without the discount.';
+      if (B.phase === 'ask') B.phase = 'skip';
+      return c0(api);
+    };
+    return v;
+  };
+}
+
+/* ---------------- on the customer's own phone (the link, and the website) ---------------- */
+function cbLinkHtml() {
+  const B = S.bureau = S.bureau || { phase: 'ask' }, x = cbSave();
+  if (bureauDone(S)) return `<div class="mcl-ok cb-done">${ICO_SCORE}<span><b>${inr(B.save || x)} off with your credit check</b><small>CRIF High Mark · a soft check</small></span></div>`;
+  if (!x || B.phase === 'skip') return '';
+  if (B.phase === 'fetch') return `<div class="mcl-cb">${cbHead(x)}<div class="pf-busy"><span class="spin"></span>Checking with CRIF High Mark…</div></div>`;
+  if (B.phase === 'code') return `<div class="mcl-cb">${cbHead(x)}<div class="mcl-f"><span>Enter the code sent to ${esc(maskMobile(cbMob()))}</span><div data-mclotp>${otpRow()}</div></div></div>`;
+  if (B.phase === 'pan') return `<div class="mcl-cb">${cbHead(x)}<label class="mcl-f"><span>Your PAN</span><input name="mclpan" value="${esc(B.pan || '')}" class="up" maxlength="10" placeholder="ABCPE1234F" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><label class="mcl-agree"><input type="checkbox" name="mclcbok" ${B.agreed ? 'checked' : ''}><span>I agree to ${esc(CFG.insurer)} fetching my credit report from CRIF High Mark with my PAN. It doesn't affect my credit score.</span></label><button type="button" class="mcl-link" data-mcl="cbno">No thanks, pay ${inr(mvTot())}</button></div>`;
+  return `<div class="mcl-cb">${cbHead(x, '5% off, with your PAN. A soft check: your credit score isn\'t affected.')}<div class="mcl-cbb"><button type="button" class="mcl-btn sm" data-mcl="cbyes">Yes, save ${inr(x)}</button><button type="button" class="mcl-btn sm ghost" data-mcl="cbno">No thanks</button></div></div>`;
+}
+function cbLinkClick(k) {
+  const B = S.bureau = S.bureau || { phase: 'ask' }, C = S.mcl;
+  if (k === 'cbyes') { B.phase = 'pan'; pfMark('Customer wants the credit check discount'); mclRender(); setTimeout(() => { const f = $('#mcl [name=mclpan]'); if (f && !f.value) f.focus({ preventScroll: true }); }, 30); return; }
+  if (k === 'cbno') { B.phase = 'skip'; C.cbCode = null; $$('.sim-sms').forEach(x => x.remove()); pfMark('Customer said no to the credit check discount'); mclRender(); return; }
+  if (k === 'cbgo') {
+    const v = ID.pan.norm(B.pan || ''), m = ID.pan.check(v); if (m) { mclErr(m); return; }
+    if (!B.agreed) { mclErr('Tick the box to give your consent first.'); return; }
+    B.pan = v; B.phase = 'code'; C.cbCode = null; pfMark('Customer agreed to the credit check on the link'); mclRender();
+  }
+}
+function cbLinkWire(body) {
+  const B = S.bureau, C = S.mcl;
+  if (!B || B.phase !== 'code' || bureauDone(S)) return;
+  const fresh = !C.cbCode; if (fresh) C.cbCode = String(100000 + Math.floor(Math.random() * 900000));
+  const ctl = otpInputs(body.querySelector('[data-mclotp] .otp'), val => {
+    if (val !== C.cbCode) { mclErr('That code isn\'t right.'); ctl.clear(); return; }
+    $$('.sim-sms').forEach(x => x.remove()); C.cbCode = null;
+    cbFetch(done => { if (done) upsertJ(S); if ($('#mcl') && S.mcl.step === 'pay') mclRender(); });
+  });
+  if (fresh) simSms('CRIF High Mark', `${C.cbCode} ${cbMsg()}`, () => ctl.fill(C.cbCode));
+  const f = body.querySelector('[data-mclotp] input'); if (f) f.focus({ preventScroll: true });
+}
 
 /* ================= NxSure Partners: home, shop and business covers =================
    The website's own steps for these run here, inside the stepped form: public records, the place and where it is on
@@ -29359,7 +29523,7 @@ function webRender() {
 }
 function webSteps() {
   const box = $('[data-wsteps]'); if (!box) return;
-  const later = S.mcl ? mclSteps().filter(x => x[0] !== 'done') : [['kyc', 'KYC'], ['more', 'Vehicles'], ['accept', 'Accept'], ['pay', 'Pay']];
+  const later = S.mcl ? mclSteps().filter(x => x[0] !== 'done') : [['more', 'Vehicles'], ['accept', 'Accept'], ['pay', 'Pay'], ['kyc', 'KYC']];
   const all = [['vehicle', 'Vehicle'], ['quote', 'Quote'], ...later], cur = W.step === 'mcl' ? (S.mcl && S.mcl.step) : W.step, at = all.findIndex(x => x[0] === cur);
   box.innerHTML = cur === 'done' ? '' : all.map(([k, l], i) => `<li class="${i < at ? 'ok' : i === at ? 'on' : ''}"><button type="button" data-wgo="${k}" ${i < at && !S.paid && (k === 'vehicle' || k === 'quote') ? '' : 'disabled'}>${i < at ? pi('check') : `<i>${i + 1}</i>`}<span>${esc(l)}</span></button></li>`).join('');
 }
@@ -29681,7 +29845,7 @@ async function waText(text) {
 }
 async function waShare(qi) {
   const Q = WA.quotes[qi], text = waShareText(qi), to = Q.mob ? `91${Q.mob}` : '';
-  await waBot({ text: `Here's the message for ${Q.who ? `*${Q.who}*` : 'the customer'}. Their link opens the full journey: change covers, KYC, discounts, nominee, OTP, payment and the vehicle video.` }, 300);
+  await waBot({ text: `Here's the message for ${Q.who ? `*${Q.who}*` : 'the customer'}. Their link opens the full journey: change covers, accept, a credit check discount, payment, then KYC, the nominee and the vehicle video.` }, 300);
   await waBot({ text, btns: [[Q.who ? `Send to ${first(Q.who)}` : 'Send it', `send:${qi}`], ['Open in WhatsApp', `https://wa.me/${to}?text=${encodeURIComponent(text)}`]] }, 300);
 }
 document.addEventListener('click', async e => {
