@@ -3618,6 +3618,29 @@ body.docv-open .pwa-tip,body.mcl-open .pwa-tip,body:has(.p-layer) .pwa-tip{displ
 
 /* Nyra on her live voice */
 .vm.vm-live .vm-rec::after{content:'Live voice';margin-left:8px;padding:2px 8px;border-radius:999px;background:rgba(91,61,245,.9);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.02em}
+
+/* Web view and Mobile view */
+.pv-sw{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;border:1px solid rgba(120,112,160,.32);background:rgba(255,255,255,.6);flex:none}
+.pv-sw button{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;color:inherit;font:600 12.5px/1 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;padding:7px 11px;border-radius:999px;cursor:pointer;opacity:.78;white-space:nowrap}
+.pv-sw button svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pv-sw button:hover{opacity:1}
+.pv-sw button[aria-pressed="true"]{background:#5B3DF5;color:#fff;opacity:1}
+.pv-sw button:focus-visible{outline:2px solid #5B3DF5;outline-offset:2px}
+[data-theme="dark"] .pv-sw{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18)}
+.pv-host{display:inline-flex}
+.pv-in .pv-sw,.pv-in .pv-host{display:none!important}
+@media (max-width:760px){.pv-sw,.pv-host{display:none!important}}
+.pvx{position:fixed;inset:0;z-index:2147483000;background:rgba(14,12,30,.74);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:12px 16px 16px;gap:10px;overflow:hidden}
+.pvx[hidden]{display:none}
+.pvx-bar{display:flex;align-items:center;gap:14px;color:#fff;font:500 13px/1.3 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;max-width:100%}
+.pvx-bar .pv-sw{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.22);color:#fff;display:inline-flex!important}
+.pvx-t{opacity:.72}
+.pvx-a{color:#C9BFFF;text-decoration:underline;text-underline-offset:3px}
+.pvx-x{border:0;background:rgba(255,255,255,.14);color:#fff;width:34px;height:34px;border-radius:50%;font-size:22px;line-height:1;cursor:pointer}
+.pvx-dev{--pvs:1;position:relative;width:418px;height:872px;padding:14px;border-radius:58px;background:#0B0A14;box-shadow:0 0 0 2px #2B2840,0 30px 80px -20px rgba(0,0,0,.7);transform:scale(var(--pvs));transform-origin:top center;flex:none;margin-bottom:calc((var(--pvs) - 1) * 872px)}
+.pvx-dev iframe{display:block;width:390px;height:844px;border:0;border-radius:44px;background:#fff}
+html.pv-open,html.pv-open body{overflow:hidden}
+@media (max-width:760px){.pvx{display:none!important}}
 </style>
 </head>
 <body>
@@ -3635,6 +3658,7 @@ body.docv-open .pwa-tip,body.mcl-open .pwa-tip,body:has(.p-layer) .pwa-tip{displ
       <a href="#learn" data-nav="learn">Learn</a>
     </nav>
     <div class="w-head-acts">
+      <span class="pv-host"></span>
       <a class="w-hl" href="#help" data-nav="help">Help</a>
       <a class="w-acctbtn" id="wAcct" href="#login" data-nav="account" aria-label="Log in"></a>
       <button type="button" class="w-btn pri sm" data-journey="">Check prices</button>
@@ -6286,7 +6310,7 @@ STEP.done = {
       const sx = e.target.closest('[data-sx]'); if (sx) { smeCross(sx.dataset.sx); return; }
       if (a && a.dataset.a === 'pdf' && typeof isSme === 'function' && isSme(S.product)) { saveFile(`NxSure-policy-${S.biz.policyNo.replace(/\//g, '-')}.pdf`, smePdf('policy')); return; }
       if (!a) return;
-      if (a.dataset.a === 'pdf') { if (S.product === 'motor') docOpen('policy'); else saveFile(S.health.proposalNo ? `NxSure-proposal-${S.health.proposalNo}.pdf` : `NxSure-policy-${S.health.policyNo.replace(/\//g, '-')}.pdf`, healthPdf(S.health.proposalNo ? 'ack' : 'policy')); }
+      if (a.dataset.a === 'pdf') { if (S.product === 'motor') docOpen('policy'); else docOpen(S.health.proposalNo ? 'hack' : 'hpolicy'); }
       if (a.dataset.a === 'ndnext') { ndStartNext(a.dataset.k, p => (p === 'motor' ? crossSell('motor') : smeCross(p))); return; }
       if (a.dataset.a === 'xsell') crossSell(S.product === 'motor' ? 'health' : 'motor');
     });
@@ -7099,9 +7123,12 @@ const fit=()=>{if(window.innerWidth<=820)return;document.querySelectorAll('.page
 
 /* ---------- the viewer: the document on screen, and a real PDF to keep ---------- */
 function docOpen(kind, s) {
-  s = s || S; if (!s || !s.motor || !s.motor.v) return;
-  let html; try { html = withS(s, () => kind === 'policy' ? motorScheduleHtml() : motorQuoteHtml()); } catch (e) { if (typeof toast === 'function') toast('The document couldn\'t be made just now.'); return; }
-  const M = s.motor, ref = String((kind === 'policy' ? M.policyNo : M.quoteNo) || ''), title = kind === 'policy' ? 'Policy schedule' : 'Quote';
+  s = s || S;
+  // health: hquote, hpolicy and hack (the proposal acknowledgement)
+  const hk = { hquote: 'quote', hpolicy: 'policy', hack: 'ack' }[kind];
+  if (hk ? !(s && s.health && healthCalc(s.health)) : !(s && s.motor && s.motor.v)) return;
+  let html; try { html = withS(s, () => hk ? (hk === 'quote' ? healthQuoteHtml(s) : hk === 'policy' ? healthScheduleHtml(s) : healthAckHtml(s)) : kind === 'policy' ? motorScheduleHtml() : motorQuoteHtml()); } catch (e) { if (typeof toast === 'function') toast('The document couldn\'t be made just now.'); return; }
+  const M = s.motor || {}, H = s.health || {}, ref = String((hk ? (hk === 'quote' ? H.quoteNo : hk === 'policy' ? H.policyNo : H.proposalNo) : kind === 'policy' ? M.policyNo : M.quoteNo) || ''), title = hk === 'ack' ? 'Proposal acknowledgement' : kind === 'policy' || hk === 'policy' ? 'Policy schedule' : 'Quote';
   const old = document.getElementById('docv'); if (old) old.remove();
   const d = document.createElement('div'); d.id = 'docv'; d.className = 'docv'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', title);
   d.innerHTML = `<div class="docv-bar"><span><b>${title}</b><small>${docEsc(ref)}</small></span><button type="button" class="docv-x" data-dv="close" aria-label="Close">×</button></div><div class="docv-scroll"><iframe title="${title} ${docEsc(ref)}" scrolling="no"></iframe></div>
@@ -7118,8 +7145,8 @@ function docOpen(kind, s) {
     const b = e.target.closest('[data-dv]'); if (!b) return;
     if (b.dataset.dv === 'close') close();
     if (b.dataset.dv === 'pdf') {
-      let bytes; try { bytes = withS(s, () => motorDocPdf(kind)); } catch (er) { if (typeof toast === 'function') toast('The PDF couldn\'t be made just now.'); return; }
-      await saveFile(`NxSure-${kind === 'policy' ? 'policy' : 'quote'}-${ref.replace(/[\/\s]+/g, '-')}.pdf`, bytes);
+      let bytes; try { bytes = withS(s, () => hk ? healthDocPdf(hk, s) : motorDocPdf(kind)); } catch (er) { if (typeof toast === 'function') toast('The PDF couldn\'t be made just now.'); return; }
+      await saveFile(`NxSure-${hk ? (hk === 'ack' ? 'proposal' : 'health-' + hk) : kind === 'policy' ? 'policy' : 'quote'}-${ref.replace(/[\/\s]+/g, '-')}.pdf`, bytes);
     }
   });
   d.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
@@ -7522,6 +7549,208 @@ function motorDocPdf(kind) {
     legal();
   }
   return P.bytes(`${quote ? 'NxSure quote' : 'NxSure policy'} ${ref}`);
+}
+
+/* ================= health documents, in the policy schedule's design =================
+   The quote, the proposal acknowledgement and the policy schedule for health use the same look as the policy
+   schedules: one hero with the facts, when each cover starts, what we pay for, the add-ons, what's never covered,
+   then how to use it, the receipt and the people. Every number comes from the proposal itself. */
+function hdData(kind, s) {
+  s = s || S; const H = s.health, k = s.kyc || {}, p = healthCalc(H), mem = active(H), T = TIERS[H.tier];
+  if (kind === 'quote' && !H.quoteNo) H.quoteNo = 'NX-HQ-' + code(6);
+  const name = k.name || (s.sent && s.sent.name) || '', start = H.start || addDays(TODAY, 1), end = addDays(addYears(start, H.term), -1);
+  const floater = H.type === 'floater' && mem.length > 1, credit = H.port && H.port.years ? H.port.years : 0;
+  const ref = kind === 'policy' ? H.policyNo : kind === 'ack' ? H.proposalNo : H.quoteNo;
+  const total = kind === 'quote' ? (p ? p.total : 0) + (typeof bundleSum === 'function' ? bundleSum(s).extras : 0) : (s.paid && s.paid.amount) || (p ? p.total : 0);
+  const who = m => m.rel === 'self' ? (k.name || 'Policyholder') : (m.name || relLabel(H, m));
+  const initials = m => (m.rel === 'self' ? (k.name || 'You') : (m.name || relLabel(H, m))).split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('');
+  const told = m => { const c = [...m.conds].map(c2 => (CONDS.find(x => x.k === c2) || { label: c2 }).label), f = [...m.flags].filter(f2 => f2 !== 'hosp').map(f2 => (FLAGS.find(x => x.k === f2) || { label: f2 }).label); return c.concat(f); };
+  return { s, H, k, p, mem, T, name, first: first(name), start, end, floater, credit, ref: ref || '', total, kind, who, initials, told };
+}
+const hdTitle = x => `${x.floater ? 'Family health' : 'Health'} policy · NxSure Health ${x.T.name}`;
+const hdHead = (x, title, n, of) => `<header class="top"><div class="brand"><svg class="logo"><use href="#logo"/></svg><span>Nx<b>Sure</b></span></div><div class="doc"><strong>${title}</strong>${docEsc(hdTitle(x))} · ${docEsc(x.ref)} · Page ${n} of ${of}</div></header>`;
+const hdSlim = (x, extra) => `<header class="top slim"><div class="brand"><svg class="logo"><use href="#logo"/></svg><span>Nx<b>Sure</b></span><span class="meta">${docEsc([x.ref, x.name, `NxSure Health ${x.T.name}`].filter(Boolean).join(' · '))}</span></div><div class="doc" style="font-size:11px">${extra || 'Page 2 of 2'}</div></header>`;
+// when each cover starts: day one for accidents, after 30 days for illness, the waits for listed treatments and what they already had
+function hdWaits(x) {
+  const { H, start, credit, mem } = x, py = pedYears(H), out = [];
+  out.push({ t: 'Accidents', s: 'Covered from day 1', from: start, wait: 0 });
+  out.push({ t: 'All illnesses', s: credit ? 'Covered from day 1: ported cover' : `Covered from ${fd(addDays(start, 30))}, after the first 30 days`, from: credit ? start : addDays(start, 30), wait: credit ? 0 : 30 / 365 });
+  const sp = Math.max(0, 2 - credit); out.push({ t: 'Listed treatments', s: 'cataract, hernia, joint replacement and more', from: addYears(start, sp), wait: sp, lab: sp ? `${sp}-year wait` : 'Wait already served' });
+  mem.filter(m => m.conds.size).forEach(m => {
+    const w = Math.max(0, py - credit), names = x.told(m).slice(0, 2).join(' and ').toLowerCase();
+    out.push({ t: `${m.rel === 'self' ? (x.first || 'Your') + "'s" : relLabel(H, m) + "'s"} ${names}`, s: 'and illness linked to it, as told to us', from: addYears(start, w), wait: w, lab: w ? `${w}-year wait` : 'Wait already served' });
+  });
+  return out;
+}
+function hdTimeline(x) {
+  const yrs = 4, ws = hdWaits(x), cols = `grid-template-columns:repeat(${yrs},1fr)`;
+  const axis = Array.from({ length: yrs }, (_, i) => i === 0 ? fd(x.start) : `${MON[x.start.getMonth()]} ${x.start.getFullYear() + i}`);
+  const lane = w => {
+    const g = Math.max(0, Math.min(yrs, Math.round(w.wait)));
+    if (w.wait > 0 && w.wait < 1 && g === 0) return `<div class="lane" style="${cols}"><div class="bar solid" style="grid-column:1/${yrs + 1}">From ${fd(w.from)}<span class="end-l">after 30 days</span></div></div>`;
+    if (!g) return `<div class="lane" style="${cols}"><div class="bar solid" style="grid-column:1/${yrs + 1}">Covered${w.lab ? ` · ${w.lab}` : ''}<span class="end-l">from day 1</span></div></div>`;
+    return `<div class="lane" style="${cols}"><div class="bar ghost" style="grid-column:1/${g + 1}">${docEsc(w.lab)}</div>${g < yrs ? `<div class="bar solid" style="grid-column:${g + 1}/${yrs + 1}">From ${fd(w.from)}</div>` : ''}</div>`;
+  };
+  return `<div class="tl"><div class="tl-grid"><div class="small" style="font-weight:600;color:var(--ink2)">When each cover starts</div>
+    <div class="tl-axis" style="${cols}">${axis.map(a => `<span>${a}</span>`).join('')}</div>${ws.map(w => `<div class="lane-l">${docEsc(w.t)}<small>${docEsc(w.s)}</small></div>${lane(w)}`).join('')}</div>
+    <div class="alert">${docIc('i-alert')}<div>${x.credit ? `<b>${x.credit} year${x.credit > 1 ? 's' : ''} of cover ported from ${docEsc(x.H.port.insurer)}.</b> Waiting periods already served count, up to the ${inr(x.H.port.si)} you had. ` : ''}<b>Renew by ${fd(x.end)} without a break.</b> Waiting periods only count down while your cover continues.</div></div></div>`;
+}
+function hdFacts(x) {
+  const { H, mem, T, p, total, kind } = x;
+  const avs = mem.slice(0, 4).map(m => `<span style="display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--brand-t);color:var(--brand-d);font-size:10px;font-weight:800;margin-right:-5px;border:2px solid #fff">${docEsc(x.initials(m))}</span>`).join('');
+  const cop = H.copay ? `${H.copay}% of each claim` : H.tier === 'essential' && mem.some(m => Number(m.age) >= 61) ? '20% from age 61' : 'None';
+  return `<div class="facts" style="grid-template-columns:1.2fr 1.3fr 1fr 1fr"><div class="fact"><div>${avs}</div><div class="s" style="margin-top:4px">${mem.length} ${mem.length > 1 ? 'people' : 'person'}${x.floater ? ', 1 shared cover' : mem.length > 1 ? ', each with own cover' : ''}</div></div>
+    <div class="fact"><div class="k">Cover ${x.floater ? 'for the family' : mem.length > 1 ? 'for each person' : ''}, each year</div><div class="v num">${inr(H.si)}</div><div class="s">${T.restore === 'Not included' ? docEsc(T.bonus) : `Used it all? We refill it ${/unlimited/i.test(T.restore) ? 'every time' : 'once a year'}`}</div></div>
+    <div class="fact"><div class="k">Co-pay or deductible</div><div class="v">${docEsc(cop)}</div><div class="s">${cop === 'None' ? 'on covered bills' : 'you pay this share'}</div></div>
+    <div class="fact"><div class="k">${kind === 'quote' ? 'Premium' : kind === 'ack' ? (x.s.paid ? 'You paid' : 'To pay') : 'You paid'}</div><div class="v num">${inr(total)}</div><div class="s">for ${H.term} year${H.term > 1 ? 's' : ''} · no GST</div></div></div>`;
+}
+function hdBenefits(x) {
+  const { H, T } = x, rows = [['i-bed', 'Hospital stay', T.room, 'ICU in full'], ['i-clock', 'Before and after hospital', cap1(T.prepost), 'tests, medicines, doctor visits'], ['i-hosp', 'Day-care treatment', 'In full', 'no overnight stay, like chemo or dialysis'], ['i-amb', 'Road ambulance', 'Covered', 'to the nearest suitable hospital'], ['i-leaf', 'AYUSH treatment', 'Up to your cover', 'Ayurveda, homeopathy and more, in hospital'], ['i-trend', 'Cover grows', cap1(T.bonus), 'when you don\'t claim']];
+  if (T.restore !== 'Not included') rows.push(['i-refill', 'Cover restored', T.restore, 'when a claim uses it up']);
+  if (H.tier === 'plus' && !H.noWell) rows.push(['i-steth', 'Health check-up', 'Once a year', 'book in the app']);
+  if (H.tier === 'premier') { if (!H.noWell) rows.push(['i-steth', 'Doctor visits', 'Up to ₹5,000 a year', 'consultations outside hospital']); rows.push(['i-globe', 'Emergency care abroad', 'Covered', 'hospital emergencies worldwide']); }
+  return `<div class="sec"><div class="sh">${docIc('i-shield')}<h2>What we pay for</h2><div class="aside">Up to your cover of ${inr(H.si)}, unless a limit is shown</div></div>
+    <table class="tbl dense"><thead><tr><th>Cover</th><th>What it pays for</th><th>Limit</th></tr></thead><tbody>${rows.map(([i, t, l, s2]) => `<tr><td class="n"><span class="dot"></span>${docEsc(t)}</td><td>${docEsc(s2)}</td><td class="lim">${docEsc(l)}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function hdAddons(x, quote) {
+  const { H, p } = x, have = p ? p.adds : [], vis = { ped: H.tier !== 'premier', room: H.tier === 'essential', opd: true, ci: x.mem.some(m => Number(m.age) >= 18), pa: x.mem.some(m => m.rel === 'self') };
+  const off = H_ADDS.filter(([k]) => vis[k] && !H.addons.has(k));
+  return `<div class="sec"><div class="sh">${docIc('i-plus')}<h2>${quote ? 'Add-ons in this quote' : 'Add-ons you bought'}</h2><div class="aside"><span><span class="key on"></span>You have</span><span><span class="key"></span>Not chosen, not covered</span></div></div>
+    ${have.length ? `<table class="tbl dense"><thead><tr><th>Add-on</th><th>What it pays for</th><th>Premium</th></tr></thead><tbody>${have.map(a => `<tr><td class="n"><span class="dot"></span>${docEsc((H_ADDS.find(y => y[0] === a.k) || [, a.label])[1])}</td><td>${docEsc((H_ADDS.find(y => y[0] === a.k) || [, , ''])[2])}</td><td class="lim">${inr(a.amt)}</td></tr>`).join('')}</tbody></table>` : '<p class="small">No add-ons chosen.</p>'}
+    ${off.length ? `<div class="offrow"><span class="lab">Not chosen</span>${off.map(([, t]) => `<span class="chip off">${docEsc(t)}</span>`).join('')}</div>` : ''}</div>`;
+}
+const hdNever = () => `<div class="never"><div class="t">Never covered</div><ul style="grid-template-columns:repeat(5,1fr)">${[['i-mirror', 'Cosmetic treatment'], ['i-glasses', 'Glasses, lenses, hearing aids'], ['i-drink', 'Alcohol or drug misuse'], ['i-flask', 'Fertility treatment'], ['i-x', 'Unproven treatment']].map(([i, t]) => `<li>${docIc(i)}${t}</li>`).join('')}</ul></div>`;
+const hdStrip = (x, quote) => quote
+  ? `<div class="strip">${docIc('i-chat')}<div>${CFG.channel !== 'web' && CFG.agent && CFG.agent.name ? `Your NxSure advisor: <b>${docEsc(CFG.agent.name)}</b>${CFG.agent.mobile ? ` · ${docEsc(CFG.agent.mobile)}` : ''}` : 'Ready? <b>Buy in a few minutes</b> on the NxSure app or website'}</div><div class="r">Valid till ${fd(addDays(TODAY, 7))}<br>What it costs and how to buy: page 2</div></div>`
+  : `<div class="strip">${docIc('i-hosp')}<div>Going to hospital? <b>Show your e-card</b> &nbsp;Cashless decision in 1 hour</div><div class="r">Claim, track and renew in the NxSure app<br>How it works: page 2</div></div>`;
+function hdReceiptRows(x) {
+  const { H, p } = x; if (!p) return [];
+  const rows = p.rows.map(r => [`${x.who(r.m)}, ${r.m.age}${r.loadPct ? ` (+${r.loadPct}%)` : ''}`, inr(r.prem)]);
+  p.adds.forEach(a => rows.push([a.label, inr(a.amt)]));
+  if (p.wellOff) rows.push(['Wellness benefits taken out', '- ' + inr(p.wellOff)]);
+  if (H.term > 1) rows.push([`${H.term} years`, inr(p.gross)], ['Multi-year discount', '- ' + inr(p.discAmt)]);
+  if (p.aaAmt) rows.push(['Bank statement discount, 5%', '- ' + inr(p.aaAmt)]);
+  if (p.cbAmt) rows.push(['Credit report discount, 5%', '- ' + inr(p.cbAmt)]);
+  if (p.fitAmt) rows.push([`Active lifestyle, ${p.fitPct}%`, '- ' + inr(p.fitAmt)]);
+  if (p.wearAmt) rows.push([`Healthy habits, ${p.wearPct}%`, '- ' + inr(p.wearAmt)]);
+  if (p.gsAmt) rows.push([p.gsAmt < 0 ? 'Special discount' : 'Price adjustment', (p.gsAmt < 0 ? '- ' : '') + inr(Math.abs(p.gsAmt))]);
+  rows.push(['GST · individual health cover is GST-free', inr(0)]);
+  // other covers in the same proposal, with their own GST
+  try { const B = bundleSum(x.s); B.items.forEach(o => rows.push([o.name.split(',')[0], inr(o.total)])); if (B.disc) rows.push(['Bundle saving', '- ' + inr(B.disc)]); } catch (e) { /* health on its own */ }
+  // points or a reward taken off at payment
+  const paid = x.s.paid && x.s.paid.amount, ex = typeof bundleSum === 'function' ? bundleSum(x.s).extras : 0;
+  if (x.kind !== 'quote' && paid && paid < p.total + ex) rows.push(['Points used at payment', '- ' + inr(p.total + ex - paid)]);
+  return rows;
+}
+function hdReceipt(x, title) {
+  const pd = x.s.paid;
+  return `<div class="box"><div class="sh">${docIc('i-receipt')}<h2>${title}</h2></div><div class="rc"><div class="meta">${pd ? `${fd(pd.at || TODAY)} · ${docEsc(pd.method || 'UPI')}${pd.txn ? ` · ${docEsc(String(pd.txn).slice(-8))}` : ''}` : `Quote ${docEsc(x.H.quoteNo || '')} · ${fd(TODAY)}`}</div>
+    <div class="grp">${hdReceiptRows(x).map(([a, b]) => `<div class="row"><span>${docEsc(a)}</span><span class="num">${docEsc(b)}</span></div>`).join('')}</div><div class="tot"><span>Total</span><span class="num">${inr(x.total)}</span></div></div>
+    <p class="small">Tax: you can claim this under section 80D if you file in the old tax regime.</p></div>`;
+}
+function hdPeople(x) {
+  const { H, k, mem } = x;
+  return `<div class="box"><div class="sh">${docIc('i-people')}<h2>Who is covered</h2></div><table class="tbl dense"><thead><tr><th>Name</th><th>Relation</th><th>Age</th><th>Told us about</th></tr></thead><tbody>${mem.map(m => `<tr><td class="n">${docEsc(x.who(m))}</td><td>${docEsc(m.rel === 'self' ? 'Self' : REL[m.rel].label)}</td><td class="num">${docEsc(m.age)}</td><td>${docEsc(x.told(m).join(', ') || 'Nothing')}</td></tr>`).join('')}</tbody></table>
+    <dl class="dl">${H.nominee ? `<dt>Nominee</dt><dd>${docEsc(H.nominee)}${H.nomRel ? ` (${docEsc(String(H.nomRel).toLowerCase())})` : ''}</dd>` : ''}${k.mobile ? `<dt>Mobile</dt><dd>${docEsc(maskMobile(k.mobile))}</dd>` : ''}${k.addr ? `<dt>Address</dt><dd>${docEsc(`${k.addr}, ${k.city || ''} ${k.pin || ''}`)}</dd>` : `<dt>Pincode</dt><dd>${docEsc(H.pin || '')}</dd>`}</dl></div>`;
+}
+const hdHelp = () => `<div class="sec"><div class="sh">${docIc('i-hosp')}<h2>Need hospital care? Do it in the app</h2><div class="aside">No forms, no waiting on hold</div></div><div class="help">
+  <div class="ht hot"><div class="hh"><div class="ico">${docIc('i-siren')}</div><h3>Emergency?</h3></div><div class="big num">Call 112</div><p>Go to the nearest hospital. Tell us within 24 hours.</p></div>
+  <div class="ht"><div class="hh"><div class="ico">${docIc('i-calendar')}</div><h3>Planned stay</h3></div><p>Tell us in the app at least 48 hours before you are admitted.</p></div>
+  <div class="ht"><div class="hh"><div class="ico">${docIc('i-card')}</div><h3>At the hospital</h3></div><p>Show your e-card. We decide cashless in 1 hour, discharge in 3.</p></div>
+  <div class="ht"><div class="hh"><div class="ico">${docIc('i-callback')}</div><h3>Want to talk?</h3></div><p>Tap <b>Call me back</b> in the app. We call you. No queue.</p></div></div>
+  <p class="small">Hospital not in our network? Pay the bill, then claim in the app within 30 days of going home. We pay you back.</p></div>`;
+function hdLegal(x, kind) {
+  const link = (typeof CFG !== 'undefined' && CFG.appUrl) || 'https://adhikarymainak.github.io/nxsure/';
+  const txt = kind === 'quote' ? `<span><b>This quote is valid till ${fd(addDays(TODAY, 7))}</b> for the details above. The price can change with the answers to the health questions, the face scan or a medical check.</span><span>NxSure General Insurance Ltd · IRDAI Reg. No. [000] · UIN [UIN]. Insurance is the subject matter of solicitation. Read the policy wording before you buy.</span><span><b>Scan the code</b> to buy, or for the full policy wording. <b>Sample, not a valid offer.</b></span>`
+    : kind === 'ack' ? `<span><b>This acknowledges your proposal. It is not a policy:</b> cover starts only when the policy is issued. If we can't offer cover, you get your money back.</span><span>NxSure General Insurance Ltd · IRDAI Reg. No. [000] · UIN [UIN]. Proposal ${docEsc(x.ref)}, received ${fd(TODAY)}.</span><span><b>Scan the code</b> to see where your proposal is, any time. <b>Sample, not a valid document.</b></span>`
+      : `<span>Proposer: ${docEsc(x.name)} · Plan: NxSure Health ${x.T.name}, ${x.floater ? 'family floater' : 'individual'} · Cover: ${fd(x.start)} to ${fd(x.end)}.</span><span>NxSure General Insurance Ltd · IRDAI Reg. No. [000] · UIN [UIN]. Signed digitally by [AUTHORISED SIGNATORY], ${fd((x.s.paid && x.s.paid.at) || TODAY)}.</span><span><b>Scan the code</b> for the full policy wording, network hospitals and how to raise a complaint. <b>Sample, not a valid policy.</b></span>`;
+  return `<div class="legal"><div class="txt">${txt}</div><div class="qr"><div class="code">${qrSvg(link, '#17142E', 'QR code')}</div>Scan me</div></div>`;
+}
+function healthQuoteHtml(s) {
+  const x = hdData('quote', s), h1 = x.first ? `${x.first}, here's your ${x.floater ? 'family ' : ''}health cover for ${inr(x.total)}${x.H.term > 1 ? ` for ${x.H.term} years` : ' a year'}.` : `Your health cover: ${inr(x.total)}${x.H.term > 1 ? ` for ${x.H.term} years` : ' a year'}.`;
+  const p1 = `<section class="page">${hdHead(x, 'Your health insurance quote', 1, 2)}<div class="hero"><div class="hero-head"><h1>${docEsc(h1)}</h1><span class="pill" style="background:var(--brand);color:#fff">${docIc('i-clock')}Valid 7 days</span></div>${hdFacts(x)}${hdTimeline(x)}</div>${hdBenefits(x)}${hdAddons(x, true)}${hdNever()}${hdStrip(x, true)}</section>`;
+  const ways = [];
+  try { const ds = typeof dataSave === 'function' ? dataSave(x.s) : 0; if (ds > 0 && !(typeof aaDone === 'function' && aaDone(x.s))) ways.push(['Share a bank statement', `About ${inr(ds)} off, through an account aggregator`]); if (ds > 0 && !(typeof bureauDone === 'function' && bureauDone(x.s))) ways.push(['Share a credit report', `About ${inr(ds)} more off. A soft check: your score isn't affected`]); } catch (e) { /* not here */ }
+  if (x.H.term === 1) { const q3 = healthCalc(Object.assign({}, x.H, { term: 3 })); if (q3) ways.push(['Take 3 years', `${inr(Math.round(q3.total / 3))} a year instead of ${inr(x.total)}, 10% off`]); }
+  ways.push(['Connect a fitness app or watch', 'Up to 7.5% off your own share, for healthy habits']);
+  const steps = [['Verify KYC', 'with PAN, Aadhaar or DigiLocker.'], ['Answer the health questions', 'for everyone on the policy.'], ['A short face scan, and a video exam with Nyra if it\'s needed,', 'straight away or at a time you book.'], ['Accept with a one-time code', 'and pay by UPI.']];
+  const p2 = `<section class="page">${hdSlim(x, `Valid till ${fd(addDays(TODAY, 7))} · Page 2 of 2`)}<div class="cols">${hdReceipt(x, 'What it costs')}<div style="display:flex;flex-direction:column;gap:12px"><div class="box soft"><div class="sh">${docIc('i-spark')}<h2>Ways to pay less</h2></div><ul class="gtk">${ways.map(([t, d]) => `<li><b>${docEsc(t)}:</b> ${docEsc(d)}</li>`).join('')}</ul></div><div class="box"><div class="sh">${docIc('i-calendar')}<h2>How to buy</h2><div class="aside">About 10 minutes</div></div><ul class="gtk">${steps.map(([b, t]) => `<li><b>${docEsc(b)}</b> ${docEsc(t)}</li>`).join('')}</ul></div></div></div>
+    ${hdHelp()}<div class="cols">${hdPeople(x)}<div class="box soft"><div class="sh">${docIc('i-info')}<h2>Good to know</h2></div><ul class="gtk"><li>Changed your mind after buying? Cancel within 30 days of getting the policy for your money back, less the days covered and any medical tests.</li><li>After 5 years of cover without a break, we can't refuse a claim over something you didn't tell us, unless it's fraud.</li>${x.credit ? `<li>Moving from ${docEsc(x.H.port.insurer)}: buy before ${x.H.port.ends ? fd(x.H.port.ends) : 'your policy ends'} so the ${x.credit} years carry over.</li>` : ''}</ul></div></div>${hdLegal(x, 'quote')}</section>`;
+  return docPageHtml(`NxSure health quote ${x.ref}`, p1 + p2);
+}
+function healthScheduleHtml(s) {
+  const x = hdData('policy', s), h1 = x.first ? `${x.first}, ${x.floater ? 'your family is' : x.mem.length > 1 ? 'your family is' : 'you\'re'} covered.` : 'You\'re covered.';
+  const pill = x.start > TODAY ? `<span class="pill ok">${docIc('i-check')}Starts ${fd(x.start)}</span>` : `<span class="pill ok">${docIc('i-check')}Active</span>`;
+  const p1 = `<section class="page">${hdHead(x, 'Policy schedule', 1, 2)}<div class="hero"><div class="hero-head"><h1>${docEsc(h1)}</h1>${pill}</div>${hdFacts(x)}${hdTimeline(x)}</div>${hdBenefits(x)}${hdAddons(x, false)}${hdNever()}${hdStrip(x, false)}</section>`;
+  const sc = x.H.scan && !x.H.scan.skip && x.H.scan.hr ? `<li>Your face health scan on ${fd(x.H.scan.at || TODAY)}: pulse ${x.H.scan.hr}${x.H.scan.br != null ? `, breathing ${x.H.scan.br}` : ''}. An indication, not a diagnosis.</li>` : '';
+  const p2 = `<section class="page">${hdSlim(x)}${hdHelp()}<div class="cols">${hdPeople(x)}${hdReceipt(x, 'What you paid')}</div>
+    <div class="box soft"><div class="sh">${docIc('i-info')}<h2>Good to know</h2></div><ul class="gtk"><li>Changed your mind? Cancel within 30 days of getting this. You get your money back, less the days covered and any medical tests.</li><li>After 5 years of cover without a break, we can't refuse a claim over something you didn't tell us, unless it is fraud.</li><li>Renew on time to keep your waiting-period credit and your bonus.</li>${x.credit ? `<li>${x.credit} year${x.credit > 1 ? 's' : ''} of continuous cover ported from ${docEsc(x.H.port.insurer)}${x.H.port.policyNo ? ` (${docEsc(x.H.port.policyNo)})` : ''}.</li>` : ''}${sc}</ul></div>${hdLegal(x, 'policy')}</section>`;
+  return docPageHtml(`NxSure health policy ${x.ref}`, p1 + p2);
+}
+// what's left before the policy is issued, in order
+function hdNext(x) {
+  const { H, s } = x, out = [], V = H.vmer;
+  if (V && V.mode === 'later' && V.slot && !V.done) { let w = ''; try { w = typeof vmSlotText === 'function' ? String(vmSlotText(V)) : ''; } catch (e) { w = ''; } if (!w || /undefined|NaN/.test(w)) w = 'at the time you booked'; out.push(['Video exam with Nyra', `${cap1(w)}. About 10 minutes, on your phone.`]); }
+  else if (V && V.done) out.push(['Video exam with Nyra', 'Done. Thank you.']);
+  if (H.booking && !H.booking.later) out.push(['Medical tests', typeof tbSummary === 'function' ? tbSummary(H.booking) : 'As booked']);
+  else if (x.mem.some(m => m.status === 'pending')) out.push(['Medical tests', 'Pick a time from the link we sent. A technician can come home.']);
+  if (s.photoReview) out.push(['Photo check', 'Our team checks your photo against your KYC record.']);
+  if (s.verifyCall) out.push(['A short verification call', 'We call to confirm your answers on a recorded line.']);
+  out.push(['Our decision', 'As soon as the checks are done. If anything changes the terms, you see it first and choose.']);
+  out.push(['Your policy', 'Issued on WhatsApp and email, with your e-card.']);
+  return out;
+}
+function healthAckHtml(s) {
+  const x = hdData('ack', s), pd = x.s.paid;
+  const p1 = `<section class="page">${hdHead(x, 'Proposal acknowledgement', 1, 1)}<div class="hero"><div class="hero-head"><h1>${docEsc(x.first ? `${x.first}, we've got your proposal.` : 'We\'ve got your proposal.')}</h1><span class="pill" style="background:var(--warn-t);color:var(--warn)">${docIc('i-clock')}Under review</span></div>${hdFacts(x)}</div>
+    <div class="cols"><div class="box"><div class="sh">${docIc('i-calendar')}<h2>What happens next</h2></div><ul class="gtk">${hdNext(x).map(([b, t]) => `<li><b>${docEsc(b)}:</b> ${docEsc(t)}</li>`).join('')}</ul></div>${pd ? hdReceipt(x, 'What you paid') : `<div class="box soft"><div class="sh">${docIc('i-receipt')}<h2>Payment</h2></div><p class="muted" style="font-size:11.5px">${inr(x.total)} for ${x.H.term} year${x.H.term > 1 ? 's' : ''}, no GST. You pay once the proposal is accepted.</p></div>`}</div>
+    ${hdPeople(x)}${hdBenefits(x)}${hdLegal(x, 'ack')}</section>`;
+  return docPageHtml(`NxSure health proposal ${x.ref}`, p1);
+}
+// health PDFs: the same documents drawn line by line, so they open properly on any phone
+function healthDocPdf(kind, s) {
+  const x = hdData(kind, s), C = DPC, P = new DPdf(), L = 34, R = P.W - 34, Wd = R - L, BOT = P.H - 36;
+  const logo = (lx, ly, sz) => { P.rr(lx, ly, sz, sz, sz * 0.29, C.brand); P.poly([[lx + 0.3 * sz, ly + 0.71 * sz], [lx + 0.3 * sz, ly + 0.3 * sz], [lx + 0.7 * sz, ly + 0.7 * sz], [lx + 0.7 * sz, ly + 0.29 * sz]], '#FFFFFF', sz * 0.093); P.circle(lx + 0.78 * sz, ly + 0.22 * sz, sz * 0.075, C.mint); };
+  const title = kind === 'quote' ? 'Your health insurance quote' : kind === 'ack' ? 'Proposal acknowledgement' : 'Policy schedule';
+  let pg = 1, y = 0;
+  const head = () => { logo(L, 26, 20); const w1 = P.t(L + 27, 41, 'Nx', { size: 14, bold: true }); P.t(L + 27 + w1, 41, 'Sure', { size: 14, bold: true, color: C.brand }); P.t(R, 34, title, { size: 10, bold: true, align: 'right' }); P.t(R, 46, `${hdTitle(x)} · ${x.ref} · Page ${pg}`, { size: 7.3, color: C.ink2, align: 'right' }); P.line(L, 56, R, 56, C.line, 0.7); y = 74; };
+  const need = h => { if (y + h > BOT) { P.add(); pg++; head(); } };
+  const sec = t => { y += 8; need(30); P.rr(L, y - 8.5, 9, 9, 2.5, C.brand); P.t(L + 15, y, t, { size: 11, bold: true }); y += 14; };
+  const row = (a, b, o = {}) => { const al = P.wrap(a, 8, !!o.bold, Wd * 0.6); need(al.length * 10 + 6); al.forEach((ln, i) => P.t(L, y + i * 10, ln, { size: 8, bold: !!o.bold, color: o.bold ? C.ink : C.ink2 })); if (b != null) P.t(R, y, b, { size: 8, bold: true, align: 'right', color: o.color || C.ink }); y += al.length * 10 + 2; P.line(L, y, R, y, C.line, 0.5); y += 9; };
+  const para = (t, o = {}) => { const ls = P.wrap(t, o.size || 8, !!o.bold, Wd); need(ls.length * 11 + 4); ls.forEach((ln, i) => P.t(L, y + i * 11, ln, { size: o.size || 8, bold: !!o.bold, color: o.color || C.ink2 })); y += ls.length * 11 + 4; };
+  head();
+  // hero
+  const h1 = kind === 'quote' ? (x.first ? `${x.first}, here's your health cover for ₹${Math.round(x.total).toLocaleString('en-IN')}${x.H.term > 1 ? ` for ${x.H.term} years` : ' a year'}.` : `Your health cover: ₹${Math.round(x.total).toLocaleString('en-IN')}.`) : kind === 'ack' ? `${x.first || 'You'}${x.first ? ', we\'ve' : ' have'} got your proposal.`.replace('You have got your', 'We\'ve got your') : `${x.first ? x.first + ', ' : ''}${x.mem.length > 1 ? 'your family is' : 'you\'re'} covered.`;
+  const hl = P.wrap(h1, 16, true, Wd - 120);
+  P.rr(L, y - 4, Wd, hl.length * 19 + 74, 12, C.soft);
+  hl.forEach((ln, i) => P.t(L + 14, y + 18 + i * 19, ln, { size: 16, bold: true }));
+  const pt = kind === 'quote' ? 'Valid 7 days' : kind === 'ack' ? 'Under review' : x.start > TODAY ? `Starts ${fd(x.start)}` : 'Active', pw = P.w(pt, 7.5, true) + 16;
+  P.rr(R - 14 - pw, y + 6, pw, 15, 7.5, kind === 'quote' ? C.brand : kind === 'ack' ? C.warnT : C.ok); P.t(R - 14 - pw / 2, y + 16.3, pt, { size: 7.5, bold: true, color: kind === 'ack' ? C.warn : '#FFFFFF', align: 'center' });
+  let fy = y + hl.length * 19 + 16; const fw = (Wd - 24) / 4;
+  P.rr(L + 12, fy, Wd - 24, 44, 8, '#FFFFFF', C.line, 0.7);
+  const facts = [[`${x.mem.length} ${x.mem.length > 1 ? 'people' : 'person'}`, x.floater ? '1 shared cover' : 'covered'], [`Cover, each year`, inr(x.H.si)], ['Co-pay', x.H.copay ? `${x.H.copay}%` : 'None'], [kind === 'quote' ? 'Premium' : x.s.paid ? 'You paid' : 'To pay', inr(x.total)]];
+  facts.forEach(([k2, v], i) => { const fx = L + 12 + i * fw; if (i) P.line(fx, fy + 8, fx, fy + 36, C.line, 0.6); P.t(fx + 10, fy + 15, k2, { size: 7, color: C.ink3 }); P.t(fx + 10, fy + 31, v, { size: 12, bold: true }); });
+  y = fy + 66;
+  if (kind !== 'ack') {
+    sec('When each cover starts');
+    hdWaits(x).forEach(w => row(`${w.t} · ${w.s}`, w.wait > 0 && w.wait >= 1 ? `From ${fd(w.from)}` : w.wait > 0 ? `From ${fd(w.from)}` : 'From day 1'));
+    para(`${x.credit ? `${x.credit} years of cover ported from ${x.H.port.insurer}: waiting periods already served count, up to the ₹${Math.round(x.H.port.si).toLocaleString('en-IN')} you had. ` : ''}Renew by ${fd(x.end)} without a break. Waiting periods only count down while your cover continues.`, { color: C.warn });
+  } else {
+    sec('What happens next'); hdNext(x).forEach(([b, t]) => row(`${b}: ${t}`, null));
+  }
+  sec('What we pay for');
+  const T = x.T; [['Hospital stay', T.room], ['Before and after hospital', cap1(T.prepost)], ['Day-care treatment', 'In full'], ['Road ambulance', 'Covered'], ['AYUSH treatment', 'Up to your cover'], ['Cover grows', cap1(T.bonus)]].concat(T.restore !== 'Not included' ? [['Cover restored', T.restore]] : []).forEach(([a, b]) => row(a, b));
+  if (x.p && x.p.adds.length) { sec(kind === 'quote' ? 'Add-ons in this quote' : 'Add-ons'); x.p.adds.forEach(a => row(a.label, inr(a.amt))); }
+  sec('Never covered'); para('Cosmetic treatment · Glasses, lenses, hearing aids · Alcohol or drug misuse · Fertility treatment · Unproven treatment', { color: C.no });
+  sec('Who is covered'); x.mem.forEach(m => row(`${x.who(m)} · ${m.rel === 'self' ? 'Self' : REL[m.rel].label} · ${m.age}`, x.told(m).join(', ') || 'Nothing told', { bold: false }));
+  if (x.H.nominee) row('Nominee', x.H.nominee);
+  sec(kind === 'quote' ? 'What it costs' : 'What you paid'); hdReceiptRows(x).forEach(([a, b]) => row(a, b, { color: String(b).startsWith('-') ? C.ok : C.ink })); row('Total', inr(x.total), { bold: true });
+  if (kind === 'quote') { sec('How to buy'); ['Verify KYC with PAN, Aadhaar or DigiLocker.', 'Answer the health questions for everyone on the policy.', 'A short face scan, and a video exam with Nyra if it\'s needed.', 'Accept with a one-time code and pay by UPI.'].forEach((t, i) => para(`${i + 1}. ${t}`)); }
+  sec(kind === 'quote' ? 'Good to know' : kind === 'ack' ? 'About this acknowledgement' : 'Good to know');
+  if (kind === 'ack') para('This acknowledges your proposal. It is not a policy: cover starts only when the policy is issued. If we can\'t offer cover, you get your money back.');
+  else { para('Cancel within 30 days of getting the policy for your money back, less the days covered and any medical tests.'); para('After 5 years of cover without a break, we can\'t refuse a claim over something you didn\'t tell us, unless it is fraud.'); }
+  need(40); para(`NxSure General Insurance Ltd · IRDAI Reg. No. [000] · UIN [UIN]. ${kind === 'quote' ? `Valid till ${fd(addDays(TODAY, 7))}. Sample, not a valid offer.` : kind === 'ack' ? 'Sample, not a valid document.' : `Cover ${fd(x.start)} to ${fd(x.end)}. Signed digitally by [AUTHORISED SIGNATORY]. Sample, not a valid policy.`}`, { size: 7, color: C.ink3 });
+  return P.bytes(`NxSure health ${kind} ${x.ref}`);
 }
 
 
@@ -8337,7 +8566,7 @@ STEP.hquote = {
       next: 'Continue', hint: 'Say “continue” or “download”',
     };
   },
-  wire(api) { api.body.addEventListener('click', e => { const a = e.target.closest('[data-a]'); if (!a) return; if (a.dataset.a === 'pdf') saveFile(`NxSure-quote-${S.health.quoteNo}.pdf`, healthPdf('quote')); if (a.dataset.a === 'edit') go('tune'); }); },
+  wire(api) { api.body.addEventListener('click', e => { const a = e.target.closest('[data-a]'); if (!a) return; if (a.dataset.a === 'pdf') docOpen('hquote'); if (a.dataset.a === 'edit') go('tune'); }); },
   value: () => S.health && S.seen.has('hquote') && S.health.tier ? `${inr(healthCalc(S.health).total)}, ${S.health.quoteNo || ''}` : '',
   done: () => S.seen.has('hquote'),
   cmd(t) { const l = t.toLowerCase(); if (/download|pdf/.test(l)) { press('[data-a=pdf]'); return ''; } if (/change|edit/.test(l)) { press('[data-a=edit]'); return ''; } if (/continue|yes|next|go ahead|ok/.test(l)) { press('.btn-next'); return ''; } return null; },
@@ -15165,7 +15394,7 @@ function voiceTurnEnd() {
   VOICE.heard = ''; VOICE.interim = ''; VOICE.turn0 = 0; VOICE.conf = 1;
   voicePaint();
   if (!t || voiceEcho(t)) return;
-  if (typeof vmhScan === 'function' && typeof REC !== 'undefined' && REC.cur && REC.cur.status === 'recording' && !document.body.classList.contains('vm-open')) vmhScan(t, 'rec');
+  if (typeof vmhScan === 'function' && typeof REC !== 'undefined' && REC.cur && REC.cur.status === 'recording' && !document.body.classList.contains('vm-open')) { vmhScan(t, 'rec'); if (typeof hlVoice === 'function' && VMH.passive) hlVoice(t); }
   const why = voiceNoise(t, t0, conf), top0 = voiceTop();
   // a filler sound is never an answer. Unclear or quiet speech can still be one, if it plainly matches a choice on screen
   if (why === 'filler' || (why && !(top0 && top0.weak))) { VOICE.dropped++; if (top0 && top0.noise) top0.noise(t, why); return; }
@@ -15479,6 +15708,11 @@ function vmScript(s) {
     if (x.kind === 'coach') Q.push({ id: `heard-${i}`, say: `During the proposal recording earlier, it sounded like someone said “${x.words}”. Is someone helping you with the answers?`, chips: [['no', 'No, it\'s just me'], ['yes', 'Yes, someone is']], then: a => { x.asked = true; V.review = true; return a.v === 'yes' ? [{ id: `heard-${i}-who`, say: 'That\'s fine. Who is it, and how are they related to you? The answers need to be your own.', open: true }] : null; } });
     else Q.push({ id: `heard-${i}`, say: `One thing from the proposal recording earlier. I heard ${lc1(x.topic)} mentioned: “${x.words}”. Can you tell me about that?`, open: true, then: () => { x.asked = true; V.review = true; return null; } });
   });
+  // a condition the customer's previous policy lists, that wasn't declared today
+  ((H.port && H.port.ped) || []).forEach((x, i) => {
+    const m = H.members.find(y => y.id === x.mid); if (!m || m.removed || (x.k && (m.conds.has(x.k) || m.flags.has(x.k)))) return;
+    Q.push({ id: `prevpol-${i}`, say: `Your policy with ${H.port.insurer} lists ${String(x.what).toLowerCase()}${x.who ? ` for your ${x.who}` : ''}, but it wasn't mentioned today. Could you tell me about that?`, open: true, then: () => { x.asked = true; V.review = true; aaMark(`Video exam: asked about ${x.what}, listed on the ${H.port.insurer} policy`); return null; } });
+  });
   active(H).forEach(m => {
     const w = who(m);
     if (m.rel !== 'self' && (m.conds.size || m.flags.has('hosp')) && Number(m.age) >= 18) Q.push({ id: `${m.id}-here`, kind: 'member', m });
@@ -15540,7 +15774,16 @@ function vmScript(s) {
   if (active(H).some(m => (m.need || []).some(x => REQ[x].kind === 'record'))) Q.push({ id: 'reports', kind: 'reports' });
   // the face scan: when the journey had no video, or its reading needs a closer look
   if (typeof scanVmNeed === 'function' && scanVmNeed(s)) Q.push({ id: 'scan', kind: 'scan' });
-  Q.push({ id: 'photo', kind: 'photo', say: `Thank you, ${nm}. Now one full-length photo, so you don't need to upload one. Please stand up and step back about two metres, so I can see you from head to toe. Tell me when you're ready.` });
+  const agPh = s.photo && s.photo.by === 'agent' && !(typeof photoIssues === 'function' && photoIssues(s.photo).length), fnd = agPh && typeof photoFindings === 'function' ? photoFindings(s.photo) : null;
+  if (fnd && fnd.mob && typeof mobSelf === 'function' && mobSelf(H) && H.mobAns == null) {
+    Q.push({ id: 'look-mob', say: `One more, if that's all right. ${fnd.mob.aids.length ? `In the photo taken earlier, I noticed ${listText(fnd.mob.aids)}. ` : ''}Do you use a mobility aid, or live with something that affects getting around, sight or hearing? It doesn't change your premium. It helps us plan claims and hospital visits around what works for you.`, chips: [['no', 'No'], ['yes', 'Yes']],
+      then: a => { const m = mobSelf(H); if (a.v !== 'yes') { H.mobAns = 'none'; return null; } H.mobAns = [m.id]; m.mob = true; m.fu.mob = { what: [], aid: fnd.mob.aids.slice(), since: '', help: 'None' }; aaMark('Video exam: getting around, sight or hearing, details noted'); return [{ id: 'look-mob-what', say: 'Thank you. What does it affect?', chips: FU.mob.fields[0].o.map(x => [x, x]), then: b => { m.fu.mob.what = [b.text]; return null; } }, { id: 'look-mob-since', say: 'And since when?', chips: FU.mob.fields[2].o.map(x => [x, x]), then: c => { m.fu.mob.since = c.text; return null; } }]; } });
+  }
+  if (fnd && (fnd.inj.length || fnd.dev.length)) {
+    const seen = listText([...fnd.inj, ...fnd.dev]);
+    Q.push({ id: 'look-inj', say: `In the full-length photo taken earlier, I noticed ${seen}. I hope you're doing all right. Could you tell me a little about it, and whether a doctor is looking after it?`, open: true, then: () => { V.review = true; aaMark(`Video exam: asked about ${seen}, seen in the full-length photo`); return null; } });
+  }
+  if (!agPh) Q.push({ id: 'photo', kind: 'photo', say: `Thank you, ${nm}. Now one full-length photo, so you don't need to upload one. Please stand up and step back about two metres, so I can see you from head to toe. Tell me when you're ready.` });
   Q.push({ id: 'tests', kind: 'tests' });
   Q.push({ id: 'out', kind: 'auto', say: () => vmOutcome(s) });
   Q.push({ id: 'xs', kind: 'xsell' });
@@ -16488,6 +16731,19 @@ function vmhTick() {
 }
 setInterval(vmhTick, 3000);
 window.vmhPause = on => { VMH.paused = !!on; vmhTick(); };
+// what the full-length photo plainly shows, in words Nyra can use gently. Never guessed from body shape, age or posture:
+// only an aid, a cast or a device the vision check reported as plainly visible
+const VMH_AID = { wheelchair: 'a wheelchair', crutches: 'crutches', walker: 'a walker', walking_stick: 'a walking stick', prosthetic_limb: 'a prosthetic limb', brace_or_cast: 'a brace or a cast', white_cane: 'a white cane' };
+const VMH_INJ = { cast: 'a cast', bandage: 'a bandage', sling: 'a sling', neck_brace: 'a neck brace', eye_patch: 'an eye patch' };
+const VMH_DEV = { oxygen: 'an oxygen tube', hearing_aid: 'a hearing aid', insulin_pump: 'an insulin pump' };
+function photoFindings(P) {
+  const V = P && P.vision; if (!V || typeof V !== 'object') return { mob: null, inj: [], dev: [] };
+  const aids = (V.aids || []).map(a => VMH_AID[a]).filter(Boolean);
+  const mob = V.mobility_aid_visible === true || V.limb_difference_visible === true ? { aids } : null;
+  const inj = V.injury_visible === true ? ((V.injuries || []).map(a => VMH_INJ[a] || 'an injury').filter((x, i, a) => a.indexOf(x) === i)) : [];
+  const dev = V.medical_device_visible === true ? ((V.devices || []).map(a => VMH_DEV[a] || 'a medical device').filter((x, i, a) => a.indexOf(x) === i)) : [];
+  return { mob, inj: inj.length || V.injury_visible !== true ? inj : ['an injury'], dev: dev.length || V.medical_device_visible !== true ? dev : ['a medical device'] };
+}
 
 /* ---------- the choice on the assessment screen ---------- */
 function vmCardHtml(s, o = {}) {
@@ -16977,8 +17233,8 @@ const PH_CLOSE = 0.17, PH_DARK = 42, PH_BLUR = 18;
 const PHOTO_PROMPT = `You are checking a photo taken during an insurance purchase in India. The customer was asked for a full-length photo of themselves, from head to toe, standing or seated. The photo is matched with their KYC photo for identity.
 Reply with only a JSON object in this shape:
 {"people": number, "face_visible": true|false, "full_length": true|false, "photo_of_screen_or_print": true|false, "edited": true|false, "lighting_ok": true|false,
- "mobility_aid_visible": true|false, "aids": ["any of: wheelchair, crutches, walker, walking_stick, prosthetic_limb, brace_or_cast, white_cane, other"], "limb_difference_visible": true|false}
-Rules: report only what is plainly visible. full_length is true when the person is in view from head to feet, or seated with the whole body in view. photo_of_screen_or_print is true for a picture of a phone, monitor or printed photo: bezels, moire, glare lines or paper edges. edited is true only for clear signs such as a pasted face, cut-outs or a heavy filter. Set mobility_aid_visible only when an aid such as a wheelchair, crutches, a walker, a walking stick, a prosthetic limb or a brace is clearly visible with the person, and limb_difference_visible only when it is unmistakable. Never guess about health or disability from body shape, age, posture, skin or anything else. If there is no person in the photo, reply {"people": 0}.`;
+ "mobility_aid_visible": true|false, "aids": ["any of: wheelchair, crutches, walker, walking_stick, prosthetic_limb, brace_or_cast, white_cane, other"], "limb_difference_visible": true|false, "injury_visible": true|false, "injuries": ["any of: cast, bandage, sling, neck_brace, eye_patch, other"], "medical_device_visible": true|false, "devices": ["any of: oxygen, hearing_aid, insulin_pump, other"]}
+Rules: report only what is plainly visible. full_length is true when the person is in view from head to feet, or seated with the whole body in view. photo_of_screen_or_print is true for a picture of a phone, monitor or printed photo: bezels, moire, glare lines or paper edges. edited is true only for clear signs such as a pasted face, cut-outs or a heavy filter. Set mobility_aid_visible only when an aid such as a wheelchair, crutches, a walker, a walking stick, a prosthetic limb or a brace is clearly visible with the person, and limb_difference_visible only when it is unmistakable. Set injury_visible only for a cast, bandage, sling, neck brace or eye patch that is plainly visible, and medical_device_visible only for a device plainly worn or attached, such as an oxygen tube, a hearing aid or an insulin pump. Never guess about health or disability from body shape, age, posture, skin or anything else. If there is no person in the photo, reply {"people": 0}.`;
 
 const ICO_PERSON = '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.6" r="2.4"/><path d="M8.2 21.5l1.3-8.2-2.3-1.1.9-4.5h7.8l.9 4.5-2.3 1.1 1.3 8.2"/></g></svg>';
 const photoGuide = () => '<svg class="fp-guide" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width=".8" stroke-dasharray="2.2 1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="12.5" r="6.2"/><path d="M41.5 21.5q8.5-3 17 0l4.5 3.2 2.6 24.6-4.2.6-2.2-17.6-.5 24.6-1.6 37.6h-5.3L50 60.4l-1.8 36.1h-5.3l-1.6-37.6-.5-24.6-2.2 17.6-4.2-.6 2.6-24.6z"/></g><path d="M30 97.5h40" stroke="currentColor" stroke-width=".8" stroke-linecap="round" opacity=".7"/></svg>';
@@ -20431,8 +20687,9 @@ function acctDoc(kind, key, isProp) {
   if (!p) return;
   const name = `NxSure-${kind}-${String(p.no).replace(/\W+/g, '-')}.pdf`;
   if (p.sref && kind === 'policy' && p.product === 'motor') { docOpen('policy', p.sref); return; }
+  if (p.sref && kind === 'policy' && p.product === 'health' && p.sref.health) { docOpen('hpolicy', p.sref); return; }
   if (p.sref && kind === 'policy') { saveFile(name, withS(p.sref, () => isSme(p.product) ? smePdf('policy') : p.product === 'motor' ? motorPdf('policy') : healthPdf('policy'))); return; }
-  if (p.sref && kind === 'ack') { saveFile(name, withS(p.sref, () => healthPdf('ack'))); return; }
+  if (p.sref && kind === 'ack') { docOpen('hack', p.sref); return; }
   if (kind.startsWith('end:')) { const r = ACCT.requests.find(x => x.ref === kind.slice(4)); saveFile(`NxSure-endorsement-${r.endNo.replace(/\W+/g, '-')}.pdf`, endPdf(p, r)); return; }
   saveFile(name, docPdf(kind, p));
 }
@@ -22743,6 +23000,50 @@ const INSTALL_W = { p: null };
   addEventListener('appinstalled', function () { var d = document.querySelector('.pwa-tip'); if (d) d.remove(); });
   if (ios) setTimeout(function () { show('To install it, tap Share, then Add to Home Screen.', false); }, 3500);
 })();
+</script>
+<script>
+/* ================= Web view and Mobile view, from the top bar =================
+   On a laptop the page can be seen as it is on a phone. Mobile opens the same page in a phone-sized frame on top,
+   with its own session; Web goes back to the page underneath, which keeps everything as it was. The phone frame
+   stays open in the background, so going back to Mobile carries on where it was left. Inside the frame, and on a
+   real phone, the switch isn't shown. */
+const PVX = { inner: (() => { try { return new URLSearchParams(location.search).get('pv') === '1'; } catch (e) { return false; } })(), el: null, on: false };
+if (PVX.inner) document.documentElement.classList.add('pv-in');
+function pvSw() {
+  const ph = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.4"/><path d="M11 18.5h2"/></svg>';
+  const web = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 20.5h8M12 17v3.5"/></svg>';
+  return `<div class="pv-sw" role="group" aria-label="View as"><button type="button" data-pv="web" aria-pressed="${!PVX.on}">${web}<span>Web</span></button><button type="button" data-pv="phone" aria-pressed="${PVX.on}">${ph}<span>Mobile</span></button></div>`;
+}
+function pvSync() { document.querySelectorAll('.pv-sw [data-pv]').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.pv === 'phone') === PVX.on))); }
+function pvFit() {
+  const d = PVX.el && PVX.el.querySelector('.pvx-dev'); if (!d) return;
+  const s = Math.min(1, (innerHeight - 96) / 872, (innerWidth - 32) / 418);
+  d.style.setProperty('--pvs', Math.max(0.45, s).toFixed(3));
+}
+function pvUrl() {
+  const u = new URL(location.href); u.searchParams.set('pv', '1'); return u.toString();
+}
+function pvOpen() {
+  if (!PVX.el) {
+    const x = document.createElement('div'); x.className = 'pvx'; x.setAttribute('role', 'dialog'); x.setAttribute('aria-modal', 'true'); x.setAttribute('aria-label', 'Mobile view');
+    x.innerHTML = `<div class="pvx-bar">${pvSw()}<span class="pvx-t">How it looks on a phone, 390 × 844</span><a class="pvx-a" href="${pvUrl()}" target="_blank" rel="noopener">Open in a new tab</a><button type="button" class="pvx-x" data-pv="web" aria-label="Back to the web view">×</button></div>
+      <div class="pvx-dev"><iframe title="Mobile view" src="${pvUrl()}" allow="camera; microphone; geolocation; clipboard-write; autoplay; fullscreen; display-capture"></iframe></div>`;
+    document.body.appendChild(x); PVX.el = x;
+    x.addEventListener('click', e => { if (e.target === x) pvClose(); });
+  }
+  PVX.el.hidden = false; PVX.on = true; document.documentElement.classList.add('pv-open'); pvFit(); pvSync();
+  setTimeout(() => { try { PVX.el.querySelector('iframe').focus(); } catch (e) { /* the frame takes focus on a tap */ } }, 60);
+}
+function pvClose() { if (PVX.el) PVX.el.hidden = true; PVX.on = false; document.documentElement.classList.remove('pv-open'); pvSync(); }
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-pv]'); if (!b || PVX.inner) return;
+  e.preventDefault(); if (b.dataset.pv === 'phone') pvOpen(); else pvClose();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && PVX.on) pvClose(); });
+addEventListener('resize', pvFit);
+// pages whose top bar is plain HTML get the switch in a slot
+function pvFill() { document.querySelectorAll('.pv-host:empty').forEach(h => { h.innerHTML = pvSw(); }); }
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pvFill); else pvFill();
 </script>
 </body>
 </html>
