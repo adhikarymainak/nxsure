@@ -4086,8 +4086,8 @@ div.cc-mini{cursor:default}
 .pvx-t{opacity:.72}
 .pvx-a{color:#C9BFFF;text-decoration:underline;text-underline-offset:3px}
 .pvx-x{border:0;background:rgba(255,255,255,.14);color:#fff;width:34px;height:34px;border-radius:50%;font-size:22px;line-height:1;cursor:pointer}
-.pvx-dev{--pvs:1;position:relative;width:454px;height:956px;padding:12px;border-radius:50px;background:#0B0A14;box-shadow:0 0 0 2px #2B2840,0 30px 80px -20px rgba(0,0,0,.7);transform:scale(var(--pvs));transform-origin:top center;flex:none}
-.pvx-dev iframe{display:block;width:430px;height:932px;border:0;border-radius:40px;background:#fff;clip-path:inset(0 round 40px)}
+.pvx-dev{--pvs:1;position:relative;width:436px;height:939px;padding:12px;border-radius:50px;background:#0B0A14;box-shadow:0 0 0 2px #2B2840,0 30px 80px -20px rgba(0,0,0,.7);transform:scale(var(--pvs));transform-origin:top center;flex:none}
+.pvx-dev iframe{display:block;width:412px;height:915px;border:0;border-radius:40px;background:#fff;clip-path:inset(0 round 40px)}
 html.pv-open,html.pv-open body{overflow:hidden}
 @media (max-width:760px){.pvx{display:none!important}}
 /* health with the agent: the policy upload, porting, the link from any step, the face match and voice */
@@ -4177,14 +4177,65 @@ body.rec-env .recwin video,body.rec-env .fg-cam video,body.rec-env .fs-cam video
 .pf-foot.qs-t1 .pf-qs .qs-s{display:inline}
 .pf-foot.qs-t2 .pf-qs{width:46px;padding:0;gap:0}
 .pf-foot.qs-t2 .pf-qs .qs-s{display:none}
+/* what the customer gets on WhatsApp */
+.nxwa .nxwa-ph{grid-template-rows:auto minmax(0,1fr) auto;background:#EFE7DD}
+.nxwa-top{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#F7F5F2;border-bottom:1px solid rgba(0,0,0,.06);color:#111}
+.nxwa-back .pi{width:20px;height:20px;color:#333}
+.nxwa-av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid #E4E1EA}
+.nxwa-av svg,.nxwa-av .p-logo{width:22px;height:22px}
+.nxwa-who b{display:flex;align-items:center;gap:5px;font-size:15px;font-weight:650}
+.nxwa-who i{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;background:#25D366;color:#fff}
+.nxwa-who i .pi{width:10px;height:10px;stroke-width:3}
+.nxwa-who small{display:block;font-size:12px;color:#667}
+.nxwa-chat{overflow-y:auto;overscroll-behavior:contain;padding:14px 12px 18px;display:flex;flex-direction:column;gap:6px;background:radial-gradient(circle at 1px 1px,rgba(0,0,0,.05) 1px,transparent 0) 0 0/18px 18px,#EFE7DD}
+.nxwa-day{align-self:center;font-size:12px;background:#fff;border-radius:8px;padding:3px 10px;color:#556;box-shadow:0 1px 1px rgba(0,0,0,.06);margin-bottom:4px}
+.nxwa-b{position:relative;align-self:flex-start;max-width:90%;background:#fff;border-radius:4px 14px 14px 14px;padding:5px 5px 24px;box-shadow:0 1px 1px rgba(0,0,0,.08);font-size:14px;line-height:1.45;color:#111}
+.nxwa-b p{margin:6px 7px 0}
+.nxwa-b p.nxwa-sig{color:#556;font-size:13px}
+.nxwa-img{border-radius:10px;overflow:hidden;background:linear-gradient(160deg,#ECE8FF 0%,#E4F6EE 100%)}
+.nxwa-art{padding:16px 22px 0;--la-bg:#EAEBF8}
+.nxwa-art .la{max-height:150px;margin:0 auto}
+.nxwa-cap{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 12px 12px}
+.nxwa-cap b{font:700 22px/1.1 var(--p-font,system-ui);color:#111;letter-spacing:-.01em}
+.nxwa-cap small{flex-basis:100%;font-size:12px;color:#556}
+.nxwa-tag{font:700 12px/1.4 var(--p-font,system-ui);border:1.5px solid #222;border-radius:5px;padding:1px 6px;background:#fff;letter-spacing:.04em;color:#111}
+.nxwa-pdf{display:flex;align-items:center;gap:10px;width:calc(100% - 10px);margin:10px 5px 0;padding:8px 10px;border:0;border-radius:10px;background:#F2F1EE;cursor:pointer;text-align:left;font:inherit;color:#111}
+.nxwa-pdfi{flex:none;width:30px;height:36px;border-radius:4px;background:#E2463A;color:#fff;font:800 9.5px/36px system-ui;text-align:center;letter-spacing:.04em}
+.nxwa-pdf b{display:block;font-size:13px;font-weight:600;word-break:break-all}
+.nxwa-pdf small{font-size:11.5px;color:#667}
+.nxwa-pdf .pi{margin-left:auto;width:18px;height:18px;color:#667;flex:none}
+.nxwa-time{position:absolute;right:10px;bottom:5px;font-size:11px;color:#889}
+.nxwa-btns{align-self:flex-start;width:90%;display:grid;gap:4px}
+.nxwa-btns button{display:flex;align-items:center;justify-content:center;gap:8px;padding:11px;border:0;border-radius:10px;background:#fff;color:#0B7E5B;font:600 14.5px var(--p-font,system-ui);cursor:pointer;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.nxwa-btns button:hover{background:#F6FFFA}
+.nxwa-btns .pi{width:17px;height:17px}
+.nxwa-comp{display:flex;align-items:center;gap:10px;padding:8px 12px 12px;background:#F7F5F2;color:#667}
+.nxwa-comp .pi{width:20px;height:20px}
+.nxwa-comp i{flex:1;font-style:normal;background:#fff;border-radius:20px;padding:8px 14px;font-size:14px;color:#99a}
+@media (max-width:520px){.nxwa-art{padding:12px 18px 0}.nxwa-art .la{max-height:104px}.nxwa-b{font-size:13.5px}}
 /* the partner app: the actions, without the explanations. Partners know the products. */
-.newgrid.lean{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
-.newc.lean{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px;padding:14px 16px}
-.newc.lean b{font-size:15px}
-.newc.lean .nc-ic{width:38px;height:38px}
-.newc.hero.lean{grid-template-columns:auto minmax(0,1fr) auto;width:100%;margin-bottom:10px}
-.new-h.lean{margin:22px 0 10px;font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--p-ink3)}
-@media (max-width:640px){.newgrid.lean{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.newc.lean{gap:10px;padding:12px}.newc.lean b{font-size:14px;line-height:1.25}.newc.lean .nc-ic{width:34px;height:34px}}
+.new-l{display:grid;gap:20px;align-items:start}
+.new-l.has-side{grid-template-columns:minmax(0,1fr) minmax(300px,380px)}
+.new-main{display:grid;gap:22px;min-width:0}
+.new-h.lean{margin:0 0 10px;font-size:12.5px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--p-ink3)}
+.newgrid.lean{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.newc.lean{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:18px;min-height:118px;padding:16px;border-radius:16px}
+.newc.lean b{font-size:15px;line-height:1.25}
+.newc.lean .nc-ic{width:42px;height:42px;border:0;border-radius:12px;background:var(--p-brand-soft);color:var(--p-brand-ink)}
+.newc.lean .nc-ic .pi{width:21px;height:21px}
+.newc.lean:hover{border-color:var(--p-brand);box-shadow:0 10px 24px -18px rgba(70,40,200,.55)}
+.newc.hero.lean{flex-direction:row;align-items:center;min-height:0;width:100%;margin-bottom:16px}
+.newc.hero.lean b{flex:1}
+.new-side .pc{margin:0}
+.new-left{list-style:none;margin:0;padding:0;display:grid}
+.new-left li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--p-line)}
+.new-left li:first-child{border-top:0;padding-top:0}
+.new-left b{display:block;font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.new-left small{display:block;font-size:12px;color:var(--p-ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.new-left em{font-style:normal;font-weight:600;font-size:13px;font-variant-numeric:tabular-nums}
+.new-left .pb{margin:0}
+@media (max-width:1180px){.new-l.has-side{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.newgrid.lean{gap:8px}.newc.lean{min-height:96px;gap:12px;padding:12px;border-radius:14px}.newc.lean b{font-size:13.5px}.newc.lean .nc-ic{width:36px;height:36px;border-radius:10px}.newc.lean .nc-ic .pi{width:19px;height:19px}.new-main{gap:18px}}
 /* the bank's New policy: the same, without the descriptions */
 .bk-rs-h p,.bk-rp-tx p,.bk-rp-tx small,.p-view .pc:has(.steps4){display:none!important}
 .p-view .ph:has(+ .bk-tabs) p,.p-view .ph:has(~ .bk-rs) p{display:none}
@@ -4208,6 +4259,132 @@ body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .mv-gsout:has(em.eq) .mv-gswhat{
 body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .tile-sub[data-lean=hide]{display:none}
 .qs-m .pf-opt small,.qs-m .pf-msg>small:last-child{display:none}
 .qs-m .qs-how .pf-opt{padding:10px 14px;align-items:center}
+
+/* ---- compact layouts, now the explanations are gone ---- */
+body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .pf-opt{gap:12px;padding:12px 14px;align-items:center}
+body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .pf-opt b{margin:0}
+body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .pf-opts{gap:10px}
+body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .pf-plans{grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px}
+body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .pf-plan{padding:12px;gap:2px;align-content:center}
+body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .pf-plan .pf-pp{font-size:16px}
+body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .tiles{gap:10px}
+body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .tile{padding:12px 14px;border-radius:14px;gap:6px}
+body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .tile .who-ic{width:40px;height:40px;border-radius:12px;margin:0}
+body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .tile .who-ic svg{width:22px;height:22px}
+body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .tile .tile-name{font-size:15px}
+body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .tile .tile-art{padding:8px;margin:0}
+body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .sm-who{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .mv-doc{padding:12px 14px}
+body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .mv-oppl li{grid-template-columns:minmax(0,1fr) auto auto!important;padding:8px 10px 8px 12px;gap:10px}
+body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .mv-oppl li .pb{grid-column:auto!important}
+body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .mv-earnh{flex-wrap:nowrap;align-items:center}
+body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .mv-earnh>div{flex:1 1 auto}
+body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .mv-earnh>div>b{display:inline-block}
+body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .mv-earnh>div>span{display:inline-block;margin-left:8px}
+body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .mv-earnh>div>span b{display:inline;font-size:14px}
+body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .mv-earnp{flex:0 0 auto!important;text-align:right!important;padding-left:14px!important;border-left:1px solid var(--p-line)!important}
+body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .mv-earnp>span{display:none}
+@media (max-width:1080px){body:not(.nx-web):not(.nx-wa) .pf .pf-side:has(.pf-sum.empty){display:none}}
+@media (max-width:640px){
+  body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .pf-opts:has(>.pf-opt:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+  body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .pf-opts:has(>.pf-opt:nth-child(2):last-child) .pf-opt{flex-direction:column;align-items:flex-start;gap:10px;padding:12px}
+  body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .pf-opts:has(>.pf-opt:nth-child(2):last-child) .pf-opt b{font-size:13.5px;line-height:1.3}
+  body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .mv-docs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .mv-doc{flex-direction:column;align-items:flex-start;gap:10px;padding:12px}
+  body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .mv-doc b{font-size:13.5px;line-height:1.3}
+  body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .mv-dts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .mv-dt{grid-template-columns:auto minmax(0,1fr);row-gap:8px;padding:12px}
+  body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .mv-dt .mv-dto{grid-column:1/-1}
+  body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .sm-who{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}
+  body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .tile{padding:12px}
+  body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .tile .tile-name{font-size:14px;line-height:1.3}
+  body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .mv-earnh .pf-oi{display:none}
+}
+
+/* less scrolling on a phone */
+body:not(.nx-web):not(.nx-wa) .pf[data-step="vehicle"] .jp-ban{display:none}
+body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .mv-gsout:has(em.eq){display:none}
+body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .hl-age{display:none}
+@media (max-width:640px){
+  body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .mv-startc{padding:16px}
+  body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .mv-start{gap:12px}
+  body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .mv-h{font-size:18px}
+  body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .mv-nl{display:none}
+  body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .mv-hrow .mv-newbtn{padding:4px 6px;font-size:13px}
+  body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .mv-find{grid-template-columns:minmax(0,1fr) auto;gap:8px}
+  body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .mv-find .pb{padding:0 14px;min-height:50px}
+  body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .mv-find .gq-l{display:none}
+  body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .mv-find .gq-s{display:inline}
+  body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .mv-plate{min-height:50px}
+  body:not(.nx-web):not(.nx-wa) #papp .pf [data-pfmain] .mv-plate input{font-size:19px!important;padding:0 10px!important}
+  body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .mv-or{display:none}
+  body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .mv-doc{gap:8px;padding:10px 12px}
+  body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .mv-doc .pf-oi{width:32px;height:32px;border-radius:9px}
+  body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .mv-doc .mv-pts{position:absolute;top:8px;right:8px}
+  body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .mv-bulk{margin-top:0;padding:10px 12px;gap:8px 10px;align-items:center}
+  body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .mv-bulk .pf-oi{width:32px;height:32px;border-radius:9px}
+  body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .mv-bulka{grid-column:1/-1;margin:0}
+  body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .mv-bulka .pb{padding:6px 10px;font-size:12.5px}
+  /* the premium: one slim bar */
+  body:not(.nx-web):not(.nx-wa) .pf .pf-side{padding:10px 14px;gap:8px}
+  body:not(.nx-web):not(.nx-wa) .pf .pf-sum{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:8px;align-items:baseline}
+  body:not(.nx-web):not(.nx-wa) .pf .pf-sum b{font-size:21px}
+  body:not(.nx-web):not(.nx-wa) .pf .pf-sum>span{grid-column:1/-1;font-size:12px}
+  body:not(.nx-web):not(.nx-wa) .pf .pf-side [data-act=pfquote]{font-size:0;gap:0;width:40px;height:40px;padding:0}
+  body:not(.nx-web):not(.nx-wa) .pf .pf-side [data-act=pfquote] .pi{width:18px;height:18px}
+  /* the header */
+  body:not(.nx-web):not(.nx-wa) .pf .pf-head h1{font-size:20px}
+}
+/* the points strip: one slim line for one item, a short list for more */
+body:not(.nx-wa) .jp-ban{gap:6px;margin:0 0 14px;padding:10px 12px;border:1px solid color-mix(in srgb,var(--k-gold) 40%,var(--k-line));border-radius:14px;background:linear-gradient(100deg,color-mix(in srgb,var(--k-gold-soft) 90%,var(--k-card)) 0%,var(--k-card) 75%)}
+body:not(.nx-wa) .jp-ban.done{border-style:solid;border-color:color-mix(in srgb,var(--k-ok) 35%,var(--k-line));background:linear-gradient(100deg,color-mix(in srgb,var(--k-ok) 10%,var(--k-card)) 0%,var(--k-card) 75%)}
+body:not(.nx-wa) .jp-ban-h{gap:10px;flex-wrap:nowrap}
+body:not(.nx-wa) .jp-ban-h b{font-size:12.5px;font-weight:600;color:var(--k-ink2);min-width:0;flex:1}
+body:not(.nx-wa) .jp-star{width:26px;height:26px;border-radius:50%;box-shadow:0 4px 10px -4px color-mix(in srgb,var(--k-gold) 70%,transparent)}
+body:not(.nx-wa) .jp-star svg{width:14px;height:14px}
+body:not(.nx-wa) .jp-bal{font-size:11.5px;font-weight:650;padding:2px 8px;border:1px solid color-mix(in srgb,var(--k-gold) 35%,var(--k-line));white-space:nowrap}
+body:not(.nx-wa) .jp-ban ul{gap:4px;padding-left:36px}
+body:not(.nx-wa) .jp-ban li{grid-template-columns:16px minmax(0,1fr) auto auto;gap:8px;font-size:13.5px;font-weight:550}
+body:not(.nx-wa) .jp-chk{width:16px;height:16px;border-width:1.5px}
+body:not(.nx-wa) .jp-chk svg{width:11px;height:11px}
+body:not(.nx-wa) .jp-pt{font-size:12px;font-weight:750;color:color-mix(in srgb,var(--k-gold) 60%,#5A3A00);background:color-mix(in srgb,var(--k-gold) 18%,var(--k-card));border-radius:999px;padding:3px 9px}
+body:not(.nx-wa) .jp-off{font-size:12px;font-weight:650}
+body:not(.nx-wa) .jp-ban li.act{margin:0;padding:0;border-radius:6px}
+/* one item: the star, what to do, and the points, in one line */
+body:not(.nx-wa) .jp-ban:has(ul>li:only-child){display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:10px;row-gap:1px;padding:9px 12px}
+body:not(.nx-wa) .jp-ban:has(ul>li:only-child) :is(.jp-ban-h,ul,li){display:contents}
+body:not(.nx-wa) .jp-ban:has(ul>li:only-child) .jp-star{grid-column:1;grid-row:1/span 2}
+body:not(.nx-wa) .jp-ban:has(ul>li:only-child) .jp-ban-h b{grid-column:2;grid-row:1;font-size:11.5px;font-weight:600;letter-spacing:.02em;color:var(--k-ink2)}
+body:not(.nx-wa) .jp-ban:has(ul>li:only-child) .jp-bal{display:none}
+body:not(.nx-wa) .jp-ban:has(ul>li:only-child) .jp-chk{display:none}
+body:not(.nx-wa) .jp-ban:has(ul>li:only-child) .jp-t{grid-column:2;grid-row:2;font-size:13.5px;font-weight:600;color:var(--k-ink)}
+body:not(.nx-wa) .jp-ban:has(ul>li:only-child) .jp-off{grid-column:2;grid-row:3}
+body:not(.nx-wa) .jp-ban:has(ul>li:only-child) .jp-pt{grid-column:3;grid-row:1/span 2}
+body:not(.nx-wa) .jp-ban:has(ul>li.got:only-child) .jp-t::before{content:"✓ ";color:var(--k-ok)}
+@media (max-width:560px){body:not(.nx-wa) .jp-ban ul{padding-left:0}body:not(.nx-wa) .jp-ban li{grid-template-columns:16px minmax(0,1fr) auto}}
+/* the quote, shorter on a phone */
+@media (max-width:640px){
+  body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .mv-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px}
+  body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .mv-facts .pf-alt{margin:0;grid-column:1/-1;justify-self:start}
+  body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .mv-gst,body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .mv-gst:has([data-mvgoth]:not([hidden])){grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+  body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .mv-gst .pb{grid-column:1/-1;justify-self:stretch}
+  body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .mv-low .pf-seg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px;max-width:calc(100% + 32px);display:flex}
+  body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .mv-low .pf-seg::-webkit-scrollbar{display:none}
+  body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .mv-low .pf-seg label{flex:none}
+  body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .mv-low .pf-seg span{white-space:nowrap}
+}
+@media (max-width:640px){
+  body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .mv-facts>span{display:flex;flex-direction:column;gap:1px;font-size:12px;line-height:1.3}
+  body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .mv-facts>span b{margin:0;font-size:13.5px}
+}
+
+/* New policy: a picture for each product */
+.newc.lean.has-art{gap:10px;justify-content:flex-end;padding:12px 14px 14px}
+.newc.lean .nc-art{display:flex;align-items:flex-end;justify-content:flex-start;width:100%;height:64px;--la-bg:var(--p-card)}
+.newc.lean .nc-art .la{max-height:64px;width:auto;max-width:100%}
+.newc.lean.has-art:hover .nc-art{transform:translateY(-1px)}
+@media (max-width:640px){.newc.lean .nc-art{height:50px}.newc.lean .nc-art .la{max-height:50px}.newc.lean.has-art{min-height:104px;padding:10px 10px 12px}}
+@media (max-width:640px){body:not(.nx-web):not(.nx-wa) .pf [data-pfmain] .pf-card:has(.hl-port) .p-kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}}
 /* motor: from the vehicle number to the policy */
 .mv-startc{padding:24px}
 .mv-start{display:grid;gap:18px}
@@ -4828,6 +5005,66 @@ p.mv-regblk{display:block}
 .pf[data-step="vehicle"] .pf-grid:not(:has(.pf-recslot > *)){grid-template-columns:minmax(0,1fr)}
 .pf[data-step="vehicle"] .pf-grid:not(:has(.pf-recslot > *)) .pf-sidecol{display:none}
 .pf[data-step="vehicle"] .pf-main{max-width:860px}
+
+/* the vehicle step: a new vehicle next to the heading, the points on the policy tile */
+.mv-hrow{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap}
+.mv-hrow .mv-h{margin:0}
+.mv-hrow .mv-newbtn{margin:0;padding:6px 10px;white-space:nowrap}
+.mv-hrow .mv-newbtn[hidden]{display:none}
+.mv-doc{position:relative}
+.mv-pts{margin-left:auto;font-style:normal;font-size:12px;font-weight:700;color:#9A5A00;background:#FFF1D6;border-radius:999px;padding:3px 9px;white-space:nowrap;flex:none}
+.gq-s{display:none}
+
+/* the packs: what's in each folds away; a count stays */
+.mv-bxc{font-size:12px;color:var(--p-ink3);font-weight:500}
+.mv-bxs:not(.open) .mv-inc{display:none}
+.mv-bxs.open .mv-bxc{display:none}
+.mv-incT{display:inline-flex;align-items:center;gap:6px;justify-self:start;margin:2px 0 0;padding:6px 2px;border:0;background:none;color:var(--p-brand-ink);font:600 13px var(--p-font);cursor:pointer}
+.mv-incT .pi{width:16px;height:16px;transition:transform .15s}
+.mv-incT[aria-expanded="true"] .pi{transform:rotate(180deg)}
+/* folding sections: add-ons, and the ways to lower the premium */
+.mv-addd,.pf-addd{border:1px solid var(--p-line2);border-radius:12px;padding:0 12px}
+.mv-addd>summary,.pf-addd>summary,.mv-lowd>summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;padding:12px 0}
+.mv-addd>summary::-webkit-details-marker,.pf-addd>summary::-webkit-details-marker,.mv-lowd>summary::-webkit-details-marker{display:none}
+.mv-addd>summary b,.pf-addd>summary b,.mv-lowd>summary b{font-size:14px}
+.mv-addd>summary em,.pf-addd>summary em,.mv-lowd>summary em{flex:1;font-style:normal;font-size:12.5px;color:var(--p-ink3);text-align:right;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mv-addd>summary .pi,.pf-addd>summary .pi,.mv-lowd>summary .pi{width:18px;height:18px;flex:none;color:var(--p-ink3);transition:transform .15s}
+.mv-addd[open]>summary .pi,.pf-addd[open]>summary .pi,.mv-lowd[open]>summary .pi{transform:rotate(180deg)}
+.mv-addd[open],.pf-addd[open]{padding-bottom:12px}
+.mv-lowd>summary{padding:0}
+.mv-lowd:not([open]){gap:0}
+/* the target price: target, nearest premium and commission side by side */
+.mv-tp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mv-tp>div{display:grid;gap:2px;align-content:start;padding:10px 12px;border-radius:12px;background:var(--p-sub);min-width:0}
+.mv-tp small{font-size:12px;font-weight:600;color:var(--p-ink3)}
+.mv-tp b{font:650 18px/1.2 var(--p-font);font-variant-numeric:tabular-nums}
+.mv-tp em{font-style:normal;font-size:12px;font-weight:600;color:var(--p-ink3)}
+.mv-tp em.ok,.mv-tp em.down{color:var(--p-ok)}
+.mv-tp em.up{color:var(--p-warn)}
+.mv-tp .mv-tpe{background:var(--p-ok-soft)}
+.mv-tp .mv-tpe b{color:var(--p-ok)}
+.mv-tplim{margin:0;font-size:12.5px;color:var(--p-warn)}
+@media (max-width:420px){.mv-tp{gap:6px}.mv-tp>div{padding:8px 9px}.mv-tp b{font-size:15.5px}.mv-tp em{font-size:11.5px}}
+
+/* the vehicle, with a picture of it */
+.mv-vs:has(.mv-vart){align-items:flex-start}
+.mv-vs .pf-plate{order:1}
+.mv-vart{order:2;margin-left:auto;width:132px;margin-top:-6px;margin-bottom:-10px;--la-bg:var(--p-card)}
+.mv-vart .la{max-height:72px}
+.mv-vs:has(.mv-vart) .mv-vsb{order:3;flex-basis:100%}
+.mv-vs:has(.mv-vart)>.pp{order:4}
+@media (max-width:640px){.mv-vart{width:112px}.mv-vart .la{max-height:60px}}
+
+/* folded packs fit side by side on a phone; opened, they scroll as before */
+@media (max-width:860px){
+  .mv-bxs:not(.open){grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-columns:auto;overflow:visible;gap:8px}
+  .mv-bxs:not(.open) .mv-bx{padding:10px;gap:3px}
+  .mv-bxs:not(.open) .mv-bxh{flex-direction:column;align-items:flex-start;gap:3px}
+  .mv-bxs:not(.open) .mv-bxh b{font-size:13px;line-height:1.25}
+  .mv-bxs:not(.open) .mv-bxh em{font-size:10.5px;padding:1px 6px}
+  .mv-bxs:not(.open) .mv-bxp{font-size:16px}
+  .mv-bxs:not(.open) .mv-bxp small{display:block;font-size:11px}
+}
 /* the agent's home: camera and mic */
 .st-quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 16px}
 .st-qb{display:flex;align-items:center;gap:14px;text-align:left;padding:16px 18px;border-radius:16px;border:1px solid var(--p-line);background:var(--p-card);color:var(--p-ink);font:inherit;cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .15s}
@@ -21355,7 +21592,7 @@ HX.learn = id => {
    the customer journey, opened from here to show what they see. */
 const PF_STEPS = {
   // after KYC: the discount tiles and consents; for health, the declaration, the photo, then cover made for them
-  motor: [['vehicle', 'Vehicle'], ['cover', 'Quote'], ['mdisc', 'More discount'], ['customer', 'KYC and nominee'], ['morev', 'Other vehicles'], ['offers', 'Made for them'], ['xsetup', 'Extra covers'], ['hdecl', 'Health declaration'], ['photo', 'Photo'], ['review', 'Review and consent'], ['pay', 'Payment']],
+  motor: [['vehicle', 'Vehicle'], ['cover', 'Quote'], ['customer', 'KYC and nominee'], ['morev', 'Other vehicles'], ['offers', 'Made for them'], ['xsetup', 'Extra covers'], ['hdecl', 'Health declaration'], ['photo', 'Photo'], ['review', 'Review and consent'], ['pay', 'Payment']],
   health: [['start', 'Setup'], ['people', 'People and plan'], ['customer', 'Customer and KYC'], ['data', 'Discounts'], ['health', 'Health details'], ['family', 'Family and wellness'], ['scan', 'Face scan'], ['photo', 'Full-length photo'], ['offers', 'Made for them'], ['xsetup', 'Extra covers'], ['assess', 'Assessment'], ['review', 'Review and consent'], ['pay', 'Checks and payment']],
 };
 const pfFirst = () => { const n = (S.kyc && S.kyc.name) || (S.sent && S.sent.name) || (S.pfKyc && S.pfKyc.doc && S.pfKyc.doc.f && S.pfKyc.doc.f.name); return n ? first(n) : 'the customer'; };
@@ -21498,7 +21735,7 @@ function pfSide() {
   const ph = S.photo ? (S.photo.match ? (photoAllOk(S) ? 'All faces matched' : 'To take again') : S.photo.by === 'vmer' ? 'Taken on the video exam' : 'Taken') : (mot && !hasHealthExtra(S)) ? 'Not needed' : vmL ? `On the video exam, ${vmSlotText(S.health.vmer)}` : vmN ? 'On the video exam' : pfRem() ? 'Taken by the customer on the link' : 'Not yet';
   return `<div class="pf-sum ${p ? '' : 'empty'}"><small>${p ? (p.from ? 'Premium, from' : 'Premium') : 'Premium'}</small><b>${p ? inr(p.total) : '—'}</b><span>${p ? esc(p.sub) : mot ? 'Appears once the vehicle is found' : 'Appears as you fill in the plan'}</span></div>
     ${p && p.rows ? `<dl class="pf-rows">${p.rows.map(x => { const c = x.cells || x; return `<div class="${x.bold ? 'tot' : String(c[1]).startsWith('-') ? 'neg' : ''}"><dt>${esc(String(c[0]).replace(/^You\b/, pfFirst()))}</dt><dd>${esc(c[1])}</dd></div>`; }).join('')}</dl>` : ''}
-    <dl class="pf-meta">${[['Customer', k ? `${esc(k.name)}<small>${esc(maskMobile(k.mobile))} · ${esc(kycLabel(k))}${k.idType === "doc" ? ", document check due" : " verified"}</small>` : 'KYC not done yet'], mot && !hasHealthExtra(S) && !REC.forS(S) ? null : ['Recording', REC.cur && REC.cur.s === S ? `<span class="pf-rec"><i></i>${esc(REC.cur.ref)}</span>` : (REC.forS(S) ? `Saved, ${esc(REC.forS(S).ref)}` : S.verifyCall ? 'Not recorded: verification call due' : mot ? 'Starts at the health questions' : 'Not started')], ['Bank statement', aaDone(S) ? 'Shared' : S.aa && S.aa.decision === 'no' ? 'Not shared' : '—'], ['Credit report', bureauDone(S) ? 'Shared' : S.bureau && S.bureau.phase === 'skip' ? 'Not shared' : '—'], ph === 'Not needed' ? null : ['Photo', ph], S.pf.mv2 && typeof mvInspNeeded === 'function' && mvInspNeeded() ? ['Inspection', S.motor.inspectedAt ? 'Vehicle video checked' : 'Vehicle video after payment'] : null].filter(Boolean).map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
+    <dl class="pf-meta">${[['Customer', k ? `${esc(k.name)}<small>${esc(maskMobile(k.mobile))} · ${esc(kycLabel(k))}${k.idType === "doc" ? ", document check due" : " verified"}</small>` : 'KYC not done yet'], mot && !hasHealthExtra(S) && !REC.forS(S) ? null : ['Recording', REC.cur && REC.cur.s === S ? `<span class="pf-rec"><i></i>${esc(REC.cur.ref)}</span>` : (REC.forS(S) ? `Saved, ${esc(REC.forS(S).ref)}` : S.verifyCall ? 'Not recorded: verification call due' : mot ? 'Starts at the health questions' : 'Not started')], mot ? null : ['Bank statement', aaDone(S) ? 'Shared' : S.aa && S.aa.decision === 'no' ? 'Not shared' : '—'], mot ? null : ['Credit report', bureauDone(S) ? 'Shared' : S.bureau && S.bureau.phase === 'skip' ? 'Not shared' : '—'], ph === 'Not needed' ? null : ['Photo', ph], S.pf.mv2 && typeof mvInspNeeded === 'function' && mvInspNeeded() ? ['Inspection', S.motor.inspectedAt ? 'Vehicle video checked' : 'Vehicle video after payment'] : null].filter(Boolean).map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
     ${p && !p.from && !S.paid ? pbtn('Download quote', 'data-act="pfquote"', 'ghost sm', 'download') : ''}`;
 }
 function pfLive() { const s = $('[data-pfside]'); if (s) s.innerHTML = pfSide(); }
@@ -21637,7 +21874,7 @@ PFV.people = () => {
       + pfCard('Plan', `<div class="pf-row">${fld('Pincode', `<input name="pin" value="${esc(H.pin)}" inputmode="numeric" maxlength="6" placeholder="560034">`, pinZone(H.pin).valid ? (pinZone(H.pin).city ? `${pinZone(H.pin).city}: metro hospital rates` : 'Standard hospital rates') : '')}${fld('Cover amount', `<select name="si">${CFG.health.si.map(([v]) => `<option value="${v}" ${H.si === v ? 'selected' : ''}>${siLabel(v)}${v === recSI(H) ? ' (suggested)' : ''}</option>`).join('')}</select>`)}</div>
         <div class="pf-plans">${Object.keys(TIERS).map(t => { const x = healthCalc(Object.assign({}, H, { tier: t })); return `<label class="pf-plan"><input type="radio" name="tier" value="${t}" ${H.tier === t ? 'checked' : ''}><b>${TIERS[t].name}</b><span class="pf-pp">${x ? inr(x.annual) : '—'}<small> a year</small></span><small>${esc(TIERS[t].card.join(' · '))}</small></label>`; }).join('')}</div>
         <div class="pf-row">${many ? `<div class="p-f"><span>Cover shared or separate</span>${pfSeg('type', [['floater', 'One cover for the family'], ['individual', 'Separate for each']], H.type)}</div>` : ''}<div class="p-f"><span>Policy term</span>${pfSeg('term', [[1, '1 year'], [2, '2 years, 7.5% off'], [3, '3 years, 10% off']], H.term)}</div></div>
-        <div class="pf-adds">${H_ADDS.filter(([k2]) => vis[k2]).map(([k2, t, s2]) => { const q = healthCalc(Object.assign({}, H, { addons: new Set([...H.addons, k2]) })), a = q && q.adds.find(x => x.k === k2); return `<label class="pf-add"><input type="checkbox" name="hadd" value="${k2}" ${H.addons.has(k2) ? 'checked' : ''}><span><b>${esc(t)}</b><small>${esc(s2)}</small></span><em>${a ? '+' + inr(a.amt) : ''}</em></label>`; }).join('')}</div>`, p ? `<span class="pf-note2">${inr(p.total)} for ${H.term} year${H.term > 1 ? 's' : ''}</span>` : ''),
+        <details class="pf-addd" data-ui="hadd" ${typeof MV_UI !== 'undefined' && MV_UI.hadd ? 'open' : ''}><summary><b>Add-ons</b><em>${H.addons.size ? `${H.addons.size} added` : 'None added'}</em>${pi('chevD')}</summary><div class="pf-adds">${H_ADDS.filter(([k2]) => vis[k2]).map(([k2, t, s2]) => { const q = healthCalc(Object.assign({}, H, { addons: new Set([...H.addons, k2]) })), a = q && q.adds.find(x => x.k === k2); return `<label class="pf-add"><input type="checkbox" name="hadd" value="${k2}" ${H.addons.has(k2) ? 'checked' : ''}><span><b>${esc(t)}</b><small>${esc(s2)}</small></span><em>${a ? '+' + inr(a.amt) : ''}</em></label>`; }).join('')}</div></details>`, p ? `<span class="pf-note2">${inr(p.total)} for ${H.term} year${H.term > 1 ? 's' : ''}</span>` : ''),
     next: 'Continue',
     wire(api) {
       const b = api.main;
@@ -22020,7 +22257,7 @@ PFV.review = () => {
       : `<label class="pf-agree"><input type="checkbox" name="agree" ${S.pfAgree ? 'checked' : ''}><span>${esc(pfFirst())} has read and accepts all the declarations above.</span></label><div data-x="cotp"></div><div class="pf-acts">${pbtn('Send the code to the customer', 'data-pa="cosend"', 'ghost', 'send')}</div>`, S.custOk ? ppill('Accepted', 'ok') : '');
   return {
     html: pfCard('Summary', sum) + extra + (bs.items.length ? pfCard('Other covers in this proposal', `<dl class="pf-rows">${bs.items.map(o => `<div><dt>${esc(o.name)}</dt><dd>${inr(o.total)}</dd></div>`).join('')}${bs.disc ? `<div class="neg"><dt>Bundle saving</dt><dd>- ${inr(bs.disc)}</dd></div>` : ''}<div class="tot"><dt>Total with the ${mot ? 'vehicle' : prop ? 'main' : 'health'} cover</dt><dd>${inr(tot)}</dd></div></dl>`) : '')
-      + pfCard('Declarations', `<ol class="pf-decl">${decl.map(d => `<li>${esc(d)}</li>`).join('')}</ol>`) + consent,
+      + pfCard('', `<details class="pf-addd pf-decld" data-ui="decl"><summary><b>Declarations</b><em>${decl.length} for the customer to accept</em>${pi('chevD')}</summary><ol class="pf-decl">${decl.map(d => `<li>${esc(d)}</li>`).join('')}</ol></details>`) + consent,
     next: rem ? 'Send the proposal to the customer' : 'Continue to payment',
     wire(api) {
       const b = api.main;
@@ -22264,7 +22501,7 @@ PFV.customer = () => {
   const F = kycForInit(), org = F.kind === 'org', orgReady = org && S.product !== 'health' && F.done;
   const orgOk = !org || (orgReady && !!k && (F.rec.type === 'prop' || !!(orgAuthHtml(F) !== null && F.auth && F.auth.ok)));
   const forSeg = F.fixed ? `<div class="pf-ph"><span>Policyholder</span><b>${esc(F.rec ? (F.rec.type === 'prop' ? `${F.rec.trade}, a proprietorship` : F.rec.name) : S.biz.src.gst.legal)}</b><small>From the GST registration. ${F.rec && F.rec.type === 'prop' ? 'The proprietor verifies their own KYC.' : 'The business is verified first, then the person signing for it.'}</small></div>`
-    : `<div class="p-f"><span>The policy is for</span>${pfSeg('kycfor', [['ind', 'An individual'], ['org', 'An institution: a company, firm or trust']], F.kind)}</div>`;
+    : `<div class="p-f"><span>The policy is for</span>${pfSeg('kycfor', [['ind', 'Individual'], ['org', 'Entity']], F.kind)}</div>`;
   const U = S.pfKyc = S.pfKyc || { type: 'pan', id: pfIsProp() && S.biz.who === 'biz' && S.biz.ent === 'prop' && S.biz.src ? S.biz.src.gst.pan : '', phase: k ? 'done' : 'id', dgOk: false, doc: { type: 'passport', front: null, back: null, thumb: '', ai: null, f: null, issues: [] } };
   const mobile = () => U.type === 'doc' ? U.doc.f && U.doc.f.mobile : U.rec && U.rec.mobile;
   let kyc;
@@ -22477,6 +22714,10 @@ PFV.offers = () => {
    VAHAN, and the quote is ready with the usual choices made. Covers are set out in order: third party, legal
    liability, owner-driver accident cover, passengers, then own damage. The customer can finish on a link. */
 
+// what's open on screen, kept across repaints: what's in each pack, the add-on lists, the ways to lower the premium
+const MV_UI = { inc: false, add: false, low: false, hadd: false };
+document.addEventListener('toggle', e => { const d = e.target; if (d && d.dataset && d.dataset.ui) MV_UI[d.dataset.ui] = d.open; }, true);
+
 // VAHAN gives the registered owner with the vehicle: here, a name from the sample register
 const MV_OWNERS = ['Rahul Sharma', 'Priya Iyer', 'Amit Patel', 'Sneha Reddy', 'Vikram Singh', 'Anjali Desai', 'Karan Mehta', 'Pooja Nair', 'Rohit Kulkarni', 'Neha Gupta', 'Arjun Rao', 'Kavya Menon'];
 function mvOwner(name, mob) { if (!name) return; S.docOwner = Object.assign({}, S.docOwner || {}, { name: titleCase(String(name)) }, mob ? { mobile: mob } : {}); }
@@ -22581,12 +22822,14 @@ function mvCoverHtml(M, o = {}) {
   const B = mvBundles(M), cur = M.plan === 'tp' ? 'none' : (M.bundle || mvMatch(M)), r0 = motorCalc(mvClone(M, { plan: 'comp' }));
   const custKeys = cur === 'custom' ? [...M.addons] : (M.customKeys || []), custFrom = cur !== 'custom' && !M.customKeys;
   const show = ADDONS.filter(a => r0.avail[a.k] && (B.pop.keys.includes(a.k) || B.rec.keys.includes(a.k) || custKeys.includes(a.k))).map(a => a.k);
-  const box = (id, name, note, keys, tag, from) => `<label class="mv-bx ${cur === id ? 'on' : ''}"><input type="radio" name="mv-bundle" value="${id}" ${cur === id ? 'checked' : ''}><span class="mv-bxh"><b>${name}</b>${tag ? `<em>${tag}</em>` : ''}</span><span class="mv-bxp">${from ? '<small>From </small>' : ''}${inr(mvTotal(M, { plan: 'comp', addons: new Set(keys) }))}<small>${M.isNew ? ' in all' : ' a year'}</small></span><small class="mv-bxn">${esc(note)}</small><ul class="mv-inc"><li class="y">Own damage: accident, fire, theft, floods</li>${show.map(a => `<li class="${keys.includes(a) ? 'y' : 'n'}">${esc(mvAdd(a).label)}</li>`).join('')}</ul></label>`;
-  const custom = cur === 'custom' ? `<div class="pf-adds mv-adds">${ADDONS.filter(a => r0.avail[a.k]).map(a => `<label class="pf-add"><input type="checkbox" name="mv-addon" value="${a.k}" ${M.addons.has(a.k) ? 'checked' : ''}><span><b>${esc(a.label)}</b><small>${esc(a.desc)}</small></span><em>+${inr(addonAmt(a, k, r0.idv, r0.od, r0.age))}</em></label>`).join('')}</div>` : '';
+  const box = (id, name, note, keys, tag, from) => `<label class="mv-bx ${cur === id ? 'on' : ''}"><input type="radio" name="mv-bundle" value="${id}" ${cur === id ? 'checked' : ''}><span class="mv-bxh"><b>${name}</b>${tag ? `<em>${tag}</em>` : ''}</span><span class="mv-bxp">${from ? '<small>From </small>' : ''}${inr(mvTotal(M, { plan: 'comp', addons: new Set(keys) }))}<small>${M.isNew ? ' in all' : ' a year'}</small></span><small class="mv-bxn">${esc(note)}</small><small class="mv-bxc">${keys.filter(a => r0.avail[a]).length ? `${keys.filter(a => r0.avail[a]).length} add-on${keys.filter(a => r0.avail[a]).length > 1 ? 's' : ''}` : 'No add-ons'}</small><ul class="mv-inc"><li class="y">Own damage: accident, fire, theft, floods</li>${show.map(a => `<li class="${keys.includes(a) ? 'y' : 'n'}">${esc(mvAdd(a).label)}</li>`).join('')}</ul></label>`;
+  const nAdd = [...M.addons].filter(a => r0.avail[a]).length;
+  const custom = cur === 'custom' ? `<details class="mv-addd" data-ui="add" ${MV_UI.add ? 'open' : ''}><summary><b>Add-ons</b><em>${nAdd ? `${nAdd} picked` : 'None picked'}</em>${pi('chevD')}</summary><div class="pf-adds mv-adds">${ADDONS.filter(a => r0.avail[a.k]).map(a => `<label class="pf-add"><input type="checkbox" name="mv-addon" value="${a.k}" ${M.addons.has(a.k) ? 'checked' : ''}><span><b>${esc(a.label)}</b><small>${esc(a.desc)}</small></span><em>+${inr(addonAmt(a, k, r0.idv, r0.od, r0.age))}</em></label>`).join('')}</div></details>` : '';
   const skip = r0.plans.tp ? `<label class="mv-skip ${cur === 'none' ? 'on' : ''}"><input type="radio" name="mv-bundle" value="none" ${cur === 'none' ? 'checked' : ''}><span>Third-party only, no own-damage cover</span><b>${inr(mvTotal(M, { plan: 'tp' }))}</b></label>` : '';
   const idv = cur === 'none' ? '' : `<div class="mv-idv"><div class="mv-idvh"><span><b>Insured declared value (IDV)</b><small>What ${cu ? 'you get' : 'they get'} if the ${noun} is stolen or written off</small></span><label class="mv-idvin"><span>₹</span><input name="mv-idvn" inputmode="numeric" value="${r.idv.toLocaleString('en-IN')}" aria-label="IDV in rupees"></label></div><input type="range" name="mv-idv" min="${r.idvMin}" max="${r.idvMax}" step="1000" value="${r.idv}" aria-label="IDV"><small class="mv-idvr"><span>${inr(r.idvMin)}</span><span>Recommended ${inr(r.idvRec)}</span><span>${inr(r.idvMax)}</span></small></div>`;
   const od = `<section class="${sec} mv-sec"><div class="mv-sech"><span class="mv-n">${++n}</span><div><b>Own damage</b><small>Damage to ${cu ? 'your' : 'the'} ${noun} itself. Pick a pack, or mix and match.</small></div></div>
-    <div class="mv-bxs">${box('pop', B.pop.name, B.pop.note, B.pop.keys)}${box('rec', B.rec.name, B.rec.note, B.rec.keys, 'Our pick')}${box('custom', 'Customise', custFrom ? 'Own damage alone. Add only the add-ons they need.' : 'Mix and match the add-ons below', custKeys, '', custFrom)}</div>
+    <div class="mv-bxs ${MV_UI.inc ? 'open' : ''}">${box('pop', B.pop.name, B.pop.note, B.pop.keys)}${box('rec', B.rec.name, B.rec.note, B.rec.keys, 'Our pick')}${box('custom', 'Customise', custFrom ? 'Own damage alone. Add only the add-ons they need.' : 'Mix and match the add-ons below', custKeys, '', custFrom)}</div>
+    <button type="button" class="mv-incT" data-mv="inc" aria-expanded="${MV_UI.inc}">${pi('chevD')}<span>${MV_UI.inc ? 'Hide what\'s in each pack' : 'See what\'s in each pack'}</span></button>
     ${custom}${skip}${idv}${mvInspNeeded(M) ? mvInspNote(M, cu) : ''}</section>`;
 
   let low = '';
@@ -22594,7 +22837,8 @@ function mvCoverHtml(M, o = {}) {
     const base = mvTotal(M, { payd: 0 });
     const payd = k === 'car' && !M.isNew ? `<div class="mv-low"><div><b>Pay as you drive</b><small>Driven less, pays less on own damage. Third party, theft and total loss aren't limited, and kilometres can be topped up any time.</small></div>${pfSeg('mv-payd', [[0, 'Not needed'], ...[2500, 5000, 7500, 10000].map(km => [km, `Up to ${km.toLocaleString('en-IN')} km <em>−${inr(base - mvTotal(M, { payd: km }))}</em>`])], M.payd)}</div>` : '';
     const vd = CFG.motor.vd[k].length > 1 ? `<div class="mv-low"><div><b>Voluntary deductible</b><small>${cu ? 'You pay' : 'They pay'} this much of each claim, for a lower premium.</small></div>${pfSeg('mv-vd', CFG.motor.vd[k].map(o2 => [o2[0], o2[0] ? inr(o2[0]) : 'None']), M.vd)}</div>` : '';
-    if (payd || vd) low = `<section class="${sec} mv-sec"><div class="mv-sech"><b>Lower the premium</b></div>${payd}${vd}</section>`;
+    const lowOn = (Number(M.payd) || 0) > 0 || (Number(M.vd) || 0) > 0, lowTxt = [(Number(M.payd) || 0) > 0 ? `Up to ${Number(M.payd).toLocaleString('en-IN')} km` : '', (Number(M.vd) || 0) > 0 ? `${inr(M.vd)} deductible` : ''].filter(Boolean).join(' · ');
+    if (payd || vd) low = `<details class="${sec} mv-sec mv-lowd" data-ui="low" ${MV_UI.low || lowOn ? 'open' : ''}><summary class="mv-sech"><b>Lower the premium</b><em>${esc(lowTxt || 'Pay as you drive, a deductible')}</em>${pi('chevD')}</summary>${payd}${vd}</details>`;
   }
   return liab + od + low;
 }
@@ -22617,6 +22861,7 @@ function mvCoverWire(root, M, paint, live) {
       if (M.bundle === 'custom') M.customKeys = [...M.addons];
       if (t.value === 'none') M.plan = 'tp';
       else { M.plan = 'comp'; M.addons = new Set(t.value === 'custom' ? (M.customKeys || []) : B[t.value].keys); }
+      if (t.value === 'custom') MV_UI.add = true;
       M.bundle = t.value;
     }
     if (n === 'mv-addon') { if (t.checked) M.addons.add(t.value); else M.addons.delete(t.value); M.bundle = 'custom'; M.customKeys = [...M.addons]; }
@@ -22626,6 +22871,7 @@ function mvCoverWire(root, M, paint, live) {
     paint();
   });
   root.addEventListener('click', e => {
+    const it = e.target.closest('[data-mv=inc]'); if (it) { MV_UI.inc = !MV_UI.inc; const bx = it.parentElement.querySelector('.mv-bxs'); if (bx) bx.classList.toggle('open', MV_UI.inc); it.setAttribute('aria-expanded', String(MV_UI.inc)); it.querySelector('span').textContent = MV_UI.inc ? 'Hide what\'s in each pack' : 'See what\'s in each pack'; return; }
     const b = e.target.closest('[data-mv="pax+"],[data-mv="pax-"]'); if (!b) return;
     M.paPax.n = Math.max(1, Math.min(motorCalc(M).pax, M.paPax.n + (b.dataset.mv === 'pax+' ? 1 : -1))); paint();
   });
@@ -22732,12 +22978,14 @@ function mvGoalVs(M, R, T, r0, G) {
   const hint = R.low ? '<small>To go lower, take a cover off in the list below.</small>' : T.target > r0.total ? `<small>The quote now is already ${inr(T.target - r0.total)} ${T.ins ? `less than ${esc(T.ins)}` : 'under the budget'}. Matching it means a loading, which goes to your commission.</small>` : '';
   return `<div class="mv-gsvs ${d <= 0 ? 'ok' : 'no'}">${pi(d <= 0 ? 'check' : 'info')}<div><b>${who}: ${inr(T.target)}</b><span>${line}</span>${hint}</div></div>`;
 }
-function mvGoalOut(M, R, T, G) {
-  const r0 = motorCalc(M), r1 = motorCalc(R.X), e0 = mvComm(r0), e1 = mvComm(r1), dT = R.total - r0.total, dE = e1 - e0;
-  const delta = (d, pct) => d === 0 ? '<em class="eq">Same as the quote</em>' : `<em class="${d > 0 ? 'up' : 'down'}">${d > 0 ? '+' : '−'}${inr(Math.abs(d))} · ${d > 0 ? '+' : '−'}${Math.abs(pct)}%</em>`;
-  const what = R.adj < 0 ? `You give <b>${inr(-R.adj)}</b> of your commission as a discount.` : R.adj > 0 ? `A loading of <b>${inr(R.adj)}</b> on own damage and add-ons, and it goes to your commission.` : 'No discount and no loading.';
-  return `${mvGoalVs(M, R, T, r0, G)}<div class="mv-gsk"><div><small>Premium</small><b>${inr(R.total)}</b>${delta(dT, mvPct(R.total, r0.total))}</div><div class="mv-gske"><small>Your commission</small><b>${inr(e1)} <span class="mv-gspct">${mvCommPct(r1)}% of the premium</span></b>${delta(dE, mvPct(e1, e0))}</div></div>
-    <p class="mv-gswhat">${what} The covers stay the same.</p>${R.adj === -G.maxDisc && G.maxDisc ? `<p class="small p-muted">That's the floor for this ${esc(mvNoun(M.v))}: ${G.byComm ? 'your whole commission as discount' : 'the most own damage and add-ons can take off'}.</p>` : R.adj === G.maxLoad && G.maxLoad ? `<p class="small p-muted">That's the ceiling for this ${esc(mvNoun(M.v))}: a ${Math.round(CFG.motorGs.load * 100)}% loading on own damage and add-ons.</p>` : ''}
+// the nearest premium the price can reach, how far it is from the target, and the commission at that price, side by side
+function mvGoalOut(M, R, T, G, tgt) {
+  const r0 = motorCalc(M), r1 = motorCalc(R.X), e1 = mvComm(r1), dT = R.total - r0.total;
+  if (!T && dT === 0) return '';
+  const target = Math.round(T ? T.target : tgt), off = R.total - target;
+  const offTxt = Math.abs(off) < 1 ? '<em class="ok">On target</em>' : `<em class="${off > 0 ? 'up' : 'down'}">${inr(Math.abs(off))} ${off > 0 ? 'above' : 'below'} the target</em>`;
+  const lim = R.low ? `As low as it goes: ${G.byComm ? 'your whole commission as discount' : 'all of own damage off'}.` : R.top ? `As high as it goes: a ${Math.round(CFG.motorGs.load * 100)}% loading.` : '';
+  return `<div class="mv-tp"><div><small>Target${T && T.ins ? `, ${esc(T.ins)}` : ''}</small><b>${inr(target)}</b></div><div><small>Nearest premium</small><b>${inr(R.total)}</b>${offTxt}</div><div class="mv-tpe"><small>Your commission</small><b>${inr(e1)}</b><em>${mvCommPct(r1)}%${R.adj ? ` · ${R.adj < 0 ? `${inr(-R.adj)} as discount` : `+${inr(R.adj)} loading`}` : ''}</em></div></div>${lim ? `<p class="mv-tplim">${lim}</p>` : ''}
     ${dT !== 0 ? `<div class="pf-acts">${pbtn(`Apply · ${inr(R.total)}`, 'data-mvg="apply"', 'pri sm', 'check')}${pbtn('Back to the quote', 'data-mvg="reset"', 'ghost sm', 'undo')}</div>` : ''}`;
 }
 function mvGoalHtml(M, tot) {
@@ -22749,16 +22997,16 @@ function mvGoalHtml(M, tot) {
   const t0 = T.target ? Math.min(G.hi, Math.max(G.lo, T.target)) : G.cur, at = (G.cur - G.lo) / span * 100;
   const insOpt = MV_INSURERS.includes(T.ins) ? T.ins : T.ins ? 'other' : '';
   const adj = Number(M.gsAdj) || 0, set = adj ? `<p class="mv-gsset">${pi(adj < 0 ? 'wallet' : 'plus')}<span>${adj < 0 ? `A discount of <b>${inr(-adj)}</b> from your commission is on this quote.` : `A loading of <b>${inr(adj)}</b> for your commission is on this quote.`}</span><button type="button" class="pb ghost sm" data-mvg="clear">${pi('undo')}Remove it</button></p>` : '';
-  const typed = `<div class="mv-gst"><div class="mv-gstf"><span>Or type a premium</span><div class="mv-gsi"><span>₹</span><input name="mvg-n" inputmode="numeric" autocomplete="off" placeholder="e.g. 8,500" value="${T.target ? Number(T.target).toLocaleString('en-IN') : ''}" aria-label="Premium to match"></div></div>
+  const typed = `<div class="mv-gst"><div class="mv-gstf"><span>Or type the target</span><div class="mv-gsi"><span>₹</span><input name="mvg-n" inputmode="numeric" autocomplete="off" placeholder="e.g. 8,500" value="${T.target ? Number(T.target).toLocaleString('en-IN') : ''}" aria-label="Premium to match"></div></div>
     <label class="mv-gstf"><span>Insurer offering it <em>optional</em></span><select name="mvg-ins"><option value="">Not from another insurer</option>${MV_INSURERS.map(n => `<option ${n === insOpt ? 'selected' : ''}>${esc(n)}</option>`).join('')}<option value="other" ${insOpt === 'other' ? 'selected' : ''}>Other insurer</option></select></label>
     <label class="mv-gstf" data-mvgoth ${insOpt === 'other' ? '' : 'hidden'}><span>Insurer's name</span><input name="mvg-oth" autocomplete="off" maxlength="40" value="${insOpt === 'other' ? esc(T.ins) : ''}" placeholder="Type the insurer"></label>
     ${pbtn('Find the price', 'data-mvg="go"', 'pri sm', 'target')}</div><p class="p-err small" data-mvgerr hidden></p>`;
-  return pfCard('', `<div class="mv-gs2" data-mvgs><div class="mv-gsh2"><span class="pf-oi">${pi('target')}</span><div><b>Goal seek</b><small>${fixed ? (M.plan === 'tp' ? 'Third-party only is priced by the regulator, so there\'s nothing to adjust.' : 'There\'s no commission on this quote to adjust.') : 'Slide to the premium the customer wants, or type it, for example another insurer\'s price. Lower comes out of your commission as a discount; higher is a loading that goes to your commission. The covers don\'t change.'}</small></div></div>${set}
+  return pfCard('', `<div class="mv-gs2" data-mvgs><div class="mv-gsh2"><span class="pf-oi">${pi('target')}</span><div><b>Target price</b><small>${fixed ? (M.plan === 'tp' ? 'Third-party only is priced by the regulator, so there\'s nothing to adjust.' : 'There\'s no commission on this quote to adjust.') : 'Slide to the premium the customer wants, or type it, for example another insurer\'s price. Lower comes out of your commission as a discount; higher is a loading that goes to your commission. The covers don\'t change.'}</small></div></div>${set}
     ${fixed ? '' : `<div class="mv-gsr"><input type="range" name="mvg-r" min="${G.lo}" max="${G.hi}" step="1" value="${t0}" aria-label="Premium the customer wants" aria-valuetext="${inr(t0)}"><span class="mv-gsnow" style="left:${at}%" aria-hidden="true"></span><div class="mv-gsends"><span><b>${inr(G.lo)}</b><small>${G.byComm ? 'Floor: your whole commission off' : 'Floor: own damage fully off'}</small></span><span class="mid">Quote now ${inr(G.cur)}</span><span><b>${inr(G.hi)}</b><small>Ceiling: ${Math.round(CFG.motorGs.load * 100)}% loading</small></span></div></div>${typed}<div class="mv-gsout" data-mvgso></div>`}</div>`, '', 'mv-gsc');
 }
 function mvGoalWire(api) {
   const M = S.motor, box = api.main.querySelector('[data-mvgs]'); if (!box) return;
-  box.addEventListener('click', e => { const a = e.target.closest('[data-mvg=clear]'); if (!a) return; M.gsAdj = 0; S.pf.gs = null; pfMark('Goal seek removed: back to the standard price'); api.repaint(); pfLive(); toast(`Premium ${inr(motorCalc(M).total)}. Your commission ${inr(mvEarn(motorCalc(M)))}.`); });
+  box.addEventListener('click', e => { const a = e.target.closest('[data-mvg=clear]'); if (!a) return; M.gsAdj = 0; S.pf.gs = null; pfMark('Target price removed: back to the standard price'); api.repaint(); pfLive(); toast(`Premium ${inr(motorCalc(M).total)}. Your commission ${inr(mvEarn(motorCalc(M)))}.`); });
   if (!box.querySelector('[name=mvg-r]')) return;
   const G = mvGoalRange(M), sl = box.querySelector('[name=mvg-r]'), out = box.querySelector('[data-mvgso]');
   const num = box.querySelector('[name=mvg-n]'), sel = box.querySelector('[name=mvg-ins]'), oth = box.querySelector('[name=mvg-oth]'), othF = box.querySelector('[data-mvgoth]'), err = box.querySelector('[data-mvgerr]');
@@ -22766,7 +23014,7 @@ function mvGoalWire(api) {
   const insName = () => sel.value === 'other' ? oth.value.trim() : sel.value;
   const readNum = v => { const t = String(v || '').trim(); if (!t) return 0; const n = typeof stNum === 'function' ? stNum(t.toLowerCase()) : 0; return Math.round(n || Number(t.replace(/[^\d.]/g, '')) || 0); };
   // a typed premium is matched at or under it; the slider to the nearest rupee it can
-  const paint = () => { const v = T ? T.target : moved ? Number(sl.value) : G.cur; sl.setAttribute('aria-valuetext', inr(Number(sl.value))); R = mvGoalAt(M, v, G, !!T); out.innerHTML = mvGoalOut(M, R, T, G); };
+  const paint = () => { const v = T ? T.target : moved ? Number(sl.value) : G.cur; sl.setAttribute('aria-valuetext', inr(Number(sl.value))); R = mvGoalAt(M, v, G, !!T); out.innerHTML = mvGoalOut(M, R, T, G, v); };
   const go = () => {
     const n = readNum(num.value); err.hidden = true;
     if (!n || n < 100) { err.textContent = 'Type the premium to match, like 8,500.'; err.hidden = false; num.focus(); return; }
@@ -22786,7 +23034,7 @@ function mvGoalWire(api) {
       const vs = T ? Object.assign({}, T) : null;
       M.gsAdj = R.adj; S.pf.gs = null; M.rival = vs && vs.ins ? { ins: vs.ins, premium: vs.target } : null;
       const r1 = motorCalc(M), e1 = mvEarn(r1), t1 = r1.total;
-      pfMark(`Goal seek: ${R.adj < 0 ? `${inr(-R.adj)} of commission given as discount` : R.adj > 0 ? `${inr(R.adj)} loading to commission` : 'standard price'}, premium ${inr(t1)}${vs ? vs.ins ? `, against ${vs.ins}'s ${inr(vs.target)}` : `, for a budget of ${inr(vs.target)}` : ''}`); api.repaint(); pfLive();
+      pfMark(`Target price: ${R.adj < 0 ? `${inr(-R.adj)} of commission given as discount` : R.adj > 0 ? `${inr(R.adj)} loading to commission` : 'standard price'}, premium ${inr(t1)}${vs ? vs.ins ? `, against ${vs.ins}'s ${inr(vs.target)}` : `, for a budget of ${inr(vs.target)}` : ''}`); api.repaint(); pfLive();
       toast(`Premium ${inr(t1)}${vs && vs.ins ? ` (${vs.ins} ${inr(vs.target)})` : ''}. Your commission ${inr(e1)}, ${mvCommPct(r1)}% of the premium.`);
     }
   });
@@ -22935,12 +23183,12 @@ async function mvFindNew(api, inv) {
 PFV.vehicle = () => {
   const M = S.motor, v = M.v;
   return {
-    html: pfCard('', `<div class="mv-start"><div><h2 class="mv-h">Start with the vehicle</h2><p class="p-muted mv-regblk" data-x="mvreg" ${S.pf.mvNew ? 'hidden' : ''}>The number is enough. The vehicle and its current cover come from VAHAN, and the quote is ready straight away.</p></div><div class="mv-regblk" data-x="mvreg" ${S.pf.mvNew ? 'hidden' : ''}>
-      <div class="mv-find"><label class="mv-plate"><span class="mv-ind" aria-hidden="true">IND</span><input name="reg" value="${esc(M.reg && !M.isNew ? M.reg.display : S.pf.reg || '')}" placeholder="KA 01 AB 1234" maxlength="14" autocomplete="off" spellcheck="false" aria-label="Vehicle number"></label>${pbtn('Get the quote', 'data-mv="find"', 'pri', 'search')}</div>
+    html: pfCard('', `<div class="mv-start"><div><div class="mv-hrow"><h2 class="mv-h">Start with the vehicle</h2><button type="button" class="pf-alt mv-newbtn" data-mv="newon" ${S.pf.mvNew ? 'hidden' : ''}>${pi('car')}<span>New vehicle<span class="mv-nl">, no number yet</span>?</span></button></div><p class="p-muted mv-regblk" data-x="mvreg" ${S.pf.mvNew ? 'hidden' : ''}>The number is enough. The vehicle and its current cover come from VAHAN, and the quote is ready straight away.</p></div><div class="mv-regblk" data-x="mvreg" ${S.pf.mvNew ? 'hidden' : ''}>
+      <div class="mv-find"><label class="mv-plate"><span class="mv-ind" aria-hidden="true">IND</span><input name="reg" value="${esc(M.reg && !M.isNew ? M.reg.display : S.pf.reg || '')}" placeholder="KA 01 AB 1234" maxlength="14" autocomplete="off" spellcheck="false" aria-label="Vehicle number"></label>${pbtn('<span class="gq-l">Get the quote</span><span class="gq-s">Quote</span>', 'data-mv="find"', 'pri', 'search')}</div>
       <div class="mv-or"><span>or upload</span></div>
-      <div class="mv-docs"><label class="mv-doc"><span class="pf-oi">${pi('doc')}</span><span><b>Last year's policy</b><small>Fastest: the same covers carry over</small></span><input type="file" accept="image/*,application/pdf" data-doc="policy" hidden></label><label class="mv-doc"><span class="pf-oi">${pi('car')}</span><span><b>Registration certificate</b><small>A photo of the RC</small></span><input type="file" accept="image/*,application/pdf" data-doc="rc" hidden></label></div></div>
+      <div class="mv-docs"><label class="mv-doc"><span class="pf-oi">${pi('doc')}</span><span><b>Last year's policy</b><small>Fastest: the same covers carry over</small></span>${!window.NX_WEB && typeof jpWorth === 'function' && jpWorth(S, 'mdoc') ? `<em class="mv-pts">+${jpWorth(S, 'mdoc')} pts</em>` : ''}<input type="file" accept="image/*,application/pdf" data-doc="policy" hidden></label><label class="mv-doc"><span class="pf-oi">${pi('car')}</span><span><b>Registration certificate</b><small>A photo of the RC</small></span><input type="file" accept="image/*,application/pdf" data-doc="rc" hidden></label></div></div>
       ${window.NX_WEB ? '' : `<div class="mv-bulk mv-regblk" data-x="mvreg" ${S.pf.mvNew ? 'hidden' : ''}><span class="pf-oi">${pi('upload')}</span><span class="mv-bulkt"><b>Many vehicles at once?</b><small>Upload an Excel or CSV of vehicle numbers, or several photos of RCs and policies. Each one becomes a lead with a premium, and you get an Excel back with the lead IDs.</small></span><span class="mv-bulka"><label class="pb ghost sm">${pi('upload')}Excel or CSV<input type="file" accept=".xlsx,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" data-bulk="xl" hidden></label><label class="pb ghost sm">${pi('camera')}Several photos<input type="file" accept="image/*,application/pdf" multiple data-bulk="ph" hidden></label><button type="button" class="mv-bulkl" data-bulk="tpl">${pi('download')}Template</button></span></div>`}
-      <button type="button" class="pf-alt mv-newbtn" data-mv="newon" ${S.pf.mvNew ? 'hidden' : ''}>${pi('car')}<span>New vehicle, no number yet? Use the invoice, or the chassis and engine numbers</span></button>${mvNewHtml()}
+      ${mvNewHtml()}
       <div data-x="vst"></div></div>`, '', 'mv-startc'),
     next: 'See the quote', hide: !v,
     wire(api) {
@@ -23021,14 +23269,16 @@ function mvVehEditHtml(v) {
 }
 const M_REGDATE = v => S.motor && S.motor.isNew ? '' : fld('Registered on', `<input type="date" name="mvs-regd" value="${iso(v.regDate)}" max="${iso(TODAY)}">`);
 
+// a picture of the vehicle, by its class
+const mvArt = v => { try { return v && typeof WLA !== 'undefined' ? `<span class="mv-vart" aria-hidden="true">${WLA[v.cls === 'bike' ? 'spotBike' : ['car', 'taxi'].includes(v.cls) ? 'spotCar' : 'spotTempo']()}</span>` : ''; } catch (e) { return ''; } };
 function mvStrip(M, r) {
   const v = M.v, ed = S.pf.vedit, exp = fromIso(M.expiry);
-  if (M.isNew) return pfCard('', `<div class="mv-vs"><span class="pf-plate">NEW</span><div class="mv-vsb"><b>${esc(v.make)} ${esc(v.model)} ${esc(v.variant || '')}</b><small>${esc(vSpec(v))} · ${esc(vClass(v))} · ${r.seats} seat${r.seats > 1 ? 's' : ''}</small></div>${ppill(M.vEdited ? 'Edited by you' : M.fromDoc === 'invoice' ? 'From the invoice' : 'From the chassis number', 'info')}</div>
+  if (M.isNew) return pfCard('', `<div class="mv-vs">${mvArt(v)}<span class="pf-plate">NEW</span><div class="mv-vsb"><b>${esc(v.make)} ${esc(v.model)} ${esc(v.variant || '')}</b><small>${esc(vSpec(v))} · ${esc(vClass(v))} · ${r.seats} seat${r.seats > 1 ? 's' : ''}</small></div>${ppill(M.vEdited ? 'Edited by you' : M.fromDoc === 'invoice' ? 'From the invoice' : 'From the chassis number', 'info')}</div>
     <div class="mv-facts"><span>Chassis <b class="mono">${esc(v.chassis)}</b></span><span>Engine <b class="mono">${esc(v.engine)}</b></span><span>Ex-showroom <b>${inr(v.price)}</b></span><span>Registering in <b>${esc(v.rto.city || 'another city')}</b></span><button type="button" class="pf-alt mv-edbtn" data-mvs="edit">${pi(ed ? 'check' : 'edit')}<span>${ed ? 'Done' : 'Details not right? Edit'}</span></button></div>
     <div class="mv-carry">${pi('info')}<span>New ${esc(mvNoun(v))}: own damage for 1 year, third party for ${r.tpYrs} years as the law requires. No inspection needed, and the no-claim bonus starts with this policy.</span></div>
     ${ed ? `<div class="pf-row mv-ved">${mvModelField(M, Object.entries(CATALOG).filter(([c]) => c === 'car' || c === 'bike').map(([c, l]) => `<optgroup label="${CLS[c].group}">${l.map((x, i) => `<option value="${c}:${i}" ${v.cls === c && v.idx === i ? 'selected' : ''}>${esc(x.make)} ${esc(x.model)} ${esc(x.variant)}</option>`).join('')}</optgroup>`).join(''), ['car', 'bike'])}${fld('Ex-showroom price', `<input name="mvs-price" inputmode="numeric" value="${v.price.toLocaleString('en-IN')}">`)}${fld('Registering in', `<select name="mvs-city">${MV_CITIES.map(([c]) => `<option ${(v.rto.city || 'Another city') === c ? 'selected' : ''}>${c}</option>`).join('')}</select>`)}</div>${mvVehEditHtml(v)}` : ''}`, '', 'mv-strip');
   const src = M.vEdited ? 'Edited by you' : M.fromDoc === 'policy' ? (M.docSample ? 'Sample policy' : 'From last year\'s policy') : M.fromDoc === 'rc' ? (M.docSample ? 'Sample RC' : 'From the RC') : 'VAHAN';
-  return pfCard('', `<div class="mv-vs"><span class="pf-plate">${esc(M.reg.display)}</span><div class="mv-vsb"><b>${esc(vName(v))} ${esc(v.variant || '')}</b><small>${esc(vSpec(v))} · ${esc(vClass(v))} · ${r.seats} seat${r.seats > 1 ? 's' : ''}</small></div>${ppill(src, 'info')}</div>
+  return pfCard('', `<div class="mv-vs">${mvArt(v)}<span class="pf-plate">${esc(M.reg.display)}</span><div class="mv-vsb"><b>${esc(vName(v))} ${esc(v.variant || '')}</b><small>${esc(vSpec(v))} · ${esc(vClass(v))} · ${r.seats} seat${r.seats > 1 ? 's' : ''}</small></div>${ppill(src, 'info')}</div>
     <div class="mv-facts">${(() => { const tpE = mvTpEnd(M, r), tpGone = tpE < TODAY; return `<span>Own damage ${r.breakIn ? 'expired' : 'ends'} <b class="${r.breakIn ? 'txt-bad' : ''}">${fd(exp)}</b></span><span>Third party ${tpGone ? 'expired' : 'ends'} <b class="${tpGone ? 'txt-bad' : ''}">${fd(tpE)}</b>${r.saod && !M.tpExpiry ? ' <em class="mv-lt">long-term cover</em>' : ''}</span>`; })()}<span>No-claim bonus <b>${M.claimed || r.lapsed > 90 ? '0%' : `${M.curNcb}% → ${r.newNcb}%`}</b></span><span>Claim this year <b>${M.claimed ? 'Yes' : 'None'}</b></span><button type="button" class="pf-alt mv-edbtn" data-mvs="edit">${pi(ed ? 'check' : 'edit')}<span>${ed ? 'Done' : 'Details not right? Edit'}</span></button></div>
     ${M.prev ? `<div class="mv-carry">${pi('check')}<span>Carried over from the ${esc(M.prev.insurer || 'previous')} policy: the same covers${M.nominee ? ` and the nominee, ${esc(M.nominee)}` : ''}${M.lost && M.lost.length ? `. ${esc(listText(M.lost))} can't be renewed at this age` : ''}.</span></div>` : ''}
     ${ed ? `<div class="pf-row mv-ved">${fld('Own damage ends', `<input type="date" name="mvs-exp" value="${M.expiry}">`)}${fld('Third party ends', `<input type="date" name="mvs-tpexp" value="${iso(mvTpEnd(M, r))}">`)}<div class="p-f"><span>A claim on it?</span>${pfSeg('mvs-claim', [['no', 'No'], ['yes', 'Yes']], M.claimed ? 'yes' : 'no')}</div><div class="p-f"><span>No-claim bonus on it</span>${pfSeg('mvs-ncb', CFG.motor.ncb.map(x => [x, x + '%']), M.curNcb)}</div>${mvModelField(M, modelOptions(M), ['car', 'bike', 'gcv', 'taxi'])}</div>${mvVehEditHtml(v)}` : ''}`, '', 'mv-strip');
@@ -23058,12 +23308,12 @@ PFV.cover = () => {
   const M = S.motor; if (!M.mv2) mvInit(M, true);
   const r = motorCalc(M), x = dataSave(S), tot = mvTot(), lbl = t => `Continue · ${inr(t)}`;
   return {
-    html: mvStrip(M, r) + mvGoalHtml(M, tot) + mvCoverHtml(M, {}) + mvEarnHtml(M) + (x > 0 && mvLeft() ? `<p class="mv-tease">${pi('spark')}<span>Save <b>${mvLeftText(x)}</b> on the next screen, with ${mvLeftWhat()}.</span></p>` : ''),
+    html: mvStrip(M, r) + mvGoalHtml(M, tot) + mvCoverHtml(M, {}),
     next: lbl(tot),
     wire(api) {
       pfLive();
       mvCoverWire(api.main, M, () => { api.repaint(); pfLive(); }, () => { pfLive(); mvEarnLive(); api.setNext(lbl(mvTot())); });
-      mvStripWire(api); mvGoalWire(api); mvEarnWire(api);
+      mvStripWire(api); mvGoalWire(api);
     },
     commit() {
       const e = fromIso(M.expiry); if (!M.isNew && !e) return 'Enter the date the current cover ends.';
@@ -23505,7 +23755,7 @@ PFV.done = () => {
 };
 
 /* ---------------- the customer's link, on their own phone ---------------- */
-const MCL_STEPS = [['quote', 'Quote'], ['kyc', 'KYC'], ['more', 'Vehicles'], ['save', 'Save'], ['nominee', 'Nominee'], ['accept', 'Accept'], ['pay', 'Pay'], ['video', 'Video'], ['done', 'Done']];
+const MCL_STEPS = [['quote', 'Quote'], ['kyc', 'KYC'], ['more', 'Vehicles'], ['nominee', 'Nominee'], ['accept', 'Accept'], ['pay', 'Pay'], ['video', 'Video'], ['done', 'Done']];
 function mclSteps() {
   const C = S.mcl, r = motorCalc(S.motor);
   return MCL_STEPS.filter(([id]) => id === 'quote' ? !window.NX_WEB : id === 'kyc' ? !C.kycBefore : id === 'save' ? (!C.saveBefore && dataSave(S) > 0) : id === 'nominee' ? r.cpa : id === 'video' ? mvInspNeeded() || !!S.motor.inspectedAt : true);
@@ -24197,20 +24447,14 @@ function hlGoalAt(G, target) {
   const adj = Math.max(-G.maxDisc, Math.min(G.maxLoad, Math.round(target - G.b.total)));
   return { adj, total: G.at(adj), low: adj === -G.maxDisc && target < G.at(adj), top: adj === G.maxLoad && target > G.at(adj) };
 }
-function hlGoalOut(H, R, T, G) {
-  const p0 = healthCalc(H), p1 = healthCalc(hlClone(H, { gsAdj: R.adj })), e0 = hlComm(p0), e1 = hlComm(p1), dT = p1.total - p0.total, dE = e1 - e0;
-  const pct = (a, b) => b ? Math.round((a - b) / b * 1000) / 10 : 0;
-  const delta = (d, pc) => d === 0 ? '<em class="eq">Same as the quote</em>' : `<em class="${d > 0 ? 'up' : 'down'}">${d > 0 ? '+' : '−'}${inr(Math.abs(d))} · ${d > 0 ? '+' : '−'}${Math.abs(pc)}%</em>`;
-  let vs = '';
-  if (T && T.target) {
-    const who = T.ins ? `${esc(T.ins)}'s quote` : 'The customer\'s budget', d = p1.total - T.target;
-    const line = d < 0 ? `${inr(-d)} less${T.ins ? ` than ${esc(T.ins)}` : ', within the budget'}` : d === 0 ? (T.ins ? `Same as ${esc(T.ins)}` : 'Right on the budget') : `${inr(d)} more${T.ins ? ` than ${esc(T.ins)}` : ' than the budget'}${R.low ? ', even with your whole commission as discount' : ''}`;
-    const hint = R.low ? '<small>To go lower, take an add-on off, or a smaller cover amount, above.</small>' : T.target > p0.total ? `<small>The quote now is already ${inr(T.target - p0.total)} ${T.ins ? `less than ${esc(T.ins)}` : 'under the budget'}. Matching it means a loading, which goes to your commission.</small>` : '';
-    vs = `<div class="mv-gsvs ${d <= 0 ? 'ok' : 'no'}">${pi(d <= 0 ? 'check' : 'info')}<div><b>${who}: ${inr(T.target)}</b><span>${line}</span>${hint}</div></div>`;
-  }
-  const what = R.adj < 0 ? `You give <b>${inr(-R.adj)}</b> of your commission as a discount.` : R.adj > 0 ? `A loading of <b>${inr(R.adj)}</b> on the premium, and it goes to your commission.` : 'No discount and no loading.';
-  return `${vs}<div class="mv-gsk"><div><small>Premium</small><b>${inr(p1.total)}</b>${delta(dT, pct(p1.total, p0.total))}</div><div class="mv-gske"><small>Your commission</small><b>${inr(e1)} <span class="mv-gspct">${hlCommPct(p1)}% of the premium</span></b>${delta(dE, pct(e1, e0))}</div></div>
-    <p class="mv-gswhat">${what} The cover stays the same.</p>${R.adj === -G.maxDisc && G.maxDisc ? '<p class="small p-muted">That\'s the floor: your whole commission as discount.</p>' : R.adj === G.maxLoad && G.maxLoad ? `<p class="small p-muted">That's the ceiling: a ${Math.round(CFG.healthGs.load * 100)}% loading on the premium.</p>` : ''}
+// the nearest premium, how far it is from the target, and the commission at that price, side by side
+function hlGoalOut(H, R, T, G, tgt) {
+  const p0 = healthCalc(H), p1 = healthCalc(hlClone(H, { gsAdj: R.adj })), e1 = hlComm(p1), dT = p1.total - p0.total;
+  if (!T && dT === 0) return '';
+  const target = Math.round(T ? T.target : tgt), off = p1.total - target;
+  const offTxt = Math.abs(off) < 1 ? '<em class="ok">On target</em>' : `<em class="${off > 0 ? 'up' : 'down'}">${inr(Math.abs(off))} ${off > 0 ? 'above' : 'below'} the target</em>`;
+  const lim = R.low ? 'As low as it goes: your whole commission as discount.' : R.top ? `As high as it goes: a ${Math.round(CFG.healthGs.load * 100)}% loading.` : '';
+  return `<div class="mv-tp"><div><small>Target${T && T.ins ? `, ${esc(T.ins)}` : ''}</small><b>${inr(target)}</b></div><div><small>Nearest premium</small><b>${inr(p1.total)}</b>${offTxt}</div><div class="mv-tpe"><small>Your commission</small><b>${inr(e1)}</b><em>${hlCommPct(p1)}%${R.adj ? ` · ${R.adj < 0 ? `${inr(-R.adj)} as discount` : `+${inr(R.adj)} loading`}` : ''}</em></div></div>${lim ? `<p class="mv-tplim">${lim}</p>` : ''}
     ${dT !== 0 ? `<div class="pf-acts">${pbtn(`Apply · ${inr(p1.total)}`, 'data-hlg="apply"', 'pri sm', 'check')}${pbtn('Back to the quote', 'data-hlg="reset"', 'ghost sm', 'undo')}</div>` : ''}`;
 }
 function hlGoalHtml(H) {
@@ -24220,9 +24464,9 @@ function hlGoalHtml(H) {
   const span = Math.max(1, G.hi - G.lo), T = S.pf.hgs || {}, t0 = T.target ? Math.min(G.hi, Math.max(G.lo, T.target)) : G.cur, at = (G.cur - G.lo) / span * 100;
   const insOpt = HL_INSURERS.includes(T.ins) ? T.ins : T.ins ? 'other' : '', adj = Number(H.gsAdj) || 0;
   const set = adj ? `<p class="mv-gsset">${pi(adj < 0 ? 'wallet' : 'plus')}<span>${adj < 0 ? `A discount of <b>${inr(-adj)}</b> from your commission is on this quote.` : `A loading of <b>${inr(adj)}</b> for your commission is on this quote.`}</span><button type="button" class="pb ghost sm" data-hlg="clear">${pi('undo')}Remove it</button></p>` : '';
-  return pfCard('', `<div class="mv-gs2" data-hlgs><div class="mv-gsh2"><span class="pf-oi">${pi('target')}</span><div><b>Goal seek</b><small>Slide to the premium the customer wants, or type it, for example another insurer's price. Lower comes out of your commission as a discount; higher is a loading that goes to your commission. The cover doesn't change.</small></div></div>${set}
+  return pfCard('', `<div class="mv-gs2" data-hlgs><div class="mv-gsh2"><span class="pf-oi">${pi('target')}</span><div><b>Target price</b><small>Slide to the premium the customer wants, or type it, for example another insurer's price. Lower comes out of your commission as a discount; higher is a loading that goes to your commission. The cover doesn't change.</small></div></div>${set}
     <div class="mv-gsr"><input type="range" name="hlg-r" min="${G.lo}" max="${G.hi}" step="1" value="${t0}" aria-label="Premium the customer wants" aria-valuetext="${inr(t0)}"><span class="mv-gsnow" style="left:${at}%" aria-hidden="true"></span><div class="mv-gsends"><span><b>${inr(G.lo)}</b><small>Floor: your whole commission off</small></span><span class="mid">Quote now ${inr(G.cur)}</span><span><b>${inr(G.hi)}</b><small>Ceiling: ${Math.round(CFG.healthGs.load * 100)}% loading</small></span></div></div>
-    <div class="mv-gst"><div class="mv-gstf"><span>Or type a premium</span><div class="mv-gsi"><span>₹</span><input name="hlg-n" inputmode="numeric" autocomplete="off" placeholder="e.g. 18,500" value="${T.target ? Number(T.target).toLocaleString('en-IN') : ''}" aria-label="Premium to match"></div></div>
+    <div class="mv-gst"><div class="mv-gstf"><span>Or type the target</span><div class="mv-gsi"><span>₹</span><input name="hlg-n" inputmode="numeric" autocomplete="off" placeholder="e.g. 18,500" value="${T.target ? Number(T.target).toLocaleString('en-IN') : ''}" aria-label="Premium to match"></div></div>
     <label class="mv-gstf"><span>Insurer offering it <em>optional</em></span><select name="hlg-ins"><option value="">Not from another insurer</option>${HL_INSURERS.map(n => `<option ${n === insOpt ? 'selected' : ''}>${esc(n)}</option>`).join('')}<option value="other" ${insOpt === 'other' ? 'selected' : ''}>Other insurer</option></select></label>
     <label class="mv-gstf" data-hlgoth ${insOpt === 'other' ? '' : 'hidden'}><span>Insurer's name</span><input name="hlg-oth" autocomplete="off" maxlength="40" value="${insOpt === 'other' ? esc(T.ins) : ''}" placeholder="Type the insurer"></label>
     ${pbtn('Find the price', 'data-hlg="go"', 'pri sm', 'target')}</div><p class="p-err small" data-hlgerr hidden></p><div class="mv-gsout" data-hlgso></div></div>`, '', 'mv-gsc');
@@ -24234,7 +24478,7 @@ function hlGoalWire(api) {
   let R = null, raf = 0, moved = false, T = S.pf.hgs && S.pf.hgs.target ? { target: Math.round(S.pf.hgs.target), ins: S.pf.hgs.ins || '' } : null;
   const insName = () => sel.value === 'other' ? oth.value.trim() : sel.value;
   const readNum = v => { const t = String(v || '').trim(); if (!t) return 0; const n = typeof stNum === 'function' ? stNum(t.toLowerCase()) : 0; return Math.round(n || Number(t.replace(/[^\d.]/g, '')) || 0); };
-  const paint = () => { const v = T ? T.target : moved ? Number(sl.value) : G.cur; sl.setAttribute('aria-valuetext', inr(Number(sl.value))); R = hlGoalAt(G, v); out.innerHTML = hlGoalOut(H, R, T, G); };
+  const paint = () => { const v = T ? T.target : moved ? Number(sl.value) : G.cur; sl.setAttribute('aria-valuetext', inr(Number(sl.value))); R = hlGoalAt(G, v); out.innerHTML = hlGoalOut(H, R, T, G, v); };
   const go = () => {
     const n = readNum(num.value); err.hidden = true;
     if (!n || n < 500) { err.textContent = 'Type the premium to match, like 18,500.'; err.hidden = false; num.focus(); return; }
@@ -24248,13 +24492,13 @@ function hlGoalWire(api) {
     const a = e.target.closest('[data-hlg]'); if (!a) return;
     const k = a.dataset.hlg;
     if (k === 'go') { go(); return; }
-    if (k === 'clear') { H.gsAdj = 0; S.pf.hgs = null; pfMark('Goal seek removed: back to the standard price'); api.repaint(); pfLive(); const p = healthCalc(H); toast(`Premium ${inr(p.total)}. Your commission ${inr(hlComm(p))}.`); return; }
+    if (k === 'clear') { H.gsAdj = 0; S.pf.hgs = null; pfMark('Target price removed: back to the standard price'); api.repaint(); pfLive(); const p = healthCalc(H); toast(`Premium ${inr(p.total)}. Your commission ${inr(hlComm(p))}.`); return; }
     if (k === 'reset') { S.pf.hgs = null; T = null; moved = false; num.value = ''; sel.value = ''; oth.value = ''; othF.hidden = true; sl.value = G.cur; paint(); return; }
     if (k === 'apply' && R) {
       const vs = T ? Object.assign({}, T) : null;
       H.gsAdj = R.adj; S.pf.hgs = null; H.rival = vs && vs.ins ? { ins: vs.ins, premium: vs.target } : null;
       const p1 = healthCalc(H);
-      pfMark(`Goal seek: ${R.adj < 0 ? `${inr(-R.adj)} of commission given as discount` : R.adj > 0 ? `${inr(R.adj)} loading to commission` : 'standard price'}, premium ${inr(p1.total)}${vs ? vs.ins ? `, against ${vs.ins}'s ${inr(vs.target)}` : `, for a budget of ${inr(vs.target)}` : ''}`);
+      pfMark(`Target price: ${R.adj < 0 ? `${inr(-R.adj)} of commission given as discount` : R.adj > 0 ? `${inr(R.adj)} loading to commission` : 'standard price'}, premium ${inr(p1.total)}${vs ? vs.ins ? `, against ${vs.ins}'s ${inr(vs.target)}` : `, for a budget of ${inr(vs.target)}` : ''}`);
       api.repaint(); pfLive(); toast(`Premium ${inr(p1.total)}${vs && vs.ins ? ` (${vs.ins} ${inr(vs.target)})` : ''}. Your commission ${inr(hlComm(p1))}, ${hlCommPct(p1)}% of the premium.`);
     }
   });
@@ -24373,12 +24617,12 @@ async function hlReadPolicy(api, file) {
     const v = f0(); if (!S || S.product !== 'health' || typeof pfIsProp === 'function' && pfIsProp()) return v;
     const H = S.health, w0 = v.wire;
     return Object.assign({}, v, {
-      html: (H.port ? hlPortHtml(H) : hlUpHtml()) + v.html + (healthCalc(H) ? hlEarnHtml(H) + hlGoalHtml(H) : ''),
+      html: (H.port ? hlPortHtml(H) : hlUpHtml()) + v.html + (healthCalc(H) ? hlGoalHtml(H) : ''),
       wire(api) {
         if (w0) w0.call(v, api);
         api.main.addEventListener('change', e => { const f = e.target.closest && e.target.closest('[data-hlup]'); if (f && f.files && f.files[0]) { const file = f.files[0]; f.value = ''; if (!api.main.querySelector('[data-x=hlrd]')) { H.port = null; api.repaint(); } hlReadPolicy(api, file); } });
         api.main.addEventListener('click', e => { const c = e.target.closest('[data-hlport=clear]'); if (c) { H.port = null; pfMark('Policy read cleared'); api.repaint(); pfLive(); } });
-        hlEarnWire(api); hlGoalWire(api);
+        hlGoalWire(api);
       },
     });
   };
@@ -24881,16 +25125,31 @@ document.addEventListener('click', e => {
    the choices, the numbers and the buttons; the lines explaining them are left out (lean.css). */
 {
   const vNew0 = V.new;
+  // what was left half-way: drafts to carry on, and quotes sent that are waiting on the customer
+  const newLeft = () => {
+    const B = book(); if (!B) return [];
+    const drafts = B.proposals.filter(p => p.status === 'Draft' && p.sref && !p.sref.paid).sort((a, b) => b.at - a.at).slice(0, 3)
+      .map(p => ({ who: p.customer, what: p.what || ptLabel(p.type), amt: p.premium, btn: pbtn('Continue', `data-act="resume" data-id="${esc(p.id)}"`, 'pri sm', 'chevR') }));
+    const quoted = B.leads.filter(l => l.stage === 'Quoted' && !B.proposals.some(p => p.lead === l.id)).sort((a, b) => b.at - a.at).slice(0, 5 - drafts.length)
+      .map(l => ({ who: l.name, what: l.reg ? `${l.reg} · ${l.product}` : l.product, amt: l.expected, btn: pbtn('Open', `data-hx="leadQuote" data-id="${esc(l.id)}"`, 'ghost sm', 'chevR') }));
+    return drafts.concat(quoted);
+  };
   V.new = () => {
     if (!P || !P.role) return vNew0();
     const dealer = P.role === 'dealer';
-    const tile = ([k, ic, t]) => `<button type="button" class="newc lean" data-start="${k}"><span class="nc-ic">${pi(ic)}</span><b>${esc(t)}</b></button>`;
+    const SPOT = { motor: 'spotCar', health: 'spotHealth', home: 'spotHome', shop: 'spotShop', fire: 'spotFire', lop: 'spotLop', marine: 'spotMarine', wc: 'spotWc', dno: 'spotDno' };
+    const art = k => { try { return WLA[SPOT[k]] ? WLA[SPOT[k]]() : ''; } catch (e) { return ''; } };
+    const tile = ([k, ic, t]) => { const a = art(k); return `<button type="button" class="newc lean ${a ? 'has-art' : ''}" data-start="${k}">${a ? `<span class="nc-art" aria-hidden="true">${a}</span>` : `<span class="nc-ic">${pi(ic)}</span>`}<b>${esc(t)}</b></button>`; };
     const people = [['motor', 'car', 'Motor'], ['health', 'hospital', 'Health']].concat(dealer ? [] : [['home', 'home', 'Home']]);
     const biz = dealer ? [] : [['shop', 'store', 'Shop'], ['fire', 'flame', 'Fire and property'], ['lop', 'chart', 'Loss of profit'], ['marine', 'truck', 'Marine cargo'], ['wc', 'users', 'Workers\' compensation'], ['dno', 'brief', 'Directors and officers']];
+    const left = newLeft();
+    const side = left.length ? `<aside class="new-side">${pcard('Pick up where you left off', `<ul class="new-left">${left.map(x => `<li><span><b>${esc(x.who)}</b><small>${esc(x.what)}</small></span><em>${x.amt ? inr(x.amt) : ''}</em>${x.btn}</li>`).join('')}</ul>`)}</aside>` : '';
     return { title: 'New policy', html: `${phead('New policy', '', pbtn('Send a link', 'data-start="link"', 'ghost', 'link'))}
       ${dealer ? `<button type="button" class="newc hero lean" data-nav="deliveries"><span class="nc-ic">${pi('car')}</span><b>A new vehicle at delivery</b><em>${counts().deliv} to insure this week</em></button>` : ''}
-      <div class="newgrid lean">${people.map(tile).join('')}</div>
-      ${biz.length ? `<h2 class="new-h lean">Business</h2><div class="newgrid lean">${biz.map(tile).join('')}</div>` : ''}` };
+      <div class="new-l ${side ? 'has-side' : ''}"><div class="new-main">
+        <section><h2 class="new-h lean">People</h2><div class="newgrid lean">${people.map(tile).join('')}</div></section>
+        ${biz.length ? `<section><h2 class="new-h lean">Business</h2><div class="newgrid lean">${biz.map(tile).join('')}</div></section>` : ''}
+      </div>${side}</div>` };
   };
 }
 // a choice's line under its name goes, unless it carries a price or a number
@@ -24899,6 +25158,90 @@ document.addEventListener('click', e => {
   let q = false;
   new MutationObserver(() => { if (q || !document.querySelector('.pf [data-pfmain] .tile-sub:not([data-lean])')) return; q = true; requestAnimationFrame(() => { q = false; pass(); }); }).observe(document.documentElement, { childList: true, subtree: true });
 }
+
+/* ================= What the customer gets on WhatsApp =================
+   When the agent sends the quote for the customer to finish, "See what the customer sees" opens the customer's
+   WhatsApp first: a message from NxSure with a picture, a few lines on the quote, the quote PDF, and two buttons,
+   Pay and Edit the quote. Pay carries on to buying it; Edit opens the quote to change the covers. */
+function nxWaArt() {
+  try {
+    if (S.product === 'motor' && S.motor && S.motor.v) return WLA[S.motor.v.cls === 'bike' ? 'spotBike' : ['car', 'taxi'].includes(S.motor.v.cls) ? 'spotCar' : 'spotTempo']();
+    if (S.product === 'health') return WLA.spotHealth();
+    const k = { home: 'spotHome', shop: 'spotShop', fire: 'spotFire', lop: 'spotLop', marine: 'spotMarine', wc: 'spotWc', dno: 'spotDno' }[S.product];
+    return k && WLA[k] ? WLA[k]() : WLA.spotSme(S.product);
+  } catch (e) { return ''; }
+}
+function nxWaData() {
+  const r = S.sent || S.quoteSent || {}, nm = first(r.name || (S.kyc && S.kyc.name) || 'there');
+  let tot = 0, line = '', tag = '', no = '';
+  if (S.product === 'motor' && S.motor && S.motor.v) {
+    const M = S.motor, c = motorCalc(M); tot = typeof mvTot === 'function' ? mvTot() : c.total; no = M.quoteNo || '';
+    tag = M.reg ? M.reg.display : '';
+    const adds = [...M.addons].filter(a => c.avail && c.avail[a]).map(a => mvAdd(a).label.toLowerCase());
+    line = `Your ${mvNoun(M.v)} insurance for ${M.reg ? M.reg.display : 'your vehicle'}, ${vName(M.v)}: <b>${inr(tot)}</b> for a year, with GST. ${esc(planName(c))}${adds.length ? `, with ${esc(adds[0])}${adds.length > 1 ? ` and ${adds.length - 1} more` : ''}` : ''}.`;
+  } else if (S.product === 'health' && S.health) {
+    const H = S.health, p = healthCalc(H); tot = p ? p.total : 0; no = H.quoteNo || '';
+    const n = (typeof active === 'function' ? active(H) : H.members).length;
+    tag = `${n} ${n > 1 ? 'people' : 'person'}`;
+    line = `Your health insurance: NxSure Health ${esc(TIERS[H.tier || 'plus'].name)}, ${esc(siLabel(H.si || 1000000))} cover for ${n > 1 ? `${n} people` : 'you'}. <b>${inr(tot)}</b> for ${H.term > 1 ? `${H.term} years` : 'a year'}.`;
+  } else {
+    let c = null; try { c = smeCalc(); } catch (e) { c = null; } tot = c ? c.total : 0; no = (S.biz && S.biz.quoteNo) || '';
+    line = `Your ${esc(pfProdNoun(S.product))}: <b>${inr(tot)}</b> a year, with GST.`;
+  }
+  return { nm, tot, line, tag, no, agent: P.user ? P.user.who : 'NxSure', via: r.via || 'WhatsApp' };
+}
+function nxWaOpen(go) {
+  const old = $('#nxwa'); if (old) old.remove(); $$('.sim-sms').forEach(x => x.remove());
+  const D = nxWaData(), t = new Date(), hm = `${t.getHours() % 12 || 12}:${String(t.getMinutes()).padStart(2, '0')} ${t.getHours() < 12 ? 'am' : 'pm'}`;
+  const d = el(`<div id="nxwa" class="mcl nxwa" role="dialog" aria-modal="true" aria-label="What ${esc(D.nm)} gets on WhatsApp">
+    <div class="mcl-bar"><span>${pi('mobile')}<span>What ${esc(D.nm)} gets on WhatsApp</span></span><button type="button" class="pb ghost sm" data-nxwa="close">${pi('x')}Close</button></div>
+    <div class="mcl-ph nxwa-ph">
+      <div class="nxwa-top"><span class="nxwa-back">${pi('chevL')}</span><span class="nxwa-av">${mark()}</span><span class="nxwa-who"><b>NxSure <i>${pi('check')}</i></b><small>Business account</small></span></div>
+      <div class="nxwa-chat">
+        <span class="nxwa-day">Today</span>
+        <div class="nxwa-b">
+          <div class="nxwa-img"><div class="nxwa-art">${nxWaArt()}</div><div class="nxwa-cap">${D.tag ? `<span class="nxwa-tag">${esc(D.tag)}</span>` : ''}<b>${inr(D.tot)}</b><small>Your quote is ready</small></div></div>
+          <p>Hi ${esc(D.nm)},</p>
+          <p>${D.line}</p>
+          <p>Tap <b>Pay</b> to buy it now, or <b>Edit the quote</b> to change the cover. The quote is valid for 7 days.</p>
+          <p class="nxwa-sig">${esc(D.agent)}, NxSure</p>
+          <button type="button" class="nxwa-pdf" data-nxwa="pdf"><span class="nxwa-pdfi">PDF</span><span><b>NxSure-quote${D.no ? `-${esc(D.no)}` : ''}.pdf</b><small>Quote · PDF</small></span>${pi('download')}</button>
+          <span class="nxwa-time">${hm}</span>
+        </div>
+        <div class="nxwa-btns"><button type="button" data-nxwa="pay">${pi('wallet')}Pay ${inr(D.tot)}</button><button type="button" data-nxwa="edit">${pi('edit')}Edit the quote</button></div>
+      </div>
+      <div class="nxwa-comp"><span>${pi('plus')}</span><i>Message</i><span>${pi('camera')}</span></div>
+    </div></div>`);
+  document.body.appendChild(d); document.body.classList.add('mcl-open');
+  const close = () => { d.remove(); if (!$('#mcl')) document.body.classList.remove('mcl-open'); };
+  d.addEventListener('click', e => {
+    const a = e.target.closest('[data-nxwa]'); if (!a) { if (e.target === d) close(); return; }
+    const k = a.dataset.nxwa;
+    if (k === 'close') { close(); return; }
+    if (k === 'pdf') { try { if (S.product === 'motor') docOpen('quote'); else if (S.product === 'health') docOpen('hquote'); else saveFile(`NxSure-quote-${(S.biz && S.biz.quoteNo) || S.product}.pdf`, smePdf('quote')); } catch (er) { toast('The quote PDF opens on their phone.'); } return; }
+    if (k === 'pay' || k === 'edit') { close(); pfMark(k === 'pay' ? 'Customer tapped Pay on WhatsApp' : 'Customer tapped Edit the quote on WhatsApp'); go(k); }
+  });
+  d.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  setTimeout(() => { const b = d.querySelector('[data-nxwa=pay]'); if (b) b.focus({ preventScroll: true }); }, 60);
+}
+// "See what the customer sees": their WhatsApp first, then the journey
+setTimeout(() => {
+  if (typeof JX === 'undefined' || window.NX_WEB || window.NX_WA) return;
+  const cust0 = JX.cust;
+  JX.cust = function (on) {
+    if (!on || !S || !S.sent || S.paid || !P.role) return cust0.apply(JX, arguments);
+    const self = this, args = arguments;
+    nxWaOpen(k => {
+      if (S.product === 'motor' && S.pf && S.pf.mv2 && typeof mclOpen === 'function') {
+        if (k === 'edit') { mclOpen('quote'); S.mcl.edit = true; mclRender(true); return; }
+        const fresh = !S.mcl; mclOpen(); if (fresh || S.mcl.step === 'quote') mclNext();
+        return;
+      }
+      cust0.apply(self, args);
+      if (k === 'edit' && S.product === 'health' && typeof show === 'function') { try { show(order().includes('tune') ? 'tune' : order()[0], 1); } catch (e) { /* stays where it opened */ } }
+    });
+  };
+}, 0);
 
 /* ================= NxSure Partners: home, shop and business covers =================
    The website's own steps for these run here, inside the stepped form: public records, the place and where it is on
@@ -25015,7 +25358,7 @@ PFV.uwsend = () => {
   return {
     html: pfCard('Summary', pfPropSum(b, c), `<span class="pf-note2">${esc(priceTxt(c))}, indicative</span>`)
       + pfCard('Why an underwriter looks at it', `<p class="p-muted">${b.p === 'dno' ? 'Directors and officers cover is always priced by an underwriter, from the company\'s records and these answers.' : 'Part of this is outside what can be accepted automatically.'} Nothing is paid until ${esc(pfFirst())} accepts the final terms. A reply usually comes within a working day.</p>${why.length ? `<ul class="pf-ticks">${why.map(r => `<li>${esc(r.t)}</li>`).join('')}</ul>` : ''}`)
-      + pfCard('Declarations', `<ol class="pf-decl">${smeDecl(b).map(d => `<li>${esc(d)}</li>`).join('')}</ol>${sent ? `<div class="pd-ok">${pi('check')}<span><b>Sent to the underwriter</b><small>Proposal ${esc(b.proposalNo)}, ${esc(fdt(b.submittedAt))}</small></span></div>` : `<label class="pf-agree"><input type="checkbox" name="uwagree" ${S.pfUwAgree ? 'checked' : ''}><span>${esc(pfFirst())} has confirmed these details and accepts the declarations${b.who === 'biz' ? `, for ${esc(b.src.gst.legal)}` : ''}.</span></label>`}`),
+      + pfCard('', `<details class="pf-addd pf-decld" data-ui="decl"><summary><b>Declarations</b><em>${smeDecl(b).length} for the customer to accept</em>${pi('chevD')}</summary><ol class="pf-decl">${smeDecl(b).map(d => `<li>${esc(d)}</li>`).join('')}</ol></details>${sent ? `<div class="pd-ok">${pi('check')}<span><b>Sent to the underwriter</b><small>Proposal ${esc(b.proposalNo)}, ${esc(fdt(b.submittedAt))}</small></span></div>` : `<label class="pf-agree"><input type="checkbox" name="uwagree" ${S.pfUwAgree ? 'checked' : ''}><span>${esc(pfFirst())} has confirmed these details and accepts the declarations${b.who === 'biz' ? `, for ${esc(b.src.gst.legal)}` : ''}.</span></label>`}`),
     next: sent ? 'Continue' : 'Send to the underwriter',
     wire(api) { api.main.addEventListener('change', e => { if (e.target.name === 'uwagree') S.pfUwAgree = e.target.checked; }); },
     commit() {
@@ -28594,8 +28937,8 @@ function pvSw() {
   return `<div class="pv-sw" role="group" aria-label="View as"><button type="button" data-pv="web" aria-pressed="${!PVX.on}">${web}<span>Web</span></button><button type="button" data-pv="phone" aria-pressed="${PVX.on}">${ph}<span>Mobile</span></button></div>`;
 }
 function pvSync() { document.querySelectorAll('.pv-sw [data-pv]').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.pv === 'phone') === PVX.on))); }
-// a large phone, 430 wide, as tall as the window allows: the screens inside are shown at their real size
-const PV_W = 430, PV_H = 932, PV_PAD = 12;
+// a phone 412 wide (a common Android width), as tall as the window allows: the screens inside are shown at their real size
+const PV_W = 412, PV_H = 915, PV_PAD = 12;
 function pvFit() {
   const d = PVX.el && PVX.el.querySelector('.pvx-dev'), f = d && d.querySelector('iframe'); if (!d || !f) return;
   const avail = innerHeight - 84, h = Math.round(Math.max(600, Math.min(PV_H, avail - PV_PAD * 2))), H = h + PV_PAD * 2, W = PV_W + PV_PAD * 2;
@@ -29048,7 +29391,7 @@ function webPaint() {
   // the quote: the same as the agent's, in the customer's words, without commission
   if (!M.mv2) mvInit(M, true);
   const r = motorCalc(M), x = dataSave(S), tot = mvTot();
-  host.innerHTML = `<div class="pf" data-step="cover"><div data-pfmain>${mvStrip(M, r)}${mvCoverHtml(M, { cust: true })}${x > 0 && mvLeft() ? `<p class="mv-tease">${pi('spark')}<span>Save <b>${mvLeftText(x)}</b> on the next screen, with ${mvLeftWhat(true)}.</span></p>` : ''}<div class="wq-dl"><button type="button" class="pf-alt" data-web="quotepdf">${pi('download')}<span>Download this quote</span></button></div></div>
+  host.innerHTML = `<div class="pf" data-step="cover"><div data-pfmain>${mvStrip(M, r)}${mvCoverHtml(M, { cust: true })}<div class="wq-dl"><button type="button" class="pf-alt" data-web="quotepdf">${pi('download')}<span>Download this quote</span></button></div></div>
     <p class="p-err" data-pferr hidden></p><div class="pf-foot wq-foot"><button type="button" class="pb ghost" data-web="back">${pi('chevL')}<span>Back</span></button><button type="button" class="pb pri" data-wnext data-web="continue"><span>Continue · ${inr(tot)}</span>${pi('chevR')}</button></div></div>`;
   side.hidden = false; side.innerHTML = pfSide();
   const main = host.querySelector('[data-pfmain]'), api = webApi(main);

@@ -3637,8 +3637,8 @@ body.docv-open .pwa-tip,body.mcl-open .pwa-tip,body:has(.p-layer) .pwa-tip{displ
 .pvx-t{opacity:.72}
 .pvx-a{color:#C9BFFF;text-decoration:underline;text-underline-offset:3px}
 .pvx-x{border:0;background:rgba(255,255,255,.14);color:#fff;width:34px;height:34px;border-radius:50%;font-size:22px;line-height:1;cursor:pointer}
-.pvx-dev{--pvs:1;position:relative;width:454px;height:956px;padding:12px;border-radius:50px;background:#0B0A14;box-shadow:0 0 0 2px #2B2840,0 30px 80px -20px rgba(0,0,0,.7);transform:scale(var(--pvs));transform-origin:top center;flex:none}
-.pvx-dev iframe{display:block;width:430px;height:932px;border:0;border-radius:40px;background:#fff;clip-path:inset(0 round 40px)}
+.pvx-dev{--pvs:1;position:relative;width:436px;height:939px;padding:12px;border-radius:50px;background:#0B0A14;box-shadow:0 0 0 2px #2B2840,0 30px 80px -20px rgba(0,0,0,.7);transform:scale(var(--pvs));transform-origin:top center;flex:none}
+.pvx-dev iframe{display:block;width:412px;height:915px;border:0;border-radius:40px;background:#fff;clip-path:inset(0 round 40px)}
 html.pv-open,html.pv-open body{overflow:hidden}
 @media (max-width:760px){.pvx{display:none!important}}
 
@@ -23029,8 +23029,8 @@ function pvSw() {
   return `<div class="pv-sw" role="group" aria-label="View as"><button type="button" data-pv="web" aria-pressed="${!PVX.on}">${web}<span>Web</span></button><button type="button" data-pv="phone" aria-pressed="${PVX.on}">${ph}<span>Mobile</span></button></div>`;
 }
 function pvSync() { document.querySelectorAll('.pv-sw [data-pv]').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.pv === 'phone') === PVX.on))); }
-// a large phone, 430 wide, as tall as the window allows: the screens inside are shown at their real size
-const PV_W = 430, PV_H = 932, PV_PAD = 12;
+// a phone 412 wide (a common Android width), as tall as the window allows: the screens inside are shown at their real size
+const PV_W = 412, PV_H = 915, PV_PAD = 12;
 function pvFit() {
   const d = PVX.el && PVX.el.querySelector('.pvx-dev'), f = d && d.querySelector('iframe'); if (!d || !f) return;
   const avail = innerHeight - 84, h = Math.round(Math.max(600, Math.min(PV_H, avail - PV_PAD * 2))), H = h + PV_PAD * 2, W = PV_W + PV_PAD * 2;
