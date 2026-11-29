@@ -4737,6 +4737,11 @@ p.mv-regblk{display:block}
 .mv-auto.on{border-color:var(--p-brand);background:var(--p-brand-soft)}
 .mv-auto.on .mv-xsck{background:var(--p-brand);border-color:var(--p-brand);color:#fff}
 .mv-auto:has(input:focus-visible){outline:2px solid var(--p-brand);outline-offset:2px}
+/* the first motor page is only about the vehicle: no premium panel until there's a quote */
+.pf[data-step="vehicle"] .pf-side{display:none}
+.pf[data-step="vehicle"] .pf-grid:not(:has(.pf-recslot > *)){grid-template-columns:minmax(0,1fr)}
+.pf[data-step="vehicle"] .pf-grid:not(:has(.pf-recslot > *)) .pf-sidecol{display:none}
+.pf[data-step="vehicle"] .pf-main{max-width:860px}
 /* the agent's home: camera and mic */
 .st-quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 16px}
 .st-qb{display:flex;align-items:center;gap:14px;text-align:left;padding:16px 18px;border-radius:16px;border:1px solid var(--p-line);background:var(--p-card);color:var(--p-ink);font:inherit;cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .15s}
