@@ -7034,6 +7034,7 @@ function docWho(x, quote) {
   const eng = v.fuel === 'Electric' ? `${v.kw || ''} kW` : `${v.cc || ''} cc`;
   const cells = [['Model', `${v.make} ${v.model}`], ['Variant', [v.variant, v.fuel, v.regDate.getFullYear()].filter(Boolean).join(' · ')], ['Engine', `${eng} · ${x.seats} seat${x.seats > 1 ? 's' : ''}`], [M.isNew ? 'Registering in' : 'Registered at', v.rto ? v.rto.label : '']];
   if (!quote) cells.push(['Engine no.', v.engine || ''], ['Chassis no.', v.chassis || '']);
+  if (!quote && v.financier) cells.push(['Hypothecated to', v.financier]);
   else if (M.isNew) cells.push(['Chassis no.', v.chassis || ''], ['No-claim bonus', 'Starts with this policy']);
   else { const r = x.r; cells.push(...docEnds(M, r), ['No-claim bonus', M.claimed || r.lapsed > 90 ? 'Back to 0%' : `${M.curNcb}% now, ${r.newNcb}% with this`]); }
   const who = [['Owner', name || '—'], ['Nominee', x.r.cpa ? (M.nominee ? `${M.nominee} (${String(M.nomRel || 'Spouse').toLowerCase()})` : '—') : 'Not needed']];
@@ -7453,7 +7454,7 @@ function motorDocPdf(kind) {
     const k = x.k, D0 = x.D, addr = k.addr ? `${k.addr}, ${k.city || ''} ${k.pin || ''}`.replace(/\s+/g, ' ').trim() : D0.addr || '';
     const eng = v.fuel === 'Electric' ? `${v.kw || ''} kW` : `${v.cc || ''} cc`;
     const cells = [['Model', `${v.make} ${v.model}`], ['Variant', [v.variant, v.fuel, v.regDate.getFullYear()].filter(Boolean).join(' · ')], ['Engine', `${eng} · ${x.seats} seat${x.seats > 1 ? 's' : ''}`], [M.isNew ? 'Registering in' : 'Registered at', v.rto ? v.rto.label : '']];
-    if (!quote) cells.push(['Engine no.', v.engine || ''], ['Chassis no.', v.chassis || ''], ['Owner', x.name || '—'], ['Nominee', r.cpa ? (M.nominee ? `${M.nominee} (${String(M.nomRel || 'Spouse').toLowerCase()})` : '—') : 'Not needed']);
+    if (!quote) cells.push(['Engine no.', v.engine || ''], ['Chassis no.', v.chassis || ''], ...(v.financier ? [['Hypothecated to', v.financier]] : []), ['Owner', x.name || '—'], ['Nominee', r.cpa ? (M.nominee ? `${M.nominee} (${String(M.nomRel || 'Spouse').toLowerCase()})` : '—') : 'Not needed']);
     else if (M.isNew) { cells.push(['Chassis no.', v.chassis || ''], ['No-claim bonus', 'Starts with this policy']); if (x.name) cells.push(['Owner', x.name]); }
     else { cells.push(...docEnds(M, r), ['No-claim bonus', M.claimed || r.lapsed > 90 ? 'Back to 0%' : `${M.curNcb}% now, ${r.newNcb}% with this`]); if (x.name) cells.push(['Owner', x.name]); }
     const rowsN = Math.ceil(cells.length / 2), extra = !quote && (addr || x.mob), hh = bh || (34 + rowsN * 25 + (extra ? 30 : 0) + 6);
