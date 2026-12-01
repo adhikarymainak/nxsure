@@ -1,5 +1,5 @@
 /* NxSure offline worker: keeps the website, the partner portal, the workbench and the ops control tower on the device, so they open instantly and work offline. */
-const CACHE = 'nxsure-app-38037a342e';
+const CACHE = 'nxsure-app-d85f26e967';
 const FILES = ["./", "./index.html", "./partners.html", "./motor.html", "./whatsapp.html", "./ops.html", "./control-tower.html", "./manifest.webmanifest", "./partners.webmanifest", "./apple-touch-icon.png", "./favicon-32.png", "./icon-192.png", "./icon-512.png", "./icon.svg", "./maskable-192.png", "./maskable-512.png", "./img/bumper.webp", "./img/bumper_t.webp", "./img/calendar.webp", "./img/calendar_t.webp", "./img/car34.webp", "./img/car34_320.webp", "./img/car34_grey.webp", "./img/carside_900.webp", "./img/claim.webp", "./img/claim_t.webp", "./img/firstaid.webp", "./img/firstaid_t.webp", "./img/garland.webp", "./img/i20.webp", "./img/jerry.webp", "./img/newcar.webp", "./img/newcar_320.webp", "./img/nexon_320.webp", "./img/scene.webp", "./img/scene_grey.webp", "./img/scooter.webp", "./img/scooter_t.webp", "./img/seat.webp", "./img/seat_t.webp", "./img/swimring.webp", "./img/swimring_t.webp"];
 
 self.addEventListener('install', e => {
